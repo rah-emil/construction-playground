@@ -14,11 +14,14 @@ export const VAT = {
   maxValue: 475_000,
 }
 
-/** VAT on a main home: 5 % on the first 130 m² and 350 000 EUR, 19 % on the rest or, above a limit, on everything. */
+/**
+ * VAT on a main home. The value, capped at 350 000 EUR, is taxed at 5 % in the proportion 130 m² / area (worked examples
+ * of the Tax Department circular). The rest is taxed at 19 %; above a limit everything is.
+ */
 export function homeVat(area: number, perSquareMetre: number) {
   const price = area * perSquareMetre
   const lost = area > VAT.maxArea || price > VAT.maxValue
-  const reducedPart = lost ? 0 : Math.min(price, VAT.reducedArea * perSquareMetre, VAT.reducedValue)
+  const reducedPart = lost ? 0 : Math.min(price, VAT.reducedValue) * Math.min(1, VAT.reducedArea / area)
   return { price, lost, reducedPart, vat: reducedPart * VAT.reduced + (price - reducedPart) * VAT.full }
 }
 
@@ -41,12 +44,12 @@ export const offerTotal = (lines: (number | null)[]) => lines.reduce<number>((su
 export const fullOffer = (lines: (number | null)[]) =>
   lines.reduce<number>((sum, x, i) => sum + (x ?? MISSING[i]!), 0)
 
-/** Invented contract: 144 m² at 2000 EUR. The bank pays its share of every finished part two weeks later. */
+/** Invented contract: 144 m² at 2000 EUR. The bank pays its share of every finished part a week later. */
 export const CONTRACT = 288_000
 /** Own money of the family in the lesson, EUR. */
 export const OWN_MONEY = 140_000
 export const BANK_SHARE = 0.6
-export const BANK_DELAY = 2
+export const BANK_DELAY = 1
 const FINISH = { from: 15, to: 21, share: 0.35 }
 const STAGES = [
   { label: 'Фундамент', week: 4, share: 0.15 },
@@ -55,8 +58,16 @@ const STAGES = [
   { label: 'Окна', week: 15, share: 0.1 },
 ]
 
-/** Own money already spent after every payment. The advance is taken off each later bill in equal proportion. */
-export function cashFlow({ advance, finishParts }: { advance: number; finishParts: number }) {
+/** Own money already spent after every payment. In one week the contractor is paid before the bank money comes. The advance is taken off each later bill in equal proportion. */
+export function cashFlow({
+  advance,
+  finishParts,
+  bankDelay = BANK_DELAY,
+}: {
+  advance: number
+  finishParts: number
+  bankDelay?: number
+}) {
   const bills = [
     ...STAGES,
     ...Array.from({ length: finishParts }, (_, i) => ({
@@ -68,7 +79,7 @@ export function cashFlow({ advance, finishParts }: { advance: number; finishPart
   const paid = (week: number) =>
     CONTRACT * (advance + (1 - advance) * bills.reduce((sum, b) => sum + (b.week <= week ? b.share : 0), 0))
   const received = (week: number) =>
-    CONTRACT * BANK_SHARE * bills.reduce((sum, b) => sum + (b.week + BANK_DELAY <= week ? b.share : 0), 0)
+    CONTRACT * BANK_SHARE * bills.reduce((sum, b) => sum + (b.week + bankDelay < week ? b.share : 0), 0)
   const points = bills.map((b) => ({ label: b.label, week: b.week, own: paid(b.week) - received(b.week) }))
   return {
     points,
