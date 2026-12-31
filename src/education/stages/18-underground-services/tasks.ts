@@ -137,7 +137,7 @@ export const tasks: StageTask[] = [
     id: 'pressure-drop',
     title: 'Стрелка медленно падает',
     intro:
-      'Трубу под плитой закрыли заглушками и накачали воздухом. За семь минут из 100 мм водяного столба осталось 60. Прораб говорит: «Почти держит, льём». Что делать?',
+      'Трубу под плитой закрыли заглушками и накачали воздухом. Подождали пять минут, выставили 100 мм и засекли время. За семь минут из 100 мм водяного столба осталось 60. Прораб говорит: «Почти держит, льём». Что делать?',
     options: [
       {
         id: 'pour',
@@ -169,7 +169,7 @@ export const tasks: StageTask[] = [
     type: 'parameter',
     id: 'pool-uplift',
     title: 'Когда можно слить бассейн?',
-    intro: `Чаша из бетона, низ на глубине 1,7 м. Нужно слить почти всю воду для ремонта: внутри не больше 20 см. Подождите, пока грунтовая вода опустится, и сохраните запас не меньше ${text(SAFETY)}.`,
+    intro: `Чаша из бетона, низ на глубине 1,7 м. Нужно слить почти всю воду для ремонта: внутри не больше 20 см. Насос может забрать и остаток, поэтому своего веса должно хватать и совсем пустой чаше. Дождитесь, пока грунтовая вода опустится, и сохраните запас не меньше ${text(SAFETY)}.`,
     controls: [
       {
         id: 'groundwater',
@@ -183,9 +183,11 @@ export const tasks: StageTask[] = [
       { id: 'fill', label: 'Воды в бассейне', unit: 'м', min: 0, max: 1.5, step: 0.1, initial: 1.5 },
     ],
     compute: ({ groundwater = 0.3, fill = 1.5 }) => {
-      const { up, down, factor } = uplift({ groundwater, fill })
-      const safe = factor >= SAFETY
       const drained = fill <= 0.2 + 1e-9
+      const { up, down, factor } = uplift({ groundwater, fill })
+      // The rest of the water can be pumped out too, so the empty shell must be heavy enough by itself.
+      const empty = uplift({ groundwater, fill: 0 }).factor
+      const safe = Math.min(factor, drained ? empty : factor) >= SAFETY
       return {
         outputs: [
           {
@@ -203,16 +205,23 @@ export const tasks: StageTask[] = [
             formula: 'вес бетона + вода внутри',
           },
           { label: 'Запас', value: factor, unit: '', digits: 2, formula: 'держит ÷ толкает' },
+          {
+            label: 'Запас совсем пустой чаши',
+            value: empty,
+            unit: '',
+            digits: 2,
+            formula: 'вес бетона ÷ толкает',
+          },
         ],
         solved: safe && drained,
         feedback:
           safe && drained
-            ? 'Можно работать. Вода в грунте низко, и веса пустой чаши хватает.'
+            ? 'Условия выполнены. Вода в грунте низко, и веса даже совсем пустой чаши хватает с запасом.'
             : !safe
               ? factor < 1
                 ? 'Чаша всплывает. Долейте воды или ждите сухого месяца.'
                 : 'Чаша ещё стоит, но запас мал: ливень поднимет воду за ночь.'
-              : 'Безопасно, но для ремонта воды внутри слишком много.',
+              : 'Учебное условие по весу выполнено, но для ремонта воды внутри слишком много.',
       }
     },
     view: detailView('groundwater', 10, -0.8, 32),

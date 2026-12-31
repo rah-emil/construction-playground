@@ -39,17 +39,45 @@ const flow = (id: string, from: Vec3, to: Vec3, look = FLOW, label?: string): Ov
   ...(label ? { label, labelAt: from } : {}),
 })
 
-/** One outlet, 5 m wide. `lift` raises its edge above the membrane. */
-function outlet(id: string, x: number, lift: number): OverlayItem[] {
-  const top = 1.5
-  const edge = top + lift
+/** Layer between two heights that change from `x0` to `x1`. */
+const slope = (x0: number, x1: number, bottom: [number, number], top: [number, number]): Primitive => ({
+  type: 'gridSolid',
+  x0,
+  x1,
+  z0: 0,
+  z1: 2,
+  nx: 1,
+  nz: 1,
+  top: [...top, ...top],
+  bottom: [...bottom, ...bottom],
+})
+
+/** One outlet, 5 m wide, the roof falls to it from both sides. A proud rim stops the water. */
+function outlet(id: string, x: number, proud: boolean): OverlayItem[] {
+  const [far, near] = [1.75, 1.4]
+  const rim = proud ? 1.8 : 1.3
   return [
     part(`${id}-slab`, CONCRETE, [box(x, 0, x + 2, 0.6), box(x + 3, 0, x + 5, 0.6)]),
-    part(`${id}-foam`, FOAM, [box(x, 0.6, x + 2, 1.4), box(x + 3, 0.6, x + 5, 1.4)]),
-    part(`${id}-seal`, SEAL, [box(x, 1.4, x + 2, top), box(x + 3, 1.4, x + 5, top)]),
+    part(`${id}-foam`, FOAM, [
+      slope(x, x + 2, [0.6, 0.6], [far - 0.1, near - 0.1]),
+      slope(x + 3, x + 5, [0.6, 0.6], [near - 0.1, far - 0.1]),
+    ]),
+    part(`${id}-seal`, SEAL, [
+      slope(x, x + 2, [far - 0.1, near - 0.1], [far, near]),
+      slope(x + 3, x + 5, [near - 0.1, far - 0.1], [near, far]),
+      // The membrane goes over the rim and down into the bowl without a break.
+      ...(proud
+        ? []
+        : [
+            box(x + 2, 1.3, x + 2.18, near),
+            box(x + 2.82, 1.3, x + 3, near),
+            box(x + 2.12, 0.85, x + 2.18, near),
+            box(x + 2.82, 0.85, x + 2.88, near),
+          ]),
+    ]),
     part(`${id}-bowl`, METAL, [
-      box(x + 2, 0.5, x + 2.12, edge),
-      box(x + 2.88, 0.5, x + 3, edge),
+      box(x + 2, 0.5, x + 2.12, rim),
+      box(x + 2.88, 0.5, x + 3, rim),
       box(x + 2.12, 0.5, x + 2.3, 0.62),
       box(x + 2.7, 0.5, x + 2.88, 0.62),
       box(x + 2.3, -1.2, x + 2.36, 0.62),
@@ -102,13 +130,16 @@ export const details: Overlay[] = [
     id: 'outlet',
     title: 'Край воронки: ниже ковра или выше',
     items: [
-      ...outlet('good', 0, -0.12),
-      flow('g1', p(0.4, 1.75, 0.3), p(1.9, 1.62, 0.3)),
-      flow('g2', p(4.6, 1.75, 0.3), p(3.1, 1.62, 0.3)),
+      ...outlet('good', 0, false),
+      flow('g1', p(0.4, 1.85, 0.3), p(1.95, 1.56, 0.3)),
+      flow('g2', p(4.6, 1.85, 0.3), p(3.05, 1.56, 0.3)),
       flow('g3', p(2.5, 1.5, 0.3), p(2.5, -1.1, 0.3)),
       note('g-text', 'Край ниже: вода уходит', p(2.5, 2.3)),
-      ...outlet('bad', 6.4, 0.3),
-      part('puddle', WATER, [box(6.4, 1.5, 8.4, 1.78), box(9.4, 1.5, 11.4, 1.78)]),
+      ...outlet('bad', 6.4, true),
+      part('puddle', WATER, [
+        slope(6.4, 8.4, [1.75, 1.4], [1.76, 1.76]),
+        slope(9.4, 11.4, [1.4, 1.75], [1.76, 1.76]),
+      ]),
       note('b-text', 'Край торчит: лужа осталась', p(8.9, 2.3)),
       note('membrane', 'Ковёр', p(0.6, 1.45)),
       note('foam', 'Утеплитель', p(0.6, 1)),
@@ -134,7 +165,10 @@ export const details: Overlay[] = [
       ...penetrationBase(0),
       part('good-pipe', METAL, [pipe(1.3)]),
       part('collar', GOOD, [{ type: 'cylinder', from: p(1.3, 1.2, 1), to: p(1.3, 2, 1), radius: 0.24 }]),
-      { id: 'collar-size', dimension: { from: p(0.7, 1.2, 0.6), to: p(0.7, 2, 0.6), text: '150 мм' } },
+      {
+        id: 'collar-size',
+        dimension: { from: p(0.7, 1.2, 0.6), to: p(0.7, 2, 0.6), text: '150 мм от ковра' },
+      },
       note('collar-text', 'Манжета вокруг трубы', p(1.3, 2.1, 1)),
       part('pads', GOOD, [box(3, 1.2, 3.8, 1.6, 0.4, 1.6), box(4.8, 1.2, 5.6, 1.6, 0.4, 1.6)]),
       part('good-frame', METAL, [
@@ -147,13 +181,15 @@ export const details: Overlay[] = [
       part('bad-pipes', METAL, [pipe(8), pipe(8.36), pipe(8.72)]),
       note('bad-pipes-text', 'Между трубами не заделать', p(8.36, 3.05, 1)),
       part('bad-frame', METAL, [
-        box(10.4, 1.2, 10.6, 2.4, 0.9, 1.1),
-        box(12.2, 1.2, 12.4, 2.4, 0.9, 1.1),
-        box(10.2, 2.4, 12.6, 2.55, 0.5, 1.5),
+        box(10.4, 1.3, 10.6, 2.4, 0, 0.2),
+        box(12.2, 1.3, 12.4, 2.4, 0, 0.2),
+        box(10.2, 1.2, 10.8, 1.3, 0, 0.4),
+        box(12, 1.2, 12.6, 1.3, 0, 0.4),
+        box(10.2, 2.4, 12.6, 2.55, 0, 1),
       ]),
       part('bolts', FAULT, [
-        box(10.44, 0.2, 10.56, 1.35, -0.05, 0.1),
-        box(12.24, 0.2, 12.36, 1.35, -0.05, 0.1),
+        box(10.24, 0.2, 10.34, 1.4, -0.03, 0.1),
+        box(12.46, 0.2, 12.56, 1.4, -0.03, 0.1),
       ]),
       note('bolts-text', 'Болты прошили ковёр', p(11.4, 0.9, -0.05)),
     ],

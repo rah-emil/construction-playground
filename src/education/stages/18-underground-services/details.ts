@@ -1,7 +1,7 @@
 import type { MaterialLook } from '@/domain/catalog'
 import type { Overlay, OverlayItem } from '@/domain/education'
 import type { Primitive, Vec3 } from '@/domain/geometry'
-import { BOTTOM, POOL } from './uplift'
+import { BOTTOM, FLOAT_HEAD, POOL } from './uplift'
 
 /** Stand-alone sections on the empty plot. The joint is enlarged, the pool is drawn in metres. */
 const p = (x: number, y: number, z = 0): Vec3 => ({ x, y, z })
@@ -73,8 +73,9 @@ const pool = (id: string, x: number, lift: number, fill: number): OverlayItem[] 
   ]
 }
 const X2 = 10.4
-const FLOATED = 0.45
 const LEVEL = -0.4
+/** The shell rises until the water it still displaces weighs as much as the concrete. */
+const FLOATED = BOTTOM + LEVEL - FLOAT_HEAD
 
 export const details: Overlay[] = [
   {
@@ -136,8 +137,8 @@ export const details: Overlay[] = [
         arrow(`up-${i}`, p(X2 + x, -2.5, -0.1), p(X2 + x, -1.35, -0.1), FAULT, undefined, 0.14),
       ),
       note('up-text', 'Толкает вверх', p(X2 + 4.2, -2.6, -0.1)),
-      note('full-text', 'Полный: веса хватает', p(4.2, 0.1, 0)),
-      note('empty-text', 'Пустой: поднялся', p(X2 + 4.2, FLOATED + 0.1, 0)),
+      note('full-text', 'Полный стоит', p(4.2, 0.1, 0)),
+      note('empty-text', 'Пустой всплыл', p(X2 + 4.2, FLOATED + 0.1, 0)),
     ],
   },
 ]
