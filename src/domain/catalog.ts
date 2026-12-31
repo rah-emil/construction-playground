@@ -172,4 +172,30 @@ export interface ToolOffer {
   vat: 'included' | 'excluded' | 'not-stated'
 }
 
+/**
+ * What a tight budget means for a tool: `cheap` buy it, it costs little; `swap` a simpler thing does the job;
+ * `borrow` rent it or let the crew bring it; `never` no acceptable substitute, the saving is on people or the structure.
+ */
+export type BudgetVerdict = 'cheap' | 'swap' | 'borrow' | 'never'
+
+/** A plain string is general practice without a document behind it; the UI says so. */
+export type BudgetText = string | { text: string; referenceIds: string[] }
+
+/** How to manage without a tool, and what it may cost. Written the way one person tells another. */
+export interface ToolBudget {
+  verdict: BudgetVerdict
+  /** Who normally has the tool on a private site. */
+  owner: BudgetText
+  /** Cheaper ways. For `never`: where it is still possible to save. */
+  cheaper: BudgetText[]
+  /** What the cheaper way loses, and what happens when it goes wrong. */
+  risk: BudgetText
+  /** Where the cheaper way stops being acceptable. */
+  limit?: BudgetText
+  /** Common mistakes of the lessons that belong here; `mistake` repeats their text, a test compares them. */
+  mistakes?: { step: string; mistake: string }[]
+  /** Steps ("stage-id/substage-id") where the lesson shows the note, with a sentence about that very moment. */
+  moments: { step: string; text: string }[]
+}
+
 export type { Reference }

@@ -45,6 +45,12 @@ Real cases are in `src/education/cases.json`, their sources in `src/education/re
 opening the source. `steps` lists the `stage/substage` places where it is shown; `limits` says what the case does not
 prove. An event abroad is an illustration, not a Cypriot rule.
 
+## Tight budget
+`src/catalog/tools/budget.ts` says for every tool who has it, how to manage without it, what goes wrong and where to stop.
+`moments` puts one sentence into a step that lists the tool. A shortcut that endangers people or the structure gets the
+verdict `never` and no workaround. A fact from an opened source is wrapped in `from(...)`; a plain string is shown as
+general practice. `mistakes` repeats the text of `commonMistakes`: a test compares them.
+
 ## Views
 `at` chooses the state of the house (`'empty-plot'`, `'complete'` or `{ operation }` = right after that operation).
 Then narrow the picture: `layers`, `ghost`, `highlight`, `section`, `camera`, `overlays`, `params`. Every substage must
