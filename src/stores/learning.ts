@@ -5,6 +5,7 @@ import type { LoadedStage, StageId } from '@/domain/education'
 import { STAGES } from '@/education'
 import { isRecord } from '@/services/json'
 import { mergeRecords, mergeSets, mergeValue } from '@/services/merge'
+import { isPassed } from '@/services/tasks'
 
 /** Step id of the lesson overview, the one before the first substage. */
 export const OVERVIEW = 'overview'
@@ -76,20 +77,46 @@ function readLearning(data: unknown): LearningData {
 
 type Quiz = StageRecord['quiz']
 const shareOf = (quiz: NonNullable<Quiz>) => quiz.right / Math.max(1, quiz.total)
-/** Both tabs answered: the better result stays, the one of this tab when they are equal. */
+/** Both sides changed the result: the better one stays, the one of this tab when they are equal. */
 function betterQuiz(mine: Quiz, theirs: Quiz): Quiz {
-  if (!mine || !theirs) return mine ?? theirs
-  return { ...(shareOf(mine) >= shareOf(theirs) ? mine : theirs), passed: mine.passed || theirs.passed }
+  if (mine && theirs)
+    return { ...(shareOf(mine) >= shareOf(theirs) ? mine : theirs), passed: mine.passed || theirs.passed }
+  // Reset on one side, repeated on the other: a pass earned before the reset does not count any more.
+  const repeated = mine ?? theirs
+  return repeated && { ...repeated, passed: isPassed(repeated.right, repeated.total) }
 }
 
-function mergeStage(base: StageRecord = emptyRecord(), mine: StageRecord, theirs: StageRecord): StageRecord {
-  return {
-    steps: mergeSets(base.steps, mine.steps, theirs.steps),
-    tasks: mergeRecords(base.tasks, mine.tasks, theirs.tasks, (_base, a, b) => a || b),
-    quiz: mergeValue(base.quiz, mine.quiz, theirs.quiz, betterQuiz),
-    parts: mergeValue(base.parts, mine.parts, theirs.parts),
-    skipped: mergeValue(base.skipped, mine.skipped, theirs.skipped),
+/** A record that one side has reset and the other has extended keeps only what was added since `base`. */
+function mergeStage(
+  base: StageRecord = emptyRecord(),
+  mine: StageRecord | undefined,
+  theirs: StageRecord | undefined,
+): StageRecord | undefined {
+  const [a, b] = [mine ?? emptyRecord(), theirs ?? emptyRecord()]
+  const merged: StageRecord = {
+    steps: mergeSets(base.steps, a.steps, b.steps),
+    tasks: mergeRecords(base.tasks, a.tasks, b.tasks, (_, x, y) => x || y),
+    quiz: mergeValue(base.quiz, a.quiz, b.quiz, betterQuiz),
+    // The size of the lesson, not something learned.
+    parts: mine && theirs ? mergeValue(base.parts, a.parts, b.parts) : a.parts || b.parts,
+    skipped: mergeValue(base.skipped, a.skipped, b.skipped),
   }
+  const empty = !merged.steps.length && !Object.keys(merged.tasks).length && !merged.quiz && !merged.skipped
+  return empty && !(mine && theirs) ? undefined : merged
+}
+
+/** Stages whose progress in `before` is gone in `after`: they were reset. */
+export function resetStages(before: unknown, after: unknown): string[] {
+  const next = readLearning(after).records
+  return Object.entries(readLearning(before).records).flatMap(([id, record]) => {
+    const now = next[id]
+    const kept =
+      now &&
+      record.steps.every((step) => now.steps.includes(step)) &&
+      Object.keys(record.tasks).every((task) => task in now.tasks) &&
+      (!record.quiz || now.quiz)
+    return kept ? [] : [id]
+  })
 }
 
 /** Progress of two tabs together: nothing learned in one of them is lost, a reset in one of them stays a reset. */

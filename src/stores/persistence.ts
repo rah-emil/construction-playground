@@ -8,13 +8,15 @@ import { cloneJson, isRecord, sameJson } from '@/services/json'
 import { mergeFields } from '@/services/merge'
 import {
   StateStorage,
-  unsavedChanges,
+  UnsavedChangesStorage,
   type KnownRevision,
   type LoadResult,
   type Sections,
+  type UnsavedChanges,
+  type UnsavedCopy,
 } from '@/services/persistence'
 import { useDraftsStore } from './drafts'
-import { mergeLearning, useLearningStore } from './learning'
+import { mergeLearning, resetStages, useLearningStore } from './learning'
 import { mergeProject, useProjectStore } from './project'
 import { useUiStore } from './ui'
 
@@ -38,13 +40,18 @@ export const usePersistenceStore = defineStore('persistence', () => {
     cloneJson({ project: project.serialize(), learning: learning.serialize(), ui: ui.serialize() })
 
   /** The state this tab and the database had in common last time: the base of every merge. */
-  let synced = collect()
+  const initial = collect()
+  const unsaved = new UnsavedChangesStorage(Object.keys(initial))
+  let synced = initial
+  /** Copies left by closed tabs, already merged here: removed as soon as the result is saved. */
+  let leftovers: UnsavedCopy[] = []
   let revision: KnownRevision = 'empty'
   let loaded = false
   /** "Reset everything" was pressed before the saved data arrived: it must not come back. */
   let discardSaved = false
   let timer: ReturnType<typeof setTimeout> | undefined
   let queue: Promise<unknown> = Promise.resolve()
+  const listeners = new AbortController()
 
   /** One storage operation after another: an older state can never land on top of a newer one. */
   function enqueue(job: () => Promise<void> | void): Promise<void> {
@@ -64,8 +71,21 @@ export const usePersistenceStore = defineStore('persistence', () => {
     const mine = collect()
     const next = merge(base, mine, theirs)
     if (!sameJson(next.project, mine.project)) project.restore(next.project)
-    if (!sameJson(next.learning, mine.learning)) learning.restore(next.learning)
+    if (!sameJson(next.learning, mine.learning)) {
+      learning.restore(next.learning)
+      // A stage reset in another tab: its unfinished answers go here too.
+      for (const stageId of resetStages(mine.learning, next.learning)) drafts.clear(stageId)
+    }
     synced = { ...theirs, ui: base.ui }
+  }
+
+  const numberOf = (known: KnownRevision) => (typeof known === 'number' ? known : 0)
+  /** Changes of a tab closed before its write. What is stored may be later than they are, so it wins a conflict. */
+  function recover({ base, mine, revision: from }: UnsavedChanges) {
+    // The state they were made on is not in the database any more: it was lost, so nothing in it counts as deleted.
+    const next = merge(from > numberOf(revision) ? initial : base, collect(), mine)
+    project.restore(next.project)
+    learning.restore(next.learning)
   }
 
   function adopt(result: LoadResult) {
@@ -102,13 +122,8 @@ export const usePersistenceStore = defineStore('persistence', () => {
         synced.ui = panels
       }
     }
-    const unsaved = discardSaved ? null : unsavedChanges.read()
-    if (unsaved) {
-      // The stored state is `theirs` here: another tab may have written after that page was closed.
-      const next = merge(unsaved.base, unsaved.mine, collect())
-      project.restore(next.project)
-      learning.restore(next.learning)
-    }
+    leftovers = unsaved.readOthers()
+    if (!discardSaved) for (const { changes } of leftovers) if (changes) recover(changes)
     state.value = 'saved'
   }
 
@@ -135,7 +150,10 @@ export const usePersistenceStore = defineStore('persistence', () => {
           savedAt.value = written.savedAt
           take(mine, written.sections)
         }
-        unsavedChanges.clear()
+        unsaved.remove(leftovers)
+        leftovers = []
+        // Something may have changed during the write: then the copy is still needed.
+        if (sameJson(collect(), synced)) unsaved.clearOwn()
         if (!timer) state.value = 'saved'
       } catch (error) {
         console.warn('The state was not saved', error)
@@ -160,14 +178,17 @@ export const usePersistenceStore = defineStore('persistence', () => {
     storage.onOtherTab(onOtherTab)
     await enqueue(async () => adopt(await storage.load()))
     watch(collect, schedule)
-    if (unsavedChanges.read()) schedule()
+    if (leftovers.length) schedule()
     // The page may be closed inside the delay or during a write.
     const flushPending = () => {
-      if (loaded && !sameJson(collect(), synced)) unsavedChanges.write({ base: synced, mine: collect() })
+      const mine = collect()
+      if (loaded && !sameJson(mine, synced))
+        unsaved.write({ revision: numberOf(revision), base: synced, mine })
       if (timer) void flush()
     }
-    window.addEventListener('pagehide', flushPending)
-    document.addEventListener('visibilitychange', () => document.hidden && flushPending())
+    const { signal } = listeners
+    window.addEventListener('pagehide', flushPending, { signal })
+    document.addEventListener('visibilitychange', () => document.hidden && flushPending(), { signal })
   }
 
   async function resetEverything() {
@@ -176,8 +197,16 @@ export const usePersistenceStore = defineStore('persistence', () => {
     learning.reset()
     drafts.clear()
     ui.reset()
+    // Changes that closed tabs could not save are part of "everything".
+    leftovers = unsaved.readOthers()
     await flush()
   }
 
-  return { state, savedAt, start, flush, resetEverything, close: () => storage.close() }
+  function close(): Promise<void> {
+    listeners.abort()
+    clearTimeout(timer)
+    return storage.close()
+  }
+
+  return { state, savedAt, start, flush, resetEverything, close }
 })

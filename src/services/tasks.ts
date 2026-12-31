@@ -66,7 +66,9 @@ export function checkCalculation(task: CalculationTask, input: string, context: 
   return { value, answer, solved }
 }
 
+export const isPassed = (right: number, total: number) => total > 0 && right / total >= 0.66
+
 export function scoreQuiz(questions: readonly QuizQuestion[], answers: readonly (number | null)[]) {
   const right = questions.filter((question, index) => answers[index] === question.correct).length
-  return { right, total: questions.length, passed: questions.length > 0 && right / questions.length >= 0.66 }
+  return { right, total: questions.length, passed: isPassed(right, questions.length) }
 }

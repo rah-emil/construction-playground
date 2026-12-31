@@ -176,36 +176,83 @@ function isReadable(raw: unknown): boolean {
 
 /**
  * A page that is being closed cannot wait for IndexedDB, but localStorage is written at once. The last unsaved changes
- * wait there, with the state they were made on, for the next start.
+ * wait there, with the state they were made on, for the next start. Every tab has its own copy and removes only that one;
+ * copies of closed tabs are removed after their changes have been saved.
  */
-const UNSAVED_KEY = `${DATABASE}:unsaved`
+const UNSAVED_PREFIX = `${DATABASE}:unsaved`
 export interface UnsavedChanges {
+  /** Revision of the document that `base` was read from; 0 = nothing was stored. */
+  revision: number
   base: Sections
   mine: Sections
 }
-export const unsavedChanges = {
+export interface UnsavedCopy {
+  key: string
+  raw: string
+  savedAt: string
+  /** null = damaged, there is nothing to merge. */
+  changes: UnsavedChanges | null
+}
+
+export class UnsavedChangesStorage {
+  private readonly key = `${UNSAVED_PREFIX}:${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`
+
+  constructor(private readonly sectionNames: readonly string[]) {}
+
   write(changes: UnsavedChanges) {
     try {
-      localStorage.setItem(UNSAVED_KEY, JSON.stringify(changes))
+      const copy = { ...changes, version: SCHEMA_VERSION, savedAt: new Date().toISOString() }
+      localStorage.setItem(this.key, JSON.stringify(copy))
     } catch {
       // No access or no space: only the last moment before closing is lost.
     }
-  },
-  read(): UnsavedChanges | null {
+  }
+
+  clearOwn() {
     try {
-      const value: unknown = JSON.parse(localStorage.getItem(UNSAVED_KEY) ?? 'null')
-      return isRecord(value) && isRecord(value.base) && isRecord(value.mine)
-        ? { base: value.base, mine: value.mine }
-        : null
-    } catch {
-      return null
-    }
-  },
-  clear() {
-    try {
-      localStorage.removeItem(UNSAVED_KEY)
+      localStorage.removeItem(this.key)
     } catch {
       // Nothing was written either.
     }
-  },
+  }
+
+  /** Copies of other tabs, the latest first. Those of a newer version of the app are left for it. */
+  readOthers(): UnsavedCopy[] {
+    try {
+      return Object.keys(localStorage)
+        .filter((key) => key.startsWith(UNSAVED_PREFIX) && key !== this.key)
+        .flatMap((key) => this.parse(key, localStorage.getItem(key) ?? '') ?? [])
+        .sort((a, b) => b.savedAt.localeCompare(a.savedAt))
+    } catch {
+      return []
+    }
+  }
+
+  /** A tab that is still open may have written again since: such a copy stays. */
+  remove(copies: readonly UnsavedCopy[]) {
+    try {
+      for (const { key, raw } of copies) if (localStorage.getItem(key) === raw) localStorage.removeItem(key)
+    } catch {
+      // They are merged again next time, which changes nothing.
+    }
+  }
+
+  private parse(key: string, raw: string): UnsavedCopy | null {
+    const copy = { key, raw, savedAt: '', changes: null }
+    try {
+      const value: unknown = JSON.parse(raw)
+      if (!isRecord(value)) return copy
+      if (Number(value.version) > SCHEMA_VERSION) return null
+      const { version, revision } = value
+      const [base, mine] = [value.base, value.mine].map((sections) => migrate({ version, sections }).sections)
+      const complete = [base!, mine!].every((sections) =>
+        this.sectionNames.every((name) => isRecord(sections[name])),
+      )
+      if (!complete || !Number.isInteger(revision)) return copy
+      const savedAt = typeof value.savedAt === 'string' ? value.savedAt : ''
+      return { ...copy, savedAt, changes: { revision: revision as number, base: base!, mine: mine! } }
+    } catch {
+      return copy
+    }
+  }
 }

@@ -1,6 +1,13 @@
 {
   "extends": "@vue/tsconfig/tsconfig.dom.json",
-  "include": ["src/**/*.ts", "src/**/*.vue", "src/**/*.json", "tests/unit/**/*.ts", "tests/integration/**/*.ts", "env.d.ts"],
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.vue",
+    "src/**/*.json",
+    "tests/unit/**/*.ts",
+    "tests/integration/**/*.ts",
+    "env.d.ts"
+  ],
   "compilerOptions": {
     "tsBuildInfoFile": "./node_modules/.tmp/app.tsbuildinfo",
     "strict": true,

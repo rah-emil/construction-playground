@@ -14,6 +14,7 @@ import {
   migrate,
 } from '@/services/persistence'
 import { cloneJson } from '@/services/json'
+import { useDraftsStore } from '@/stores/drafts'
 import { useLearningStore } from '@/stores/learning'
 import { usePersistenceStore } from '@/stores/persistence'
 import { useProjectStore } from '@/stores/project'
@@ -315,19 +316,148 @@ describe('two tabs', () => {
   })
 })
 
-it('picks up changes of a page that was closed before the write', async () => {
-  const closed = await openTab()
-  await closed.persistence.close() // from here on nothing can reach the database
-  vi.stubGlobal('indexedDB', { open: () => new Promise(() => {}) })
-  closed.learning.visit(lessonStub(), 'one')
-  window.dispatchEvent(new Event('pagehide'))
-  vi.stubGlobal('indexedDB', new IDBFactory())
-  const next = await openTab()
-  expect(next.learning.records['17-foundation']!.steps).toEqual(['one'])
-  await next.persistence.flush()
-  expect((await getRaw()).sections.learning!.records).toHaveProperty('17-foundation')
-  expect(localStorage.length).toBe(0)
-  await next.persistence.close()
+describe('changes of a page that was closed before the write', () => {
+  const copies = () => Object.keys(localStorage)
+  type Tab = Awaited<ReturnType<typeof openTab>>
+  /** The page closes, its last write does not reach the database. */
+  async function closeUnsaved(...tabs: Tab[]) {
+    const blocked = vi.spyOn(IDBDatabase.prototype, 'transaction').mockImplementation(() => {
+      throw new DOMException('closing', 'InvalidStateError')
+    })
+    const warning = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    window.dispatchEvent(new Event('pagehide'))
+    for (const tab of tabs) await tab.persistence.flush()
+    blocked.mockRestore()
+    warning.mockRestore()
+    for (const tab of tabs) await tab.persistence.close()
+  }
+  it('are picked up and removed only after they are saved', async () => {
+    const closed = await openTab()
+    closed.learning.visit(lessonStub(), 'one')
+    await closeUnsaved(closed)
+    expect(copies()).toHaveLength(1)
+    const next = await openTab()
+    expect(next.learning.records['17-foundation']!.steps).toEqual(['one'])
+    expect(copies()).toHaveLength(1)
+    await next.persistence.flush()
+    expect((await getRaw()).sections.learning!.records).toHaveProperty('17-foundation')
+    expect(copies()).toEqual([])
+    await next.persistence.close()
+  })
+
+  it('outlive a save of another tab', async () => {
+    const [a, b] = [await openTab(), await openTab()]
+    a.learning.visit(lessonStub('21-masonry-walls'), 'one')
+    await closeUnsaved(a)
+    b.project.setParams({ width: 11 })
+    await b.persistence.flush()
+    await b.persistence.close()
+    const next = await openTab()
+    expect(next.learning.records['21-masonry-walls']!.steps).toEqual(['one'])
+    expect(next.project.params.width).toBe(11)
+    await next.persistence.close()
+  })
+
+  it('are kept for every one of several tabs', async () => {
+    const [a, b] = [await openTab(), await openTab()]
+    a.learning.visit(lessonStub('21-masonry-walls'), 'one')
+    b.learning.visit(lessonStub('19-concrete-frame'), 'two')
+    await closeUnsaved(a, b)
+    expect(copies()).toHaveLength(2)
+    const next = await openTab()
+    expect(Object.keys(next.learning.records).sort()).toEqual(['19-concrete-frame', '21-masonry-walls'])
+    await next.persistence.close()
+  })
+
+  it('do not replace what was saved later', async () => {
+    const [a, b] = [await openTab(), await openTab()]
+    a.project.setParams({ length: 16 })
+    await closeUnsaved(a)
+    b.project.setParams({ length: 17 })
+    await b.persistence.flush()
+    await b.persistence.close()
+    const next = await openTab()
+    expect(next.project.params.length).toBe(17)
+    await next.persistence.close()
+  })
+
+  it('are complete even if the database they were based on is lost', async () => {
+    const tab = await openTab()
+    tab.learning.visit(lessonStub(), 'one')
+    await tab.persistence.flush()
+    tab.learning.visit(lessonStub(), 'two')
+    await closeUnsaved(tab)
+    vi.stubGlobal('indexedDB', new IDBFactory())
+    const next = await openTab()
+    expect(next.learning.records['17-foundation']!.steps).toEqual(['one', 'two'])
+    await next.persistence.close()
+  })
+
+  it('are ignored when damaged, incomplete or of a newer version', async () => {
+    const key = (name: string) => `${DATABASE}:unsaved:${name}`
+    const full = (length: number) => ({ project: { params: { length } }, learning: {}, ui: {} })
+    const copy = { version: SCHEMA_VERSION, revision: 0, savedAt: '', base: full(15), mine: full(16) }
+    localStorage.setItem(key('text'), '{')
+    localStorage.setItem(key('incomplete'), JSON.stringify({ ...copy, base: { project: {} } }))
+    localStorage.setItem(key('no-version'), JSON.stringify({ ...copy, version: undefined }))
+    localStorage.setItem(key('no-revision'), JSON.stringify({ ...copy, revision: undefined }))
+    localStorage.setItem(key('newer'), JSON.stringify({ ...copy, version: SCHEMA_VERSION + 1 }))
+    const tab = await openTab()
+    expect(tab.project.params.length).toBe(15)
+    await tab.persistence.flush()
+    // The newer app will read its own copy.
+    expect(copies()).toEqual([key('newer')])
+    await tab.persistence.close()
+
+    localStorage.setItem(key('good'), JSON.stringify(copy))
+    const next = await openTab()
+    expect(next.project.params.length).toBe(16)
+    await next.persistence.close()
+  })
+})
+
+describe('a stage reset in one tab', () => {
+  const quiz = (right: number, passed: boolean) => ({ answers: [right], right, total: 3, passed })
+  async function twoTabs() {
+    const a = await openTab()
+    a.learning.visit(lessonStub(), 'one')
+    a.learning.recordTask('17-foundation', 'order', true)
+    a.learning.recordQuiz('17-foundation', quiz(3, true))
+    await a.persistence.flush()
+    return [a, await openTab()] as const
+  }
+
+  it.each(['reset first', 'extended first'])(
+    'keeps only what the other tab added since: %s',
+    async (order) => {
+      const [a, b] = await twoTabs()
+      a.learning.resetStage('17-foundation')
+      b.learning.visit(lessonStub(), 'two')
+      b.learning.recordQuiz('17-foundation', quiz(1, false))
+      for (const tab of order === 'reset first' ? [a, b] : [b, a]) await tab.persistence.flush()
+      expect((await getRaw()).sections.learning!.records).toEqual({
+        '17-foundation': { steps: ['two'], tasks: {}, quiz: quiz(1, false), parts: 5, skipped: false },
+      })
+      await a.persistence.close()
+      await b.persistence.close()
+    },
+  )
+
+  it('clears the unfinished answers of that stage in the other one', async () => {
+    const [a, b] = await twoTabs()
+    const drafts = useDraftsStore() // the active pinia is the one of tab B
+    drafts.open('17-foundation/quiz', () => ({ answers: [1] }))
+    drafts.open('19-concrete-frame/quiz', () => ({ answers: [1] }))
+    // Like the button of the lesson: the open step is visited again at once.
+    a.learning.resetStage('17-foundation')
+    a.learning.visit(lessonStub(), 'one')
+    await a.persistence.flush()
+    await vi.waitFor(() => expect(b.learning.records['17-foundation']!.quiz).toBeNull())
+    expect(drafts.open('17-foundation/quiz', () => ({ answers: [] as number[] })).answers).toEqual([])
+    expect(drafts.open('19-concrete-frame/quiz', () => ({ answers: [] as number[] })).answers).toEqual([1])
+    await a.persistence.close()
+    await b.persistence.close()
+  })
 })
 
 it('resets the compared variants together with everything else', async () => {
