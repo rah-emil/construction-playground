@@ -5,7 +5,9 @@
 import type { Reference } from '@/domain/common'
 import type {
   BlockId,
+  LoadedCase,
   LoadedStage,
+  MistakeNote,
   QuizQuestion,
   StageId,
   StageManifest,
@@ -15,6 +17,7 @@ import type {
 export { EXPERIMENTS } from './experiments'
 export { GLOSSARY } from './glossary'
 export { REFERENCES } from './references'
+export { ROLES } from './roles'
 
 export const BLOCKS: { id: BlockId; title: string }[] = [
   { id: 'A', title: 'Основы строительства' },
@@ -46,6 +49,10 @@ const stageReferences = import.meta.glob<(string | Reference)[]>('./stages/*/ref
   import: 'default',
 })
 
+const stageMistakes = import.meta.glob<Record<string, MistakeNote[]>>('./stages/*/mistakes.json', {
+  import: 'default',
+})
+
 const cache = new Map<StageId, Promise<LoadedStage>>()
 
 async function load(id: StageId): Promise<LoadedStage> {
@@ -55,26 +62,34 @@ async function load(id: StageId): Promise<LoadedStage> {
   const theory = theories[`${path}/theory.md`]
   const quiz = quizzes[`${path}/quiz.json`]
   const references = stageReferences[`${path}/references.json`]
-  if (!manifest || !module || !theory || !quiz || !references) throw new Error(`Этап «${id}» не найден`)
+  const mistakes = stageMistakes[`${path}/mistakes.json`]
+  if (!manifest || !module || !theory || !quiz || !references || !mistakes)
+    throw new Error(`Этап «${id}» не найден`)
 
-  const [loadedModule, theoryText, questions, entries, { REFERENCES }] = await Promise.all([
+  const [loadedModule, theoryText, questions, entries, notes, { REFERENCES }, { CASES }] = await Promise.all([
     module(),
     theory(),
     quiz(),
     references(),
+    mistakes(),
     import('./references'),
+    import('./cases'),
   ])
+  const shared = (reference: string) => {
+    const found = REFERENCES.get(reference)
+    if (!found) throw new Error(`Источник «${reference}» этапа «${id}» не найден`)
+    return found
+  }
   return {
     manifest,
     module: loadedModule,
     theory: theoryText,
     quiz: questions,
-    references: entries.map((entry) => {
-      if (typeof entry !== 'string') return entry
-      const reference = REFERENCES.get(entry)
-      if (!reference) throw new Error(`Источник «${entry}» этапа «${id}» не найден`)
-      return reference
-    }),
+    references: entries.map((entry) => (typeof entry === 'string' ? shared(entry) : entry)),
+    mistakes: notes,
+    cases: CASES.filter((item) => item.steps.some((step) => step.startsWith(`${id}/`))).map(
+      (item): LoadedCase => ({ ...item, references: item.referenceIds.map(shared) }),
+    ),
   }
 }
 

@@ -67,12 +67,12 @@ export default defineStage({
       referenceIds: ['ad-h-drainage'],
     },
     {
-      text: 'На Кипре дождь и конденсат кондиционеров нельзя сбрасывать в канализацию.',
+      text: 'В районе Лимасола дождь и конденсат кондиционеров нельзя сбрасывать в канализацию.',
       kind: 'regulation',
       referenceIds: ['cy-eoa-sewer-faq'],
     },
     {
-      text: 'После счётчика водопровод обслуживает собственник.',
+      text: 'В районе Лимасола водопровод после счётчика обслуживает собственник.',
       kind: 'regulation',
       referenceIds: ['cy-eoa-water-faq'],
     },

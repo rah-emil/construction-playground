@@ -79,7 +79,7 @@ export default defineStage({
       referenceIds: ['bsc-perfect-wall', 'bsc-thermal-control'],
     },
     {
-      text: 'Клей для ETICS наносят по краю плиты и точками в середине. Европейское руководство требует не меньше 40 % контакта.',
+      text: 'Плиты EPS клеят рамкой с точками или сплошным слоем. При рамке с точками европейское руководство требует не меньше 40 % контакта. Для минеральной ваты смотрят её инструкцию.',
       kind: 'common-practice',
       referenceIds: ['eae-etics-guideline'],
     },

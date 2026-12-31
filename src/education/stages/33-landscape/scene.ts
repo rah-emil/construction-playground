@@ -396,7 +396,7 @@ export const overlays: StageOverlays = ({ model, environment }) => {
             ...fence(p(gate1, TERRACE_Y, bz1), p(bx1, TERRACE_Y, bz1)),
           ],
           look: OK,
-          label: 'Просветы меньше 10 см',
+          label: 'Просветы меньше 10 см: посередине нет перекладин',
           labelAt: p(bx1, 0.9, bz0 + 1.2),
         },
         {

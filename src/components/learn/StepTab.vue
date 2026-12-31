@@ -3,14 +3,22 @@ import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import { EQUIPMENT, getMaterial, getTool } from '@/catalog'
 import { useLessonStore } from '@/stores/lesson'
+import { useUiStore } from '@/stores/ui'
 import EmptyState from '@/components/ui/EmptyState.vue'
+import CaseCard from './CaseCard.vue'
+import MistakeCard from './MistakeCard.vue'
 
 const lesson = useLessonStore()
+const ui = useUiStore()
 const step = computed(() => lesson.substage)
 const materials = computed(() => step.value?.materials.flatMap((id) => getMaterial(id) ?? []) ?? [])
 const tools = computed(() => step.value?.tools.flatMap((id) => getTool(id) ?? []) ?? [])
 const equipment = computed(
   () => step.value?.equipment.map((id) => EQUIPMENT.find((item) => item.id === id)?.name.ru ?? id) ?? [],
+)
+const cases = computed(
+  () =>
+    lesson.stage?.cases.filter((item) => item.steps.includes(`${lesson.stageId}/${step.value?.id}`)) ?? [],
 )
 </script>
 
@@ -59,13 +67,21 @@ const equipment = computed(
         <li v-for="item in step.doneWhen" :key="item">{{ item }}</li>
       </ul>
     </section>
-    <section v-if="step.commonMistakes.length">
-      <h3 class="section-title">Частые ошибки</h3>
+    <section v-if="step.commonMistakes.length" data-testid="step-mistakes">
+      <h3 class="section-title">Кто здесь ошибается</h3>
       <ul class="rows">
-        <li v-for="item in step.commonMistakes" :key="item.mistake" class="py-1.5 text-sm">
-          <b>{{ item.mistake }}</b>
-          <p class="text-ink-2">{{ item.consequence }}</p>
+        <li v-for="(item, index) in step.commonMistakes" :key="item.mistake">
+          <MistakeCard :mistake="item" :note="lesson.stage!.mistakes[step.id]?.[index]" />
         </li>
+      </ul>
+      <button type="button" class="link mt-1 text-sm" @click="ui.openTab('mistakes')">
+        Все ошибки этапа по ролям
+      </button>
+    </section>
+    <section v-if="cases.length">
+      <h3 class="section-title">Реальные случаи</h3>
+      <ul class="rows">
+        <li v-for="item in cases" :key="item.id"><CaseCard :item="item" /></li>
       </ul>
     </section>
   </div>

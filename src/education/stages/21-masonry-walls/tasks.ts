@@ -8,15 +8,25 @@ const BLOCK = {
 } as const
 const text = (value: number, digits = 1) => value.toFixed(digits).replace('.', ',')
 
-/** Facade area taken by concrete: a 0.5 m band of beam and slab, and 14 faces of columns 0.3 x 2.8 m. */
+/** Facade area taken by concrete: a 0.5 m band of beam and slab, and 14 faces of columns 0.3 m wide below it. */
 const frameArea = ({ model }: SceneContext) =>
-  2 * (model.params.length + model.params.width) * 0.5 + 14 * 0.3 * 2.8
+  2 * (model.params.length + model.params.width) * 0.5 + 14 * 0.3 * (model.params.storeyHeight - 0.5)
+
+/** Net block area of the external walls, as laid in the model: no openings, frame, lintels or joints. */
+const masonryArea = ({ model }: SceneContext) =>
+  model.elements
+    .filter((e) => /^wall\.(south|north|east|west)\./.test(e.id))
+    .flatMap((e) => e.takeoff)
+    .reduce((sum, line) => sum + (line.itemId === 'work-masonry' ? line.quantity : 0), 0)
 
 const blocks = (context: SceneContext) => {
   const wall = context.model.metrics.externalWallArea
   const frame = frameArea(context)
   const perM2 = BLOCK_FORMATS[BLOCK[context.model.params.wallBlock]].perM2
-  return { wall, frame, perM2, total: (wall - frame) * perM2 * 1.05 }
+  const masonry = masonryArea(context)
+  /** Lintels, the soft joint under the beam and the damp-proof strip. */
+  const other = wall - frame - masonry
+  return { wall, frame, other, masonry, perM2, total: masonry * perM2 * 1.05 }
 }
 
 const QUAKE_VIEW: StageView = {
@@ -33,23 +43,28 @@ export const tasks: StageTask[] = [
     id: 'block-count',
     title: 'Сколько блоков привезти?',
     intro:
-      'Из площади наружных стен вычтите бетон каркаса, который виден на фасаде. Остаток умножьте на расход блоков и добавьте 5 % на бой и подрезку.',
+      'Из площади наружных стен вычтите всё, где блоков нет: бетон каркаса, перемычки и швы. Остаток умножьте на расход блоков и добавьте 5 % на бой и подрезку.',
     givens: (context) => {
-      const { wall, frame, perM2 } = blocks(context)
+      const { wall, frame, other, perM2 } = blocks(context)
       return [
         { label: 'Стены без окон и дверей', value: Number(wall.toFixed(1)), unit: 'м²' },
         { label: 'Из них торцы балок, плиты и колонн', value: Number(frame.toFixed(1)), unit: 'м²' },
+        {
+          label: 'Перемычки, шов под балкой и полоса внизу',
+          value: Number(other.toFixed(1)),
+          unit: 'м²',
+        },
         { label: 'Расход выбранного блока', value: perM2, unit: 'шт/м²' },
         { label: 'Запас (учебный)', value: 5, unit: '%' },
       ]
     },
     answer: (context) => {
-      const { wall, frame, perM2, total } = blocks(context)
+      const { wall, frame, other, perM2, total } = blocks(context)
       return {
         value: total,
         unit: 'шт',
         tolerance: Math.max(15, total * 0.01),
-        solution: `(${text(wall)} − ${text(frame)}) × ${text(perM2)} × 1,05 = ${text(total, 0)} шт. Если забыть про бетон, на участке окажется лишний грузовой рейс.`,
+        solution: `(${text(wall)} − ${text(frame)} − ${text(other)}) × ${text(perM2)} × 1,05 = ${text(total, 0)} шт. Если забыть про бетон и перемычки, на участке окажется лишний грузовой рейс.`,
       }
     },
     limits: 'Парапет и перегородки считают отдельно. Запас согласуют с бригадой: он зависит от числа резов.',
@@ -140,7 +155,7 @@ export const tasks: StageTask[] = [
         id: 'ground',
         label: 'Передаёт нагрузку фундаменту от крыши',
         bucketId: 'frame',
-        why: 'Сила спускается по колоннам. Стена передаёт только свой вес и ветер.',
+        why: 'Вес крыши спускается по балкам и колоннам. Стена несёт свой вес, принимает ветер и участвует в работе при землетрясении.',
       },
     ],
   },

@@ -42,6 +42,7 @@ export const TOOLS, WORKS, EQUIPMENT, PRODUCTS, SUPPLIERS, PRICES + getTool/getW
 // src/education/index.ts
 export const STAGES: StageManifest[] (sorted by order); BLOCKS: { id, title }[]
 export function loadStage(id: StageId): Promise<LoadedStage>
+export const ROLES: Record<RoleId, string> // who usually makes a mistake; LoadedStage carries `mistakes` and `cases`
 export const EXPERIMENTS: Experiment[]; GLOSSARY: GlossaryTerm[]; REFERENCES: Map<string, Reference>
 
 // src/engine/index.ts — the only place that imports Babylon

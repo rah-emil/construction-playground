@@ -1,0 +1,92 @@
+[
+  {
+    "id": "fc-jrc-ec8-buildings",
+    "title": "Eurocode 8: Seismic Design of Buildings — Worked Examples",
+    "url": "https://eurocodes.jrc.ec.europa.eu/sites/default/files/2022-06/EC8_Seismic_Design_of_Buildings-Worked_examples.pdf",
+    "publisher": "Joint Research Centre, Европейская комиссия",
+    "region": "ЕС",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Расчётное ускорение равно базовому, умноженному на коэффициент важности: ag = γI · agR",
+      "Обычные здания относятся к классу важности II, в примере для него γI = 1,0"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "fc-uk-surface-resistance",
+    "title": "Research into resistance to moisture in buildings: calculation methods",
+    "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/815955/R3_M3_Calculation_methods.pdf",
+    "publisher": "Правительство Великобритании",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Сопротивления у поверхностей, м²·К/Вт: стены Rsi 0,13 и Rse 0,04; плоские крыши Rsi 0,10 и Rse 0,04"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "fc-cy-kdp-121-2020-text",
+    "title": "Κ.Δ.Π. 121/2020: απαιτήσεις ελάχιστης ενεργειακής απόδοσης",
+    "url": "https://www.cylaw.org/KDP/data/2020_1_121.pdf",
+    "publisher": "CyLaw (текст приказа)",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Для новых зданий средний U стен и горизонтальных элементов оболочки, включая крыши, не больше 0,40 Вт/(м²·К)",
+      "Доля возобновляемых источников в потреблении первичной энергии: не менее 9 % для гостиниц и 25 % для остальных типов зданий",
+      "Приказ действует с 1 июля 2020 года"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "fc-cy-pwc-vat-2023",
+    "title": "Tax Update 14/2023: reduced VAT rate on primary residence",
+    "url": "https://www.pwc.com.cy/en/publications/assets/ind-tu-V14-2023.pdf",
+    "publisher": "PwC Cyprus",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Для семей с четырьмя и более детьми предел площади растёт на 15 м² за каждого ребёнка сверх трёх; пределы стоимости 350 000 и 475 000 евро не меняются",
+      "Для людей с инвалидностью ставка 5 % относится к первым 190 м² независимо от общей площади"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "fc-cy-eac-cables-132",
+    "title": "Τρόποι ηλεκτροδότησης, раздел 4.2: подземные кабели 132 кВ",
+    "url": "https://www.eac.com.cy/app/uploads/2026/05/electricity_provision_methods.pdf",
+    "publisher": "EAC (Электроэнергетическая компания Кипра)",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "До работ возле кабелей 132 кВ у EAC запрашивают их расположение",
+      "Копать машиной запрещено, пока положение и трасса кабеля не подтверждены ручной выемкой"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "fc-downdrag",
+    "title": "Geotechnical Manual (LRFD): Downdrag",
+    "url": "https://www.txdot.gov/manuals/brg/geo_lrfd/chapter-5-/uplift-and-downdrag-/downdrag.html",
+    "publisher": "Texas Department of Transportation",
+    "region": "США; механизм универсален",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Отрицательное трение — дополнительная сила, которая тянет сваю вниз, когда слабый грунт вокруг уплотняется под насыпью",
+      "Свая должна воспринять эту силу вместе с постоянной и временной нагрузкой"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "fc-fhwa-ground-modification",
+    "title": "Ground Modification Methods Reference Manual, Volume I (FHWA-NHI-16-027)",
+    "url": "https://www.fhwa.dot.gov/engineering/geotech/pubs/nhi16027.pdf",
+    "publisher": "Federal Highway Administration",
+    "region": "США; механизм универсален",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Уплотнение водонасыщенной глины ускоряют, сокращая путь воды вертикальными дренами вместе с нагрузкой насыпью или предварительной пригрузкой"
+    ],
+    "access": "full"
+  }
+]

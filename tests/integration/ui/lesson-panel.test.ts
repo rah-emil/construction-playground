@@ -3,10 +3,17 @@ import { getActivePinia } from 'pinia'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { router } from '@/app/router'
 import LessonPanel from '@/components/learn/LessonPanel.vue'
-import type { CalculationTask, ChoiceTask, SortTask, StageTask } from '@/domain/education'
+import type {
+  CalculationTask,
+  ChoiceTask,
+  MistakeNote,
+  RoleId,
+  SortTask,
+  StageTask,
+} from '@/domain/education'
 import { useLessonStore } from '@/stores/lesson'
 import { usePersistenceStore } from '@/stores/persistence'
-import { useUiStore, type LessonTab } from '@/stores/ui'
+import { LESSON_TABS, useUiStore, type LessonTab } from '@/stores/ui'
 import { freshPinia, lessonStub, ORDER_TASK } from './helpers'
 
 const question = (id: string) => ({
@@ -135,5 +142,80 @@ it('moves between the tabs with Home and End', async () => {
   await press('End')
   expect(ui.tab).toBe('sources')
   await press('Home')
+  expect(ui.tab).toBe('theory')
+})
+
+describe('mistakes', () => {
+  const note = (who: RoleId, unless?: string): MistakeNote => ({
+    mistake: `Ошибка ${who}`,
+    who: [who],
+    says: 'Довод собеседника',
+    why: 'Почему неверно',
+    right: 'Как верно',
+    check: 'Как проверить',
+    unless,
+  })
+
+  beforeEach(() => {
+    const lesson = useLessonStore()
+    const stage = lesson.stage!
+    lesson.substageId = 'one'
+    const notes = [note('concrete', 'Исключение из правила'), note('owner')]
+    lesson.stage = {
+      ...stage,
+      module: {
+        ...stage.module,
+        substages: stage.module.substages.map((step, index) => ({
+          ...step,
+          commonMistakes: notes.slice(index, index + 1).map(({ mistake }) => ({ mistake, consequence: '' })),
+        })),
+      },
+      mistakes: { one: notes.slice(0, 1), two: notes.slice(1) },
+    }
+  })
+  const cards = () => [...host.querySelectorAll('[data-testid="mistake"]')].map((card) => card.textContent)
+
+  it('show the argument, the answer and the exception', async () => {
+    await show('mistakes')
+    expect(cards()).toHaveLength(2)
+    for (const text of [
+      'Бетон',
+      'Довод собеседника',
+      'Почему неверно',
+      'Как верно',
+      'Как проверить',
+      'Исключение',
+    ])
+      expect(cards()[0]).toContain(text)
+    expect(cards()[1]).not.toContain('Когда собеседник может быть прав')
+  })
+
+  it('are filtered by the role', async () => {
+    await show('mistakes')
+    const role = get<HTMLSelectElement>('mistakes-role')
+    role.value = 'owner'
+    role.dispatchEvent(new Event('change'))
+    await nextTick()
+    expect(cards()).toHaveLength(1)
+    expect(cards()[0]).toContain('Ошибка owner')
+  })
+
+  it('of the current step stand in its tab', async () => {
+    await show('step')
+    expect(cards()).toHaveLength(1)
+    expect(cards()[0]).toContain('Ошибка concrete')
+  })
+})
+
+it('moves between the two rows of tabs with the vertical arrows', async () => {
+  const ui = useUiStore()
+  await show('theory')
+  const press = async (key: string) => {
+    get(`tab-${ui.tab}`).dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }))
+    await nextTick()
+  }
+  await press('ArrowDown')
+  expect(ui.tab).toBe(LESSON_TABS[6]!.id)
+  await press('ArrowUp')
   expect(ui.tab).toBe('theory')
 })

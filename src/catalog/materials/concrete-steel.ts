@@ -42,8 +42,9 @@ export const CONCRETE_STEEL: MaterialCard[] = [
     limitations: [
       'Хлориды из морского воздуха и углекислый газ постепенно снижают защиту арматуры.',
       'Проводит тепло: открытые колонны и балки становятся тепловыми мостами.',
+      'Подбетонка и кладочные блоки его не заменяют. Класс и состав для несущих частей назначает конструктор.',
     ],
-    alternatives: ['lean-concrete', 'concrete-block'],
+    alternatives: [],
     typicalMistakes: [
       'Доливают воду в миксер, чтобы лучше текло: прочность падает, усадка растёт.',
       'Не вибрируют смесь: остаются раковины.',
@@ -53,7 +54,13 @@ export const CONCRETE_STEEL: MaterialCard[] = [
     packLabel: '0,5 м³ с доставкой миксером',
     wasteFactor: 0.03,
     look: { color: '#b4b8bb', pattern: 'concrete', scale: 1 },
-    references: ['mat-nrmca-cip11', 'mat-psu-curing', 'mat-cement-org', 'mat-hse-cement'],
+    references: [
+      'mat-nrmca-cip11',
+      'mat-psu-curing',
+      'mat-cement-org',
+      'mat-hse-cement',
+      'fc-heidelberg-concrete-types',
+    ],
   },
   {
     id: 'lean-concrete',

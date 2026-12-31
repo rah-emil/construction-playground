@@ -67,7 +67,7 @@
     "id": "crack-width",
     "ru": "Ширина трещины",
     "en": "Crack width",
-    "definition": "Расстояние между краями трещины. Вместе с ростом во времени говорит о её опасности.",
+    "definition": "Расстояние между краями трещины. Одной ширины для вывода мало: важны место, рисунок и рост трещины.",
     "related": ["differential-settlement", "shrinkage"],
     "stageIds": ["20-slabs-stairs-quality", "35-operation"]
   },

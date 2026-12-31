@@ -95,7 +95,7 @@ export const overlays: StageOverlays = ({ model, environment }) => {
         },
         {
           id: 'trial-pit',
-          label: 'Шурф копают вручную',
+          label: 'Шурф: вручную, сбоку от кабеля',
           labelAt: at(1.2, 13.8, 0.9),
           geometry: [
             patch(0.6, 13.2, 1.8, 14.4, 0.12),

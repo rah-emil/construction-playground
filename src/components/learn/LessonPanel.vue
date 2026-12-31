@@ -9,6 +9,7 @@ import { LESSON_TABS, useUiStore, type LessonTab } from '@/stores/ui'
 import ElementPanel from './ElementPanel.vue'
 import EstimateTab from './EstimateTab.vue'
 import MaterialsTab from './MaterialsTab.vue'
+import MistakesTab from './MistakesTab.vue'
 import QualityTab from './QualityTab.vue'
 import QuizTab from './QuizTab.vue'
 import SourcesTab from './SourcesTab.vue'
@@ -20,6 +21,7 @@ import ToolsTab from './ToolsTab.vue'
 const TABS: Record<LessonTab, Component> = {
   theory: TheoryTab,
   step: StepTab,
+  mistakes: MistakesTab,
   task: TasksTab,
   quiz: QuizTab,
   quality: QualityTab,
@@ -29,6 +31,9 @@ const TABS: Record<LessonTab, Component> = {
   estimate: EstimateTab,
   sources: SourcesTab,
 }
+
+/** Tabs in the first of the two rows; the styles below use the same number. */
+const FIRST_ROW = 6
 
 const ui = useUiStore()
 const lesson = useLessonStore()
@@ -64,11 +69,13 @@ watch(
 function onTabKey(event: KeyboardEvent) {
   const { length } = LESSON_TABS
   const index = LESSON_TABS.findIndex((tab) => tab.id === ui.tab)
+  // Two rows: the first has one tab more.
+  const otherRow = index < FIRST_ROW ? Math.min(index + FIRST_ROW, length - 1) : index - FIRST_ROW
   const next = {
     ArrowRight: index + 1,
     ArrowLeft: index - 1,
-    ArrowDown: index + 5,
-    ArrowUp: index - 5,
+    ArrowDown: otherRow,
+    ArrowUp: otherRow,
     Home: 0,
     End: length - 1,
   }[event.key]
@@ -136,11 +143,13 @@ function onTabKey(event: KeyboardEvent) {
 <style scoped>
 .tabs {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(30, 1fr);
   border-block: 1px solid var(--color-rule-2);
   background: var(--color-well);
 }
 .tabs button {
+  grid-column: span 5;
+  min-width: 0;
   min-height: 28px;
   padding: 2px;
   border-right: 1px solid var(--color-rule);
@@ -150,11 +159,13 @@ function onTabKey(event: KeyboardEvent) {
   color: var(--color-ink-2);
   white-space: nowrap;
 }
-.tabs button:nth-child(5n) {
-  border-right: 0;
-}
-.tabs button:nth-child(n + 6) {
+.tabs button:nth-child(n + 7) {
+  grid-column: span 6;
   border-bottom: 0;
+}
+.tabs button:nth-child(6),
+.tabs button:last-child {
+  border-right: 0;
 }
 .tabs button:hover {
   color: var(--color-accent);

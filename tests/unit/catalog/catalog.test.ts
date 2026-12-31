@@ -21,6 +21,7 @@ import {
   unitOf,
 } from '@/catalog'
 import type { Material } from '@/domain/catalog'
+import { REFERENCES } from '@/education/references'
 import references from '@/education/references/materials.json'
 
 const sorted = (ids: readonly string[]) => [...ids].sort()
@@ -94,7 +95,7 @@ describe('material cards', () => {
       expect(id).not.toBe(material.id)
       expect(getMaterial(id), id).toBeDefined()
     }
-    for (const id of material.references) expect(referenceIds, id).toContain(id)
+    for (const id of material.references) expect(REFERENCES.has(id), id).toBe(true)
     for (const property of numericProperties(material)) {
       expect(
         property.source === 'typical' || material.references.includes(property.source),

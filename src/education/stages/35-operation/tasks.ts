@@ -41,10 +41,10 @@ export const tasks: StageTask[] = [
     options: [
       {
         id: 'drains',
-        label: 'Проверить и очистить воронки на крыше',
+        label: 'Вызвать мастера очистить воронки на крыше',
         verdict: 'good',
         explanation:
-          'Обе воронки собирают дождь со всей крыши. Если одна забита, вода стоит на ковре и ищет слабое место. Это самое короткое дело с самыми дорогими последствиями. Если выход на крышу небезопасен, зовут мастера.',
+          'Обе воронки собирают дождь со всей крыши. Если одна забита, вода стоит на ковре и ищет слабое место. Это самое короткое дело с самыми дорогими последствиями. Наверх идёт обученный мастер с защитой от падения, а не вы.',
         view: { ...ROOF, overlays: ['rain-path'], highlight: ['roof.drains'] },
       },
       {
@@ -129,37 +129,62 @@ export const tasks: StageTask[] = [
     id: 'repair-fund',
     title: 'Фонд ремонта',
     intro:
-      'Замены приходят по расписанию, а не «внезапно». Подберите ежемесячный взнос так, чтобы к выбранному году денег хватило на все замены, но лишнего лежало не больше четверти от нужного. Выберите горизонт не меньше 12 лет.',
+      'Замены приходят по расписанию, а не «внезапно». Подберите ежемесячный взнос так, чтобы денег хватало в год каждой замены, а не только в конце. Но и не копите лишнего: взнос должен быть не больше чем на четверть выше наименьшего достаточного. Выберите горизонт не меньше 12 лет.',
     controls: [
       { id: 'monthly', label: 'Взнос в месяц', unit: '€', min: 0, max: 240, step: 5, initial: 10 },
       { id: 'years', label: 'Горизонт', unit: 'лет', min: 5, max: 25, step: 1, initial: 12 },
     ],
     compute: ({ monthly = 10, years = 12 }, { model }) => {
       const costs = replacementCosts(model)
-      const need = REPLACEMENTS.reduce((sum, item, i) => sum + Math.floor(years / item.years) * costs[i]!, 0)
+      const spentBy = (year: number) =>
+        REPLACEMENTS.reduce((sum, item, i) => sum + Math.floor(year / item.years) * costs[i]!, 0)
+      const need = spentBy(years)
       const saved = monthly * 12 * years
       const due = REPLACEMENTS.filter((item) => years >= item.years).map((item) => item.label)
-      const enough = saved >= need
-      const solved = years >= 12 && enough && saved <= need * 1.25
+      // The fund must survive every year with a replacement, not only the last one.
+      const paydays = Array.from({ length: years }, (_, i) => i + 1).filter(
+        (year) => spentBy(year) > spentBy(year - 1),
+      )
+      const balance = (year: number) => monthly * 12 * year - spentBy(year)
+      const hardest = paydays.reduce(
+        (worst, year) => (balance(year) < balance(worst) ? year : worst),
+        paydays[0] ?? years,
+      )
+      const minimum = Math.max(0, ...paydays.map((year) => spentBy(year) / (12 * year)))
+      const enough = monthly >= minimum - 1e-6
+      const solved = years >= 12 && enough && monthly <= Math.max(minimum * 1.25, minimum + 5)
       return {
         outputs: [
           {
-            label: 'Понадобится к этому году',
+            label: 'Все замены до этого года',
             value: need,
             unit: '€',
             digits: 0,
             formula: 'Σ стоимость замены × целое (горизонт ÷ срок службы)',
           },
-          { label: 'Накоплено', value: saved, unit: '€', digits: 0, formula: 'взнос × 12 × число лет' },
+          {
+            label: 'Внесено за всё время',
+            value: saved,
+            unit: '€',
+            digits: 0,
+            formula: 'взнос × 12 × число лет',
+          },
+          {
+            label: 'Остаток в самый трудный год',
+            value: balance(hardest),
+            unit: '€',
+            digits: 0,
+            formula: `год ${hardest}: внесено − потрачено на замены`,
+          },
         ],
         solved,
         feedback: solved
-          ? `Хватает. К этому году подошли: ${due.join(', ')}. Небольшой взнос работает, потому что начат в первый год.`
+          ? `Хватает в каждый год. К концу срока подошли: ${due.join(', ')}. Небольшой взнос работает, потому что начат в первый год.`
           : years < 12
             ? 'Первые годы спокойные, и кажется, что фонд не нужен. Посмотрите дальше, хотя бы на 12 лет.'
             : enough
-              ? 'Денег с большим запасом. Можно уменьшить взнос или посмотреть, что придёт позже.'
-              : `Не хватает. К этому году подошли: ${due.join(', ')}.`,
+              ? 'Денег хватает с большим запасом. Уменьшите взнос.'
+              : `Не хватает: в год ${hardest} фонд уйдёт в минус${saved >= need ? ', хотя к концу срока сумма сойдётся. Замена ждать не будет' : ''}. За весь срок подошли: ${due.join(', ')}.`,
       }
     },
     view: {
@@ -179,6 +204,6 @@ export const tasks: StageTask[] = [
       camera: { target: { x: 7.5, y: 3, z: 5 }, alpha: -1.1, beta: 0.8, radius: 18 },
     },
     limits:
-      'Стоимость берётся из сметы текущего дома по демонстрационным ценам. Сроки 10, 12 и 20 лет учебные, рост цен, разборка и вывоз не учтены.',
+      'Стоимость берётся из сметы текущего дома по демонстрационным ценам. Взносы за год поступают до замен этого года. Сроки 10, 12 и 20 лет учебные, рост цен, разборка и вывоз не учтены.',
   },
 ]

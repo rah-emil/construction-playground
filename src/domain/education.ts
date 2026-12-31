@@ -253,11 +253,78 @@ export interface StageModule {
 }
 
 /** Everything of one stage, assembled by the loader. */
+/** Who typically makes a mistake. Labels: `ROLES` in src/education/roles.ts. */
+export type RoleId =
+  | 'owner'
+  | 'seller'
+  | 'architect'
+  | 'structural'
+  | 'geotechnical'
+  | 'surveyor'
+  | 'foreman'
+  | 'supervisor'
+  | 'earthworks'
+  | 'concrete'
+  | 'rebar'
+  | 'mason'
+  | 'roofer'
+  | 'windows'
+  | 'plumber'
+  | 'electrician'
+  | 'hvac'
+  | 'finisher'
+  | 'facade'
+  | 'landscaper'
+
+/** Analysis of one `commonMistakes` entry of a substage: how to answer a person who defends it. */
+export interface MistakeNote {
+  /** Exact text of `commonMistakes[].mistake`; a test keeps the two in step. */
+  mistake: string
+  who: RoleId[]
+  /** A typical argument in favour of the mistake. Written for teaching, not a quotation. */
+  says: string
+  /** The mechanism: why the argument is wrong. */
+  why: string
+  right: string
+  /** When the other person may be right. Present = the answer depends on the conditions. */
+  unless?: string
+  /** What to ask, look at or measure on site to settle the argument. */
+  check: string
+  /** An invented situation with numbers. Always shown as such; real ones are `RealCase`. */
+  example?: string
+  /** Ids of references of the stage. */
+  referenceIds?: string[]
+}
+
+/** Something that really happened, with a source that was opened. Never invent one. */
+export interface RealCase {
+  id: string
+  title: string
+  place: string
+  year: string
+  who: RoleId[]
+  happened: string
+  cause: string
+  lesson: string
+  /** What is disputed, unknown or different from a private house in Cyprus. */
+  limits: string
+  referenceIds: string[]
+  /** Substages where it is shown: "stage-id/substage-id". */
+  steps: string[]
+}
+
 export interface LoadedStage {
   manifest: StageManifest
   module: StageModule
   theory: string // markdown
   quiz: QuizQuestion[]
+  references: Reference[]
+  /** Analyses of the common mistakes by substage id, in the order of `commonMistakes`. */
+  mistakes: Record<string, MistakeNote[]>
+  cases: LoadedCase[]
+}
+
+export interface LoadedCase extends RealCase {
   references: Reference[]
 }
 

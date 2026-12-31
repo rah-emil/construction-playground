@@ -83,6 +83,11 @@ export default defineStage({
       referenceIds: ['cy-eoa-larnaca-building'],
     },
     {
+      text: 'На Кипре нельзя жить в новом доме, пока не выдано свидетельство об одобрении. Одного заявления мало.',
+      kind: 'regulation',
+      referenceIds: ['fc-cy-cap96'],
+    },
+    {
       text: 'На Кипре новую электроустановку проверяет EAC после заявлений лицензированных проектировщика и монтажника.',
       kind: 'regulation',
       referenceIds: ['cy-eac-inspection'],

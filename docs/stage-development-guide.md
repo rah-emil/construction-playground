@@ -11,6 +11,7 @@ to add or deepen a stage.
 | `index.ts` | `export default defineStage({...})`: default view, tasks, quality, economics, key claims |
 | `substages.ts` | `Substage[]` in teaching order, each with its own `StageView` |
 | `scene.ts` | `StageOverlays`: arrows, labels, schemes, zones. Depends on the current model and environment |
+| `mistakes.json` | `Record<substage id, MistakeNote[]>`: an explanation for every entry of `commonMistakes`, same text, same order |
 | `quiz.json` | `QuizQuestion[]`, at least 3, one explanation per option |
 | `references.json` | Ids of shared sources from `src/education/references/*.json`, or full `Reference` objects used only here |
 | `README.md` | For the next developer: what is here, decisions, gaps |
@@ -27,6 +28,22 @@ Types: `src/domain/education.ts`. Example of a deep stage: `17-foundation`. Empt
 Mark non-obvious statements at the end of a sentence with a source: `[[ref:source-id]]`. Mark kind of statement with
 `{{physics}}`, `{{common-practice}}`, `{{regional-practice}}`, `{{regulation}}`, `{{manufacturer}}`, `{{demo-assumption}}`
 at the start of a paragraph where it matters. The UI turns both into small badges.
+
+## Mistakes and real cases
+The learner must be able to answer a person on site who says "you are wrong". Every `commonMistakes` entry therefore has
+a note in `mistakes.json`:
+- `who`: 1–3 roles from `src/education/roles.ts` that typically make it. A role is a habit of the trade, not an accusation.
+- `says`: the argument the learner will hear, as a phrase. It is invented and the UI says so.
+- `why`, `right`: the answer in plain words. `check`: what to look at, measure or ask for on site.
+- `unless`: when the other person may be right. Write it whenever more than one answer is valid.
+- `example`: optional, invented, with numbers that add up. Never write it as if it had happened.
+- `referenceIds`: only sources of this stage whose `supports` covers the statement. No source is better than a decorative one.
+
+Changed the text of a mistake in `substages.ts`? Change `mistake` in the note too and reread the note. A test compares them.
+
+Real cases are in `src/education/cases.json`, their sources in `src/education/references/cases.json`. Add one only after
+opening the source. `steps` lists the `stage/substage` places where it is shown; `limits` says what the case does not
+prove. An event abroad is an illustration, not a Cypriot rule.
 
 ## Views
 `at` chooses the state of the house (`'empty-plot'`, `'complete'` or `{ operation }` = right after that operation).

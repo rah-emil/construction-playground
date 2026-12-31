@@ -67,7 +67,7 @@ export const substages: Substage[] = [
     inputs: ['Мембрана, проверенная водой', 'Раскладка с учётом окна и труб'],
     materials: ['ceramic-wall-tile', 'tile-adhesive', 'tile-grout', 'sealant'],
     tools: ['tile-cutter', 'notched-trowel', 'laser-level'],
-    equipment: ['Мокрый плиткорез'],
+    equipment: ['Мокрый плиткорез', 'Респиратор'],
     people: ['Плиточник'],
     visualChange: 'Бирюзовая мембрана исчезла под плиткой, шов в углу остаётся мягким.',
     doneWhen: [

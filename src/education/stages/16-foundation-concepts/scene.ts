@@ -281,7 +281,7 @@ export const overlays: StageOverlays = ({ model, environment }) => {
         },
         {
           id: 'crack',
-          label: 'Трещина над границей',
+          label: 'Здесь возможна трещина',
           labelAt: p(border, 1.2, -1),
           geometry: [
             {

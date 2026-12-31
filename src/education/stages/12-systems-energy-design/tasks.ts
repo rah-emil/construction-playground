@@ -1,5 +1,5 @@
 import type { StageTask, StageView } from '@/domain/education'
-import { uValue } from '@/construction'
+import { levelsFor, uValue } from '@/construction'
 import { roofLayers, wallLayers } from './envelope'
 
 const text = (value: number, digits = 1) => value.toFixed(digits).replace('.', ',')
@@ -16,7 +16,7 @@ export const tasks: StageTask[] = [
     id: 'u-value',
     title: 'Оденьте дом без лишнего',
     intro:
-      'Добейтесь U не больше 0,4 Вт/(м²·К) и у стены, и у крыши. Утеплителя на весь дом должно уйти не больше 22 м³. Дом на сцене меняется вместе с вами.',
+      'Стена здесь из пустотелого блока 25 см, снаружи EPS. Добейтесь U не больше 0,4 Вт/(м²·К) и у стены, и у крыши. Утеплителя на фасад с парапетом и на крышу должно уйти не больше, чем в строке «Предел»: для исходного дома это 22 м³. Дом на сцене меняется вместе с вами.',
     controls: [
       { id: 'wall', label: 'EPS на стенах', unit: 'м', min: 0, max: 0.2, step: 0.01, initial: 0 },
       { id: 'roof', label: 'XPS на крыше', unit: 'м', min: 0, max: 0.2, step: 0.01, initial: 0.02 },
@@ -24,8 +24,12 @@ export const tasks: StageTask[] = [
     compute: ({ wall = 0, roof = 0.02 }, { model }) => {
       const wallU = uValue(wallLayers(wall))
       const roofU = uValue(roofLayers(roof), { rsi: 0.1, rse: 0.04 })
-      const { externalWallArea, roofArea } = model.metrics
-      const volume = externalWallArea * wall + roofArea * roof
+      const { externalWallArea, roofArea, perimeter } = model.metrics
+      const { storeyHeight } = model.params
+      // The estimate insulates the facade up to the top of the parapet, which rises with a thick roof layer.
+      const { parapetTop } = levelsFor({ storeyHeight, roofInsulationThickness: roof })
+      const facadeArea = externalWallArea + perimeter * (parapetTop - storeyHeight)
+      const volume = facadeArea * wall + roofArea * roof
       const heat = (wallU * externalWallArea + roofU * roofArea) * 10
       const limit = 22 * ((externalWallArea + roofArea) / 264)
       const solved = wallU <= 0.4 && roofU <= 0.4 && volume <= limit
@@ -57,7 +61,14 @@ export const tasks: StageTask[] = [
             value: volume,
             unit: 'м³',
             digits: 1,
-            formula: 'площадь стен × толщина + площадь крыши × толщина',
+            formula: 'фасад с парапетом × толщина + крыша × толщина',
+          },
+          {
+            label: 'Предел',
+            value: limit,
+            unit: 'м³',
+            digits: 1,
+            formula: 'учебный: 22 × (стены + крыша) ÷ 264',
           },
         ],
         solved,
@@ -72,7 +83,11 @@ export const tasks: StageTask[] = [
                 : 'Тепло удержано, но утеплителя многовато. Снимите сантиметр там, где есть запас.',
       }
     },
+    // The formulas describe this wall only, so the scene must show it whatever the learner has chosen before.
     toParams: ({ wall = 0, roof = 0.02 }) => ({
+      facade: 'etics',
+      wallBlock: 'hollow-clay',
+      wallInsulation: 'eps',
       wallInsulationThickness: wall,
       roofInsulationThickness: roof,
     }),
@@ -93,7 +108,7 @@ export const tasks: StageTask[] = [
       camera: { target: { x: 7.5, y: 3, z: 8.9 }, alpha: -0.25, beta: 1.25, radius: 6.5 },
     },
     limits:
-      '0,4 — кипрское требование к стенам и перекрытиям новых зданий с 2017 года, здесь оно взято как историческая цель. Действующее значение даёт инженер. Окна, мостики холода и солнце не учтены.',
+      '0,4 — предел для стен и крыш новых зданий из кипрского приказа 121/2020. Не изменился ли он, скажет инженер. λ XPS для простоты одна на все толщины, 0,036. У настоящих плит она зависит от толщины, смотрите декларацию. Цоколь, пол, окна, мостики холода и солнце не учтены.',
   },
   {
     type: 'calculation',
