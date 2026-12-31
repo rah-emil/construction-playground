@@ -250,8 +250,8 @@ test('does not leak meshes when stages are switched many times', async ({ page }
       await page.evaluate((next) => (location.hash = `/learn/${next}`), stage)
       await page.waitForTimeout(350)
     }
-  const after = await settled()
-  expect(after).toBe(before)
+  // A leak never returns to the first counts, a slow renderer only needs time to get there.
+  await expect.poll(stats, { timeout: 60_000, intervals: [500] }).toBe(before)
   await expect.poll(() => sceneVariety(page)).toBeGreaterThan(20)
 })
 

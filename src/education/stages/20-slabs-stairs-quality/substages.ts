@@ -146,7 +146,8 @@ export const substages: Substage[] = [
     tools: ['rebound-hammer', 'laser-level'],
     equipment: ['Молоток и ключ для ослабления винтов стоек'],
     people: ['Инженер-конструктор', 'Опалубщики', 'Прораб'],
-    visualChange: 'Стоек больше нет. Стрелки ведут от плиты к колоннам, красная линия показывает прогиб.',
+    visualChange:
+      'Стоек больше нет, ограждение края осталось. Стрелки ведут от плиты к колоннам, красная линия показывает прогиб.',
     doneWhen: ['Инженер разрешил распалубку', 'Прогиб измерен до и после', 'Нагрузка на плиту ограничена'],
     commonMistakes: [
       {
@@ -156,7 +157,7 @@ export const substages: Substage[] = [
     ],
     view: {
       at: { operation: 'slab.strip' },
-      layers: ['foundation', 'frame', 'slab'],
+      layers: ['foundation', 'frame', 'slab', 'formwork'],
       camera: { target: { x: 7.5, y: 1.8, z: 2 }, alpha: -Math.PI / 2 + 0.3, beta: 1.36, radius: 23 },
       overlays: ['self-weight'],
     },

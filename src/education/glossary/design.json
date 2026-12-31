@@ -107,7 +107,7 @@
     "id": "building-density",
     "ru": "Коэффициент плотности застройки",
     "en": "Building density",
-    "definition": "Разрешённая площадь всех этажей, делённая на площадь участка.",
+    "definition": "Площадь всех этажей, делённая на площадь участка. Наибольшее значение задаёт планировочная зона.",
     "related": ["plot-coverage", "planning-permission"],
     "stageIds": ["04-land-selection", "13-permits-budget"]
   },
