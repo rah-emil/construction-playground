@@ -79,7 +79,7 @@ function tub(id: string, x: number, level: number, sill?: number): OverlayItem[]
       `${id}-leaves`,
       plain('#8a6d3b'),
       [box(x + 2.6, 0.6, x + 3.4, 0.85, -0.1, 0.8)],
-      'Забито',
+      sill === undefined ? 'Забито' : undefined,
       p(x + 3, 0.7),
     ),
   ]

@@ -193,7 +193,7 @@ export const tasks: StageTask[] = [
             : 'Хорошо. В обычный дождь слив сухой, а при засоре вода уйдёт раньше опасного веса.',
       }
     },
-    view: detailView('overflow', 6.6, 1.8, 19),
+    view: detailView('overflow', 7.2, 1.8, 21),
     limits:
       'Все числа придуманы. Настоящие сливы считают по местному ливню, площади крыши и форме отверстия.',
   },
@@ -267,7 +267,7 @@ export const tasks: StageTask[] = [
         verdict: 'bad',
         explanation:
           'Если дыра есть, вы нальёте воду в утеплитель и комнату. А выдержит ли плита, знает только конструктор.',
-        view: detailView('overflow', 6.6, 1.8, 19),
+        view: detailView('overflow', 7.2, 1.8, 21),
       },
     ],
     limits:

@@ -193,7 +193,7 @@ export const substages: Substage[] = [
     view: {
       at: 'empty-plot',
       layers: [],
-      camera: { target: { x: 6, y: 1.2, z: 0.5 }, alpha: -1.5, beta: 1.4, radius: 17 },
+      camera: { target: { x: 6.2, y: 1.2, z: 0.5 }, alpha: -1.5, beta: 1.4, radius: 18 },
       overlays: ['joint'],
     },
   },
@@ -222,7 +222,7 @@ export const substages: Substage[] = [
     view: {
       at: 'empty-plot',
       layers: [],
-      camera: { target: { x: 9.4, y: -0.8, z: 0.5 }, alpha: -1.5, beta: 1.4, radius: 26 },
+      camera: { target: { x: 10, y: -0.8, z: 0.5 }, alpha: -1.5, beta: 1.4, radius: 32 },
       overlays: ['groundwater'],
     },
   },
