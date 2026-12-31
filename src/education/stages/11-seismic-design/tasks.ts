@@ -181,7 +181,7 @@ export const tasks: StageTask[] = [
         verdict: 'good',
         explanation:
           'Осмотр не докажет, что дом безопасен, но покажет, нужна ли подробная проверка. Спросите и о том, согласны ли соседи платить за усиление: колонны внизу общие.',
-        view: scheme('old-house', 9.5, 1.5, 27),
+        view: scheme('old-house', 9.7, 1.5, 34),
       },
       {
         id: 'repair',

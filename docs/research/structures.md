@@ -43,6 +43,12 @@
 | S26 | Узлу «балка — колонна» нужны свои хомуты | common-practice | `iitk-eq-tip-20` |
 | S27 | Открытый нижний этаж под жёсткими верхними — мягкий этаж | physics | `iitk-eq-tip-21` |
 | S28 | Стена неполной высоты рядом с колонной создаёт короткую колонну и X-трещины | physics | `iitk-eq-tip-22` |
+| S38 | Шаг хомутов у концов колонны ≤ min(b0/2; 175 мм; 8 dbL), у нахлёста ≤ min(h/4; 100 мм), в узле не реже, чем у концов (средний класс пластичности) | regulation (Еврокод 8) | `en-1998-1-text`, `fardis-rc-buildings` |
+| S39 | Коэффициент грунта S и границы спектра типа 1 на Кипре: A 1,0; B 1,2; C 1,15; D 1,35; E 1,4 | regulation (Кипр) | `cy-cys-na-en1998-1` |
+| S40 | Железобетонные дома Кипра: до 1986 без норм, 1986–1992 короткие меры, с 1994 кодекс, с 2012 Еврокоды | regional-practice | `cy-etek-preseismic-2025`, `cy-cys-na-en1998-3` |
+| S41 | Вода после замеса, как правило, запрещена; свежий бетон не теплее 35 °C | regional-practice (Кипр, 2021) | `cy-etek-concrete-standards-2021` |
+
+**Расхождение источников.** IITK (S25) советует стыковать стержни только в средней части колонны. Еврокод 8 стык у пола допускает, но с очень частыми хомутами. В модели показан второй вариант.
 
 ## Кладка и проёмы
 | Код | Факт | ClaimKind | Источник |
@@ -91,7 +97,7 @@
 | 08-site-suitability | S2, S5, S6 | `cbd-81-foundation`, `iitk-eq-tip-30` |
 | 09-architecture-layout | U14, U15, U16 | `level-shading`, `level-noise`, `ad-e-sound` |
 | 10-structural-loads | S1, S16, S18, S21 | `iitk-eq-tip-17`, `construct-early-loading` |
-| 11-seismic-design | S22, S23, S24, S27, S28 | `iitk-behaviour-book`, `iitk-eq-tip-8` |
+| 11-seismic-design | S22, S23, S24, S27, S28, S39, S40 | `iitk-behaviour-book`, `iitk-eq-tip-8` |
 | 12-systems-energy-design | U11, U12, U13, U20 | `ad-f-ventilation`, `pvgis-manual`, `level-ventilation` |
 | 13-permits-budget | U23, S20 | `hse-domestic-clients` (только как пример; нормы — `cyprus.json`) |
 | 14-site-setup | S8, S20, U10, S37 | `hse-electricity-buildings`, `hse-temporary-works` |
@@ -99,7 +105,7 @@
 | 16-foundation-concepts | S1, S2, S3, S6 | `cbd-81-foundation`, `cbd-148-movements` |
 | 17-foundation | S9, S10, S11, S12, S13, S15, U8 | `nrmca-cip-11`, `nrmca-cip-29`, `obo-earthing-guide` |
 | 18-underground-services | U3, U4, F7, U9 | `ad-h-drainage`, `ad-c-moisture` |
-| 19-concrete-frame | S11, S13, S19, S23, S25, S26 | `iitk-eq-tip-19`, `iitk-eq-tip-20` |
+| 19-concrete-frame | S11, S13, S19, S23, S25, S26, S38, S41 | `iitk-eq-tip-19`, `iitk-eq-tip-20` |
 | 20-slabs-stairs-quality | S14, S16, S17, S18, S20 | `osha-1926-703`, `construct-early-loading` |
 | 21-masonry-walls | F7, S28, S29, S30, S31, S34, S37 | `iitk-eq-tip-17`, `kaushik-2006-infill` |
 | 22-openings-junctions | S32, S33, S34, S35 | `ad-a-structure`, `catnic-lintels`, `ancon-head-restraints` |
@@ -118,7 +124,7 @@
 | 35-operation | F5, U6, U19, U22, S15 | `epa-mold-guide`, `usfa-smoke-alarms` |
 
 ## Не проверено
-- **Еврокоды и JRC.** Портал Еврокодов при двух попытках 2026-12-31 отдавал страницу «сервис временно недоступен». Отчёты JRC с примерами по Еврокоду 8 не открыты и не цитируются.
+- **Еврокоды и JRC.** Портал Еврокодов при двух попытках 2026-12-31 отдавал страницу «сервис временно недоступен». Отчёты JRC с примерами по Еврокоду 8 не открыты. Текст EN 1998-1:2004 прочитан на сайте университета Брюсселя.
 - FEMA/NEHRP отказали в автоматическом доступе. Сейсмика опирается на IITK; параметры и коэффициенты брать только из норм Кипра.
 - Не найдены открытые источники: срок распалубки в днях, величина защитного слоя по Еврокоду 2, связи заполнения с каркасом для конкретного блока.
 - ACI 309R прочитан только в свободном фрагменте (`abstract`).

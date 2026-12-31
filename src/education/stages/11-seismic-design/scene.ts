@@ -447,9 +447,9 @@ export const overlays: StageOverlays = ({ model }) => {
         label: era.label,
         labelAt: p(i * 4.2 + 1.3, 3.5 + (i % 2) * 0.75, 0),
         geometry: [
-          ...[0.1, 1.3, 2.5].map((dx) =>
-            tube(0.1 + i * 0.02, p(i * 4.2 + dx, 0, 0), p(i * 4.2 + dx, 1.4, 0)),
-          ),
+          ...(i < 3
+            ? [0.1, 1.3, 2.5].map((dx) => tube(0.12, p(i * 4.2 + dx, 0, 0), p(i * 4.2 + dx, 1.4, 0)))
+            : [box(i * 4.2, 0, -1, i * 4.2 + 2.6, 1.35, 1)]),
           box(i * 4.2 - 0.1, 1.4, -1.1, i * 4.2 + 2.7, 3.1, 1.1),
         ],
         look: look(era.color),
