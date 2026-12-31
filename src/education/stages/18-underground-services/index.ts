@@ -58,6 +58,11 @@ export default defineStage({
   },
   keyClaims: [
     {
+      text: 'Грунтовая вода толкает пустую подземную чашу вверх с силой, равной весу вытесненной воды.',
+      kind: 'physics',
+      referenceIds: ['envista-pool'],
+    },
+    {
       text: 'Если бетон отделён от грунта мембраной или утеплителем, нужен кольцевой заземлитель снаружи или под фундаментом.',
       kind: 'manufacturer',
       referenceIds: ['obo-earthing-guide'],

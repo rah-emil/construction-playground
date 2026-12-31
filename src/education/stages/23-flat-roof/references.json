@@ -37,5 +37,70 @@
   },
   "fc-bauder-bs6229-2025",
   "fc-bauder-outlets",
-  "fc-nfrc-safe2torch"
+  "fc-nfrc-safe2torch",
+  {
+    "id": "hr-sr620",
+    "title": "Manual for the Design of Roof Drainage Systems, SR 620",
+    "url": "https://eprints.hrwallingford.com/495/1/Manual-roof-drainage-system-HRWallingford-SR620.pdf",
+    "publisher": "HR Wallingford",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Переливы предупреждают о засоре, уменьшают затопление и принимают редкий сильный ливень",
+      "Слишком низкий перелив работает слишком часто"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "iko-upstands",
+    "title": "Upstand requirements for flat roof design",
+    "url": "https://ikogroup.co.uk/news-advice/upstand-requirements-for-flat-roof-design/",
+    "publisher": "IKO",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Подъём ковра не меньше 150 мм считают от готовой поверхности: от плитки или гравия, если они есть",
+      "У порога двери допускают 75 мм при всех условиях: быстрый отвод воды по всей ширине, фартук под всей рамой с герметизацией, зазор от 10 мм до лотка, 150 мм по бокам"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "sig-penetrations",
+    "title": "Flat roof penetrations: best practice",
+    "url": "https://buildingcentre.co.uk/news/articles/flat-roof-penetrations-best-practice",
+    "publisher": "The Building Centre / SIG Design & Technology",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Трубу обёртывают ковром на высоту не меньше 150 мм; деталь согласуют с производителем заранее",
+      "Герметик у труб — расходная часть: его и воронки осматривают не реже двух раз в год"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "astm-d5957-summary",
+    "title": "ASTM D5957: Flood Testing Horizontal Waterproofing Installations",
+    "url": "https://intertek.com/building/standards/astm-d5957-98",
+    "publisher": "Intertek (изложение стандарта)",
+    "region": "США",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Испытание водой: 1–4 дюйма воды, 24–72 часа, без превышения несущей способности основания",
+      "Стандарт написан для террас и паркингов и не предназначен для кровельных систем"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "iibec-eld",
+    "title": "Electronic Leak Detection Methods for Locating Leaks in Waterproofing Membranes",
+    "url": "https://iibec.org/publication-post/electronic-leak-detection-methods-for-locating-leaks-in-waterproofing-membranes/",
+    "publisher": "IIBEC",
+    "region": "США",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Электрический поиск находит точку дыры: низким напряжением по мокрому ковру или высоким по сухому; под ковром нужно проводящее основание",
+      "Утеплитель под ковром прерывает путь тока, если заранее не положить проводящий слой"
+    ],
+    "access": "full"
+  }
 ]

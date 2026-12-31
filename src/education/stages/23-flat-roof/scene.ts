@@ -3,6 +3,7 @@ import type { OverlayItem, StageOverlays } from '@/domain/education'
 import type { MaterialLook } from '@/domain/catalog'
 import type { BuildingModel } from '@/domain/building'
 import type { Primitive, Vec3 } from '@/domain/geometry'
+import { details } from './details'
 
 const p = (x: number, y: number, z: number): Vec3 => ({ x, y, z })
 /** Box by two opposite corners. */
@@ -370,5 +371,6 @@ export const overlays: StageOverlays = ({ model, environment }) => {
         ),
       ],
     },
+    ...details,
   ]
 }

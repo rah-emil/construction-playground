@@ -10,5 +10,41 @@
   "hse-underground-cables",
   "cy-eoa-sewer-faq",
   "cy-eoa-sewer-connection",
-  "cy-eoa-water-faq"
+  "cy-eoa-water-faq",
+  {
+    "id": "envista-pool",
+    "title": "Floating Swimming Pools, Part I",
+    "url": "https://www.envistaforensics.com/knowledge-center/insights/articles/floating-swimming-pools-part-i/",
+    "publisher": "Envista Forensics",
+    "region": "США; физика универсальна",
+    "checkedAt": "2026-12-31",
+    "supports": ["Пустой бассейн при высокой грунтовой воде выталкивает вверх сила Архимеда"],
+    "access": "full"
+  },
+  {
+    "id": "pca-type-a",
+    "title": "Best Practice Guidance: Type A Waterproofing Systems",
+    "url": "https://www.property-care.org/write/MediaUploads/News/Documents/Best-Practice-Guidance_Type-A-Waterproofing-Systems.pdf",
+    "publisher": "Property Care Association",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Защиту подвала выбирают по самому высокому уровню воды, если он меняется",
+      "При высокой воде любой дефект наружного слоя может пропустить воду; к слою нужен доступ для ремонта",
+      "Откачку воды при стройке не прекращают, пока вес конструкции не станет больше силы воды"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "sika-bs8102",
+    "title": "Basement Waterproofing Concept",
+    "url": "https://gbr.sika.com/en/construction/waterproofing/technical-information/basement-waterproofing-concept.html",
+    "publisher": "Sika",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Британский стандарт BS 8102 различает три способа: барьер (A), водонепроницаемый бетон (B), отвод воды (C); при высоком риске советуют два сразу"
+    ],
+    "access": "full"
+  }
 ]
