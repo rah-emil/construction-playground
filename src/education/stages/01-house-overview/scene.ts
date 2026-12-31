@@ -1,0 +1,317 @@
+import type { MaterialLook } from '@/domain/catalog'
+import type { Overlay, OverlayItem, StageOverlays } from '@/domain/education'
+import type { BoxPrimitive, Primitive, Vec3 } from '@/domain/geometry'
+
+const LOAD: MaterialLook = { color: '#c2410c', pattern: 'plain' }
+const CONCRETE: MaterialLook = { color: '#b4b8ba', pattern: 'concrete' }
+const BRICK: MaterialLook = { color: '#c4693d', pattern: 'brick' }
+const WOOD: MaterialLook = { color: '#c79a5b', pattern: 'wood' }
+const STEEL: MaterialLook = { color: '#4b6478', pattern: 'metal' }
+const BOARD: MaterialLook = { color: '#e3cfa4', pattern: 'wood', opacity: 0.75 }
+const NORTH: MaterialLook = { color: '#1f4e79', pattern: 'plain' }
+
+const v = (x: number, y: number, z: number): Vec3 => ({ x, y, z })
+const box = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number): BoxPrimitive => ({
+  type: 'box',
+  center: v((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2),
+  size: v(x1 - x0, y1 - y0, z1 - z0),
+})
+const bar = (from: Vec3, to: Vec3, radius: number): Primitive => ({ type: 'cylinder', from, to, radius })
+
+/** Exploded view: how far the engine lifts each group at the factor used by the substage. */
+export const EXPLODE = 0.6
+const LIFT = { foundation: 1.6, floor: 3.2, walls: 4.4, slab: 7.2, roof: 9.4, solar: 11.2 }
+
+/** Narrow rooms stand side by side: their labels take different heights on the plan. */
+const ROOM_LABEL: Record<string, number> = {
+  technical: 0.95,
+  hall: 0.68,
+  'bathroom-2': 0.4,
+  'bathroom-1': 0.12,
+  'bedroom-3': 0.85,
+}
+
+export const overlays: StageOverlays = ({ model, environment }) => {
+  const { length: L, width: W, storeyHeight: H } = model.params
+  const tan = Math.tan((environment.site.slope * Math.PI) / 180)
+  const ground = (z: number) => -0.3 + tan * (z - W / 2)
+
+  const list: Overlay[] = [
+    {
+      id: 'orientation',
+      title: 'Где что находится',
+      items: [
+        {
+          id: 'north',
+          label: 'Север',
+          labelAt: v(L + 2.6, 0.2, W * 0.75),
+          arrow: { from: v(L + 2.6, 0.1, W * 0.2), to: v(L + 2.6, 0.1, W * 0.75), width: 0.16 },
+          look: NORTH,
+        },
+        { id: 'terrace', label: 'Терраса на юг', labelAt: v(L * 0.35, 0.3, -2.2) },
+        { id: 'roof', label: 'Плоская крыша с парапетом', labelAt: v(L * 0.75, H + 0.6, 0.1) },
+        { id: 'solar', label: 'Солнечное оборудование', labelAt: v(L * 0.42, H + 0.9, W * 0.35) },
+      ],
+    },
+    { id: 'skeleton', title: 'Скелет и путь нагрузки', items: skeleton(L, H) },
+    {
+      id: 'layers',
+      title: 'Слои дома',
+      items: (
+        [
+          ['solar', 'Солнечные системы', LIFT.solar, H + 1],
+          ['roof', 'Слои кровли', LIFT.roof, H + 0.3],
+          ['slab', 'Плита крыши', LIFT.slab, H - 0.1],
+          ['walls', 'Каркас, стены, окна, фасад', LIFT.walls, H / 2],
+          ['floor', 'Полы', LIFT.floor, 0.1],
+          ['foundation', 'Фундамент', LIFT.foundation, -0.2],
+        ] as const
+      ).map(([id, label, lift, y]) => ({ id, label, labelAt: v(L + 0.4, y + lift * EXPLODE, 0) })),
+    },
+    {
+      id: 'rooms',
+      title: 'Комнаты',
+      items: model.rooms.map((room) => ({
+        id: room.id,
+        label: `${room.name.ru}, ${room.area.toFixed(1).replace('.', ',')} м²`,
+        labelAt: v(
+          (room.x0 + room.x1) / 2,
+          0.2,
+          room.z0 + (room.z1 - room.z0) * (ROOM_LABEL[room.id] ?? 0.5),
+        ),
+      })),
+    },
+    { id: 'services', title: 'Инженерные сети', items: services(model.rooms, H) },
+    { id: 'technologies', title: 'Четыре технологии', items: technologies(ground) },
+    {
+      id: 'people',
+      title: 'Кто за что отвечает',
+      items: [
+        { id: 'surveyor', label: 'Геодезист: место и высоты', labelAt: v(-0.2, -0.3, -0.2) },
+        { id: 'structural', label: 'Конструктор: каркас', labelAt: v(L * 0.66, H - 0.4, 0) },
+        { id: 'geotech', label: 'Геотехник: грунт', labelAt: v(L * 0.8, -0.5, -3.5) },
+        { id: 'architect', label: 'Архитектор: проёмы', labelAt: v(L * 0.17, 1.4, 0) },
+        { id: 'mason', label: 'Каменщики: кладка', labelAt: v(L * 0.42, 1.2, 0) },
+        {
+          id: 'safety',
+          label: 'Координатор: безопасность',
+          labelAt: v(L * 0.4, H + 0.9, W + 0.6),
+        },
+      ],
+    },
+    {
+      id: 'wall-question',
+      title: 'Стена под вопросом',
+      items: [
+        { id: 'partition', label: 'Эту стену хотят убрать', labelAt: v(L * 0.663, 2.4, W * 0.27) },
+        { id: 'column', label: 'А здесь колонна каркаса', labelAt: v(L * 0.663, 2.7, W / 2) },
+      ],
+    },
+  ]
+  return list
+}
+
+function skeleton(L: number, H: number): OverlayItem[] {
+  const x = L * 0.663 // axis C
+  return [
+    {
+      id: 'slab',
+      label: '1. Плита крыши',
+      labelAt: v(L / 2, H, 0.4),
+      arrow: { from: v(L / 2, H + 1.6, 0.15), to: v(L / 2, H + 0.05, 0.15), flow: true, width: 0.12 },
+      look: LOAD,
+    },
+    {
+      id: 'beam',
+      label: '2. Балка ведёт нагрузку к колонне',
+      labelAt: v(L * 0.57, H - 0.3, 0),
+      arrow: { from: v(L / 2, H - 0.3, -0.12), to: v(x - 0.2, H - 0.3, -0.12), flow: true, width: 0.1 },
+      look: LOAD,
+    },
+    {
+      id: 'column',
+      label: '3. Колонна',
+      labelAt: v(x, H * 0.45, 0),
+      arrow: { from: v(x, H - 0.6, -0.12), to: v(x, 0.1, -0.12), flow: true, width: 0.1 },
+      look: LOAD,
+    },
+    {
+      id: 'ground',
+      label: '4. Фундамент и грунт',
+      labelAt: v(x, -0.6, -0.1),
+      arrow: { from: v(x, 0, -0.12), to: v(x, -1.3, -0.12), flow: true, width: 0.14 },
+      look: LOAD,
+    },
+  ]
+}
+
+function services(rooms: { id: string; x0: number; x1: number; z0: number; z1: number }[], H: number) {
+  const at = (id: string, y: number): Vec3 => {
+    const room = rooms.find((item) => item.id === id) ?? rooms[0]!
+    return v((room.x0 + room.x1) / 2, y, (room.z0 + room.z1) / 2)
+  }
+  const items: OverlayItem[] = [
+    { id: 'technical', label: 'Щит, счётчик и коллекторы', labelAt: at('technical', 1.3) },
+    { id: 'bathrooms', label: 'Санузлы рядом: короткая канализация', labelAt: at('bathroom-1', 0.1) },
+    { id: 'cooling', label: 'Охлаждение комнат', labelAt: at('bedroom-1', 2.3) },
+    { id: 'roof', label: 'Солнце: вода и ток', labelAt: at('living', H + 1) },
+  ]
+  return items
+}
+
+/** Four corners of a house, 3.6 x 3 m, in two rows. Their sizes only serve the picture. */
+function technologies(ground: (z: number) => number): OverlayItem[] {
+  const width = 3.6
+  const row = (z0: number) => {
+    const y = ground(z0 + 1.5) + 0.35
+    return { z0, z1: z0 + 3, y, top: y + 2.7 }
+  }
+  const back = row(3.2)
+  const front = row(-4)
+  const [left, right] = [2.4, 8.6]
+  const base = (id: string, x: number, { z0, z1, y }: ReturnType<typeof row>): OverlayItem => ({
+    id,
+    geometry: [box(x - 0.25, y - 0.6, z0 - 0.25, x + width + 0.25, y, z1 + 0.25)],
+    look: { color: '#8f9499', pattern: 'concrete' },
+  })
+  return [
+    base('base-rc', left, back),
+    base('base-masonry', right, back),
+    base('base-timber', left, front),
+    base('base-steel', right, front),
+    ...massive(left, right, width, back),
+    ...light(left, right, width, front),
+  ]
+}
+
+interface Spot {
+  z0: number
+  z1: number
+  y: number
+  top: number
+}
+
+function cornersOf(x: number, width: number, size: number, { z0, z1 }: Spot) {
+  return [x, x + width - size].flatMap((u) => [z0, z1 - size].map((w) => ({ u, w })))
+}
+
+/** Concrete frame at `a`, load-bearing masonry at `b`. */
+function massive(a: number, b: number, width: number, spot: Spot): OverlayItem[] {
+  const { z0, z1, y, top } = spot
+  return [
+    {
+      id: 'rc',
+      label: 'Железобетонный каркас',
+      labelAt: v(a + width / 2, top + 0.45, z0),
+      geometry: [
+        ...cornersOf(a, width, 0.35, spot).map(({ u, w }) => box(u, y, w, u + 0.35, top - 0.35, w + 0.35)),
+        box(a, top - 0.35, z0, a + width, top, z0 + 0.35),
+        box(a, top - 0.35, z1 - 0.35, a + width, top, z1),
+        box(a, top - 0.35, z0 + 0.35, a + 0.35, top, z1 - 0.35),
+        box(a + width - 0.35, top - 0.35, z0 + 0.35, a + width, top, z1 - 0.35),
+        box(a - 0.1, top, z0 - 0.1, a + width + 0.1, top + 0.18, z1 + 0.1),
+      ],
+      look: CONCRETE,
+    },
+    {
+      id: 'rc-infill',
+      label: 'Блоки только заполняют',
+      labelAt: v(a + 1.3, y + 0.6, z0),
+      geometry: [
+        box(a + 0.35, y, z0 + 0.05, a + width - 0.35, y + 1.1, z0 + 0.3),
+        box(a + 0.05, y, z0 + 0.35, a + 0.3, top - 0.37, z1 - 0.35),
+      ],
+      look: BRICK,
+    },
+    {
+      id: 'masonry',
+      label: 'Несущая кладка',
+      labelAt: v(b + width / 2, top + 0.45, z0),
+      geometry: [
+        box(b, y, z0, b + 1.1, top, z0 + 0.35),
+        box(b + 2.1, y, z0, b + width, top, z0 + 0.35),
+        box(b + 1.1, y, z0, b + 2.1, y + 0.9, z0 + 0.35),
+        box(b, y, z0 + 0.35, b + 0.35, top, z1),
+        box(b + width - 0.35, y, z0 + 0.35, b + width, top, z1),
+        box(b + 0.35, y, z1 - 0.35, b + width - 0.35, top, z1),
+      ],
+      look: BRICK,
+    },
+    {
+      id: 'masonry-slab',
+      label: 'Стена сама держит плиту',
+      labelAt: v(b + 2.9, y + 1.5, z0),
+      geometry: [
+        box(b - 0.1, top, z0 - 0.1, b + width + 0.1, top + 0.18, z1 + 0.1),
+        box(b + 1.0, top - 0.3, z0 - 0.01, b + 2.2, top, z0 + 0.34),
+      ],
+      look: CONCRETE,
+    },
+  ]
+}
+
+/** Timber frame at `c`, steel frame at `d`. */
+function light(c: number, d: number, width: number, spot: Spot): OverlayItem[] {
+  const { z0, z1, y, top } = spot
+  const studs = Array.from({ length: 7 }, (_, i) => c + (i * (width - 0.06)) / 6)
+  const sideStuds = Array.from({ length: 4 }, (_, i) => z0 + 0.6 + (i * (z1 - z0 - 0.7)) / 3)
+  return [
+    {
+      id: 'timber',
+      label: 'Деревянный каркас',
+      labelAt: v(c + width / 2, top + 0.45, z0),
+      geometry: [
+        ...studs.flatMap((x) =>
+          [z0, z1 - 0.15].map((z) => box(x, y + 0.08, z, x + 0.06, top - 0.08, z + 0.15)),
+        ),
+        ...sideStuds.flatMap((z) =>
+          [c, c + width - 0.15].map((x) => box(x, y + 0.08, z, x + 0.15, top - 0.08, z + 0.06)),
+        ),
+        ...[y, top - 0.08].flatMap((h) => [
+          box(c, h, z0, c + width, h + 0.08, z0 + 0.15),
+          box(c, h, z1 - 0.15, c + width, h + 0.08, z1),
+          box(c, h, z0 + 0.15, c + 0.15, h + 0.08, z1 - 0.15),
+          box(c + width - 0.15, h, z0 + 0.15, c + width, h + 0.08, z1 - 0.15),
+        ]),
+        ...studs.map((x) => box(x, top, z0 - 0.1, x + 0.06, top + 0.2, z1 + 0.1)),
+      ],
+      look: WOOD,
+    },
+    {
+      id: 'timber-board',
+      label: 'Лист не даёт раме сложиться',
+      labelAt: v(c + 0.7, y + 1.2, z0),
+      geometry: [
+        box(c, y, z0 - 0.03, c + 1.75, top, z0 - 0.005),
+        box(c + width + 0.005, y, z0, c + width + 0.03, top, z1),
+      ],
+      look: BOARD,
+    },
+    {
+      id: 'steel',
+      label: 'Стальной каркас',
+      labelAt: v(d + width / 2, top + 0.45, z0),
+      geometry: [
+        ...cornersOf(d, width, 0.16, spot).flatMap(({ u, w }) => [
+          box(u, y, w, u + 0.16, top, w + 0.025),
+          box(u, y, w + 0.135, u + 0.16, top, w + 0.16),
+          box(u + 0.07, y, w + 0.025, u + 0.09, top, w + 0.135),
+        ]),
+        ...[z0, z1 - 0.16].map((z) => box(d, top, z, d + width, top + 0.2, z + 0.16)),
+        ...[d, d + 1.72, d + width - 0.16].map((x) => box(x, top, z0 + 0.16, x + 0.16, top + 0.2, z1 - 0.16)),
+        box(d - 0.05, top + 0.2, z0 - 0.05, d + width + 0.05, top + 0.26, z1 + 0.05),
+      ],
+      look: STEEL,
+    },
+    {
+      id: 'steel-brace',
+      label: 'Диагональные связи',
+      labelAt: v(d + 1.1, y + 0.85, z0),
+      geometry: [
+        bar(v(d + 0.1, y + 0.1, z0 + 0.08), v(d + width - 0.1, top - 0.05, z0 + 0.08), 0.03),
+        bar(v(d + 0.1, top - 0.05, z0 + 0.1), v(d + width - 0.1, y + 0.1, z0 + 0.1), 0.03),
+      ],
+      look: { color: '#b45309', pattern: 'metal' },
+    },
+  ]
+}

@@ -1,0 +1,40 @@
+[
+  "iitk-eq-tip-17",
+  "bsc-perfect-wall",
+  "cbd-81-foundation",
+  "cy-whe-rc-frame",
+  "cy-modern-housing",
+  "cy-planning-permission",
+  "cy-building-permission",
+  "cy-etek-contractor-2026",
+  "cy-etek-geo-zones-2023",
+  "cy-dli-owner-duties",
+  "cy-eac-connection",
+  {
+    "id": "db-load-bearing-wall",
+    "title": "Load-bearing wall",
+    "url": "https://www.designingbuildings.co.uk/wiki/Load-bearing_wall",
+    "publisher": "Designing Buildings — The Construction Wiki",
+    "region": "Великобритания; принципы универсальны",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Несущая стена держит не только свой вес, но и нагрузку от крыши, перекрытий и стен выше и передаёт её фундаменту",
+      "Перегородка разделяет помещения, но не является несущей"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "db-timber-frame",
+    "title": "Timber frame",
+    "url": "https://www.designingbuildings.co.uk/wiki/Timber_frame",
+    "publisher": "Designing Buildings — The Construction Wiki",
+    "region": "Великобритания; принципы универсальны",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Деревянный каркас собирают из тонких стоек и листовой обшивки; он передаёт вертикальные и горизонтальные нагрузки фундаменту",
+      "Такой каркас выбирают, когда коробка нужна быстро или грунт слабый, а большие пролёты не требуются",
+      "Огнестойкость повышают внутренней обшивкой и преградами в полостях"
+    ],
+    "access": "full"
+  }
+]

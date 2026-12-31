@@ -1,0 +1,223 @@
+import type { StageView, Substage } from '@/domain/education'
+import { CUT_X, CUT_Y, CUT_Z } from './cuts'
+
+const HOUSE: StageView['layers'] = [
+  'foundation',
+  'frame',
+  'slab',
+  'walls',
+  'partitions',
+  'openings',
+  'roof',
+  'insulation',
+  'waterproofing',
+  'finishes',
+  'facade',
+]
+const TOP = -Math.PI / 2
+
+export const substages: Substage[] = [
+  {
+    id: 'axes',
+    title: 'Оси: адреса колонн',
+    purpose: 'Научиться называть место в доме так, чтобы все поняли одинаково.',
+    inputs: ['Схема каркаса'],
+    materials: [],
+    tools: ['total-station', 'string-line', 'tape-measure'],
+    equipment: [],
+    people: ['Архитектор', 'Инженер-конструктор', 'Геодезист'],
+    visualChange: 'Каркас сверху. Синие линии A–D и 1–3 проходят через центры колонн.',
+    doneWhen: ['Находите колонну B2 без подсказки', 'Можете назвать расстояние между осями A и B'],
+    commonMistakes: [
+      {
+        mistake: 'Отмерять от стены вместо оси',
+        consequence: 'Каждая неточность кладки прибавляется к следующей, и дом «уползает».',
+      },
+    ],
+    view: {
+      at: { operation: 'slab.strip' },
+      layers: ['foundation', 'frame'],
+      camera: { target: { x: 6.6, y: 0, z: 4.2 }, alpha: TOP, beta: 0.05, radius: 29 },
+      overlays: ['axes'],
+    },
+  },
+  {
+    id: 'plan',
+    title: 'План: горизонтальный разрез',
+    purpose: 'Увидеть, что план получается ножом, а не рисуется отдельно.',
+    inputs: ['Сетка осей'],
+    materials: [],
+    tools: ['tape-measure'],
+    equipment: [],
+    people: ['Архитектор'],
+    visualChange:
+      'Дом срезан выше подоконников. Рассечённые стены заштрихованы, рыжие стрелки отмечают будущий разрез.',
+    doneWhen: ['Показали окно, дверь и перегородку', 'Поняли, куда смотрят стрелки разреза'],
+    commonMistakes: [
+      {
+        mistake: 'Искать на плане высоту окна',
+        consequence: 'План её не знает. Нужен фасад, разрез или ведомость окон.',
+      },
+    ],
+    view: {
+      at: 'complete',
+      layers: ['frame', 'walls', 'partitions', 'openings', 'insulation', 'finishes', 'facade', 'furniture'],
+      section: { axis: 'y', position: CUT_Y },
+      camera: { target: { x: 7.7, y: 0.5, z: 4.8 }, alpha: TOP, beta: 0.03, radius: 25 },
+      overlays: ['plan'],
+    },
+  },
+  {
+    id: 'elevation',
+    title: 'Фасад и отметки',
+    purpose: 'Прочитать высоты от нуля — уровня чистого пола.',
+    inputs: ['План'],
+    materials: ['facade-render', 'aluminium-window'],
+    tools: ['laser-level'],
+    equipment: [],
+    people: ['Архитектор', 'Фасадчики'],
+    visualChange: 'Южная сторона, взгляд прямо. Справа отметки: пол, верх окон, парапет, земля.',
+    doneWhen: ['Нашли ±0,000', 'Посчитали высоту окна от пола'],
+    commonMistakes: [
+      {
+        mistake: 'Отмерить верх окна от бетонной плиты',
+        consequence: 'Окно встанет ниже на толщину всех слоёв пола.',
+      },
+    ],
+    view: {
+      at: 'complete',
+      layers: ['frame', 'slab', 'walls', 'openings', 'roof', 'insulation', 'facade', 'foundation'],
+      camera: { target: { x: 9.2, y: 1.5, z: 0 }, alpha: TOP, beta: Math.PI / 2 - 0.02, radius: 27 },
+      overlays: ['elevation'],
+    },
+  },
+  {
+    id: 'section-cross',
+    title: 'Поперечный разрез',
+    purpose: 'Увидеть высоты комнат, слои пола и крыши.',
+    inputs: ['Линия разреза на плане'],
+    materials: [],
+    tools: ['laser-level', 'tape-measure'],
+    equipment: [],
+    people: ['Архитектор', 'Инженер-конструктор'],
+    visualChange: 'Дом разрезан по линии 1–1: кухня, коридор, ванная. Справа отметки.',
+    doneWhen: ['Нашли слои пола и крыши', 'Сравнили высоту комнаты и высоту до плиты'],
+    commonMistakes: [
+      {
+        mistake: 'Забыть про место для труб и воздуховодов под плитой',
+        consequence: 'Потолок опускают уже на стройке, и он упирается в верх окон.',
+      },
+    ],
+    view: {
+      at: 'complete',
+      layers: HOUSE,
+      section: { axis: 'x', position: CUT_X },
+      camera: { target: { x: CUT_X, y: 1.4, z: 6.2 }, alpha: 0, beta: Math.PI / 2 - 0.06, radius: 20 },
+      overlays: ['section-x'],
+    },
+  },
+  {
+    id: 'section-long',
+    title: 'Продольный разрез',
+    purpose: 'Увидеть пролёты каркаса и связать разрез с осями.',
+    inputs: ['План', 'Сетка осей'],
+    materials: [],
+    tools: [],
+    equipment: [],
+    people: ['Архитектор', 'Инженер-конструктор'],
+    visualChange: 'Нож прошёл вдоль дома, смотрим на юг, поэтому ось A справа. Внизу расстояния между осями.',
+    doneWhen: ['Объяснили, почему буквы идут справа налево', 'Нашли балки над колоннами'],
+    commonMistakes: [
+      {
+        mistake: 'Не посмотреть, куда направлен взгляд на разрезе',
+        consequence: 'Лево и право меняются местами, и дверь ставят с другой стороны.',
+      },
+    ],
+    view: {
+      at: 'complete',
+      layers: HOUSE,
+      section: { axis: 'z', position: CUT_Z },
+      camera: {
+        target: { x: 7.5, y: 1.5, z: CUT_Z },
+        alpha: Math.PI / 2,
+        beta: Math.PI / 2 - 0.06,
+        radius: 23,
+      },
+      overlays: ['section-z'],
+    },
+  },
+  {
+    id: 'node',
+    title: 'Узел: край крыши',
+    purpose: 'Проверить стык: где остановится вода.',
+    inputs: ['Разрез', 'Состав крыши'],
+    materials: ['bitumen-membrane', 'xps', 'crushed-stone', 'eps'],
+    tools: [],
+    equipment: [],
+    people: ['Архитектор', 'Кровельщики'],
+    visualChange: 'Край крыши крупно: плита, утеплитель, мембрана на парапете, крышка, фасад.',
+    doneWhen: ['Провели линию воды и не нашли щели'],
+    commonMistakes: [
+      {
+        mistake: 'Оставить узел «по месту»',
+        consequence: 'Каждая бригада решит стык по-своему, а ответственного за протечку не будет.',
+      },
+    ],
+    view: {
+      at: 'complete',
+      layers: HOUSE,
+      section: { axis: 'x', position: CUT_X },
+      camera: { target: { x: CUT_X, y: 3.4, z: 0.5 }, alpha: -0.12, beta: 1.42, radius: 3.1 },
+      overlays: ['node'],
+    },
+  },
+  {
+    id: 'services-sheet',
+    title: 'Отдельный лист для сетей',
+    purpose: 'Понять, почему электрику рисуют отдельно от стен.',
+    inputs: ['План'],
+    materials: ['copper-cable'],
+    tools: ['multimeter'],
+    equipment: [],
+    people: ['Инженер-электрик', 'Архитектор'],
+    visualChange: 'Тот же план, но стены побледнели, а линии электрики видны.',
+    doneWhen: ['Нашли щит и линию к спальне'],
+    commonMistakes: [
+      {
+        mistake: 'Не сравнить листы сетей между собой',
+        consequence: 'Розетка окажется за трубой, а светильник — в воздуховоде.',
+      },
+    ],
+    view: {
+      at: 'complete',
+      layers: ['frame', 'walls', 'partitions', 'electrical'],
+      ghost: ['frame', 'walls', 'partitions'],
+      camera: { target: { x: 7.5, y: 0.5, z: 4.8 }, alpha: TOP, beta: 0.03, radius: 24 },
+      overlays: ['electrical-sheet'],
+    },
+  },
+  {
+    id: 'scale',
+    title: 'Масштаб на бумаге',
+    purpose: 'Почувствовать разницу между 1:50, 1:100 и 1:200.',
+    inputs: ['Размеры дома'],
+    materials: [],
+    tools: ['tape-measure'],
+    equipment: [],
+    people: ['Архитектор', 'Собственник'],
+    visualChange: 'Три листа A3 и линейка, увеличенные в десять раз. На листах один и тот же план дома.',
+    doneWhen: ['Перевели длину дома с листа в метры для двух масштабов'],
+    commonMistakes: [
+      {
+        mistake: 'Мерить линейкой распечатку, уменьшенную принтером',
+        consequence: 'Ошибка попадёт сразу во все размеры, и её трудно заметить.',
+      },
+    ],
+    view: {
+      at: 'empty-plot',
+      layers: ['terrain'],
+      camera: { target: { x: 7, y: 1.6, z: 3.6 }, alpha: TOP, beta: 0.12, radius: 13.5 },
+      overlays: ['scale'],
+    },
+  },
+]
