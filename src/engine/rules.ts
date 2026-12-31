@@ -117,6 +117,13 @@ export function explodeOffset(
   }
 }
 
+/**
+ * Tint of highlighted parts. The outline does the pointing, so the material keeps its own colour. Bars are
+ * thinner than an outline, it would cover the steel completely: they are marked by a stronger tint alone.
+ */
+export const isThin = (element: BuildingElement): boolean => element.kind === 'rebar'
+export const highlightTint = (element: BuildingElement): number => (isThin(element) ? 0.6 : 0.05)
+
 export function matchesAny(id: string, patterns: readonly string[]): boolean {
   return patterns.some((p) => (p.endsWith('*') ? id.startsWith(p.slice(0, -1)) : p === id))
 }

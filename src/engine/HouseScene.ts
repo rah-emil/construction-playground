@@ -35,6 +35,8 @@ import {
   explodeOffset,
   GROUND_KINDS,
   GROUND_LAYERS,
+  highlightTint,
+  isThin,
   matchesAny,
   SERVICE_LAYERS,
   sinksOnRemoval,
@@ -51,6 +53,7 @@ import {
 
 const BACKGROUND = Color4.FromHexString('#eef1f3ff')
 const SELECTION = Color3.FromHexString('#1769e0')
+const HIGHLIGHT_LINE = new Color3(0.93, 0.36, 0)
 const XRAY = '#2f7fd6'
 const GHOST = 0.14
 const PLOT: Bounds = { min: { x: -7.5, y: -0.3, z: -11 }, max: { x: 22.5, y: -0.3, z: 19 } }
@@ -140,6 +143,7 @@ export class HouseScene {
   private readonly orbit: OrbitRig
   private readonly walk: WalkRig
   private readonly outline: SelectionOutlineLayer
+  private readonly highlightOutline: SelectionOutlineLayer
 
   private readonly parts = new Map<string, Part>()
   private readonly leaving = new Set<Part>()
@@ -200,6 +204,10 @@ export class HouseScene {
       () => this.invalidate(),
     )
     scene.activeCamera = this.orbit.camera
+    this.highlightOutline = new SelectionOutlineLayer('highlight', scene, { mainTextureSamples: 4 })
+    this.highlightOutline.outlineColor = HIGHLIGHT_LINE
+    this.highlightOutline.outlineThickness = 2
+    this.highlightOutline.occlusionStrength = 0.6
     this.outline = new SelectionOutlineLayer('selection', scene, { mainTextureSamples: 4 })
     this.outline.outlineColor = SELECTION
     this.outline.outlineThickness = 2.5
@@ -228,7 +236,7 @@ export class HouseScene {
       if (!wanted.has(id)) this.removePart(part, animate, now)
     }
     for (const element of wanted.values()) {
-      const look = content.looks(element.materialId, element.kind)
+      const look = element.look ?? content.looks(element.materialId, element.kind)
       const signature = `${element.kind}|${element.layer}|${element.addedBy}|${geometrySignature(element.geometry)}|${JSON.stringify(look)}`
       const known = this.parts.get(element.id)
       if (known?.signature === signature) {
@@ -332,7 +340,7 @@ export class HouseScene {
   }
 
   /** Cuts the body by the section plane. Moving bodies get their cut face when they arrive. */
-  private updateCap(part: Part, highlighted: boolean): void {
+  private updateCap(part: Part, highlight: number): void {
     const { section } = this.display
     const { mesh, bounds, offset } = part
     const axis = section?.axis ?? 'x'
@@ -342,7 +350,7 @@ export class HouseScene {
       this.dropCap(part)
       return
     }
-    const material = this.materials.cap(part.look, highlighted)
+    const material = this.materials.cap(part.look, highlight)
     const key = `${axis}${position}`
     if (part.cap?.key === key) {
       this.materials.release(part.cap.material)
@@ -469,9 +477,9 @@ export class HouseScene {
       const visible = !hidden.has(element.layer)
       mesh.setEnabled(visible)
       const ghost = ghosts.has(element.layer)
-      const highlighted = highlight.length > 0 && matchesAny(element.id, highlight)
+      const tint = matchesAny(element.id, highlight) ? highlightTint(element) : 0
       const variant: SurfaceVariant = {
-        highlighted,
+        highlight: tint,
         ground: GROUND_KINDS.has(element.kind),
         plainUnits: part.plainUnits,
       }
@@ -494,7 +502,7 @@ export class HouseScene {
         )
       } else if (!service) this.dropBehind(part)
       this.applyPose(part)
-      this.updateCap(part, highlighted)
+      this.updateCap(part, tint)
     }
     this.orbit.allowBelowGround =
       this.plane !== null ||
@@ -541,9 +549,22 @@ export class HouseScene {
   }
 
   private updateOutline(): void {
+    const meshes = (p: Part): AbstractMesh[] => (p.cap ? [p.mesh, p.cap.mesh] : [p.mesh])
+    this.highlightOutline.clearSelection()
+    const { highlight } = this.display
+    if (highlight.length > 0) {
+      const parts = [...this.parts.values()].filter(
+        (p) =>
+          p.element.id !== this.selected &&
+          p.mesh.isEnabled() &&
+          !isThin(p.element) &&
+          matchesAny(p.element.id, highlight),
+      )
+      if (parts.length > 0) this.highlightOutline.addSelection(parts.flatMap(meshes))
+    }
     this.outline.clearSelection()
     const part = this.selected ? this.parts.get(this.selected) : undefined
-    if (part?.mesh.isEnabled()) this.outline.addSelection(part.cap ? [part.mesh, part.cap.mesh] : part.mesh)
+    if (part?.mesh.isEnabled()) this.outline.addSelection(meshes(part))
   }
 
   // ------------------------------------------------------------ guides: grid, north, sizes
@@ -1059,6 +1080,7 @@ export class HouseScene {
     this.overlayParts.clear()
     this.guides.forEach((guide) => this.disposeExtra(guide))
     this.outline.dispose()
+    this.highlightOutline.dispose()
     this.lighting.dispose()
     this.materials.dispose()
     this.labels.dispose()

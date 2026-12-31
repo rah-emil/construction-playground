@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { GridSolidPrimitive, PlanPoint, Primitive } from '@/domain/geometry'
-import { boundsOf, buildMeshData, buildSectionCap, type MeshData } from '@/engine/geometry'
+import { boundsOf, buildMeshData, buildSectionCap, visibleIndices, type MeshData } from '@/engine/geometry'
 import { sidesFor } from '@/engine/geometry/round'
 import { signedArea, triangulate } from '@/engine/geometry/triangulate'
 
@@ -41,6 +41,18 @@ function openEdges(mesh: MeshData): number {
     }
   }
   return [...count.values()].filter((n) => n !== 0).length
+}
+
+/** Area of a cut face. */
+const area = (mesh: MeshData | null): number => {
+  let sum = 0
+  if (!mesh) return 0
+  check(mesh)
+  for (let i = 0; i < mesh.indices.length; i += 3) {
+    const [a, b, c] = [0, 1, 2].map((k) => at(mesh.positions, mesh.indices[i + k]!)) as [V, V, V]
+    sum += Math.hypot(...cross(sub(b, a), sub(c, a))) / 2
+  }
+  return sum
 }
 
 function check(mesh: MeshData): void {
@@ -239,6 +251,23 @@ describe('gridSolid', () => {
     expect(eastEdge([tile, next])).toBeGreaterThan(100)
     expect(eastEdge([tile, lower])).toBeCloseTo(1)
   })
+  it('joins flush tiles into one closed body that can still be cut', () => {
+    const tile = grid(
+      1,
+      1,
+      () => 1,
+      () => 0,
+    )
+    const next = { ...tile, x0: 1, x1: 2 }
+    const joined = buildMeshData([tile, next])
+    // Two tops, two bottoms and six outer walls; the two walls in between are gone.
+    expect(visibleIndices(joined).length / 6).toBe(10)
+    expect(volume({ ...joined, indices: visibleIndices(joined) })).toBeCloseTo(2)
+    expect(openEdges({ ...joined, indices: visibleIndices(joined) })).toBe(0)
+    expect(area(buildSectionCap(joined, 'z', 0.4))).toBeCloseTo(2)
+    expect(area(buildSectionCap(joined, 'x', 0.4))).toBeCloseTo(1)
+    expect(area(buildSectionCap(joined, 'y', 0.4))).toBeCloseTo(2)
+  })
   it('flat and sloping layers', () => {
     closed(
       grid(
@@ -317,16 +346,6 @@ it('bounds agree with the built vertices', () => {
 })
 
 describe('section cap', () => {
-  const area = (mesh: MeshData | null): number => {
-    let sum = 0
-    if (!mesh) return 0
-    check(mesh)
-    for (let i = 0; i < mesh.indices.length; i += 3) {
-      const [a, b, c] = [0, 1, 2].map((k) => at(mesh.positions, mesh.indices[i + k]!)) as [V, V, V]
-      sum += Math.hypot(...cross(sub(b, a), sub(c, a))) / 2
-    }
-    return sum
-  }
   const rect = (x0: number, z0: number, x1: number, z1: number): PlanPoint[] => [
     { x: x0, z: z0 },
     { x: x1, z: z0 },

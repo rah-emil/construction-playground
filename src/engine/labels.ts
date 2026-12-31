@@ -115,6 +115,45 @@ export function placeLabels(
   })
 }
 
+/** Longest line of a label, px. */
+const MAX_LINE = 204
+const MAX_LINES = 3
+
+/**
+ * Breaks a text into lines of similar length. A text is never cut: if it does not fit into the allowed number
+ * of lines, the lines get longer.
+ */
+export function wrapText(
+  text: string,
+  measure: (text: string) => number,
+  maxWidth = MAX_LINE,
+  maxLines = MAX_LINES,
+): string[] {
+  const words = text.split(/\s+/).filter(Boolean)
+  const wrap = (limit: number): string[] => {
+    const lines: string[] = []
+    for (const word of words) {
+      const longer = lines.length > 0 ? `${lines[lines.length - 1]} ${word}` : word
+      if (lines.length > 0 && measure(longer) <= limit) lines[lines.length - 1] = longer
+      else lines.push(word)
+    }
+    return lines
+  }
+  const total = measure(text)
+  const count = Math.min(wrap(maxWidth).length, maxLines)
+  if (count <= 1) return [words.join(' ')]
+  // The narrowest width with the same number of lines: no lonely last word.
+  let low = total / count / 2
+  let high = total + 1
+  while (high - low > 1) {
+    const middle = (low + high) / 2
+    if (wrap(middle).length <= count) high = middle
+    else low = middle
+  }
+  return wrap(high)
+}
+
+const LINE_HEIGHT = 16
 const SVG = 'http://www.w3.org/2000/svg'
 const FONT = '500 12px system-ui, -apple-system, "Segoe UI", sans-serif'
 const STYLE: Record<
@@ -140,6 +179,7 @@ const LINE_COLOR: Record<LineItem['kind'], string> = { dimension: '#1f4e79', mea
 interface LabelView {
   item: LabelItem
   element: HTMLElement
+  lines: string[]
   width: number
   height: number
   rect: Rect | null
@@ -154,6 +194,7 @@ export class LabelLayer {
   private lines: LineItem[] = []
   private paths = new Map<string, SVGPathElement>()
   private leader: SVGPathElement
+  private readonly ruler = document.createElement('canvas').getContext('2d')
 
   constructor(parent: HTMLElement) {
     this.root = document.createElement('div')
@@ -177,7 +218,8 @@ export class LabelLayer {
       const known = this.views.get(item.id)
       if (known && known.item.kind === item.kind) {
         if (known.item.text !== item.text) {
-          known.element.textContent = item.text
+          known.lines = this.wrap(item)
+          known.element.textContent = known.lines.join('\n')
           known.width = 0
         }
         known.item = item
@@ -187,14 +229,23 @@ export class LabelLayer {
       const element = document.createElement('div')
       const style = STYLE[item.kind]
       element.style.cssText =
-        `position:absolute;left:0;top:0;visibility:hidden;white-space:nowrap;max-width:260px;overflow:hidden;` +
-        `text-overflow:ellipsis;font:${FONT};line-height:16px;font-variant-numeric:tabular-nums;border-radius:6px;` +
+        `position:absolute;left:0;top:0;visibility:hidden;white-space:pre;text-align:center;` +
+        `font:${FONT};line-height:${LINE_HEIGHT}px;font-variant-numeric:tabular-nums;border-radius:6px;` +
         `background:${style.background};color:${style.color};border:1px solid ${style.border};padding:${style.padding};` +
         `pointer-events:none;will-change:transform`
       element.dataset.label = item.id
-      element.textContent = item.text
+      const wrapped = this.wrap(item)
+      element.textContent = wrapped.join('\n')
       this.root.append(element)
-      this.views.set(item.id, { item, element, width: 0, height: 0, rect: null, anchor: null })
+      this.views.set(item.id, {
+        item,
+        element,
+        lines: wrapped,
+        width: 0,
+        height: 0,
+        rect: null,
+        anchor: null,
+      })
     }
     this.lines = [...lines]
     const lineIds = new Set(lines.map((line) => line.id))
@@ -263,7 +314,7 @@ export class LabelLayer {
     context.font = FONT
     context.textBaseline = 'middle'
     context.textAlign = 'center'
-    for (const { item, rect } of this.views.values()) {
+    for (const { item, rect, lines } of this.views.values()) {
       if (!rect) continue
       const style = STYLE[item.kind]
       context.beginPath()
@@ -273,7 +324,10 @@ export class LabelLayer {
       context.strokeStyle = style.border
       context.stroke()
       context.fillStyle = style.color
-      context.fillText(item.text, rect.x + rect.width / 2, rect.y + rect.height / 2 + 0.5, rect.width - 6)
+      lines.forEach((line, i) => {
+        const y = rect.y + rect.height / 2 + (i - (lines.length - 1) / 2) * LINE_HEIGHT + 0.5
+        context.fillText(line, rect.x + rect.width / 2, y, rect.width - 6)
+      })
     }
     context.restore()
   }
@@ -282,6 +336,13 @@ export class LabelLayer {
     this.root.remove()
     this.views.clear()
     this.paths.clear()
+  }
+
+  private wrap(item: LabelItem): string[] {
+    const { ruler } = this
+    if (item.kind !== 'note' || !ruler) return [item.text]
+    ruler.font = FONT
+    return wrapText(item.text, (text) => ruler.measureText(text).width)
   }
 
   private createPath(color: string, width: number): SVGPathElement {

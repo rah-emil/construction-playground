@@ -5,7 +5,16 @@ import type { FoundationLayout } from '../elements/foundation-layout'
 import { grow, rect, rectArea } from '../elements/rects'
 import { box, cyl, slab, tube, v3, volumeOf } from '../elements/shapes'
 import { equipment, material, pair, work } from '../elements/takeoff'
-import { blanket, pitVolume, PLOT_RECT, POOL, poolRect, soilBodies, type Terrain } from '../elements/terrain'
+import {
+  blanket,
+  pitVolume,
+  PLOT_RECT,
+  POOL,
+  poolRect,
+  soilBodies,
+  soilLook,
+  type Terrain,
+} from '../elements/terrain'
 import { SIZE } from '../params'
 import { soilDepth } from './site'
 
@@ -143,7 +152,8 @@ function buildPit(ctx: BuildContext, terrain: Terrain, foundation: FoundationLay
       geometry: body.geometry,
       addedBy: 'earth.excavate',
       ...(params.pool ? { removedBy: 'land.pool' as const } : {}),
-      facts: { Профиль: env.soil.name.ru, Цвет: body.layer.color },
+      look: soilLook(body.layer),
+      facts: { Профиль: env.soil.name.ru },
     })
   }
   if (params.pool) {
@@ -158,7 +168,8 @@ function buildPit(ctx: BuildContext, terrain: Terrain, foundation: FoundationLay
         description: 'Грунт с выемкой под чашу бассейна.',
         geometry: body.geometry,
         addedBy: 'land.pool',
-        facts: { Профиль: env.soil.name.ru, Цвет: body.layer.color },
+        look: soilLook(body.layer),
+        facts: { Профиль: env.soil.name.ru },
       })
     }
   }

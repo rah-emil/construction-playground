@@ -1,6 +1,7 @@
 import type { BuildingElement, ElementKind, HouseParams, LayerId } from '@/domain/building'
 import type { MaterialId } from '@/catalog/ids'
 import type { EnvironmentAdjustments, ResolvedEnvironment } from '@/domain/environment'
+import type { MaterialLook } from '@/domain/catalog'
 import type { TakeoffLine } from '@/domain/estimate'
 import type { Primitive } from '@/domain/geometry'
 import type { OperationId } from './operations'
@@ -21,6 +22,7 @@ export interface NewElement {
   removedBy?: OperationId
   takeoff?: TakeoffLine[]
   facts?: Record<string, string>
+  look?: MaterialLook
 }
 
 /** Everything a part of the generator needs. Parts only read it and call `add`. */

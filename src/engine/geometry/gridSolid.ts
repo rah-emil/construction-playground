@@ -51,6 +51,20 @@ export function writeGridSolid(
     }
   }
 
+  /** Another tile carries on this face beyond the side between cell (ix, iz) and its missing neighbour (jx, jz). */
+  const continued = (ix: number, iz: number, jx: number, jz: number, face: 'top' | 'bottom'): boolean => {
+    if (inside(jx, jz) || others.length === 0) return false
+    // Middle of the shared side, and a point just across it.
+    const mx = x(ix + 0.5 + (jx - ix) / 2)
+    const mz = z(iz + 0.5 + (jz - iz) / 2)
+    const here = heightsAt(grid, mx, mz)
+    return others.some((other) => {
+      const there = heightsAt(other, mx + (jx - ix) * 1e-3, mz + (jz - iz) * 1e-3)
+      if (!there || !here || there.top - there.bottom < MIN_THICKNESS) return false
+      return Math.abs(there[face] - here[face]) < FLUSH
+    })
+  }
+
   const writeSurface = (heights: number[], up: boolean): void => {
     const sign = up ? 1 : -1
     const normals: Triple[] = new Array(nx * nz)
@@ -71,20 +85,10 @@ export function writeGridSolid(
       for (let ix = 0; ix < nx; ix++) {
         if (!present(ix, iz)) continue
         const own = normals[iz * nx + ix]!
-        const continued = (jx: number, jz: number): boolean => {
-          if (inside(jx, jz)) return false
-          // Middle of the shared side, and a point just across it.
-          const mx = x(ix + 0.5 + (jx - ix) / 2)
-          const mz = z(iz + 0.5 + (jz - iz) / 2)
-          const height = heightsAt({ ...grid, top: heights }, mx, mz)?.top
-          return others.some((other) => {
-            const there = heightsAt(other, mx + (jx - ix) * 1e-3, mz + (jz - iz) * 1e-3)
-            if (!there || height === undefined || there.top - there.bottom < MIN_THICKNESS) return false
-            return Math.abs((up ? there.top : there.bottom) - height) < FLUSH
-          })
-        }
         const folded = (jx: number, jz: number): boolean =>
-          present(jx, jz) ? !similar(own, normals[jz * nx + jx]!) : !continued(jx, jz)
+          present(jx, jz)
+            ? !similar(own, normals[jz * nx + jx]!)
+            : !continued(ix, iz, jx, jz, up ? 'top' : 'bottom')
         const west = folded(ix - 1, iz)
         const east = folded(ix + 1, iz)
         const south = folded(ix, iz - 1)
@@ -141,10 +145,16 @@ export function writeGridSolid(
   for (let iz = 0; iz < nz; iz++) {
     for (let ix = 0; ix < nx; ix++) {
       if (!present(ix, iz)) continue
-      if (!present(ix - 1, iz)) skirt(ix, iz, ix, iz + 1, [-1, 0, 0])
-      if (!present(ix + 1, iz)) skirt(ix + 1, iz, ix + 1, iz + 1, [1, 0, 0])
-      if (!present(ix, iz - 1)) skirt(ix, iz, ix + 1, iz, [0, 0, -1])
-      if (!present(ix, iz + 1)) skirt(ix, iz + 1, ix + 1, iz + 1, [0, 0, 1])
+      const side = (jx: number, jz: number, write: () => void): void => {
+        if (present(jx, jz)) return
+        const joined = continued(ix, iz, jx, jz, 'top') && continued(ix, iz, jx, jz, 'bottom')
+        if (joined) writer.innerWall(write)
+        else write()
+      }
+      side(ix - 1, iz, () => skirt(ix, iz, ix, iz + 1, [-1, 0, 0]))
+      side(ix + 1, iz, () => skirt(ix + 1, iz, ix + 1, iz + 1, [1, 0, 0]))
+      side(ix, iz - 1, () => skirt(ix, iz, ix + 1, iz, [0, 0, -1]))
+      side(ix, iz + 1, () => skirt(ix, iz + 1, ix + 1, iz + 1, [0, 0, 1]))
     }
   }
 }

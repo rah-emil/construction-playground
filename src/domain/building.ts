@@ -1,6 +1,7 @@
 import type { LocalizedName } from './common'
 import type { Primitive } from './geometry'
 import type { TakeoffLine } from './estimate'
+import type { MaterialLook } from './catalog'
 import type { OperationId } from '@/construction/operations'
 
 export type FoundationType = 'raft' | 'strip' | 'pad' | 'pile'
@@ -116,6 +117,8 @@ export interface BuildingElement {
   name: LocalizedName
   /** Main material: id in the materials catalogue. Absent for terrain, air etc. */
   materialId?: string
+  /** Overrides the look of the material, e.g. the colour of a soil layer. */
+  look?: MaterialLook
   /** What it is for, 1-2 sentences in Russian. */
   description: string
   geometry: Primitive[]

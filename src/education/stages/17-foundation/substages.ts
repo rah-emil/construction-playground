@@ -149,7 +149,7 @@ export const substages: Substage[] = [
       at: { operation: 'fnd.formwork' },
       layers: ['terrain', 'soil', 'earthworks', 'foundation', 'formwork'],
       highlight: ['formwork.foundation'],
-      camera: { target: { x: 1.5, y: -0.3, z: 0.5 }, alpha: -2.1, beta: 1.05, radius: 8 },
+      camera: { target: { x: 2.4, y: -0.3, z: 0.3 }, alpha: 1.25, beta: 0.95, radius: 5.5 },
       overlays: ['concrete-pressure'],
     },
   },

@@ -11,7 +11,8 @@ import { NEUTRAL, PATTERNS, PATTERN_SIZE, patternPixels } from './patterns'
 import { SurfacePlugin, type SurfaceState } from './surfacePlugin'
 
 export interface SurfaceVariant {
-  highlighted?: boolean
+  /** Strength of the highlight tint, 0 = none. */
+  highlight?: number
   ground?: boolean
   /** Every primitive is one brick/tile already: do not draw joints over them. */
   plainUnits?: boolean
@@ -30,6 +31,7 @@ interface Slot extends MaterialHandle {
   clipped: boolean
 }
 
+/** Mixed into the colour of highlighted parts. */
 const HIGHLIGHT = new Color3(1, 0.56, 0.08)
 const LOOSE: readonly SurfacePattern[] = ['soil', 'gravel', 'grass', 'water']
 
@@ -37,11 +39,10 @@ export function parseColor(hex: string): Color3 {
   return /^#[0-9a-f]{6}$/i.test(hex) ? Color3.FromHexString(hex) : new Color3(0.7, 0.7, 0.7)
 }
 
-const tinted = (look: MaterialLook, highlighted = false): Color3 => {
-  const base = parseColor(look.color)
-  return highlighted ? Color3.Lerp(base, HIGHLIGHT, 0.62) : base
-}
-const capColor = (look: MaterialLook, highlighted = false): Color3 => tinted(look, highlighted).scale(0.84)
+const tinted = (look: MaterialLook, highlight = 0): Color3 =>
+  Color3.Lerp(parseColor(look.color), HIGHLIGHT, highlight)
+
+const capColor = (look: MaterialLook, highlight = 0): Color3 => tinted(look, highlight).scale(0.84)
 
 /** Materials are shared by look and counted: a material without users is disposed by `sweep`. */
 export class MaterialLibrary {
@@ -66,18 +67,18 @@ export class MaterialLibrary {
       look.pattern,
       look.opacity ?? spec.opacity,
       look.scale ?? spec.scale,
-      variant.highlighted ? 'h' : '',
+      variant.highlight ?? 0,
       variant.ground ? 'g' : '',
     ].join('|')
     return this.acquire(key, () => {
       const material = new StandardMaterial(key, this.scene)
-      const color = tinted(look, variant.highlighted)
+      const color = tinted(look, variant.highlight)
       // Groundwater shares its space with the soil; its sides win over the sides of the soil block.
       if (look.pattern === 'water') material.zOffset = -2
       material.diffuseColor = color
       material.specularColor = Color3.White().scale(spec.gloss)
       material.specularPower = spec.gloss > 0.3 ? 72 : 28
-      material.emissiveColor = variant.highlighted ? HIGHLIGHT.scale(0.2) : Color3.Black()
+      material.emissiveColor = HIGHLIGHT.scale((variant.highlight ?? 0) * 0.3)
       material.alpha = look.opacity ?? spec.opacity
       material.maxSimultaneousLights = 2
       let textureKey: string | undefined
@@ -87,7 +88,7 @@ export class MaterialLibrary {
       }
       const plugin = new SurfacePlugin(material, this.state, {
         joint: spec.joint,
-        cap: capColor(look, variant.highlighted),
+        cap: capColor(look, variant.highlight),
         ground: variant.ground ?? false,
       })
       this.applySection(material)
@@ -96,10 +97,10 @@ export class MaterialLibrary {
   }
 
   /** Cut face of a section: flat, hatched; loose materials show their grain instead. */
-  cap(look: MaterialLook, highlighted = false): MaterialHandle {
+  cap(look: MaterialLook, highlight = 0): MaterialHandle {
     const loose = LOOSE.includes(look.pattern)
     const opacity = look.opacity ?? PATTERNS[look.pattern].opacity
-    const key = ['cap', look.color.toLowerCase(), loose ? look.pattern : 'hatch', opacity, highlighted].join(
+    const key = ['cap', look.color.toLowerCase(), loose ? look.pattern : 'hatch', opacity, highlight].join(
       '|',
     )
     return this.acquire(key, () => {
@@ -107,7 +108,7 @@ export class MaterialLibrary {
       material.disableLighting = true
       material.diffuseColor = Color3.Black()
       material.specularColor = Color3.Black()
-      material.emissiveColor = capColor(look, highlighted)
+      material.emissiveColor = capColor(look, highlight)
       material.alpha = opacity
       const textureKey = loose ? `${look.pattern}|${PATTERNS[look.pattern].scale}` : 'hatch'
       material.diffuseTexture = loose

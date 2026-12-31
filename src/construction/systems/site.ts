@@ -5,7 +5,7 @@ import type { FoundationLayout } from '../elements/foundation-layout'
 import { grow, rectArea, type Rect } from '../elements/rects'
 import { box, cyl, sphere, tube, v3 } from '../elements/shapes'
 import { equipment, material, work } from '../elements/takeoff'
-import { blanket, PLOT_RECT, soilBodies, waterBody, type Terrain } from '../elements/terrain'
+import { blanket, PLOT_RECT, soilBodies, soilLook, waterBody, type Terrain } from '../elements/terrain'
 import { SIZE } from '../params'
 
 /** Natural plot and temporary site objects. */
@@ -97,7 +97,8 @@ function buildNature(ctx: BuildContext, terrain: Terrain, foundation: Foundation
       geometry: body.geometry,
       addedBy: 'site.clear',
       removedBy: 'earth.excavate',
-      facts: { Профиль: env.soil.name.ru, Цвет: body.layer.color },
+      look: soilLook(body.layer),
+      facts: { Профиль: env.soil.name.ru },
     })
   }
   const waterDepth = env.site.groundwaterDepth

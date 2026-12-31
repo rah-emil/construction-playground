@@ -1,3 +1,4 @@
+import type { MaterialLook } from '@/domain/catalog'
 import type { GridSolidPrimitive } from '@/domain/geometry'
 import type { SoilLayer } from '@/domain/environment'
 import { degToRad } from '@/utils/units'
@@ -91,6 +92,12 @@ export function createTerrain(
     }
   }
   return { slope: slopeDegrees, natural, platform, zone, graded, finished, cut, fill }
+}
+
+/** Each soil layer keeps the colour of its profile, so borders are visible on a cut. */
+export function soilLook(layer: SoilLayer): MaterialLook {
+  const stony = layer.soil === 'rock' || layer.soil === 'gravel'
+  return { color: layer.color, pattern: stony ? 'gravel' : 'soil', scale: 1.5 }
 }
 
 /** Grid step where banks bend a surface. Coarser steps let the soil show through the lawn on steep plots, m. */

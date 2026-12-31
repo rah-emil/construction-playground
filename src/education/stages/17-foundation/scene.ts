@@ -17,27 +17,28 @@ export const overlays: StageOverlays = ({ model, environment }) => {
   let top = GROUND
   for (const [index, layer] of environment.soil.layers.entries()) {
     const last = index === environment.soil.layers.length - 1
-    const middle = last ? top - 0.6 : top - layer.thickness / 2
-    soilItems.push({
-      id: `soil-${index}`,
-      label: layer.name.ru,
-      labelAt: { x: CUT_X, y: middle, z: width + 3.2 },
-    })
+    const middle = last ? top - 0.8 : top - layer.thickness / 2
+    // The topsoil of the working area is already stripped, so its label would point at nothing.
+    if (index > 0)
+      soilItems.push({
+        id: `soil-${index}`,
+        label: layer.name.ru,
+        labelAt: { x: CUT_X, y: middle, z: 3 + index * 1.6 },
+      })
     top -= layer.thickness
-    if (top < -7) break
   }
   const waterLevel = GROUND - environment.site.groundwaterDepth
   soilItems.push({
     id: 'water-level',
     label: `Уровень воды: ${environment.site.groundwaterDepth.toFixed(1).replace('.', ',')} м от земли`,
-    labelAt: { x: CUT_X, y: Math.max(waterLevel, -7), z: -3.5 },
+    labelAt: { x: CUT_X, y: waterLevel, z: -3.5 },
     geometry: [
       {
         type: 'tube',
         radius: 0.03,
         points: [
-          { x: CUT_X, y: Math.max(waterLevel, -7), z: -5 },
-          { x: CUT_X, y: Math.max(waterLevel, -7), z: width + 5 },
+          { x: CUT_X, y: waterLevel, z: -5 },
+          { x: CUT_X, y: waterLevel, z: width + 5 },
         ],
       },
     ],
@@ -93,8 +94,8 @@ export const overlays: StageOverlays = ({ model, environment }) => {
         id: `pressure-${i}`,
         label: i === 2 ? 'Чем глубже, тем сильнее давит бетон' : undefined,
         arrow: {
-          from: { x: 1.8, y: -depth, z: 0.15 + depth * 1.6 },
-          to: { x: 1.8, y: -depth, z: 0.05 },
+          from: { x: 1.8 + i * 0.6, y: -depth, z: 0.2 + depth * 1.6 },
+          to: { x: 1.8 + i * 0.6, y: -depth, z: 0.03 },
           width: 0.04,
         },
         look: LOAD,
@@ -123,6 +124,14 @@ export const overlays: StageOverlays = ({ model, environment }) => {
             width: 0.012,
           },
           look: FAULT,
+        },
+        {
+          id: 'size',
+          dimension: {
+            from: { x: CUT_X + 0.03, y: -0.62, z: 0 },
+            to: { x: CUT_X + 0.03, y: -0.62, z: 0.05 },
+            text: '50 мм (учебное)',
+          },
         },
         { id: 'stirrup', label: 'Хомут', labelAt: { x: CUT_X, y: -0.33, z: 0.45 } },
         { id: 'bar', label: 'Продольный стержень', labelAt: { x: CUT_X, y: -0.52, z: 0.25 } },
@@ -181,8 +190,8 @@ export const overlays: StageOverlays = ({ model, environment }) => {
         {
           id: 'wind',
           label: `Солнце и ветер: до ${Math.round(environment.climate.maxTemperature)} °C летом`,
-          labelAt: { x: -3, y: 2.4, z: 3 },
-          arrow: { from: { x: -4, y: 2, z: 3 }, to: { x: 1, y: 0.9, z: 3 }, flow: true, width: 0.07 },
+          labelAt: { x: 12, y: 2.6, z: 1 },
+          arrow: { from: { x: 15, y: 2.2, z: 1 }, to: { x: 10.5, y: 0.7, z: 1 }, flow: true, width: 0.07 },
           look: HEAT,
         },
       ],

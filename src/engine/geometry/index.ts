@@ -5,7 +5,7 @@ import { writePrism } from './prism'
 import { writeCylinder, writeSphere, writeTube } from './round'
 import { MeshWriter, type MeshData } from './writer'
 
-export type { MeshData } from './writer'
+export { visibleIndices, type MeshData } from './writer'
 export * from './bounds'
 export { buildSectionCap, type Axis } from './section'
 

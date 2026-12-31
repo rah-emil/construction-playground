@@ -12,6 +12,25 @@ export interface MeshData {
   indices: Uint32Array
   /** Where the indices of each primitive begin. */
   groups: number[]
+  /**
+   * Index ranges [from, to) of walls between joined bodies: needed to cut each body on its own, never drawn,
+   * because they would show through translucent water.
+   */
+  inner: [number, number][]
+}
+
+/** Indices without the inner walls. */
+export function visibleIndices({ indices, inner }: MeshData): Uint32Array {
+  if (inner.length === 0) return indices
+  const visible = new Uint32Array(indices.length - inner.reduce((sum, [from, to]) => sum + to - from, 0))
+  let read = 0
+  let write = 0
+  for (const [from, to] of [...inner, [indices.length, indices.length]] as [number, number][]) {
+    visible.set(indices.subarray(read, from), write)
+    write += from - read
+    read = to
+  }
+  return visible
 }
 
 export type Triple = readonly [number, number, number]
@@ -30,6 +49,7 @@ export class MeshWriter {
   private readonly edges: number[] = []
   private readonly indices: number[] = []
   private readonly groups: number[] = [0]
+  private readonly inner: [number, number][] = []
 
   /** The following triangles belong to a new closed body. */
   startGroup(): void {
@@ -73,6 +93,13 @@ export class MeshWriter {
     this.triangle(a, c, d)
   }
 
+  /** Marks everything `write` adds as an inner wall. */
+  innerWall(write: () => void): void {
+    const from = this.indices.length
+    write()
+    this.inner.push([from, this.indices.length])
+  }
+
   finish(): MeshData {
     return {
       positions: new Float32Array(this.positions),
@@ -81,6 +108,7 @@ export class MeshWriter {
       edges: new Float32Array(this.edges),
       indices: new Uint32Array(this.indices),
       groups: this.groups,
+      inner: this.inner,
     }
   }
 }

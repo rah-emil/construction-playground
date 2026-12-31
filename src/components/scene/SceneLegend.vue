@@ -20,7 +20,8 @@ const entries = computed(() => {
   const byLabel = new Map<string, string>()
   for (const element of subject) {
     const label = (element.materialId && getMaterial(element.materialId)?.name.ru) || element.name.ru
-    if (!byLabel.has(label)) byLabel.set(label, lookOf(element.materialId, element.kind).color)
+    if (!byLabel.has(label))
+      byLabel.set(label, (element.look ?? lookOf(element.materialId, element.kind)).color)
   }
   return [...byLabel].slice(0, LIMIT).map(([label, color]) => ({ label, color }))
 })
