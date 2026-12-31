@@ -4,12 +4,14 @@ import { RouterLink } from 'vue-router'
 import SourceList from '@/components/learn/SourceList.vue'
 import {
   MATERIAL_CATEGORIES,
+  MATERIAL_PHOTOS,
   PRODUCTS,
   SHOP,
   SUPPLIERS,
   getMaterial,
   getPrice,
   shopPricesOf,
+  type MaterialId,
 } from '@/catalog'
 import { getOperation } from '@/construction/operations'
 import type { Material } from '@/domain/catalog'
@@ -17,6 +19,7 @@ import { REFERENCES } from '@/education'
 import { formatMoney, formatNumber, formatQuantity } from '@/services/format'
 import { useProjectStore } from '@/stores/project'
 import BulletGroup from './BulletGroup.vue'
+import CatalogPhoto from './CatalogPhoto.vue'
 import MaterialSwatch from './MaterialSwatch.vue'
 import StageLinks from './StageLinks.vue'
 
@@ -29,6 +32,7 @@ const properties = computed(() => {
     (item) => item !== undefined,
   )
 })
+const photos = computed(() => MATERIAL_PHOTOS[props.material.id as MaterialId])
 const price = computed(() => getPrice(props.material.id))
 const shopPrices = computed(() => shopPricesOf(props.material.id))
 const line = computed(() =>
@@ -63,7 +67,8 @@ const sourceName = (id: string) =>
       <MaterialSwatch
         :look="material.look"
         :label="`Схематичный вид: ${material.name.ru}`"
-        class="h-36 w-54 flex-none max-sm:w-full"
+        class="flex-none"
+        :class="photos ? 'h-20 w-30' : 'h-36 w-54 max-sm:w-full'"
       />
       <div class="min-w-0 flex-1 basis-72">
         <p class="label">{{ MATERIAL_CATEGORIES[material.category] }}</p>
@@ -72,6 +77,10 @@ const sourceName = (id: string) =>
         <p class="mt-2">{{ material.description }}</p>
       </div>
     </header>
+    <div v-if="photos" class="grid items-start gap-5 sm:grid-cols-2">
+      <CatalogPhoto v-if="photos.item" :photo="photos.item" heading="Сам материал" />
+      <CatalogPhoto v-if="photos.use" :photo="photos.use" heading="В деле" />
+    </div>
     <div class="grid gap-6 sm:grid-cols-2">
       <BulletGroup title="Для чего" :items="material.purpose" />
       <section>

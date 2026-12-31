@@ -4,8 +4,9 @@ import { RouterLink, useRoute } from 'vue-router'
 import CatalogLayout from '@/components/catalog/CatalogLayout.vue'
 import MaterialCard from '@/components/catalog/MaterialCard.vue'
 import MaterialSwatch from '@/components/catalog/MaterialSwatch.vue'
-import { MATERIALS, MATERIAL_CATEGORIES, getMaterial } from '@/catalog'
+import { MATERIALS, MATERIAL_CATEGORIES, MATERIAL_PHOTOS, getMaterial, type MaterialId } from '@/catalog'
 import type { MaterialCategory } from '@/domain/catalog'
+import { photoUrl } from '@/services/catalogPhotos'
 import { matchesSearch } from '@/services/search'
 
 const route = useRoute()
@@ -13,6 +14,11 @@ const search = ref('')
 const category = ref<MaterialCategory | ''>('')
 const id = computed(() => (route.params.id as string) || null)
 const material = computed(() => (id.value ? getMaterial(id.value) : MATERIALS[0]))
+
+const thumbnail = (materialId: string) => {
+  const photos = MATERIAL_PHOTOS[materialId as MaterialId]
+  return photos?.item ?? photos?.use
+}
 
 const groups = computed(() => {
   const found = MATERIALS.filter(
@@ -61,7 +67,16 @@ const groups = computed(() => {
           :aria-current="item.id === material?.id ? 'page' : undefined"
           :data-testid="`material-${item.id}`"
         >
-          <MaterialSwatch :look="item.look" class="h-8 w-11 flex-none" />
+          <img
+            v-if="thumbnail(item.id)"
+            :src="photoUrl(thumbnail(item.id)!, 'small')"
+            alt=""
+            width="48"
+            height="48"
+            loading="lazy"
+            class="size-12 flex-none border border-rule object-cover"
+          />
+          <MaterialSwatch v-else :look="item.look" class="h-8 w-12 flex-none" />
           <span class="min-w-0 leading-[17px]">
             {{ item.name.ru }} <span class="label block truncate">{{ item.name.en }}</span>
           </span>
