@@ -1,6 +1,7 @@
 import type { MaterialLook } from '@/domain/catalog'
 import type { OverlayItem, SceneContext, StageOverlays } from '@/domain/education'
 import type { Primitive, Vec3 } from '@/domain/geometry'
+import { details } from './details'
 
 const flat = (color: string, opacity = 1): MaterialLook => ({ color, pattern: 'plain', opacity })
 const WATER = flat('#2f7fb8')
@@ -298,5 +299,6 @@ export const overlays: StageOverlays = ({ model }) => {
         },
       ],
     },
+    ...details,
   ]
 }

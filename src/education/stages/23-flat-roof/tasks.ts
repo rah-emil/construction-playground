@@ -1,4 +1,12 @@
 import type { SceneContext, StageTask, StageView } from '@/domain/education'
+import { blockedDepth, NORMAL_DEPTH, overflowHead, WATER_LIMIT } from './water'
+
+const detailView = (overlay: string, x: number, y: number, radius: number): StageView => ({
+  at: 'empty-plot',
+  layers: [],
+  camera: { target: { x, y, z: 0.5 }, alpha: -1.5, beta: 1.4, radius },
+  overlays: [overlay],
+})
 
 const text = (value: number, digits = 1) => value.toFixed(digits).replace('.', ',')
 const SAG = 20
@@ -139,5 +147,130 @@ export const tasks: StageTask[] = [
     ],
     limits:
       'Можно ли сохранить материал, решают производитель и технадзор после измерений. На модели лежит XPS: он почти не впитывает воду, в задаче речь о вате.',
+  },
+  {
+    type: 'parameter',
+    id: 'overflow-height',
+    title: 'На какой высоте прорезать запасной слив?',
+    intro: `Представьте: обе воронки забиты, идёт ливень. Конструктор разрешил не больше ${WATER_LIMIT} кг воды на метр. В обычный ливень у чистой воронки стоит ${NORMAL_DEPTH} мм. Найдите высоту и число сливов.`,
+    controls: [
+      { id: 'sill', label: 'Низ слива над ковром', unit: 'мм', min: 10, max: 150, step: 10, initial: 120 },
+      { id: 'count', label: 'Число сливов', unit: '', min: 1, max: 3, step: 1, initial: 1 },
+    ],
+    compute: ({ sill = 120, count = 1 }) => {
+      const depth = blockedDepth(sill, count)
+      const early = sill <= NORMAL_DEPTH
+      const heavy = depth > WATER_LIMIT
+      return {
+        outputs: [
+          {
+            label: 'Слой воды над порогом слива',
+            value: overflowHead(count),
+            unit: 'мм',
+            digits: 0,
+            formula: 'учебные 60 мм ÷ число сливов в степени ⅔',
+          },
+          {
+            label: 'Самое глубокое место',
+            value: depth,
+            unit: 'мм',
+            digits: 0,
+            formula: 'низ слива + слой над порогом',
+          },
+          {
+            label: 'Вес воды там',
+            value: depth,
+            unit: 'кг/м²',
+            digits: 0,
+            formula: '1 мм воды на 1 м² весит 1 кг',
+          },
+        ],
+        solved: !early && !heavy,
+        feedback: early
+          ? 'Слив потечёт в каждый сильный дождь. Он перестанет предупреждать о засоре.'
+          : heavy
+            ? 'Воды больше, чем разрешил конструктор. Опустите слив или добавьте ещё один.'
+            : 'Хорошо. В обычный дождь слив сухой, а при засоре вода уйдёт раньше опасного веса.',
+      }
+    },
+    view: detailView('overflow', 6.6, 1.8, 19),
+    limits:
+      'Все числа придуманы. Настоящие сливы считают по местному ливню, площади крыши и форме отверстия.',
+  },
+  {
+    type: 'sort',
+    id: 'roof-visitors',
+    title: 'До ковра или после?',
+    intro: 'На крышу хотят сразу пять бригад. Кто работает до гидроизоляции, а кто ждёт её приёмки?',
+    buckets: [
+      { id: 'before', label: 'До ковра' },
+      { id: 'after', label: 'После приёмки' },
+    ],
+    items: [
+      {
+        id: 'pipes',
+        label: 'Вывести трубы от солнечного бака',
+        bucketId: 'before',
+        why: 'Тогда ковёр сразу поднимут на манжеты.',
+      },
+      {
+        id: 'plinths',
+        label: 'Отлить тумбы под раму',
+        bucketId: 'before',
+        why: 'Ковёр заведут на тумбу, и болты останутся сухими.',
+      },
+      {
+        id: 'frame',
+        label: 'Прикрутить раму к готовым тумбам',
+        bucketId: 'after',
+        why: 'Болты входят в тумбу выше воды. Под ноги кладут защитные щиты.',
+      },
+      {
+        id: 'gravel',
+        label: 'Рассыпать гравий',
+        bucketId: 'after',
+        why: 'Под гравием шов уже не осмотришь.',
+      },
+      {
+        id: 'cable',
+        label: 'Поставить гильзу для кабеля панелей',
+        bucketId: 'before',
+        why: 'Поздняя дыра под кабель — частая причина спора, чья это течь.',
+      },
+    ],
+  },
+  {
+    type: 'choice',
+    id: 'stain',
+    title: 'Пятно на потолке спальни',
+    intro:
+      'После первого осеннего ливня на потолке пятно. Крыша сделана три года назад, сверху гравий. С чего начать?',
+    options: [
+      {
+        id: 'patch',
+        label: 'Снять гравий над пятном и наклеить заплатку',
+        verdict: 'bad',
+        explanation: 'Дыра редко прямо над пятном. Заплатка закроет целое место, а вода пойдёт дальше.',
+        view: detailView('leak', 5.6, 1.6, 17),
+      },
+      {
+        id: 'trace',
+        label: 'Осмотреть края, трубы и воронки выше по уклону',
+        verdict: 'good',
+        explanation:
+          'Начинают со слабых мест. Потом проверяют участки по одному и записывают, когда пятно ответило.',
+        view: detailView('leak', 5.6, 1.6, 17),
+      },
+      {
+        id: 'flood',
+        label: 'Закрыть воронки и залить всю крышу водой на сутки',
+        verdict: 'bad',
+        explanation:
+          'Если дыра есть, вы нальёте воду в утеплитель и комнату. А выдержит ли плита, знает только конструктор.',
+        view: detailView('overflow', 6.6, 1.8, 19),
+      },
+    ],
+    limits:
+      'Пятно бывает и от трубы, и от конденсата. Если оно растёт в сухую погоду, крыша может быть ни при чём.',
   },
 ]
