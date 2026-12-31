@@ -7,8 +7,23 @@
   "cy-etek-geo-stage-2023",
   "cy-news-grid-delay",
   "cy-eoa-sewer-faq",
+  "cy-eoa-sewer-connection",
   "cy-eoa-water-faq",
   "cbd-81-foundation",
   "nrc-cbd-12",
-  "iitk-eq-tip-30"
+  "iitk-eq-tip-30",
+  {
+    "id": "cy-eac-applications",
+    "title": "Applications for electricity supply",
+    "url": "https://pilot.eac.com.cy/en/distribution/network-users/applications/",
+    "publisher": "Electricity Authority of Cyprus (EAC)",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Заявку с документами рассматривают инспекторы, большую нагрузку — отдел планирования.",
+      "Если нужна схема, получают согласия на проход линии и разрешения, затем выдают условия.",
+      "После оплаты подключают только после испытания и осмотра электроустановки; работу ведёт лицензированный подрядчик."
+    ],
+    "access": "full"
+  }
 ]

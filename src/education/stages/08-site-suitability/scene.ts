@@ -2,6 +2,7 @@ import type { Overlay, OverlayItem, StageOverlays } from '@/domain/education'
 import type { MaterialLook } from '@/domain/catalog'
 import type { Level } from '@/domain/environment'
 import type { Primitive, Vec3 } from '@/domain/geometry'
+import { CONNECTION_DEPTH, OUTLET_DEPTH } from './sewer'
 
 const look = (color: string, opacity?: number): MaterialLook => ({ color, pattern: 'plain', opacity })
 const GREEN = look('#5b8c2a')
@@ -81,6 +82,100 @@ export const overlays: StageOverlays = ({ model, environment }) => {
         labelAt: p(length / 2, 4, width / 2),
         geometry: [box(0, land(5) + 0.4, 0, length, 3.6, width)],
         look: look('#b91c1c', 0.28),
+      },
+    ],
+  }
+
+  // Height of a column is the proof behind the answer, its colour is the answer itself.
+  const proof = { paper: 3, seen: 1.6, words: 0.5 }
+  const answers: {
+    question: string
+    a: [keyof typeof proof, MaterialLook]
+    b: [keyof typeof proof, MaterialLook]
+  }[] = [
+    { question: 'Право', a: ['paper', GREEN], b: ['words', GREY] },
+    { question: 'Подъезд', a: ['paper', GREEN], b: ['seen', GREEN] },
+    { question: 'Грунт', a: ['paper', RED], b: ['words', GREY] },
+    { question: 'Сети', a: ['paper', AMBER], b: ['words', GREY] },
+    { question: 'Вода', a: ['seen', AMBER], b: ['seen', GREEN] },
+  ]
+  const twoPlots: Overlay = {
+    id: 'two-plots',
+    title: 'Высота — доказательство, цвет — ответ',
+    items: [
+      { id: 'desk', geometry: [box(-1, -0.2, -1, 17, 0, 7)], look: look('#d6d3c9') },
+      ...answers.flatMap(({ question, a, b }, i): OverlayItem[] => {
+        const x = i * 3.4
+        const bar = ([level]: [keyof typeof proof, MaterialLook], z: number) =>
+          box(x, 0, z, x + 1.8, proof[level], z + 1.8)
+        return [
+          { id: `a-${i}`, geometry: [bar(a, 4.4)], look: a[1] },
+          { id: `b-${i}`, geometry: [bar(b, 0)], look: b[1] },
+          { id: `q-${i}`, label: question, labelAt: p(x + 0.9, 0, -1) },
+        ]
+      }),
+      { id: 'name-a', label: 'Участок А: всё проверено', labelAt: p(6, 4.2, 5.3) },
+      { id: 'name-b', label: 'Участок Б: «всё хорошо»', labelAt: p(11.1, 1.7, 0.9) },
+    ],
+  }
+
+  // Section of the street and the plot. The floor stands 0.4 m below the road, as an example.
+  const floorLevel = -0.4
+  const outlet = floorLevel - OUTLET_DEPTH
+  const letters: Overlay = {
+    id: 'letters',
+    title: 'О чём спросить: разрез улицы (уровни учебные)',
+    items: [
+      { id: 'soil', geometry: [box(-3, -3.2, 0.6, 15, -0.45, 2.6)], look: look('#a89070', 0.45) },
+      {
+        id: 'street',
+        label: 'Улица',
+        labelAt: p(-1.2, 0.1, 0.6),
+        geometry: [box(-3, -0.4, 0.4, 0.6, 0, 2.6)],
+        look: look('#64748b'),
+      },
+      {
+        id: 'house',
+        label: 'Пол дома ниже улицы',
+        labelAt: p(12, 3, 1.4),
+        geometry: [box(9.5, floorLevel - 0.3, 0.8, 14.5, floorLevel + 3, 2.4)],
+        look: look('#d8cdb8'),
+      },
+      {
+        id: 'sewer',
+        label: `Канализация: около ${CONNECTION_DEPTH.toFixed(2).replace('.', ',')} м ниже улицы`,
+        labelAt: p(2.6, -CONNECTION_DEPTH - 1.1, 0.4),
+        geometry: [
+          {
+            type: 'cylinder',
+            from: p(-1.5, -CONNECTION_DEPTH, 0.3),
+            to: p(-1.5, -CONNECTION_DEPTH, 2.6),
+            radius: 0.24,
+          },
+          tube(0.13, p(9.5, outlet, 0.4), p(-1.3, outlet - 0.02 * 10.8, 0.4)),
+        ],
+        look: look('#7c4a1e'),
+      },
+      {
+        id: 'water',
+        label: 'Водомер: кто платит до и после?',
+        labelAt: p(2.4, 0.75, 0.6),
+        geometry: [
+          tube(0.08, p(-2.4, -0.75, 0.4), p(1.6, -0.75, 0.4), p(1.6, -0.1, 0.4)),
+          box(1.2, -0.1, 0.4, 2, 0.5, 1),
+          tube(0.08, p(1.9, -0.1, 0.4), p(1.9, -0.75, 0.4), p(9.5, -0.75, 0.4)),
+        ],
+        look: BLUE,
+      },
+      {
+        id: 'power',
+        label: 'Кабель: какая мощность и когда?',
+        labelAt: p(3.6, 3.7, 1.4),
+        geometry: [
+          { type: 'cylinder', from: p(-2, 0, 1.4), to: p(-2, 4, 1.4), radius: 0.12 },
+          tube(0.05, p(-2, 3.9, 1.4), p(4, 3.2, 1.4), p(9.6, 2.4, 1.4)),
+        ],
+        look: AMBER,
       },
     ],
   }
@@ -314,5 +409,5 @@ export const overlays: StageOverlays = ({ model, environment }) => {
     ],
   }
 
-  return [matrix, stops, envelope, networks, position, unknown, price, gates]
+  return [matrix, stops, twoPlots, envelope, networks, letters, position, unknown, price, gates]
 }

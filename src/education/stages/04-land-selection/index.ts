@@ -75,6 +75,16 @@ export default defineStage({
       referenceIds: ['cy-dls-faq'],
     },
     {
+      text: 'Крытые веранды до 25 % остальной площади этажа не входят в плотность, если выполнены условия приказа 4/2026.',
+      kind: 'regulation',
+      referenceIds: ['cy-order-4-2026'],
+    },
+    {
+      text: 'Раздел общей земли требует письменного согласия всех совладельцев.',
+      kind: 'regional-practice',
+      referenceIds: ['cy-news-coowned-2024'],
+    },
+    {
       text: 'Отступы 3 м и процент застройки 15 % в сцене и задании придуманы для обучения.',
       kind: 'demo-assumption',
       referenceIds: [],

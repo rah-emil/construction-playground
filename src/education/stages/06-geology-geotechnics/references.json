@@ -1,4 +1,5 @@
 [
+  "en-1998-1-text",
   "cbd-81-foundation",
   "cbd-148-movements",
   "nrc-cbd-12",
@@ -16,5 +17,18 @@
   "cy-etek-geo-stage-2023",
   "cy-gsd-survey-permit",
   "cy-gsd-limassol-microzonation",
-  "cy-cys-na-en1997-1"
+  "cy-cys-na-en1997-1",
+  {
+    "id": "en-1997-2-annex-b3",
+    "title": "EN 1997-2, Annex B.3: recommendations for the spacing and depth of investigations",
+    "url": "https://help.geostru.eu/git/en/annex-b_3-examples.html",
+    "publisher": "Geostru (пересказ приложения стандарта)",
+    "region": "Европа",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Глубина исследования под сплошной плитой — не меньше 1,5 ширины плиты; под отдельным фундаментом — не меньше 6 м или трёх его ширин.",
+      "Это справочное приложение: программу назначает геотехник."
+    ],
+    "access": "full"
+  }
 ]

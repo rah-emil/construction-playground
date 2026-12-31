@@ -1,55 +1,19 @@
-import type { MaterialLook } from '@/domain/catalog'
 import type { Overlay, OverlayItem, SceneContext, StageOverlays } from '@/domain/education'
-import type { Level, SoilProfile, SoilType } from '@/domain/environment'
-import type { BoxPrimitive, GridSolidPrimitive, Primitive, Vec3 } from '@/domain/geometry'
+import type { Level, SoilType } from '@/domain/environment'
+import type { GridSolidPrimitive, Primitive } from '@/domain/geometry'
 import { highestGroundwater, LEVEL_LABELS, LEVELS_ORDER, SOILS } from '@/environment'
 import { formatNumber } from '@/utils/units'
 import { CUT_X } from './cuts'
+import { blows, howDeep, lab, time } from './investigation'
 
-const look = (color: string, opacity = 1, pattern: MaterialLook['pattern'] = 'plain'): MaterialLook => ({
-  color,
-  pattern,
-  opacity,
-})
-const LOAD = look('#c2410c')
-const WATER = look('#2f7fb8')
-const CONCRETE = look('#b4b8ba', 1, 'concrete')
-const INK = look('#1f2933')
-
-const PATTERN: Partial<Record<SoilType, MaterialLook['pattern']>> = {
-  rock: 'concrete',
-  gravel: 'gravel',
-  fill: 'gravel',
-}
-const soilLook = (soil: SoilType, color: string): MaterialLook => look(color, 1, PATTERN[soil] ?? 'soil')
-
-const v = (x: number, y: number, z: number): Vec3 => ({ x, y, z })
-const box = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number): BoxPrimitive => ({
-  type: 'box',
-  center: v((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2),
-  size: v(x1 - x0, y1 - y0, z1 - z0),
-})
-const rod = (from: Vec3, to: Vec3, radius: number): Primitive => ({ type: 'cylinder', from, to, radius })
-
-/** Layers of a profile with their depth below the surface. */
-export function depthsOf(profile: SoilProfile) {
-  let top = 0
-  return profile.layers.map((layer) => {
-    const from = top
-    top += layer.thickness
-    return { ...layer, from, to: top }
-  })
-}
-
-const groundOf =
-  ({ model, environment }: SceneContext) =>
-  (z: number) =>
-    -0.3 + Math.tan((environment.site.slope * Math.PI) / 180) * (z - model.params.width / 2)
+import { look, LOAD, WATER, CONCRETE, INK, soilLook, v, box, rod, groundOf, depthsOf } from './helpers'
 
 export const overlays: StageOverlays = (context) => {
   const list: Overlay[] = [
     { id: 'influence', title: 'Зона влияния фундамента', items: influence(context) },
+    { id: 'how-deep', title: 'Три проверки под одной плитой', items: howDeep(context) },
     { id: 'boreholes', title: 'Скважины', items: boreholes(context) },
+    { id: 'blows', title: 'Удары на 30 см (числа учебные)', items: blows(context) },
     { id: 'layers', title: 'Слои этого участка', items: layers(context) },
     { id: 'between', title: 'Отчёт и действительность', items: between(context) },
     { id: 'particles', title: 'Частицы (увеличено, не в масштабе)', items: particles(context) },
@@ -63,6 +27,8 @@ export const overlays: StageOverlays = (context) => {
       title: 'Трудные грунты под одинаковым грузом',
       items: columns(context, ['soft-saturated', 'fill', 'organic', 'expansive-clay', 'mixed']),
     },
+    { id: 'lab', title: 'Лаборатория (увеличено)', items: lab(context) },
+    { id: 'time', title: 'Доля осадки по годам (увеличено)', items: time(context) },
     { id: 'passport', title: 'Паспорт выбранного грунта', items: passport(context) },
   ]
   return list
