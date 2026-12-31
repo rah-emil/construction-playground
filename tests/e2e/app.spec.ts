@@ -219,8 +219,12 @@ test('compares two variants and frees the second scene', async ({ page }) => {
 test('does not leak meshes when stages are switched many times', async ({ page }) => {
   await open(page, '/learn/17-foundation')
   // The first outline creates one shared depth texture for good: have it before counting.
+  const textures = () => page.evaluate(() => window.__cp!.stats()!.textures)
+  await page.waitForTimeout(1500)
+  const withoutOutline = await textures()
   await page.evaluate(() => window.__cp!.pickElement('terrain.topsoil-rest'))
-  await page.waitForTimeout(1000)
+  // Wait for the texture itself: a busy software renderer may need more than a fixed second.
+  await expect.poll(textures).toBeGreaterThan(withoutOutline)
   await page.evaluate(() => window.__cp!.pickElement(null))
   await page.waitForTimeout(1500)
   const stats = async () => {
