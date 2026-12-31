@@ -1,11 +1,19 @@
 import type { StageTask, StageView } from '@/domain/education'
+import { amps, CABLES, DROP_LIMIT, EVENING, eveningPower, lineLoss, NIGHT, VOLTS, delivered } from './current'
 
 const SCHEME: StageView = {
   at: { operation: 'mep.cables' },
   layers: [],
   camera: { target: { x: 7.4, y: 0.95, z: -4 }, alpha: -1.57, beta: 1.45, radius: 8 },
 }
-const VOLTAGE = 230
+const scheme = (overlay: string): StageView => ({
+  at: { operation: 'mep.cables' },
+  layers: [],
+  camera: { target: { x: 7.5, y: 1.4, z: -4 }, alpha: -1.57, beta: 1.45, radius: 11 },
+  overlays: [overlay],
+})
+const text = (value: number) => value.toFixed(1).replace('.', ',')
+const VOLTAGE = VOLTS
 const LIMIT = 16
 
 export const tasks: StageTask[] = [
@@ -145,5 +153,174 @@ export const tasks: StageTask[] = [
     ],
     limits:
       'Схема показывает принцип. Порядок действий взят из советов ведомства по электробезопасности Квинсленда (Австралия). Искать неисправность самому нельзя.',
+  },
+  {
+    type: 'calculation',
+    id: 'evening-current',
+    title: 'Ужин, жара и зарядка',
+    intro:
+      'Вечером работают зарядка машины, духовка, чайник и кондиционеры. Весь дом на одной фазе. Какой ток пойдёт через ввод?',
+    givens: () => [
+      { label: 'Зарядка машины', value: EVENING.charger, unit: 'кВт' },
+      { label: 'Духовка', value: EVENING.oven, unit: 'кВт' },
+      { label: 'Чайник', value: EVENING.kettle, unit: 'кВт' },
+      { label: 'Кондиционеры (из сети)', value: EVENING.cooling, unit: 'кВт' },
+      { label: 'Напряжение', value: VOLTS, unit: 'В' },
+    ],
+    answer: () => ({
+      value: amps(eveningPower),
+      unit: 'А',
+      tolerance: 1.5,
+      solution: `Вместе ${text(eveningPower)} кВт, это ${eveningPower * 1000} Вт. Делим на 230: около ${Math.round(amps(eveningPower))} А. На трёх фазах приборы делят. Но зарядка целиком сидит на одной, и там останется ${Math.round(amps(EVENING.charger))} А.`,
+    }),
+    limits:
+      'Мощности учебные. В паспорте кондиционера ищите потребление из сети, а не мощность охлаждения: она в несколько раз больше. Всё сразу включают редко. Фазы и мощность ввода выбирают проектировщик и сеть.',
+  },
+  {
+    type: 'parameter',
+    id: 'carport-line',
+    title: 'Кабель до навеса',
+    intro:
+      'До машины 45 метров по трассе. За 8 часов до зарядного устройства должно дойти не меньше 35 кВт·ч. Потери в этом кабеле — не больше 5 %. Подберите кабель и ток.',
+    controls: [
+      {
+        id: 'cable',
+        label: 'Кабель: 1 — 2,5 мм², 2 — 4, 3 — 6, 4 — 10',
+        unit: '',
+        min: 1,
+        max: 4,
+        step: 1,
+        initial: 1,
+      },
+      { id: 'current', label: 'Ток зарядки', unit: 'А', min: 10, max: 32, step: 2, initial: 32 },
+    ],
+    compute: ({ cable = 1, current = 32 }) => {
+      const chosen = CABLES[Math.round(cable) - 1] ?? CABLES[0]!
+      const loss = lineLoss(chosen, current, 45)
+      const energy = delivered(chosen, current, 45)
+      const enough = energy >= NIGHT.energy
+      const good = loss.percent <= DROP_LIMIT
+      return {
+        outputs: [
+          {
+            label: 'Сечение жилы',
+            value: chosen.size,
+            unit: 'мм²',
+            digits: 1,
+            formula: 'по выбранному номеру',
+          },
+          {
+            label: 'Потери напряжения',
+            value: loss.percent,
+            unit: '%',
+            digits: 1,
+            formula: 'таблица × ток × 45 м ÷ 230 В',
+          },
+          {
+            label: 'Греет кабель',
+            value: loss.heat,
+            unit: 'Вт',
+            digits: 0,
+            formula: 'потерянные вольты × ток',
+          },
+          {
+            label: 'Дойдёт за ночь',
+            value: energy,
+            unit: 'кВт·ч',
+            digits: 0,
+            formula: '(230 В − потери) × ток × 8 часов',
+          },
+        ],
+        solved: enough && good,
+        feedback:
+          enough && good
+            ? 'По потерям и энергии подходит. Есть два пути: кабель толще или зарядка медленнее. Ночь длинная, и спешить часто незачем.'
+            : !good
+              ? enough
+                ? 'Слишком много вольт теряется в кабеле. Возьмите толще или уменьшите ток.'
+                : 'И вольт теряется много, и энергии мало. Начните с кабеля.'
+              : 'Потери малы, но к утру машина не зарядится.',
+      }
+    },
+    view: scheme('voltage-loss'),
+    limits:
+      'Это не разрешение на монтаж. Зарядке нужна своя линия по проекту, настенное зарядное устройство и своё УЗО, которое терпит постоянный ток утечки; обычная розетка и удлинитель для этого примера не годятся. Потери до щита приняты за ноль. Проверены только потери. Нагрев жилы в земле, в пучке и на солнце и отключение при аварии считают отдельно, и они могут потребовать кабель толще. Столбики в сцене показаны для 32 А.',
+  },
+  {
+    type: 'sort',
+    id: 'bathroom-places',
+    title: 'Что можно в ванной?',
+    intro:
+      'Разложите пожелания хозяев. Расстояния взяты из британского примера, на Кипре их проверяет электрик.',
+    buckets: [
+      { id: 'no', label: 'Нельзя' },
+      { id: 'design', label: 'Можно, если решит электрик' },
+    ],
+    items: [
+      {
+        id: 'near',
+        label: 'Розетка для фена в метре от ванны',
+        bucketId: 'no',
+        why: 'В британском примере розетка стоит не ближе 2,5 м от края ванны или поддона душа.',
+      },
+      {
+        id: 'fan',
+        label: 'Вентилятор над душем с защитой от влаги',
+        bucketId: 'design',
+        why: 'Подходящий прибор там допускают. Нужную защиту и линию выбирает электрик.',
+      },
+      {
+        id: 'cord',
+        label: 'Удлинитель из коридора к ванне',
+        bucketId: 'no',
+        why: 'Удлинитель приносит розетку прямо к воде. Расстояние на плане тогда ничего не значит.',
+      },
+      {
+        id: 'far',
+        label: 'Розетка в большой ванной в четырёх метрах от душа',
+        bucketId: 'design',
+        why: 'Расстояние подходит. Ещё нужна защита УЗО и проверка по местным правилам.',
+      },
+      {
+        id: 'switch',
+        label: 'Выключатель снаружи, у двери',
+        bucketId: 'design',
+        why: 'Он вне особого места. Это самый простой вариант.',
+      },
+    ],
+    limits: 'Кипрские правила для ванной назовёт электрик с лицензией: отдельного источника мы не нашли.',
+  },
+  {
+    type: 'choice',
+    id: 'bad-line',
+    title: 'Одна красная строка',
+    intro:
+      'До штукатурки электрик измерил изоляцию. Кухня 200 МОм, спальни 180, свет 200, двор 0,4. Предел — 1. Он говорит: «Двор просто сырой, высохнет». Ваш ответ?',
+    options: [
+      {
+        id: 'close',
+        label: 'Штукатурим: три линии из четырёх хорошие',
+        verdict: 'bad',
+        explanation: 'Плохая линия не станет лучше от соседних. Потом искать её придётся под штукатуркой.',
+        view: scheme('test-sheet'),
+      },
+      {
+        id: 'find',
+        label: 'Найти причину, исправить и измерить снова',
+        verdict: 'good',
+        explanation:
+          'Причиной бывает и вода в коробке, и пробитый кабель. Обе видны, пока стена открыта. В лист попадает новое число.',
+        view: scheme('test-sheet'),
+      },
+      {
+        id: 'bigger',
+        label: 'Поставить на двор автомат мощнее',
+        verdict: 'bad',
+        explanation:
+          'Автомат следит за большим током, а не за изоляцией. Повреждение останется, а защита кабеля станет хуже.',
+        view: scheme('test-sheet'),
+      },
+    ],
+    limits: 'Числа придуманы. Измеряет только электрик, на отключённой линии и с отключёнными приборами.',
   },
 ]
