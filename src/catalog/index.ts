@@ -1,0 +1,11 @@
+/** Public entry of the catalogue: materials, tools, works, equipment and prices. Pure data, no UI. */
+export { MATERIALS, MATERIAL_CATEGORIES, getMaterial } from './materials'
+export { TOOLS, TOOL_TYPES, getTool } from './tools'
+export { WORKS, getWork } from './works/works'
+export { EQUIPMENT, getEquipment } from './works/equipment'
+export { PRICES, getPrice } from './prices'
+export { PRODUCTS, SUPPLIERS, SUPPLIER_OFFERS } from './products'
+export { BLOCK_FORMATS, CONSUMPTION, EQUIPMENT_UNITS, MATERIAL_UNITS, WORK_UNITS, unitOf } from './units'
+export { importOffers, type OfferImportError, type OfferImportResult } from './import'
+export { EQUIPMENT_IDS, MATERIAL_IDS, TOOL_IDS, WORK_IDS } from './ids'
+export type { EquipmentId, MaterialId, ToolId, WorkId } from './ids'

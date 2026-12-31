@@ -346,20 +346,6 @@
     "access": "full"
   },
   {
-    "id": "hse-excavations",
-    "title": "Excavations",
-    "url": "https://www.hse.gov.uk/construction/safetytopics/excavations.htm",
-    "publisher": "Health and Safety Executive",
-    "region": "Великобритания; физические риски универсальны",
-    "supports": [
-      "Нельзя считать, что стенка котлована удержится без опоры при любых условиях",
-      "Котлован может подорвать опору соседних фундаментов",
-      "Техника и материалы у края увеличивают риск обрушения"
-    ],
-    "checkedAt": "2026-12-31",
-    "access": "full"
-  },
-  {
     "id": "chloride-bridge-2020",
     "title": "Chloride Distribution and Steel Corrosion in a Concrete Bridge after Long-Term Exposure to Natural Marine Environment",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7503823",

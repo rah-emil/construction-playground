@@ -6,7 +6,7 @@ import type {
   SiteConditions,
   SoilType,
 } from '@/domain/environment'
-import references from '@/education/references/geo-climate.json'
+import { REFERENCES } from '@/education'
 import {
   ADJUSTMENT_LIMITS,
   adjustmentsFor,
@@ -79,7 +79,7 @@ const SOIL_IDS: SoilType[] = [
   'expansive-clay',
   'mixed',
 ]
-const referenceIds = new Set(references.map((reference) => reference.id))
+const referenceIds = new Set(REFERENCES.keys())
 
 const withSite = (
   site: Partial<SiteConditions>,
