@@ -1,0 +1,31 @@
+[
+  "ad-f-ventilation",
+  "level-noise",
+  {
+    "id": "jlc-kitchens",
+    "title": "JLC Field Guide: Kitchens",
+    "url": "https://www.jlconline.com/how-to/interiors/kitchens/kitchens-field-guide",
+    "publisher": "The Journal of Light Construction",
+    "region": "США",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Сторона рабочего треугольника 4–9 футов, сумма 12–26 футов",
+      "Место у холодильника 15 дюймов, у плиты 9 и 15 дюймов",
+      "Проход не менее 36 дюймов, удобнее 42"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "redrow-doors",
+    "title": "How to adjust internal doors in your new home",
+    "url": "https://www.redrow.co.uk/help-and-support/guides-and-faqs/looking-after-your-home/adjusting-your-internal-doors/",
+    "publisher": "Redrow",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Когда из стен уходит влага, зазор двери и коробки меняется",
+      "Это нормально, петли регулируют"
+    ],
+    "access": "full"
+  }
+]

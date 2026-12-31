@@ -1,0 +1,39 @@
+[
+  "abb-rcd-home",
+  "obo-earthing-guide",
+  "hse-electricity-buildings",
+  "ad-p-electrical",
+  "iet-rcd-testing",
+  "mat-nkt-h07vk",
+  "cy-eac-connection",
+  "cy-eac-inspection",
+  "cy-energy-law-2020",
+  {
+    "id": "psu-lighting",
+    "title": "EGEE 102: 8.3 How Much Lighting is Needed",
+    "url": "https://courses.ems.psu.edu/egee102/node/2363",
+    "publisher": "Penn State University",
+    "region": "США (учебный курс)",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Свет делят на общий, рабочий и акцентный",
+      "Ориентиры: гостиная и спальня 10–20 фут-кандел, чтение и письмо дома около 50",
+      "Высокая освещённость нужна на малой площади; поднимать её во всей комнате — трата энергии"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cc-wifi",
+    "title": "Planning wi-fi systems in buildings",
+    "url": "https://www.constructioncanada.net/planning-wi-fi-systems-in-buildings/2/",
+    "publisher": "Construction Canada",
+    "region": "Канада (принципы универсальны)",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Бетонная стена или перекрытие, особенно с арматурой, заметно ослабляет сигнал",
+      "Диапазон 5 ГГц имеет меньшую дальность и сильнее ослабляется кирпичом и бетоном",
+      "К каждой точке доступа ведут кабель Ethernet"
+    ],
+    "access": "full"
+  }
+]

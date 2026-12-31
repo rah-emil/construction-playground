@@ -1,0 +1,49 @@
+[
+  "custom-exterior-tile",
+  "mat-sika-205",
+  "mat-iso-13006",
+  "mat-hse-silica",
+  "mat-placo-bc13",
+  "usg-paint-prep",
+  "bca-ceramic-tiling",
+  {
+    "id": "ctef-coverage",
+    "title": "Never Assume You Have Sufficient Mortar Coverage. Check It.",
+    "url": "https://www.ceramictilefoundation.org/blog/insufficient-mortar",
+    "publisher": "Ceramic Tile Education Foundation",
+    "region": "США",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Покрытие клеем в среднем не менее 80 %, снаружи и в душе 95 %",
+      "Проверяют, снимая плитку",
+      "В пустотах за плиткой душа собирается вода"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "ng-finish-levels",
+    "title": "Discover five levels of gypsum board finish",
+    "url": "https://nationalgypsum.com/ngconnects/blog/building-knowledge/gypsum-board-finish-levels",
+    "publisher": "National Gypsum",
+    "region": "США",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Уровень 4 подходит для матовых красок",
+      "Уровень 5 со сплошным тонким слоем нужен для глянца, тёмных красок и критического освещения"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "jewson-laminate",
+    "title": "Laminate flooring: Common mistakes and how to avoid them",
+    "url": "https://www.jewson.co.uk/expert-advice/project-advice/laminate-flooring-common-mistakes",
+    "publisher": "Jewson",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Акклиматизация не менее 48 часов",
+      "Нужны зазор по краям, сухое основание и подходящая подложка"
+    ],
+    "access": "full"
+  }
+]
