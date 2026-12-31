@@ -59,6 +59,16 @@ export default defineStage({
   },
   keyClaims: [
     {
+      text: 'Потери напряжения растут с током и длиной линии, а толстая жила их уменьшает.',
+      kind: 'physics',
+      referenceIds: ['niceic-voltage-drop'],
+    },
+    {
+      text: 'Защитные провода и изоляцию измеряют до подачи напряжения, работу УЗО — после.',
+      kind: 'common-practice',
+      referenceIds: ['lv-testing-guide'],
+    },
+    {
       text: 'УЗО до 30 мА даёт дополнительную защиту человека, но не заменяет автомат.',
       kind: 'common-practice',
       referenceIds: ['abb-rcd-home'],

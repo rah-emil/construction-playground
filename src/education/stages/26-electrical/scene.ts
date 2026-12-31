@@ -1,6 +1,7 @@
 import type { MaterialLook } from '@/domain/catalog'
 import type { Overlay, OverlayItem, StageOverlays } from '@/domain/education'
 import type { Primitive, Vec3 } from '@/domain/geometry'
+import { details } from './details'
 
 const look = (color: string, opacity?: number): MaterialLook => ({ color, pattern: 'plain', opacity })
 const LIVE = look('#c2410c')
@@ -241,5 +242,5 @@ export const overlays: StageOverlays = ({ model }) => {
       ],
     },
   ]
-  return list
+  return [...list, ...details]
 }
