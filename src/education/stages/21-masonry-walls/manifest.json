@@ -1,0 +1,23 @@
+{
+  "id": "21-masonry-walls",
+  "order": 21,
+  "block": "G",
+  "title": "Наружные стены и перегородки",
+  "titleEn": "Walls and partitions",
+  "summary": "",
+  "goal": "",
+  "outcomes": [],
+  "prerequisites": [],
+  "placeInProcess": "",
+  "dependsOn": ["20-slabs-stairs-quality"],
+  "topics": [47, 48, 49],
+  "durationMin": 20,
+  "status": "draft",
+  "progress": {
+    "done": [],
+    "simplifications": [],
+    "needsResearch": [],
+    "next": [],
+    "reviews": []
+  }
+}

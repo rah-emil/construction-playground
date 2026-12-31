@@ -1,0 +1,23 @@
+{
+  "id": "05-survey-relief",
+  "order": 5,
+  "block": "B",
+  "title": "Съёмка и рельеф",
+  "titleEn": "Land survey and relief",
+  "summary": "",
+  "goal": "",
+  "outcomes": [],
+  "prerequisites": [],
+  "placeInProcess": "",
+  "dependsOn": ["03-drawings", "04-land-selection"],
+  "topics": [7, 8],
+  "durationMin": 20,
+  "status": "draft",
+  "progress": {
+    "done": [],
+    "simplifications": [],
+    "needsResearch": [],
+    "next": [],
+    "reviews": []
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "35-operation",
+  "order": 35,
+  "block": "L",
+  "title": "Жизнь дома: уход и проблемы",
+  "titleEn": "Operation, maintenance and ageing",
+  "summary": "",
+  "goal": "",
+  "outcomes": [],
+  "prerequisites": [],
+  "placeInProcess": "",
+  "dependsOn": ["34-handover"],
+  "topics": [105, 106],
+  "durationMin": 20,
+  "status": "draft",
+  "progress": {
+    "done": [],
+    "simplifications": [],
+    "needsResearch": [],
+    "next": [],
+    "reviews": []
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "29-wet-finishes",
+  "order": 29,
+  "block": "J",
+  "title": "Штукатурка, стяжка и мокрые зоны",
+  "titleEn": "Plaster, screed and wet areas",
+  "summary": "",
+  "goal": "",
+  "outcomes": [],
+  "prerequisites": [],
+  "placeInProcess": "",
+  "dependsOn": ["24-windows-airtightness", "25-water-drainage", "26-electrical"],
+  "topics": [78, 79, 80, 81],
+  "durationMin": 20,
+  "status": "draft",
+  "progress": {
+    "done": [],
+    "simplifications": [],
+    "needsResearch": [],
+    "next": [],
+    "reviews": []
+  }
+}

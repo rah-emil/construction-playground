@@ -1,0 +1,23 @@
+{
+  "id": "19-concrete-frame",
+  "order": 19,
+  "block": "F",
+  "title": "Железобетонный каркас",
+  "titleEn": "Reinforced concrete frame",
+  "summary": "",
+  "goal": "",
+  "outcomes": [],
+  "prerequisites": [],
+  "placeInProcess": "",
+  "dependsOn": ["10-structural-loads", "11-seismic-design", "17-foundation"],
+  "topics": [41, 42, 43],
+  "durationMin": 20,
+  "status": "draft",
+  "progress": {
+    "done": [],
+    "simplifications": [],
+    "needsResearch": [],
+    "next": [],
+    "reviews": []
+  }
+}

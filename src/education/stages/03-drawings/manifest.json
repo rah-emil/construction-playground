@@ -1,0 +1,23 @@
+{
+  "id": "03-drawings",
+  "order": 3,
+  "block": "A",
+  "title": "Планы, чертежи и разрезы",
+  "titleEn": "Reading drawings",
+  "summary": "",
+  "goal": "",
+  "outcomes": [],
+  "prerequisites": [],
+  "placeInProcess": "",
+  "dependsOn": ["01-house-overview"],
+  "topics": [2],
+  "durationMin": 20,
+  "status": "draft",
+  "progress": {
+    "done": [],
+    "simplifications": [],
+    "needsResearch": [],
+    "next": [],
+    "reviews": []
+  }
+}

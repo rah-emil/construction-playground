@@ -1,0 +1,23 @@
+{
+  "id": "31-doors-sanitary-kitchen",
+  "order": 31,
+  "block": "J",
+  "title": "Двери, сантехника и кухня",
+  "titleEn": "Doors, sanitary ware and kitchen",
+  "summary": "",
+  "goal": "",
+  "outcomes": [],
+  "prerequisites": [],
+  "placeInProcess": "",
+  "dependsOn": ["30-tiles-floors-paint"],
+  "topics": [86, 87, 88, 89],
+  "durationMin": 20,
+  "status": "draft",
+  "progress": {
+    "done": [],
+    "simplifications": [],
+    "needsResearch": [],
+    "next": [],
+    "reviews": []
+  }
+}

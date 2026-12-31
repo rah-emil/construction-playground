@@ -1,0 +1,23 @@
+{
+  "id": "20-slabs-stairs-quality",
+  "order": 20,
+  "block": "F",
+  "title": "Перекрытия, лестницы и контроль",
+  "titleEn": "Slabs, stairs and quality control",
+  "summary": "",
+  "goal": "",
+  "outcomes": [],
+  "prerequisites": [],
+  "placeInProcess": "",
+  "dependsOn": ["19-concrete-frame"],
+  "topics": [44, 45, 46],
+  "durationMin": 20,
+  "status": "draft",
+  "progress": {
+    "done": [],
+    "simplifications": [],
+    "needsResearch": [],
+    "next": [],
+    "reviews": []
+  }
+}

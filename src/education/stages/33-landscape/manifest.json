@@ -1,0 +1,23 @@
+{
+  "id": "33-landscape",
+  "order": 33,
+  "block": "K",
+  "title": "Терраса, дорожки, сад и бассейн",
+  "titleEn": "Terrace, paving, garden and pool",
+  "summary": "",
+  "goal": "",
+  "outcomes": [],
+  "prerequisites": [],
+  "placeInProcess": "",
+  "dependsOn": ["18-underground-services", "32-facade"],
+  "topics": [93, 94, 95, 96, 97, 98],
+  "durationMin": 20,
+  "status": "draft",
+  "progress": {
+    "done": [],
+    "simplifications": [],
+    "needsResearch": [],
+    "next": [],
+    "reviews": []
+  }
+}

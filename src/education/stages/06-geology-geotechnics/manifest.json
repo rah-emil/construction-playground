@@ -1,0 +1,23 @@
+{
+  "id": "06-geology-geotechnics",
+  "order": 6,
+  "block": "B",
+  "title": "Геология и свойства грунтов",
+  "titleEn": "Ground investigation and soils",
+  "summary": "",
+  "goal": "",
+  "outcomes": [],
+  "prerequisites": [],
+  "placeInProcess": "",
+  "dependsOn": ["02-building-physics", "05-survey-relief"],
+  "topics": [9, 10],
+  "durationMin": 20,
+  "status": "draft",
+  "progress": {
+    "done": [],
+    "simplifications": [],
+    "needsResearch": [],
+    "next": [],
+    "reviews": []
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "09-architecture-layout",
+  "order": 9,
+  "block": "C",
+  "title": "Архитектура, планировка и солнце",
+  "titleEn": "Concept, layout and sun",
+  "summary": "",
+  "goal": "",
+  "outcomes": [],
+  "prerequisites": [],
+  "placeInProcess": "",
+  "dependsOn": ["03-drawings", "08-site-suitability"],
+  "topics": [14, 15, 16],
+  "durationMin": 20,
+  "status": "draft",
+  "progress": {
+    "done": [],
+    "simplifications": [],
+    "needsResearch": [],
+    "next": [],
+    "reviews": []
+  }
+}

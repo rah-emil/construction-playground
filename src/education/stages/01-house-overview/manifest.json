@@ -1,0 +1,23 @@
+{
+  "id": "01-house-overview",
+  "order": 1,
+  "block": "A",
+  "title": "Знакомство с домом",
+  "titleEn": "Meet the house",
+  "summary": "",
+  "goal": "",
+  "outcomes": [],
+  "prerequisites": [],
+  "placeInProcess": "",
+  "dependsOn": [],
+  "topics": [0, 3, 4],
+  "durationMin": 20,
+  "status": "draft",
+  "progress": {
+    "done": [],
+    "simplifications": [],
+    "needsResearch": [],
+    "next": [],
+    "reviews": []
+  }
+}

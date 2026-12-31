@@ -1,0 +1,23 @@
+{
+  "id": "02-building-physics",
+  "order": 2,
+  "block": "A",
+  "title": "Строительная физика и механика",
+  "titleEn": "Building physics and mechanics",
+  "summary": "",
+  "goal": "",
+  "outcomes": [],
+  "prerequisites": [],
+  "placeInProcess": "",
+  "dependsOn": ["01-house-overview"],
+  "topics": [1],
+  "durationMin": 20,
+  "status": "draft",
+  "progress": {
+    "done": [],
+    "simplifications": [],
+    "needsResearch": [],
+    "next": [],
+    "reviews": []
+  }
+}

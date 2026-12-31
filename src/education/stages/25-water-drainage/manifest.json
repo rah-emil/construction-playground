@@ -1,0 +1,23 @@
+{
+  "id": "25-water-drainage",
+  "order": 25,
+  "block": "I",
+  "title": "Водоснабжение и канализация",
+  "titleEn": "Water supply and drainage",
+  "summary": "",
+  "goal": "",
+  "outcomes": [],
+  "prerequisites": [],
+  "placeInProcess": "",
+  "dependsOn": ["12-systems-energy-design", "21-masonry-walls"],
+  "topics": [62, 63, 64, 65],
+  "durationMin": 20,
+  "status": "draft",
+  "progress": {
+    "done": [],
+    "simplifications": [],
+    "needsResearch": [],
+    "next": [],
+    "reviews": []
+  }
+}

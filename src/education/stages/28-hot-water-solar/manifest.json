@@ -1,0 +1,23 @@
+{
+  "id": "28-hot-water-solar",
+  "order": 28,
+  "block": "I",
+  "title": "Горячая вода и солнечная энергия",
+  "titleEn": "Hot water and solar energy",
+  "summary": "",
+  "goal": "",
+  "outcomes": [],
+  "prerequisites": [],
+  "placeInProcess": "",
+  "dependsOn": ["23-flat-roof", "25-water-drainage", "26-electrical"],
+  "topics": [73, 74, 75],
+  "durationMin": 20,
+  "status": "draft",
+  "progress": {
+    "done": [],
+    "simplifications": [],
+    "needsResearch": [],
+    "next": [],
+    "reviews": []
+  }
+}

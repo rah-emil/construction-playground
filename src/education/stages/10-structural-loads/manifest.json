@@ -1,0 +1,23 @@
+{
+  "id": "10-structural-loads",
+  "order": 10,
+  "block": "C",
+  "title": "Конструкции и передача нагрузок",
+  "titleEn": "Structure and load path",
+  "summary": "",
+  "goal": "",
+  "outcomes": [],
+  "prerequisites": [],
+  "placeInProcess": "",
+  "dependsOn": ["02-building-physics", "09-architecture-layout"],
+  "topics": [17, 18],
+  "durationMin": 20,
+  "status": "draft",
+  "progress": {
+    "done": [],
+    "simplifications": [],
+    "needsResearch": [],
+    "next": [],
+    "reviews": []
+  }
+}

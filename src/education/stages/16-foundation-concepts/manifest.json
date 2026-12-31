@@ -1,0 +1,23 @@
+{
+  "id": "16-foundation-concepts",
+  "order": 16,
+  "block": "E",
+  "title": "Виды и концепции фундаментов",
+  "titleEn": "Foundation types and concepts",
+  "summary": "",
+  "goal": "",
+  "outcomes": [],
+  "prerequisites": [],
+  "placeInProcess": "",
+  "dependsOn": ["06-geology-geotechnics", "10-structural-loads"],
+  "topics": [30, 31],
+  "durationMin": 20,
+  "status": "draft",
+  "progress": {
+    "done": [],
+    "simplifications": [],
+    "needsResearch": [],
+    "next": [],
+    "reviews": []
+  }
+}

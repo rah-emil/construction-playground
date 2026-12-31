@@ -1,0 +1,23 @@
+{
+  "id": "32-facade",
+  "order": 32,
+  "block": "K",
+  "title": "Фасад и наружное утепление",
+  "titleEn": "Facade and external insulation",
+  "summary": "",
+  "goal": "",
+  "outcomes": [],
+  "prerequisites": [],
+  "placeInProcess": "",
+  "dependsOn": ["22-openings-junctions", "24-windows-airtightness"],
+  "topics": [90, 91, 92],
+  "durationMin": 20,
+  "status": "draft",
+  "progress": {
+    "done": [],
+    "simplifications": [],
+    "needsResearch": [],
+    "next": [],
+    "reviews": []
+  }
+}

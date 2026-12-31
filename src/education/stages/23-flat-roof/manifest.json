@@ -1,0 +1,23 @@
+{
+  "id": "23-flat-roof",
+  "order": 23,
+  "block": "H",
+  "title": "Плоская кровля",
+  "titleEn": "Flat roof",
+  "summary": "",
+  "goal": "",
+  "outcomes": [],
+  "prerequisites": [],
+  "placeInProcess": "",
+  "dependsOn": ["02-building-physics", "20-slabs-stairs-quality"],
+  "topics": [54, 55, 56, 57, 58, 59],
+  "durationMin": 20,
+  "status": "draft",
+  "progress": {
+    "done": [],
+    "simplifications": [],
+    "needsResearch": [],
+    "next": [],
+    "reviews": []
+  }
+}

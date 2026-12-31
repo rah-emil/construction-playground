@@ -1,0 +1,23 @@
+{
+  "id": "34-handover",
+  "order": 34,
+  "block": "L",
+  "title": "Проверка, приёмка и ввод в эксплуатацию",
+  "titleEn": "Testing, handover and commissioning",
+  "summary": "",
+  "goal": "",
+  "outcomes": [],
+  "prerequisites": [],
+  "placeInProcess": "",
+  "dependsOn": ["31-doors-sanitary-kitchen", "33-landscape"],
+  "topics": [99, 100, 101, 102, 103, 104],
+  "durationMin": 20,
+  "status": "draft",
+  "progress": {
+    "done": [],
+    "simplifications": [],
+    "needsResearch": [],
+    "next": [],
+    "reviews": []
+  }
+}

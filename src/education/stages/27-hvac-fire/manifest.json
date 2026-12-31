@@ -1,0 +1,23 @@
+{
+  "id": "27-hvac-fire",
+  "order": 27,
+  "block": "I",
+  "title": "Вентиляция, климат и пожарная безопасность",
+  "titleEn": "Ventilation, heating, cooling and fire safety",
+  "summary": "",
+  "goal": "",
+  "outcomes": [],
+  "prerequisites": [],
+  "placeInProcess": "",
+  "dependsOn": ["12-systems-energy-design", "24-windows-airtightness"],
+  "topics": [70, 71, 72, 77],
+  "durationMin": 20,
+  "status": "draft",
+  "progress": {
+    "done": [],
+    "simplifications": [],
+    "needsResearch": [],
+    "next": [],
+    "reviews": []
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "15-setting-out-earthworks",
+  "order": 15,
+  "block": "D",
+  "title": "Разметка и земляные работы",
+  "titleEn": "Setting out and earthworks",
+  "summary": "",
+  "goal": "",
+  "outcomes": [],
+  "prerequisites": [],
+  "placeInProcess": "",
+  "dependsOn": ["05-survey-relief", "06-geology-geotechnics", "14-site-setup"],
+  "topics": [26, 28, 29],
+  "durationMin": 20,
+  "status": "draft",
+  "progress": {
+    "done": [],
+    "simplifications": [],
+    "needsResearch": [],
+    "next": [],
+    "reviews": []
+  }
+}

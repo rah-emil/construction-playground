@@ -1,0 +1,23 @@
+{
+  "id": "22-openings-junctions",
+  "order": 22,
+  "block": "G",
+  "title": "Проёмы, примыкания, тепло и звук",
+  "titleEn": "Openings, junctions, heat and sound",
+  "summary": "",
+  "goal": "",
+  "outcomes": [],
+  "prerequisites": [],
+  "placeInProcess": "",
+  "dependsOn": ["02-building-physics", "21-masonry-walls"],
+  "topics": [50, 51, 52, 53],
+  "durationMin": 20,
+  "status": "draft",
+  "progress": {
+    "done": [],
+    "simplifications": [],
+    "needsResearch": [],
+    "next": [],
+    "reviews": []
+  }
+}

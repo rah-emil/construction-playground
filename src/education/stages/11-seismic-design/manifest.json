@@ -1,0 +1,23 @@
+{
+  "id": "11-seismic-design",
+  "order": 11,
+  "block": "C",
+  "title": "Основы сейсмостойкости",
+  "titleEn": "Seismic design basics",
+  "summary": "",
+  "goal": "",
+  "outcomes": [],
+  "prerequisites": [],
+  "placeInProcess": "",
+  "dependsOn": ["10-structural-loads"],
+  "topics": [19],
+  "durationMin": 20,
+  "status": "draft",
+  "progress": {
+    "done": [],
+    "simplifications": [],
+    "needsResearch": [],
+    "next": [],
+    "reviews": []
+  }
+}

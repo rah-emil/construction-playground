@@ -1,0 +1,23 @@
+{
+  "id": "12-systems-energy-design",
+  "order": 12,
+  "block": "C",
+  "title": "Проект инженерных систем и энергоэффективность",
+  "titleEn": "Services and energy concept",
+  "summary": "",
+  "goal": "",
+  "outcomes": [],
+  "prerequisites": [],
+  "placeInProcess": "",
+  "dependsOn": ["02-building-physics", "09-architecture-layout"],
+  "topics": [20, 21],
+  "durationMin": 20,
+  "status": "draft",
+  "progress": {
+    "done": [],
+    "simplifications": [],
+    "needsResearch": [],
+    "next": [],
+    "reviews": []
+  }
+}

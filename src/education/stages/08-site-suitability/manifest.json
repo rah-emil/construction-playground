@@ -1,0 +1,28 @@
+{
+  "id": "08-site-suitability",
+  "order": 8,
+  "block": "B",
+  "title": "Оценка пригодности участка",
+  "titleEn": "Assessing the plot",
+  "summary": "",
+  "goal": "",
+  "outcomes": [],
+  "prerequisites": [],
+  "placeInProcess": "",
+  "dependsOn": [
+    "04-land-selection",
+    "05-survey-relief",
+    "06-geology-geotechnics",
+    "07-water-climate-hazards"
+  ],
+  "topics": [13],
+  "durationMin": 20,
+  "status": "draft",
+  "progress": {
+    "done": [],
+    "simplifications": [],
+    "needsResearch": [],
+    "next": [],
+    "reviews": []
+  }
+}

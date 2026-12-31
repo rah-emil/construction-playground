@@ -1,0 +1,23 @@
+{
+  "id": "26-electrical",
+  "order": 26,
+  "block": "I",
+  "title": "Электрика и слаботочные сети",
+  "titleEn": "Electrical and low-current systems",
+  "summary": "",
+  "goal": "",
+  "outcomes": [],
+  "prerequisites": [],
+  "placeInProcess": "",
+  "dependsOn": ["12-systems-energy-design", "21-masonry-walls"],
+  "topics": [66, 67, 68, 69, 76],
+  "durationMin": 20,
+  "status": "draft",
+  "progress": {
+    "done": [],
+    "simplifications": [],
+    "needsResearch": [],
+    "next": [],
+    "reviews": []
+  }
+}

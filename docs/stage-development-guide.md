@@ -1,0 +1,61 @@
+# Stage development guide
+
+A stage is one folder in `src/education/stages/<NN-slug>/`. It is discovered automatically. You never edit the app core
+to add or deepen a stage.
+
+## Files
+| File | Content |
+|---|---|
+| `manifest.json` | `StageManifest`: titles, goal, outcomes, topics, dependencies, status, honest `progress`. Loaded at start, keep it small |
+| `theory.md` | Main lesson, Russian Markdown, 5–12 thousand characters, `##` sections. Glossary terms are linked automatically |
+| `index.ts` | `export default defineStage({...})`: default view, tasks, quality, economics, key claims |
+| `substages.ts` | `Substage[]` in teaching order, each with its own `StageView` |
+| `scene.ts` | `StageOverlays`: arrows, labels, schemes, zones. Depends on the current model and environment |
+| `quiz.json` | `QuizQuestion[]`, at least 3, one explanation per option |
+| `references.json` | Ids of shared sources from `src/education/references/*.json`, or full `Reference` objects used only here |
+| `README.md` | For the next developer: what is here, decisions, gaps |
+
+Types: `src/domain/education.ts`. Example of a deep stage: `17-foundation`. Empty starting point: `docs/stage-template/`.
+
+## Theory structure
+1. What it is and what for, with a picture in words tied to the 3D scene ("синяя линия на разрезе — ...").
+2. How it works: the physical principle, one idea at a time.
+3. Options and why one is chosen: a comparison table when there are 3+ options.
+4. Links with earlier and later stages.
+5. What happens when it is skipped or done badly.
+6. What a professional must calculate or check, and what the owner can ask them.
+Mark non-obvious statements at the end of a sentence with a source: `[[ref:source-id]]`. Mark kind of statement with
+`{{physics}}`, `{{common-practice}}`, `{{regional-practice}}`, `{{regulation}}`, `{{manufacturer}}`, `{{demo-assumption}}`
+at the start of a paragraph where it matters. The UI turns both into small badges.
+
+## Views
+`at` chooses the state of the house (`'empty-plot'`, `'complete'` or `{ operation }` = right after that operation).
+Then narrow the picture: `layers`, `ghost`, `highlight`, `section`, `camera`, `overlays`, `params`. Every substage must
+look different and show what its text says. Ids of elements and positions: `docs/house-spec.md`. For theoretical stages
+build schemes with overlays next to or on the house; do not reuse the same scene with another title.
+
+`camera` object: Babylon ArcRotate angles in radians. Target in model coordinates; alpha -PI/2 looks from the south
+(-z) to the north, 0 looks from the east; beta 0 = from above, PI/2 = horizontal; radius in metres (house ~22, detail 3–8).
+
+Need a new permanent thing in the house (not a teaching mark)? It belongs to `src/construction` with an operation and
+takeoff lines, not to an overlay.
+
+## Tasks
+Use the six existing types before inventing a new one. A good task makes the learner decide something a homeowner really
+decides or checks. `compute` in a parameter task must be a real formula with the inputs visible; the start position must
+not be solved; `limits` says what the demonstration ignores.
+
+## Money
+Costs come from the takeoff of the elements of the stage. `economics` only explains the drivers and alternatives.
+
+## Checks
+```bash
+STAGE=17-foundation npx vitest run tests/integration/stages.test.ts
+npm run typecheck && npm run lint && npm run docs:progress
+```
+Then open `/#/learn/<stage-id>` and walk through every substage, task and quiz question in a browser.
+
+## Status
+`draft` structure only · `basic` complete lesson, simplified · `detailed` deep lesson, calculations and several tasks ·
+`reviewed` checked by a named reviewer, scope recorded in `progress.reviews`. AI review is recorded as such and is not a
+professional engineering review.

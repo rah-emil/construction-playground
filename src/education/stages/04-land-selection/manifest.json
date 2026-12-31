@@ -1,0 +1,23 @@
+{
+  "id": "04-land-selection",
+  "order": 4,
+  "block": "B",
+  "title": "Выбор участка и ограничения",
+  "titleEn": "Choosing a plot and planning limits",
+  "summary": "",
+  "goal": "",
+  "outcomes": [],
+  "prerequisites": [],
+  "placeInProcess": "",
+  "dependsOn": ["01-house-overview"],
+  "topics": [5, 6],
+  "durationMin": 20,
+  "status": "draft",
+  "progress": {
+    "done": [],
+    "simplifications": [],
+    "needsResearch": [],
+    "next": [],
+    "reviews": []
+  }
+}

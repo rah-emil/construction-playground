@@ -1,0 +1,23 @@
+{
+  "id": "14-site-setup",
+  "order": 14,
+  "block": "D",
+  "title": "Организация стройплощадки",
+  "titleEn": "Setting up the site",
+  "summary": "",
+  "goal": "",
+  "outcomes": [],
+  "prerequisites": [],
+  "placeInProcess": "",
+  "dependsOn": ["13-permits-budget"],
+  "topics": [24, 25, 27],
+  "durationMin": 20,
+  "status": "draft",
+  "progress": {
+    "done": [],
+    "simplifications": [],
+    "needsResearch": [],
+    "next": [],
+    "reviews": []
+  }
+}

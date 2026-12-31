@@ -1,0 +1,23 @@
+{
+  "id": "13-permits-budget",
+  "order": 13,
+  "block": "C",
+  "title": "Разрешения, смета и план работ",
+  "titleEn": "Permits, budget and schedule",
+  "summary": "",
+  "goal": "",
+  "outcomes": [],
+  "prerequisites": [],
+  "placeInProcess": "",
+  "dependsOn": ["08-site-suitability", "09-architecture-layout"],
+  "topics": [22, 23],
+  "durationMin": 20,
+  "status": "draft",
+  "progress": {
+    "done": [],
+    "simplifications": [],
+    "needsResearch": [],
+    "next": [],
+    "reviews": []
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "30-tiles-floors-paint",
+  "order": 30,
+  "block": "J",
+  "title": "Плитка, полы, потолки и покраска",
+  "titleEn": "Tiles, floors, ceilings and paint",
+  "summary": "",
+  "goal": "",
+  "outcomes": [],
+  "prerequisites": [],
+  "placeInProcess": "",
+  "dependsOn": ["29-wet-finishes"],
+  "topics": [82, 83, 84, 85],
+  "durationMin": 20,
+  "status": "draft",
+  "progress": {
+    "done": [],
+    "simplifications": [],
+    "needsResearch": [],
+    "next": [],
+    "reviews": []
+  }
+}

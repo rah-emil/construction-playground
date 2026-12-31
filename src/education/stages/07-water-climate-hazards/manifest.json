@@ -1,0 +1,23 @@
+{
+  "id": "07-water-climate-hazards",
+  "order": 7,
+  "block": "B",
+  "title": "Вода, климат и природные риски",
+  "titleEn": "Groundwater, climate and hazards",
+  "summary": "",
+  "goal": "",
+  "outcomes": [],
+  "prerequisites": [],
+  "placeInProcess": "",
+  "dependsOn": ["06-geology-geotechnics"],
+  "topics": [11, 12],
+  "durationMin": 20,
+  "status": "draft",
+  "progress": {
+    "done": [],
+    "simplifications": [],
+    "needsResearch": [],
+    "next": [],
+    "reviews": []
+  }
+}

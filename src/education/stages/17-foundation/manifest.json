@@ -1,0 +1,23 @@
+{
+  "id": "17-foundation",
+  "order": 17,
+  "block": "E",
+  "title": "Устройство фундамента",
+  "titleEn": "Building the foundation",
+  "summary": "",
+  "goal": "",
+  "outcomes": [],
+  "prerequisites": [],
+  "placeInProcess": "",
+  "dependsOn": ["15-setting-out-earthworks", "16-foundation-concepts"],
+  "topics": [32, 34, 35, 36, 37, 38],
+  "durationMin": 20,
+  "status": "draft",
+  "progress": {
+    "done": [],
+    "simplifications": [],
+    "needsResearch": [],
+    "next": [],
+    "reviews": []
+  }
+}

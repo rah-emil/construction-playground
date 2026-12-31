@@ -1,0 +1,23 @@
+{
+  "id": "24-windows-airtightness",
+  "order": 24,
+  "block": "H",
+  "title": "Окна, двери и герметичность",
+  "titleEn": "Windows, doors and airtightness",
+  "summary": "",
+  "goal": "",
+  "outcomes": [],
+  "prerequisites": [],
+  "placeInProcess": "",
+  "dependsOn": ["22-openings-junctions"],
+  "topics": [60, 61],
+  "durationMin": 20,
+  "status": "draft",
+  "progress": {
+    "done": [],
+    "simplifications": [],
+    "needsResearch": [],
+    "next": [],
+    "reviews": []
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "18-underground-services",
+  "order": 18,
+  "block": "E",
+  "title": "Подземные сети, гидроизоляция и засыпка",
+  "titleEn": "Buried services, waterproofing, backfill",
+  "summary": "",
+  "goal": "",
+  "outcomes": [],
+  "prerequisites": [],
+  "placeInProcess": "",
+  "dependsOn": ["17-foundation"],
+  "topics": [33, 39, 40],
+  "durationMin": 20,
+  "status": "draft",
+  "progress": {
+    "done": [],
+    "simplifications": [],
+    "needsResearch": [],
+    "next": [],
+    "reviews": []
+  }
+}
