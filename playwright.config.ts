@@ -18,8 +18,9 @@ export default defineConfig({
     { name: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } } },
   ],
   webServer: {
-    command: `npm run preview -- --port ${PORT} --strictPort`,
+    command: `npm run preview -- --port ${PORT} --strictPort --bypass-lock`,
     url: `http://localhost:${PORT}`,
+    // --bypass-lock: a preview of the same build on another port does not disturb the tests.
     // A server that already listens may be another project: fail instead of testing it.
     reuseExistingServer: false,
     timeout: 60_000,
