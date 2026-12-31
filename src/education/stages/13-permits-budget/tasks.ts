@@ -1,5 +1,20 @@
 import type { StageTask, StageView } from '@/domain/education'
+import {
+  cashFlow,
+  fullOffer,
+  homeVat,
+  MISSING,
+  OFFER_LINES,
+  OFFERS,
+  offerTotal,
+  OWN_MONEY,
+  permitFee,
+  VAT,
+} from './money'
 import { schedule, WEEKS } from './schedule'
+
+/** House of the fee task, m². */
+const FEE_HOUSE = { floors: 180, basement: 40, veranda: 25, pool: 18 }
 
 const scheme = (overlay: string, x: number, y: number, radius: number): StageView => ({
   at: 'empty-plot',
@@ -188,5 +203,156 @@ export const tasks: StageTask[] = [
         view: scheme('changes', 7.2, 2.4, 23),
       },
     ],
+  },
+  {
+    type: 'calculation',
+    id: 'permit-fee',
+    title: 'Сколько возьмут за разрешение?',
+    intro:
+      'Дом в два этажа с подвалом, верандой и бассейном. Посчитайте сбор по таблице, которую одобрило правительство: 3 € за метр под плитой, 18 € за метр воды.',
+    givens: () => [
+      { label: 'Два этажа вместе', value: FEE_HOUSE.floors, unit: 'м²' },
+      { label: 'Подвал', value: FEE_HOUSE.basement, unit: 'м²' },
+      { label: 'Веранда под плитой', value: FEE_HOUSE.veranda, unit: 'м²' },
+      { label: 'Вода бассейна', value: FEE_HOUSE.pool, unit: 'м²' },
+    ],
+    answer: () => {
+      const covered = FEE_HOUSE.floors + FEE_HOUSE.basement + FEE_HOUSE.veranda
+      return {
+        value: permitFee({ covered, pool: FEE_HOUSE.pool }),
+        unit: '€',
+        tolerance: 1,
+        solution: `Под плитой ${covered} м²: ${covered} × 3 = ${covered * 3} €. Бассейн: ${FEE_HOUSE.pool} × 18 = ${FEE_HOUSE.pool * 18} €. Вместе ${permitFee({ covered, pool: FEE_HOUSE.pool })} €. Подвал и веранда считаются так же, как комнаты.`,
+      }
+    },
+    limits:
+      'Таблицу должен ещё одобрить парламент. До этого действуют старые ставки. Планировочный сбор считают отдельно.',
+  },
+  {
+    type: 'calculation',
+    id: 'two-offers',
+    title: 'Кто на самом деле дешевле?',
+    intro:
+      'А просит меньше, но в его цене нет трёх строк. Другие подрядчики сделают их за указанные суммы. Сколько стоит дом у А целиком?',
+    givens: () => [
+      { label: 'Предложение А', value: offerTotal(OFFERS.a.lines), unit: '€' },
+      ...OFFER_LINES.slice(1).map((label, i) => ({
+        label: `Нет у А: ${label.toLowerCase()}`,
+        value: MISSING[i + 1]!,
+        unit: '€',
+      })),
+      { label: 'Предложение Б, всё включено', value: offerTotal(OFFERS.b.lines), unit: '€' },
+    ],
+    answer: () => {
+      const full = fullOffer(OFFERS.a.lines)
+      return {
+        value: full,
+        unit: '€',
+        tolerance: 100,
+        solution: `${offerTotal(OFFERS.a.lines)} + ${MISSING.slice(1).join(' + ')} = ${full} €. Это на ${full - offerTotal(OFFERS.b.lines)} € дороже, чем Б. Но цена не всё: ещё сравнивают сроки, гарантии и прошлые дома.`,
+      }
+    },
+    limits: 'Обе цены придуманы. Настоящие предложения сравнивают по ведомости из десятков строк.',
+  },
+  {
+    type: 'parameter',
+    id: 'vat-limit',
+    title: 'Дом побольше, налог поменьше',
+    intro:
+      'Семье нужно не меньше 175 м², а на налог отложено 35 000 €. Подберите площадь и уровень отделки. Дом будет основным жильём.',
+    controls: [
+      { id: 'area', label: 'Площадь для НДС', unit: 'м²', min: 140, max: 220, step: 5, initial: 200 },
+      { id: 'price', label: 'Цена стройки', unit: '€/м²', min: 1700, max: 2600, step: 100, initial: 2000 },
+    ],
+    compute: ({ area = 200, price = 2000 }) => {
+      const tax = homeVat(area, price)
+      const solved = area >= 175 && tax.vat <= 35_000
+      return {
+        outputs: [
+          {
+            label: 'Договор без налога',
+            value: tax.price,
+            unit: '€',
+            digits: 0,
+            formula: 'площадь × цена за метр',
+          },
+          {
+            label: 'Под ставкой 5 %',
+            value: tax.reducedPart,
+            unit: '€',
+            digits: 0,
+            formula: 'цена, но не больше 350 000 €, × 130 ÷ площадь; за порогом 190 м² или 475 000 € — ноль',
+          },
+          {
+            label: 'НДС',
+            value: tax.vat,
+            unit: '€',
+            digits: 0,
+            formula: '5 % от льготной части + 19 % от остального',
+          },
+        ],
+        solved,
+        feedback: solved
+          ? 'Получилось. Дом под порогом, и на первые 130 м² действует 5 %.'
+          : tax.lost
+            ? area > VAT.maxArea
+              ? 'Площадь больше 190 м²: 19 % берут со всей суммы.'
+              : 'Договор дороже 475 000 €: 19 % берут со всей суммы.'
+            : area < 175
+              ? tax.vat <= 35_000
+                ? 'Налог подходит, но семье тесно.'
+                : 'И тесно, и налог больше 35 000 €. Начните с цены отделки.'
+              : 'Порог не пройден, но налог всё ещё велик. Уменьшите площадь или цену отделки.',
+      }
+    },
+    view: scheme('vat', 7.2, 3, 25),
+    limits:
+      'Столбики в сцене показаны для 2000 € за метр. Право на льготу проверяет Налоговый департамент. Писать в договоре цену ниже настоящей нельзя.',
+  },
+  {
+    type: 'parameter',
+    id: 'payments',
+    title: 'Договориться о платежах',
+    intro:
+      'Своих денег 140 000 €. Банк даёт 60 % и платит через неделю после каждой готовой части, а подрядчик ждать не будет. Подрядчику нужен аванс хотя бы 10 % на материалы. Найдите порядок платежей, при котором денег хватает всегда.',
+    controls: [
+      { id: 'advance', label: 'Аванс', unit: '%', min: 0, max: 30, step: 5, initial: 30 },
+      { id: 'parts', label: 'Отделку платим частями', unit: '', min: 1, max: 3, step: 1, initial: 1 },
+    ],
+    compute: ({ advance = 30, parts = 1 }) => {
+      const plan = cashFlow({ advance: advance / 100, finishParts: parts })
+      const enough = plan.peak <= OWN_MONEY
+      const solved = enough && advance >= 10
+      return {
+        outputs: [
+          { label: 'Своя доля в конце', value: plan.final, unit: '€', digits: 0, formula: '40 % договора' },
+          {
+            label: 'В самый тяжёлый день вложено',
+            value: plan.peak,
+            unit: '€',
+            digits: 0,
+            formula: 'наибольшее из: заплачено подрядчику − получено от банка',
+          },
+          {
+            label: 'Останется в этот день',
+            value: OWN_MONEY - plan.peak,
+            unit: '€',
+            digits: 0,
+            formula: '140 000 − вложено; минус означает остановку',
+          },
+        ],
+        solved,
+        feedback: solved
+          ? 'Хватает. Банк успевает вернуть деньги за первые части отделки до последнего счёта.'
+          : enough
+            ? 'Вам удобно, но подрядчику не на что купить материалы.'
+            : parts < 3
+              ? 'Последний счёт слишком большой: банк заплатит за него уже после вас. Разделите отделку на готовые части.'
+              : 'Отделка разделена, но большой аванс съедает деньги в начале.',
+      }
+    },
+    view: scheme('cash', 7.6, 4.2, 27),
+    limits:
+      'Договор на 288 000 €, доли этапов и неделя банка придуманы. Если банк тянет две недели, этого плана уже не хватит. Столбики в сцене показаны для аванса 10 % и одного счёта за отделку. Удержание до исправления дефектов здесь не учтено.',
   },
 ]
