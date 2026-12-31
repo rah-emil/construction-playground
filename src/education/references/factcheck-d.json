@@ -1,0 +1,217 @@
+[
+  {
+    "id": "fc-qld-shocks",
+    "title": "Shocks and tingles",
+    "url": "https://www.electricalsafety.qld.gov.au/electrical-safety-home/shocks-and-tingles",
+    "publisher": "Electrical Safety Office, Queensland",
+    "region": "Австралия",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "При покалывании не касаются щита, счётчика, приборов и металлических кранов и сразу звонят в электросеть",
+      "Отключать питание в щите самому не советуют: можно получить удар от щита",
+      "После удара током обращаются к врачу, даже если самочувствие хорошее"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "fc-iet-earth-leakage",
+    "title": "Back to the forum: earth leakage",
+    "url": "https://electrical.theiet.org/wiring-matters/years/2021/85-may-2021/back-to-the-forum-earth-leakage/",
+    "publisher": "IET (Institution of Engineering and Technology)",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": ["УЗО на 30 мА может сработать при любом токе утечки между 15 и 30 мА"],
+    "access": "full"
+  },
+  {
+    "id": "fc-hse-rcd-limits",
+    "title": "Work using electrically powered equipment",
+    "url": "https://www.hse.gov.uk/electricity/electricequip.htm",
+    "publisher": "Health and Safety Executive (HSE)",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "УЗО обнаруживает некоторые, но не все неисправности",
+      "Даже с УЗО удар током может привести к тяжёлой или смертельной травме"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "fc-schneider-tt",
+    "title": "TT system — Principle (Electrical Installation Guide)",
+    "url": "https://www.electrical-installation.org/enwiki/TT_system_-_Principle",
+    "publisher": "Schneider Electric",
+    "region": "Универсально (руководство производителя)",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "В системе TT ток замыкания на землю обычно слишком мал для защиты от сверхтока",
+      "Поэтому УЗО в такой системе обязательно"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "fc-iet-bonding",
+    "title": "Earthing and bonding FAQs",
+    "url": "https://electrical.theiet.org/bs-7671-18th-edition-wiring-regulations/faqs/earthing-and-bonding-faqs/",
+    "publisher": "IET (Institution of Engineering and Technology)",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Защитное соединение нужно не всем водопроводным трубам",
+      "Соединяют сторонние проводящие части, которые могут внести потенциал, обычно потенциал земли",
+      "При пластиковом вводе проверяют, нет ли случайного контакта металла с землёй"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "fc-nationwide-alarm",
+    "title": "Smoke alarm study (news release, October 2018)",
+    "url": "https://www.nationwidechildrens.org/newsroom/news-releases/2018/10/smoke-alarm-study",
+    "publisher": "Nationwide Children's Hospital",
+    "region": "США",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "В опыте со 176 детьми 5–12 лет обычный тональный сигнал разбудил 53 %",
+      "Сигнал с голосом матери разбудил 86–91 %"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "fc-usfa-children",
+    "title": "Fire safety for children",
+    "url": "https://www.usfa.fema.gov/prevention/home-fires/at-risk-audiences/children/",
+    "publisher": "U.S. Fire Administration",
+    "region": "США",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Младенцев и маленьких детей взрослый должен разбудить и вывести",
+      "Для детей, которые не выйдут сами, нужен заранее составленный план"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "fc-hse-tmv",
+    "title": "Hot and cold water systems: things to consider",
+    "url": "https://www.hse.gov.uk/Legionnaires/things-to-consider.htm",
+    "publisher": "Health and Safety Executive (HSE)",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": ["Длинных труб между смесительным клапаном и краном избегают: не больше 2 м после клапана"],
+    "access": "full"
+  },
+  {
+    "id": "fc-rheem-solar-pipes",
+    "title": "Rheem solar SS 52H / 52L: installation instructions (2014)",
+    "url": "https://rheem.co.nz/assets/static/XFh5yj3Z9tsVi87ZRoN6/install-instruct-Rheem-solar-SS-52H-52L-series-126435-Rev-C-2014-February-v2.pdf",
+    "publisher": "Rheem",
+    "region": "Новая Зеландия (инструкция производителя)",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Трубы между коллектором и баком только медные, пластик запрещён",
+      "Коллектор может нагреться до 150 °C при давлении до 850 кПа"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "fc-rec-alpha",
+    "title": "REC Alpha Pure-RX: datasheet (June 2026)",
+    "url": "https://www.recgroup.com/sites/default/files/2026-07/DS_Alpha_Pure-RX_UL_V7_June2026_0.pdf",
+    "publisher": "REC Group",
+    "region": "Универсально (паспорт изделия)",
+    "checkedAt": "2026-12-31",
+    "supports": ["Температурный коэффициент максимальной мощности −0,24 % на градус"],
+    "access": "full"
+  },
+  {
+    "id": "fc-hse-cutting",
+    "title": "Cutting paving blocks, kerbs and flags",
+    "url": "https://www.hse.gov.uk/construction/healthrisks/hazardous-substances/cutting-paving-blocks-kerbs-and-flags.htm",
+    "publisher": "Health and Safety Executive (HSE)",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Воду подают на диск или применяют отсос с пылесосом класса H или M",
+      "Вода улавливает не весь кварц, поэтому нужна и защита дыхания, например маска FFP3"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "fc-quickstep",
+    "title": "Installation instructions: Quick-Step Laminate, LMP Hydroseal",
+    "url": "https://www.quick-step.co.uk/-/media/imported%20assets/flooring/8/0/2/qsinstallationlmphydrosealenpdf6975.ashx?filename=Installation+instructions+Quick-Step+Laminate+-+LMP+Hydroseal.pdf&rev=b2b1b34e463b466a91d44658c2632284&type=original",
+    "publisher": "Quick-Step",
+    "region": "Универсально (инструкция производителя)",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Кухонный остров и другие очень тяжёлые предметы ставят до ламината, а не на него",
+      "Пол должен свободно двигаться вокруг тяжёлых предметов, иначе стыки разойдутся"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "fc-cy-cap96",
+    "title": "Ο περί Ρυθμίσεως Οδών και Οικοδομών Νόμος, Κεφ. 96, άρθρο 10",
+    "url": "https://eoalemesos.org.cy/uploads/docs/1d1158e808.pdf",
+    "publisher": "EOA Лимасола (текст закона)",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Зданием нельзя пользоваться, пока компетентный орган не выдал свидетельство об одобрении, даже если есть разрешение на строительство",
+      "Владелец разрешения подаёт заявление не позже 21 дня после завершения работ",
+      "Свидетельство могут выдать и на часть работ"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "fc-cy-contract-breach",
+    "title": "Breach of contract claims in Cyprus: remedies, damages and time limits",
+    "url": "https://www.mondaq.com/breach-of-contract-claims-in-cyprus-remedies-damages-and-time-limits/1822360",
+    "publisher": "A. Danos & Associates LLC, Mondaq (24.07.2026)",
+    "region": "Кипр (обзор юристов, не текст закона)",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Статья 73 закона о договорах (Cap. 149): пострадавшая сторона может получить возмещение убытков от нарушения договора",
+      "К возможным убыткам относят разумную стоимость исправления плохо выполненной работы"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "fc-esf-flood",
+    "title": "Flood damage and electrical safety",
+    "url": "https://www.electricalsafetyfirst.org.uk/press-and-media/flood-damage-and-electrical-safety/",
+    "publisher": "Electrical Safety First",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Электричество в щите отключают, только если это безопасно",
+      "Проводку и приборы после затопления сначала проверяет электрик"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "fc-qld-storms",
+    "title": "Electrical safety during storms",
+    "url": "https://www.electricalsafety.qld.gov.au/electrical-safety-home/electrical-safety-during-storms",
+    "publisher": "Electrical Safety Office, Queensland",
+    "region": "Австралия",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "К щиту, повреждённому водой, не прикасаются",
+      "Солнечную установку после затопления сам не отключают: панели и батареи могут быть под напряжением без сети",
+      "Перед включением систему осматривает электрик"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "fc-tudelft-cracks",
+    "title": "Building response to tunnelling- and excavation-induced ground movements: using transfer functions to review the limiting tensile strain method",
+    "url": "https://pure.tudelft.nl/ws/files/33421779/Manuscript_KDD_MH_AI_for_TU_Delft_Repository.pdf",
+    "publisher": "Dalgic, Hendriks, Ilki; TU Delft",
+    "region": "Универсально (научная статья)",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Примечание к таблице повреждений: ширина трещины — лишь один признак, по ней одной повреждение не оценивают"
+    ],
+    "access": "full"
+  }
+]

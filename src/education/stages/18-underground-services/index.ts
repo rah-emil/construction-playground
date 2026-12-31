@@ -68,7 +68,7 @@ export default defineStage({
       referenceIds: ['ad-h-drainage'],
     },
     {
-      text: 'В районе Лимасола частную канализацию осматривают до засыпки.',
+      text: 'В районе Лимасола частную канализацию засыпают только после осмотра и письменного одобрения EOA.',
       kind: 'regulation',
       referenceIds: ['cy-eoa-sewer-connection'],
     },

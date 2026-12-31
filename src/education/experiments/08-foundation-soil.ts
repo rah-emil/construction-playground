@@ -83,7 +83,8 @@ const experiment: Experiment = {
       label: 'Глубина подошвы',
       unit: 'm',
       digits: 2,
-      formula: 'наибольшее из: базовая, мороз + 0,1, слабый слой + 0,1, зона набухания',
+      formula:
+        'наибольшее из: базовая, мороз + 0,1, слабый слой + 0,1, зона набухания; в модели не глубже 2 м',
       value: ({ environment }) => adjustmentsFor(environment).footingDepth,
     },
     {

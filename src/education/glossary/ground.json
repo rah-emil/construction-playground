@@ -113,9 +113,9 @@
   },
   {
     "id": "hydrostatic-pressure",
-    "ru": "Напор воды",
+    "ru": "Гидростатическое давление",
     "en": "Hydrostatic pressure",
-    "definition": "Давление стоячей воды. Растёт с глубиной: примерно 10 кПа на каждый метр.",
+    "definition": "Давление стоячей воды. Растёт с глубиной: примерно на 9,8 кПа с каждым метром. Напором называют высоту столба воды, её меряют в метрах.",
     "related": ["groundwater", "waterproofing"],
     "stageIds": ["07-water-climate-hazards", "18-underground-services"]
   },

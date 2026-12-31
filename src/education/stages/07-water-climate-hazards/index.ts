@@ -73,7 +73,7 @@ export default defineStage({
       referenceIds: ['usgs-landslides-2004'],
     },
     {
-      text: 'По сообщению прессы, на Кипре 43 зоны риска паводков, шесть из них — в районе Лимасола. Проверяйте официальную карту.',
+      text: 'По сообщению прессы, на Кипре 43 зоны риска паводков, семь из них — в районе Лимасола. Проверяйте официальную карту.',
       kind: 'regional-practice',
       referenceIds: ['cy-flood-zones-2026', 'cy-wdd-flood-map'],
     },

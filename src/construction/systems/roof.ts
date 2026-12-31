@@ -120,7 +120,7 @@ export function buildRoof(ctx: BuildContext, s: RoofSurfaces): void {
     en: 'Roof drains',
     material: 'roof-drain',
     description:
-      'Самые низкие точки крыши. Две воронки нужны, чтобы засор одной не превратил кровлю в бассейн.',
+      'Самые низкие точки крыши. Вторая воронка помогает, если засорилась одна, но от затопления не гарантирует: пропускную способность и аварийный перелив рассчитывает проектировщик.',
     geometry: s.drains.flatMap((d) => {
       const y = s.top(d.x, d.z)
       return [
