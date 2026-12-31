@@ -1,5 +1,5 @@
 import type { StageTask, StageView } from '@/domain/education'
-import { amps, CABLES, DROP_LIMIT, EVENING, eveningPower, lineLoss, VOLTS } from './current'
+import { amps, CABLES, DROP_LIMIT, EVENING, eveningPower, lineLoss, NIGHT, VOLTS, delivered } from './current'
 
 const SCHEME: StageView = {
   at: { operation: 'mep.cables' },
@@ -164,7 +164,7 @@ export const tasks: StageTask[] = [
       { label: 'Зарядка машины', value: EVENING.charger, unit: 'кВт' },
       { label: 'Духовка', value: EVENING.oven, unit: 'кВт' },
       { label: 'Чайник', value: EVENING.kettle, unit: 'кВт' },
-      { label: 'Кондиционеры', value: EVENING.cooling, unit: 'кВт' },
+      { label: 'Кондиционеры (из сети)', value: EVENING.cooling, unit: 'кВт' },
       { label: 'Напряжение', value: VOLTS, unit: 'В' },
     ],
     answer: () => ({
@@ -174,14 +174,14 @@ export const tasks: StageTask[] = [
       solution: `Вместе ${text(eveningPower)} кВт, это ${eveningPower * 1000} Вт. Делим на 230: около ${Math.round(amps(eveningPower))} А. На трёх фазах приборы делят. Но зарядка целиком сидит на одной, и там останется ${Math.round(amps(EVENING.charger))} А.`,
     }),
     limits:
-      'Мощности учебные. У кондиционеров связь чуть сложнее, и всё сразу включают редко. Фазы и мощность ввода выбирают проектировщик и сеть.',
+      'Мощности учебные. В паспорте кондиционера ищите потребление из сети, а не мощность охлаждения: она в несколько раз больше. Всё сразу включают редко. Фазы и мощность ввода выбирают проектировщик и сеть.',
   },
   {
     type: 'parameter',
     id: 'carport-line',
     title: 'Кабель до навеса',
     intro:
-      'До машины 45 метров по трассе. За ночь, 8 часов, нужно передать не меньше 40 кВт·ч. Потери напряжения — не больше 5 %. Подберите кабель и ток зарядки.',
+      'До машины 45 метров по трассе. За 8 часов до зарядного устройства должно дойти не меньше 35 кВт·ч. Потери в этом кабеле — не больше 5 %. Подберите кабель и ток.',
     controls: [
       {
         id: 'cable',
@@ -197,8 +197,8 @@ export const tasks: StageTask[] = [
     compute: ({ cable = 1, current = 32 }) => {
       const chosen = CABLES[Math.round(cable) - 1] ?? CABLES[0]!
       const loss = lineLoss(chosen, current, 45)
-      const energy = (VOLTS * current * 8) / 1000
-      const enough = energy >= 40
+      const energy = delivered(chosen, current, 45)
+      const enough = energy >= NIGHT.energy
       const good = loss.percent <= DROP_LIMIT
       return {
         outputs: [
@@ -223,12 +223,18 @@ export const tasks: StageTask[] = [
             digits: 0,
             formula: 'потерянные вольты × ток',
           },
-          { label: 'За ночь', value: energy, unit: 'кВт·ч', digits: 0, formula: '230 В × ток × 8 часов' },
+          {
+            label: 'Дойдёт за ночь',
+            value: energy,
+            unit: 'кВт·ч',
+            digits: 0,
+            formula: '(230 В − потери) × ток × 8 часов',
+          },
         ],
         solved: enough && good,
         feedback:
           enough && good
-            ? 'Годится. Есть два пути: кабель толще или зарядка медленнее. Ночь длинная, и спешить часто незачем.'
+            ? 'По потерям и энергии подходит. Есть два пути: кабель толще или зарядка медленнее. Ночь длинная, и спешить часто незачем.'
             : !good
               ? enough
                 ? 'Слишком много вольт теряется в кабеле. Возьмите толще или уменьшите ток.'
@@ -238,13 +244,14 @@ export const tasks: StageTask[] = [
     },
     view: scheme('voltage-loss'),
     limits:
-      'Проверены только потери. Нагрев жилы в земле, в пучке и на солнце считают отдельно, и он может потребовать кабель толще. Столбики в сцене показаны для 32 А.',
+      'Это не разрешение на монтаж. Зарядке нужна своя линия по проекту, настенное зарядное устройство и своё УЗО, которое терпит постоянный ток утечки; обычная розетка и удлинитель для этого примера не годятся. Потери до щита приняты за ноль. Проверены только потери. Нагрев жилы в земле, в пучке и на солнце и отключение при аварии считают отдельно, и они могут потребовать кабель толще. Столбики в сцене показаны для 32 А.',
   },
   {
     type: 'sort',
     id: 'bathroom-places',
     title: 'Что можно в ванной?',
-    intro: 'Разложите пожелания хозяев. Расстояния взяты из британских правил.',
+    intro:
+      'Разложите пожелания хозяев. Расстояния взяты из британского примера, на Кипре их проверяет электрик.',
     buckets: [
       { id: 'no', label: 'Нельзя' },
       { id: 'design', label: 'Можно, если решит электрик' },
@@ -254,7 +261,7 @@ export const tasks: StageTask[] = [
         id: 'near',
         label: 'Розетка для фена в метре от ванны',
         bucketId: 'no',
-        why: 'По британским правилам до розетки должно быть не меньше трёх метров.',
+        why: 'В британском примере розетка стоит не ближе 2,5 м от края ванны или поддона душа.',
       },
       {
         id: 'fan',

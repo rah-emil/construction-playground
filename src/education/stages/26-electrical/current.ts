@@ -1,7 +1,7 @@
 /** Teaching numbers of the electrical stage. Real sizes are chosen by an electrician. */
 export const VOLTS = 230
 
-/** Evening loads of the lesson, kW. Heaters and a charger, so power = voltage × current holds well enough. */
+/** Evening loads of the lesson, kW of electrical input. A power factor of one is assumed. */
 export const EVENING = { charger: 7.4, oven: 3, kettle: 2.2, cooling: 3 }
 export const amps = (kilowatts: number) => (kilowatts * 1000) / VOLTS
 /** The same loads shared out between three phases. */
@@ -20,6 +20,12 @@ export const CABLES = [
   { size: 10, drop: 4.4 },
 ]
 export const DROP_LIMIT = 5
+
+/** Hours of charging in one night and the energy the car needs at the charger, kWh. */
+export const NIGHT = { hours: 8, energy: 35 }
+/** Energy that reaches the charger: the volts lost in the cable never get there. */
+export const delivered = (cable: { drop: number }, current: number, length: number) =>
+  ((VOLTS - lineLoss(cable, current, length).volts) * current * NIGHT.hours) / 1000
 
 /** Voltage lost on the way, V and %, and the heat it leaves in the cable, W. */
 export function lineLoss(cable: { drop: number }, current: number, length: number) {

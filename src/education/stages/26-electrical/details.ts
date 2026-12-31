@@ -77,10 +77,8 @@ export const details: Overlay[] = [
     id: 'house-power',
     title: 'Один вечер: одна фаза и три',
     items: [
-      bar('one', 5.2, amps(eveningPower), RED, 'Одна фаза'),
-      ...PHASES.map((phase, i) =>
-        bar(`three-${i}`, 7.4 + i * 1.5, amps(phase.kilowatts), GREEN, phase.label),
-      ),
+      bar('one', 5.2, amps(eveningPower), BLUE, 'Одна фаза'),
+      ...PHASES.map((phase, i) => bar(`three-${i}`, 7.4 + i * 1.5, amps(phase.kilowatts), BLUE, phase.label)),
       note('three-title', 'На трёх фазах', v(8.9, 2.6)),
     ],
   },
@@ -104,9 +102,9 @@ export const details: Overlay[] = [
       solid('near', [box(6.1, 1.225, 2.9, 2.25, 1.8)], look('#dc2626', 0.18), 'Особое место', v(6.1, 2.4)),
       {
         id: 'distance',
-        dimension: { from: v(6.95, 1.1, Z - 0.6), to: v(9.95, 1.1, Z - 0.6), text: 'не ближе 3 м' },
+        dimension: { from: v(6.95, 1.1, Z - 0.6), to: v(9.45, 1.1, Z - 0.6), text: 'не ближе 2,5 м' },
       },
-      solid('socket', [box(10.1, 1.1, 0.3, 0.3, 0.1)], GREEN, 'Розетка', v(10.1, 1.3)),
+      solid('socket', [box(9.6, 1.1, 0.3, 0.3, 0.1)], GREEN, 'Розетка', v(9.6, 1.3)),
       solid('bad-socket', [box(7.9, 1.7, 0.3, 0.3, 0.1)], RED, 'Здесь нельзя', v(7.9, 1.9)),
     ],
   },
