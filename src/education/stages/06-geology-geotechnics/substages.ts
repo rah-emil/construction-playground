@@ -31,6 +31,32 @@ export const substages: Substage[] = [
     },
   },
   {
+    id: 'how-deep',
+    title: 'До какой глубины смотреть',
+    purpose: 'Связать глубину скважины с шириной фундамента.',
+    inputs: ['Размер фундамента'],
+    materials: [],
+    tools: ['drilling-rig'],
+    equipment: [],
+    people: ['Геотехник', 'Инженер-конструктор'],
+    visualChange:
+      'Под плитой дома три проверки: ямка лопатой, шурф и скважина. До нужной глубины достаёт только одна.',
+    doneWhen: ['Умножили ширину плиты на 1,5', 'Спросили, почему скважину остановили'],
+    commonMistakes: [
+      {
+        mistake: 'Остановить скважину на первом твёрдом слое',
+        consequence: 'Под тонкой коркой останется слабый слой, и о нём никто не узнает.',
+      },
+    ],
+    view: {
+      at: 'empty-plot',
+      layers: ['terrain', 'soil'],
+      ghost: ['terrain', 'soil'],
+      camera: { target: { x: 15, y: -6.2, z: 4.8 }, alpha: 0, beta: 1.42, radius: 34 },
+      overlays: ['how-deep'],
+    },
+  },
+  {
     id: 'boreholes',
     title: 'Скважины и образцы',
     purpose: 'Увидеть, что исследование — это несколько точек, а не весь участок.',
@@ -53,6 +79,31 @@ export const substages: Substage[] = [
       ghost: ['terrain', 'soil'],
       camera: { target: { x: 7.5, y: -3.4, z: 4 }, alpha: -1.15, beta: 1.2, radius: 34 },
       overlays: ['boreholes'],
+    },
+  },
+  {
+    id: 'blows',
+    title: 'Сколько ударов нужно',
+    purpose: 'Прочитать график зондирования рядом с колонкой грунта.',
+    inputs: ['Колонка скважины', 'Журнал ударов'],
+    materials: [],
+    tools: ['drilling-rig', 'penetrometer'],
+    equipment: [],
+    people: ['Бурильщик', 'Геотехник'],
+    visualChange:
+      'Слева колонка слоёв, справа полоски: чем длиннее, тем больше ударов. Красные — слабый ответ, его проверяют. Чёрная метка — трубка не идёт.',
+    doneWhen: ['Нашли самый слабый участок', 'Проверили, что лежит под твёрдым слоем'],
+    commonMistakes: [
+      {
+        mistake: 'Смотреть на среднее число ударов',
+        consequence: 'Среднее спрячет тонкий слабый слой, а осядет именно он.',
+      },
+    ],
+    view: {
+      at: 'empty-plot',
+      layers: ['terrain'],
+      camera: { target: { x: 6.5, y: 4.2, z: 2 }, alpha: -1.57, beta: 1.42, radius: 22 },
+      overlays: ['blows'],
     },
   },
   {
@@ -133,6 +184,31 @@ export const substages: Substage[] = [
     },
   },
   {
+    id: 'lab',
+    title: 'Три опыта в лаборатории',
+    purpose: 'Понять, что делают с образцом и какие вопросы он закрывает.',
+    inputs: ['Ненарушенный образец в трубке'],
+    materials: [],
+    tools: [],
+    equipment: [],
+    people: ['Лаборант', 'Геотехник'],
+    visualChange:
+      'Три стола. На первом образец сжимают грузом, на втором он набухает в воде, на третьем катают глиняный жгут.',
+    doneWhen: ['Для каждого опыта назвали вопрос, на который он отвечает'],
+    commonMistakes: [
+      {
+        mistake: 'Испытать образец, который высох в машине',
+        consequence: 'Лаборатория честно измерит уже другой грунт.',
+      },
+    ],
+    view: {
+      at: 'empty-plot',
+      layers: ['terrain'],
+      camera: { target: { x: 7.2, y: 1.9, z: 2 }, alpha: -1.52, beta: 1.3, radius: 21 },
+      overlays: ['lab'],
+    },
+  },
+  {
     id: 'familiar-soils',
     title: 'Скала, гравий, песок, суглинок, глина',
     purpose: 'Сравнить пять привычных оснований под одинаковым грузом.',
@@ -181,6 +257,31 @@ export const substages: Substage[] = [
       layers: ['terrain'],
       camera: { ...COLUMNS, target: { x: 6.4, y: 3.2, z: 2 }, alpha: -1.6, radius: 26 },
       overlays: ['difficult'],
+    },
+  },
+  {
+    id: 'time',
+    title: 'Осадка идёт годами',
+    purpose: 'Увидеть, почему на глине дом садится дольше, чем на песке.',
+    inputs: ['Толщина глины', 'Результат опыта на сжатие'],
+    materials: [],
+    tools: [],
+    equipment: [],
+    people: ['Геотехник', 'Инженер-конструктор'],
+    visualChange:
+      'Два ряда. На песке блок сел сразу. На глине он опускается год за годом. Осадка сильно увеличена.',
+    doneWhen: ['Объяснили, куда девается вода', 'Спросили, какая осадка придётся на время после отделки'],
+    commonMistakes: [
+      {
+        mistake: 'Решить, что дом «уже сел», через месяц после стройки',
+        consequence: 'На толстой глине впереди ещё годы осадки, и трещины придут после ремонта.',
+      },
+    ],
+    view: {
+      at: 'empty-plot',
+      layers: ['terrain'],
+      camera: { target: { x: 7, y: 3.6, z: 2 }, alpha: -1.57, beta: 1.42, radius: 23 },
+      overlays: ['time'],
     },
   },
   {

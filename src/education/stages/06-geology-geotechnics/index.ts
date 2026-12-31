@@ -82,7 +82,22 @@ export default defineStage({
       referenceIds: ['cy-gsd-survey-permit'],
     },
     {
-      text: 'Толщины слоёв и уровни свойств в сцене учебные.',
+      text: 'Стандартное зондирование считает удары молота 63,5 кг, которые забивают трубку на 30 см.',
+      kind: 'common-practice',
+      referenceIds: ['fhwa-nhi-01-031'],
+    },
+    {
+      text: 'Ориентир глубины исследования под плитой — не меньше полутора её ширин.',
+      kind: 'common-practice',
+      referenceIds: ['en-1997-2-annex-b3'],
+    },
+    {
+      text: 'Время осадки глины растёт как квадрат пути, по которому уходит вода.',
+      kind: 'physics',
+      referenceIds: ['fhwa-nhi-01-031'],
+    },
+    {
+      text: 'Толщины слоёв, уровни свойств, числа ударов и скорость осадки в сцене учебные.',
       kind: 'demo-assumption',
       referenceIds: [],
     },

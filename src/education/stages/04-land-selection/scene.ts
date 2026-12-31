@@ -4,7 +4,7 @@ import type { BoxPrimitive, GridSolidPrimitive, Primitive, Vec3 } from '@/domain
 import { PLOT } from '@/construction'
 import { LEVEL_LABELS } from '@/environment'
 import { formatNumber } from '@/utils/units'
-import { PLOT_AREA, SETBACK } from './limits'
+import { FREE_VERANDA, GREEN_SHARE, PLOT_AREA, SETBACK } from './limits'
 
 const look = (color: string, opacity = 1, pattern: MaterialLook['pattern'] = 'plain'): MaterialLook => ({
   color,
@@ -57,7 +57,10 @@ export const overlays: StageOverlays = (context) => {
     { id: 'setbacks', title: 'Отступы (учебные 3 м)', items: setbacks(context) },
     { id: 'coverage', title: 'Процент застройки: 100 клеток участка', items: coverage(context) },
     { id: 'density', title: 'Одинаковая плотность, разный процент застройки', items: density(context) },
+    { id: 'what-counts', title: 'Что считают в плотности и проценте', items: whatCounts(context) },
+    { id: 'net-area', title: 'Площадь по титулу и чистая площадь', items: netArea(context) },
     { id: 'rights', title: 'Чужие права на вашей земле', items: rights(context) },
+    { id: 'share', title: 'Доля и отдельный участок', items: share(context) },
     { id: 'nature', title: 'Подсказки природы', items: nature(context) },
     { id: 'permits', title: 'Шаги разрешений', items: permits(context) },
   ]
@@ -313,6 +316,149 @@ function density(context: SceneContext): OverlayItem[] {
     },
     { id: 'one-foot', label: `Закрыто земли: ${full} м²`, labelAt: v(one + (L * k) / 2, base - 0.6, 2) },
     { id: 'two-foot', label: `Закрыто земли: ${half} м²`, labelAt: v(two + (L * k) / 4, base - 0.6, 2) },
+  ]
+}
+
+/** The same house with the parts that the planning rules treat differently. */
+function whatCounts(context: SceneContext): OverlayItem[] {
+  const s = site(context)
+  const { length: L, width: W } = context.model.params
+  const base = Math.max(s.ground(-4), s.ground(W)) + 0.1
+  const top = base + 2.8
+  const depth = 3.2
+  const free = Math.min(L, (FREE_VERANDA * L * W) / depth)
+  const roof = (x0: number, z0: number, x1: number, z1: number) => box(x0, top, z0, x1, top + 0.2, z1)
+  const post = (x: number, z: number) => box(x - 0.1, s.ground(z) - 0.1, z - 0.1, x + 0.1, top, z + 0.1)
+  const items: OverlayItem[] = [
+    {
+      id: 'rooms',
+      look: HOUSE,
+      label: `Комнаты ${formatNumber(L * W, 0)} м²: считают везде`,
+      labelAt: v(L / 2, top + 0.9, W * 0.7),
+      geometry: [box(0, s.ground(0), 0, L, top + 0.2, W)],
+    },
+    {
+      id: 'veranda',
+      look: look('#4d7c0f', 0.85),
+      label: `Веранда до 25 %: ${formatNumber(free * depth, 0)} м² вне плотности`,
+      labelAt: v(free / 2, top + 0.2, -depth),
+      geometry: [roof(0, -depth, free, 0), post(0.2, -depth + 0.2), post(free - 0.2, -depth + 0.2)],
+    },
+    {
+      id: 'parking',
+      look: look('#8fa9bd'),
+      label: 'Стоянка под плитой дома: только в проценте',
+      labelAt: v(L + 2.2, top + 0.2, 6),
+      geometry: [roof(L, 1.5, L + 4.4, 7.5), post(L + 4.2, 1.7), post(L + 4.2, 7.3)],
+    },
+    {
+      id: 'pergola',
+      look: look('#8a5a2b'),
+      label: 'Пергола: не считают нигде',
+      labelAt: v(-2.2, top + 0.2, 4),
+      geometry: [
+        ...Array.from({ length: 9 }, (_, i) =>
+          box(-4.2, top, 2 + i * 0.5, -0.05, top + 0.12, 2.12 + i * 0.5),
+        ),
+        post(-4.1, 2.1),
+        post(-4.1, 6.1),
+      ],
+    },
+  ]
+  if (L - free > 0.1)
+    items.push({
+      id: 'extra',
+      look: look('#e0a100', 0.9),
+      label: `Излишек ${formatNumber((L - free) * depth, 0)} м²: уже в плотности`,
+      labelAt: v((free + L) / 2 + 0.6, top - 1.6, -depth),
+      geometry: [roof(free, -depth, L, 0), post(L - 0.2, -depth + 0.2)],
+    })
+  return items
+}
+
+/** Strips that leave the plot before the house is counted. The road is invented, the green follows the ETEK table. */
+function netArea(context: SceneContext): OverlayItem[] {
+  const s = site(context)
+  const roadZ = PLOT.z1 - 3
+  const greenX = PLOT.x1 - (GREEN_SHARE * (PLOT_AREA - (PLOT.x1 - PLOT.x0) * 3)) / (roadZ - PLOT.z0)
+  const road = (PLOT.x1 - PLOT.x0) * 3
+  const green = GREEN_SHARE * (PLOT_AREA - road)
+  const net = PLOT_AREA - road - green
+  return [
+    { id: 'road', look: ROAD, geometry: roadOf(s) },
+    {
+      id: 'widening',
+      look: look('#c0262d', 0.65),
+      label: `Под расширение дороги: ${formatNumber(road, 0)} м²`,
+      labelAt: v(3, s.ground(PLOT.z1 - 1.5), PLOT.z1 - 1.5),
+      geometry: [s.sheet(PLOT.x0, roadZ, PLOT.x1, PLOT.z1, 0.1)],
+    },
+    {
+      id: 'green',
+      look: look('#e0a100', 0.75),
+      label: `Общая зелень, 5 %: ${formatNumber(green, 1)} м²`,
+      labelAt: v(greenX + 1, s.ground(3), 3),
+      geometry: [s.sheet(greenX, PLOT.z0, PLOT.x1, roadZ, 0.1)],
+    },
+    {
+      id: 'net',
+      look: ALLOWED,
+      label: `Чистая площадь: ${formatNumber(net, 1)} м²`,
+      labelAt: v(6, s.ground(6), 6),
+      geometry: [s.sheet(PLOT.x0, PLOT.z0, greenX, roadZ, 0.08)],
+    },
+    { id: 'edge', look: BORDER, geometry: s.frame(PLOT.x0, PLOT.z0, greenX, roadZ, 0.25, 0.14) },
+    { id: 'title', label: `В титуле: ${PLOT_AREA} м²`, labelAt: v(6, s.ground(-3), -3) },
+  ]
+}
+
+/** Left: an undivided share, every metre is common. Right: four separate plots of the same size. */
+function share(context: SceneContext): OverlayItem[] {
+  const s = site(context)
+  const colors = ['#1f4e79', '#e0a100', '#4d7c0f', '#c4693d']
+  const size = 2.6
+  const n = 5
+  const cell = (x0: number, i: number, j: number) => {
+    const [x, z] = [x0 + i * size, -2.5 + j * size]
+    return s.sheet(x + 0.08, z + 0.08, x + size - 0.08, z + size - 0.08, 0.12, 0.1)
+  }
+  const cells = Array.from(
+    { length: (n + 1) * (n + 1) },
+    (_, k) => [k % (n + 1), Math.floor(k / (n + 1))] as const,
+  )
+  const k = 13.2 / ((n + 1) * size)
+  const [left, right] = [PLOT.x0 + 0.6, 8.6]
+  const scaled = (x0: number, i: number, j: number): GridSolidPrimitive => {
+    const body = cell(0, i, j)
+    return s.sheet(x0 + body.x0 * k, body.z0, x0 + body.x1 * k, body.z1, 0.12, 0.1)
+  }
+  return [
+    ...colors.map((color, owner): OverlayItem => ({
+      id: `owner-${owner}`,
+      look: look(color, 0.85),
+      geometry: [
+        ...cells.filter(([i, j]) => (i + 2 * j) % 4 === owner).map(([i, j]) => scaled(left, i, j)),
+        ...cells
+          .filter(([i, j]) => (i > n / 2 ? 1 : 0) + (j > n / 2 ? 2 : 0) === owner)
+          .map(([i, j]) => scaled(right, i, j)),
+      ],
+    })),
+    {
+      id: 'undivided',
+      label: 'Доля 1/4: общий каждый метр',
+      labelAt: v(left + 6.6, s.ground(14), 14.2),
+    },
+    {
+      id: 'divided',
+      label: 'Раздел: у каждого свой титул',
+      labelAt: v(right + 6.6, s.ground(14), 14.2),
+    },
+    {
+      id: 'yours',
+      label: 'Где здесь ваш угол? Нигде',
+      labelAt: v(left + 6.6, s.ground(0), 0),
+    },
+    { id: 'corner', label: 'Ваш угол', labelAt: v(right + 3.3, s.ground(0), 0) },
   ]
 }
 
