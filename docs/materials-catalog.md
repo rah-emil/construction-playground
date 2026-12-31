@@ -7,6 +7,8 @@ Entry file: `src/catalog/index.ts`. Pure data: no Vue, no Babylon, no network.
 | Material cards | `src/catalog/materials/*.ts`, grouped by topic | 83 |
 | Tools | `src/catalog/tools/{measuring,site,finishing}.ts` | 50 |
 | Works, equipment | `src/catalog/works/` | 54 + 8 |
+| Tool photos, their licences | `src/catalog/tools/photos.ts`, files in `public/photos/tools` | 48 |
+| Tool prices of shops and hire companies | `src/catalog/tools/offers.ts` | 96 |
 | Units, block formats, consumption rates | `src/catalog/units.ts` | |
 | Demo prices | `src/catalog/prices.ts` | one per item, 145 |
 | Demo products and suppliers | `src/catalog/products.ts` | 13 products, 3 suppliers |
@@ -139,6 +141,20 @@ Every built-in price is **invented**: `demo: true`, region "Кипр (демо)"
 `getPrice(id)` returns the base price used by the estimate. `SUPPLIER_OFFERS` are alternatives for the catalogue page
 (category -> type -> product -> supplier -> offer) and are not used by the estimate. Suppliers are fictional; never put a
 real shop name on an invented price.
+
+## Photos
+`CatalogPhoto` (`src/domain/catalog.ts`) and `CatalogPhoto.vue` serve the whole catalogue. Rules for a new photo:
+- Licence: CC0, public domain, CC BY or CC BY-SA, read on the page of the file. Author, licence and source are shown below it.
+- A real photo, opened and compared with the card. No generated pictures. No free photo: leave it out, the pictogram stays.
+- `public/photos/<group>/<id>.webp`, at most 960 px, and `small/<id>.webp`, 112 x 112 px, for the list.
+- Any change besides the size goes into `edit`.
+
+No free photo was found for `cover-meter` and `hot-air-welder`.
+
+## Tool prices
+Every offer in `offers.ts` was read on the seller's own page. VAT is `not-stated` unless the seller says otherwise. An offer from
+another country is marked on the card. The estimate does not use these prices. Hire companies in Cyprus rarely publish
+rates: for cranes, concrete pumps, mixer trucks, drilling rigs, facade scaffold and survey instruments none was found.
 
 ## Importing real offers
 `importOffers(json)` checks a prepared JSON file and returns `{ offers, errors }`. It does not download or scrape anything and

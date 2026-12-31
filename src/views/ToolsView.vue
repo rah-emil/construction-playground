@@ -3,11 +3,14 @@ import { computed, ref } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import BulletGroup from '@/components/catalog/BulletGroup.vue'
 import CatalogLayout from '@/components/catalog/CatalogLayout.vue'
+import CatalogPhoto from '@/components/catalog/CatalogPhoto.vue'
 import StageLinks from '@/components/catalog/StageLinks.vue'
 import ToolIcon from '@/components/catalog/ToolIcon.vue'
-import { TOOLS, TOOL_TYPES, getTool } from '@/catalog'
+import ToolOffers from '@/components/catalog/ToolOffers.vue'
+import { TOOLS, TOOL_PHOTOS, TOOL_TYPES, getTool, type ToolId } from '@/catalog'
 import type { Tool } from '@/domain/catalog'
 import { matchesSearch } from '@/services/search'
+import { photoUrl } from '@/services/catalogPhotos'
 import { toolStages } from '@/services/toolStages'
 
 const route = useRoute()
@@ -15,6 +18,7 @@ const search = ref('')
 const type = ref<Tool['type'] | ''>('')
 const id = computed(() => (route.params.id as string) || null)
 const tool = computed(() => (id.value ? getTool(id.value) : TOOLS[0]))
+const photo = computed(() => (tool.value ? TOOL_PHOTOS[tool.value.id as ToolId] : undefined))
 
 const groups = computed(() => {
   const found = TOOLS.filter(
@@ -65,7 +69,18 @@ void toolStages().then((map) => (stages.value = map))
           :class="{ 'bg-white font-bold': item.id === tool?.id }"
           :aria-current="item.id === tool?.id ? 'page' : undefined"
         >
-          <ToolIcon :name="item.icon" class="flex-none text-ink-2" />
+          <img
+            v-if="TOOL_PHOTOS[item.id as ToolId]"
+            :src="photoUrl(TOOL_PHOTOS[item.id as ToolId]!, 'small')"
+            alt=""
+            width="48"
+            height="48"
+            loading="lazy"
+            class="size-12 flex-none border border-rule object-cover"
+          />
+          <span v-else class="grid size-12 flex-none place-items-center text-ink-2">
+            <ToolIcon :name="item.icon" />
+          </span>
           <span class="min-w-0 leading-[17px]">
             {{ item.name.ru }} <span class="label block truncate">{{ item.name.en }}</span>
           </span>
@@ -75,17 +90,19 @@ void toolStages().then((map) => (stages.value = map))
     </template>
     <template #card>
       <article v-if="tool" :key="tool.id" class="grid gap-6" data-testid="tool-card">
-        <header class="flex gap-5">
-          <span class="grid size-24 flex-none place-items-center border border-rule-2 bg-panel">
+        <header class="flex flex-wrap gap-5">
+          <CatalogPhoto v-if="photo" :photo="photo" class="w-full sm:w-[400px]" />
+          <span v-else class="grid size-24 flex-none place-items-center border border-rule-2 bg-panel">
             <ToolIcon :name="tool.icon" :size="52" />
           </span>
-          <div>
+          <div class="min-w-0 flex-1 basis-60">
             <p class="label">{{ TOOL_TYPES[tool.type] }}</p>
             <h1 class="text-xl font-bold">{{ tool.name.ru }}</h1>
             <p class="text-ink-3">{{ tool.name.en }}</p>
+            <p class="text-md mt-3">{{ tool.purpose }}</p>
           </div>
         </header>
-        <p class="text-md">{{ tool.purpose }}</p>
+        <ToolOffers :tool-id="tool.id" />
         <div class="grid gap-6 sm:grid-cols-2">
           <section>
             <h2 class="section-title">Как выглядит</h2>

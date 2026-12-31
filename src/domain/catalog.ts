@@ -135,4 +135,41 @@ export interface Tool {
   icon: string
 }
 
+/** A real photo with everything its licence asks to show. Used by tools and materials. */
+export interface CatalogPhoto {
+  /** Path in `public/photos`, "tools/excavator.webp". The list uses the file with the same name in `small/`. */
+  file: string
+  /** What exactly is in the picture; also the alternative text. */
+  shows: string
+  title: string
+  author: string
+  license: string
+  licenseUrl: string
+  /** Page of the original file. */
+  source: string
+  /** What was changed besides the size, when anything was: licences ask to say so. */
+  edit?: string
+  width: number
+  height: number
+}
+
+/** A price read on an opened page of the seller. Never typed from memory. */
+export interface ToolOffer {
+  kind: 'buy' | 'rent'
+  product: string
+  amount: number
+  /** Upper end when the seller gives a range. */
+  amountTo?: number
+  currency: 'EUR' | 'GBP' | 'USD'
+  /** What the amount is for: "шт.", "день", "час". */
+  per: string
+  note?: string
+  seller: string
+  /** Country of the seller. Anything but Cyprus is shown with a warning. */
+  region: string
+  url: string
+  /** Only what the seller says; 'not-stated' when the page is silent. */
+  vat: 'included' | 'excluded' | 'not-stated'
+}
+
 export type { Reference }
