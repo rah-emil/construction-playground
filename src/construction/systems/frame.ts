@@ -1,13 +1,60 @@
 import type { Primitive } from '@/domain/geometry'
 import { formatNumber as n } from '@/utils/units'
 import type { BuildContext } from '../context'
-import { cage, mesh, RebarSet, type CageLine } from '../elements/rebar'
+import { cage, hoopPoints, mesh, RebarSet, type CageLine } from '../elements/rebar'
 import { grow, rect, rectArea, subtract } from '../elements/rects'
 import { box, cyl, railLoop, slab, v3, volumeOf } from '../elements/shapes'
 import { concrete, equipment, formwork, pair } from '../elements/takeoff'
 import { SIZE } from '../params'
 
 const TEACHING = 'учебное допущение, не расчёт'
+
+/**
+ * Hoops of a column, m. The order of magnitude follows the detailing rules of EN 1998-1 for medium ductility
+ * (5.4.3.2.2, 5.6.3) for this section; the column itself is not designed.
+ */
+export const HOOPS = {
+  /** Along the lap with the starter bars. */
+  lap: { length: 0.8, spacing: 0.075 },
+  middle: 0.2,
+  /** Below the beam and inside the joint. */
+  end: { length: 0.5, spacing: 0.1 },
+} as const
+
+/** Stirrups of a beam near its supports and in the middle, m. */
+export const STIRRUPS = { first: 0.05, end: { length: 0.5, spacing: 0.1 }, middle: 0.2 } as const
+
+/** Points from `from` to `to`, both included, not further apart than `spacing`. */
+function spread(from: number, to: number, spacing: number): number[] {
+  const steps = Math.max(1, Math.ceil((to - from) / spacing - 1e-6))
+  return Array.from({ length: steps + 1 }, (_, i) => from + ((to - from) * i) / steps)
+}
+
+const mm = (metres: number) => n(metres * 1000, 0)
+
+const distinct = (values: number[]) => values.filter((v, i) => i === 0 || v - values[i - 1]! > 1e-6)
+
+/** Heights of the column hoops: the lap, the middle, the upper end and the joint. */
+export function columnHoops(beamBottom: number, beamTop: number): number[] {
+  const zone = beamBottom - HOOPS.end.length
+  return distinct([
+    ...spread(0.05, HOOPS.lap.length, HOOPS.lap.spacing),
+    ...spread(HOOPS.lap.length, zone, HOOPS.middle),
+    ...spread(zone, beamBottom - 0.01, HOOPS.end.spacing),
+    // Between the lower and the upper bars of the beams.
+    ...spread(beamBottom + 0.09, beamTop - 0.1, HOOPS.end.spacing),
+  ])
+}
+
+/** Positions of the stirrups in one clear span. */
+export function beamStirrups(u0: number, u1: number): number[] {
+  const { first, end, middle } = STIRRUPS
+  return distinct([
+    ...spread(u0 + first, u0 + end.length, end.spacing),
+    ...spread(u0 + end.length, u1 - end.length, middle),
+    ...spread(u1 - end.length, u1 - first, end.spacing),
+  ])
+}
 
 /** Beam lines of the roof: 1..3 along x, A..D along z between them. */
 interface Beam {
@@ -82,16 +129,11 @@ function buildColumns(ctx: BuildContext): void {
       )
     }
     const r = grow(c.rect, -0.038)
-    for (let y = 0.05; y < top; y += 0.2) {
-      set.bar(
-        8,
-        v3(r.u0, y, r.v0),
-        v3(r.u1, y, r.v0),
-        v3(r.u1, y, r.v1),
-        v3(r.u0, y, r.v1),
-        v3(r.u0, y, r.v0),
-      )
-    }
+    columnHoops(top, levels.roofSlabTop).forEach((y, i) => {
+      // The hooks go round the corners from hoop to hoop.
+      const at = (a: number, b: number) => v3(i % 2 ? r.u1 - a : r.u0 + a, y, i % 4 > 1 ? r.v1 - b : r.v0 + b)
+      set.bar(8, ...hoopPoints(at, r.u1 - r.u0, r.v1 - r.v0))
+    })
     add({
       id: `rebar.column.${c.id}`,
       kind: 'rebar',
@@ -104,7 +146,11 @@ function buildColumns(ctx: BuildContext): void {
       geometry: set.primitives,
       addedBy: 'frame.column-rebar',
       takeoff: set.takeoff(4 * s * top),
-      facts: { ...set.facts(), Стержни: `8 Ø16, хомуты Ø8 шаг 200 мм (${TEACHING})` },
+      facts: {
+        ...set.facts(),
+        Стержни: `8 Ø16 (${TEACHING})`,
+        'Хомуты Ø8': `шаг у выпусков ${mm(HOOPS.lap.spacing)}, в середине ${mm(HOOPS.middle)}, вверху и в узле ${mm(HOOPS.end.spacing)} мм (${TEACHING})`,
+      },
     })
     add({
       id: `column.${c.id}`,
@@ -180,7 +226,18 @@ function buildBeams(ctx: BuildContext, list: Beam[]): void {
     const length = b.parts.reduce((s, p) => s + p.u1 - p.u0, 0)
     const long = b.line.axis === 'x'
     const set = new RebarSet()
-    cage(set, line, y0, levels.roofSlabTop, { main: 16, perFace: 3, stirrup: 8, spacing: 0.2, cover: 0.035 })
+    // Bars run inside the corner bars of the columns, and the rows of beams A-D between the rows of beams 1-3.
+    cage(set, { ...line, v0: line.v0 + 0.02, v1: line.v1 - 0.02 }, y0, levels.roofSlabTop, {
+      main: 16,
+      perFace: 3,
+      across: [-0.083, 0.027, 0.083],
+      rowInset: long ? 0 : 0.018,
+      stirrup: 8,
+      spacing: STIRRUPS.middle,
+      stirrupsAt: b.spans.flatMap(([u0, u1]) => beamStirrups(u0, u1)),
+      hooks: true,
+      cover: 0.035,
+    })
     add({
       id: `rebar.beam.${b.id}`,
       kind: 'rebar',
@@ -193,7 +250,11 @@ function buildBeams(ctx: BuildContext, list: Beam[]): void {
       geometry: set.primitives,
       addedBy: 'frame.beam-rebar',
       takeoff: set.takeoff((line.u1 - line.u0) * SIZE.beamWidth),
-      facts: { ...set.facts(), Стержни: `3 + 3 Ø16, хомуты Ø8 шаг 200 мм (${TEACHING})` },
+      facts: {
+        ...set.facts(),
+        Стержни: `3 + 3 Ø16 (${TEACHING})`,
+        'Хомуты Ø8': `шаг у колонн ${mm(STIRRUPS.end.spacing)}, в середине пролёта ${mm(STIRRUPS.middle)} мм (${TEACHING})`,
+      },
     })
     add({
       id: `beam.${b.id}`,

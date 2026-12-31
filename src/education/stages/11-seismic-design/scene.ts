@@ -294,14 +294,14 @@ export const overlays: StageOverlays = ({ model }) => {
         id: 'low',
         label: 'Низ: частые замкнутые хомуты',
         labelAt: p(column.x + 0.25, 0.4, column.z),
-        geometry: [box(column.x - 0.24, 0.02, column.z - 0.24, column.x + 0.24, 0.75, column.z + 0.24)],
+        geometry: [box(column.x - 0.24, 0.02, column.z - 0.24, column.x + 0.24, 0.8, column.z + 0.24)],
         look: look('#f2b134', 0.45),
       },
       {
         id: 'high',
         label: 'Верх и узел с балкой',
         labelAt: p(column.x + 0.25, 2.5, column.z),
-        geometry: [box(column.x - 0.24, 2.1, column.z - 0.24, column.x + 0.24, 3.2, column.z + 0.24)],
+        geometry: [box(column.x - 0.24, 2.3, column.z - 0.24, column.x + 0.24, 3.3, column.z + 0.24)],
         look: look('#f2b134', 0.45),
       },
       { id: 'middle', label: 'Середине легче', labelAt: p(column.x - 0.2, 1.4, column.z) },
@@ -336,5 +336,154 @@ export const overlays: StageOverlays = ({ model }) => {
     ],
   }
 
-  return [zones, inertia, shape, soft, short, order, hoops, things]
+  // Shift of the roof: the same push, four combinations of building and ground.
+  const building = (x: number, floors: number, shift: number): Primitive[] =>
+    Array.from({ length: floors }, (_, i) => {
+      const dx = shift * ((i + 1) / floors) ** 1.3
+      return box(x + dx, i * 1.5 + 0.06, -1.3, x + 2.8 + dx, (i + 1) * 1.5, 1.3)
+    })
+  const rhythm: Overlay = {
+    id: 'soil-rhythm',
+    title: 'Скала и мягкий грунт (перемещения увеличены)',
+    items: [
+      {
+        id: 'rock',
+        label: 'Скала: толчок короткий и частый',
+        labelAt: p(4.5, -1, -2.2),
+        geometry: [box(-1, -2, -2, 10.4, 0, 2)],
+        look: look('#8b8f94'),
+      },
+      {
+        id: 'soft-ground',
+        label: 'Мягкий грунт: качает медленно и дольше',
+        labelAt: p(17, -1, -2.2),
+        geometry: [box(11.4, -2, -2, 23, 0, 2)],
+        look: look('#b08d57'),
+      },
+      { id: 'low-rock', geometry: building(0.2, 2, 0.12), look: GOOD },
+      { id: 'tall-rock', geometry: building(5.6, 8, 0.6), look: GOOD },
+      { id: 'low-soft', geometry: building(12.4, 2, 0.2), look: look('#d9a441') },
+      { id: 'tall-soft', geometry: building(17.4, 8, 2.1), look: BAD },
+      { id: 'low-label', label: 'Низкий: разница мала', labelAt: p(13.9, 3.6, 0) },
+      { id: 'tall-label', label: 'Высокий попал в ритм грунта', labelAt: p(20.6, 12.8, 0) },
+      ...[4.5, 17].map((x, i): OverlayItem => ({
+        id: `shake-${i}`,
+        arrow: { from: p(x - 2, -2.6, -1), to: p(x + 2, -2.6, -1), width: 0.3 },
+        look: GROUND,
+      })),
+    ],
+  }
+
+  const frame = (x: number, lean: number): Primitive[] => [
+    tube(0.2, p(x, 0, 0), p(x + lean, 3.2, 0)),
+    tube(0.2, p(x + 5, 0, 0), p(x + 5 + lean, 3.2, 0)),
+    box(x + lean - 0.25, 3.1, -0.25, x + 5.25 + lean, 3.55, 0.25),
+  ]
+  const infill: Overlay = {
+    id: 'infill',
+    title: 'Стена вплотную и стена с зазором',
+    items: [
+      { id: 'floor', geometry: [box(-1, -0.25, -0.8, 15, 0, 0.8)], look: FLOOR },
+      { id: 'tight-frame', geometry: frame(0.3, 0.12), look: BODY },
+      {
+        id: 'tight-wall',
+        label: 'Вплотную: стена стала распоркой',
+        labelAt: p(2.9, 4, 0),
+        geometry: [box(0.52, 0, -0.12, 5.12, 3.08, 0.12)],
+        look: look('#d8a27a'),
+      },
+      {
+        id: 'strut',
+        label: 'Сжатая диагональ',
+        labelAt: p(2.2, 1.9, -0.3),
+        geometry: [
+          tube(0.07, p(0.6, 3, -0.2), p(5, 0.1, -0.2)),
+          tube(0.04, p(0.9, 0.3, -0.2), p(2.2, 1.1, -0.2), p(3.4, 2.1, -0.2), p(4.9, 2.9, -0.2)),
+        ],
+        look: CRACK,
+      },
+      { id: 'loose-frame', geometry: frame(8.6, 0.32), look: GOOD },
+      {
+        id: 'loose-wall',
+        label: 'Зазор: рама гнётся свободно',
+        labelAt: p(11.4, 4, 0),
+        geometry: [box(9.25, 0, -0.12, 13.2, 2.8, 0.12)],
+        look: look('#d8a27a'),
+      },
+      {
+        id: 'ties',
+        label: 'Связи не дают стене упасть наружу',
+        labelAt: p(11.2, 1.2, -0.3),
+        geometry: [0.8, 1.6, 2.4].flatMap((y) => [
+          tube(0.045, p(8.65 + y * 0.1, y, -0.05), p(9.75, y, -0.05)),
+          tube(0.045, p(12.7, y, -0.05), p(13.65 + y * 0.1, y, -0.05)),
+        ]),
+        look: look('#1f6fb2'),
+      },
+      {
+        id: 'push',
+        label: 'Толчок',
+        labelAt: p(7.1, 3.35, 0),
+        arrow: { from: p(6.2, 3.3, 0), to: p(8.1, 3.3, 0), width: 0.22 },
+        look: FORCE,
+      },
+    ],
+  }
+
+  const eras = [
+    { label: 'До 1986: сейсмических норм нет', color: '#c0392b' },
+    { label: '1986–1992: короткие меры', color: '#e07b39' },
+    { label: '1992–1994: переход', color: '#e9b949' },
+    { label: 'С 1994: кипрский кодекс', color: '#a3b85a' },
+    { label: 'С 2012: Еврокоды', color: '#5d9a5b' },
+  ]
+  const ages: Overlay = {
+    id: 'old-house',
+    title: 'Год разрешения и правила',
+    items: [
+      { id: 'line', geometry: [box(-1, -0.12, -1.8, 20.5, 0, 1.8)], look: FLOOR },
+      ...eras.map((era, i): OverlayItem => ({
+        id: `era-${i}`,
+        label: era.label,
+        labelAt: p(i * 4.2 + 1.3, 3.5 + (i % 2) * 0.75, 0),
+        geometry: [
+          ...[0.1, 1.3, 2.5].map((dx) =>
+            tube(0.1 + i * 0.02, p(i * 4.2 + dx, 0, 0), p(i * 4.2 + dx, 1.4, 0)),
+          ),
+          box(i * 4.2 - 0.1, 1.4, -1.1, i * 4.2 + 2.7, 3.1, 1.1),
+        ],
+        look: look(era.color),
+      })),
+    ],
+  }
+
+  const after: Overlay = {
+    id: 'after-quake',
+    title: 'После толчка: смотреть снаружи',
+    items: [
+      {
+        id: 'out',
+        label: 'Отойти от стен на открытое место',
+        labelAt: p(7.5, 0.4, -7.2),
+        arrow: { from: p(7.5, 0.2, -2.5), to: p(7.5, 0.2, -7), width: 0.4 },
+        look: GOOD,
+      },
+      ...(
+        [
+          ['column', 'Углы дома и колонны: косые трещины, сколы', axisX(0), 1.4, -0.3],
+          ['glass', 'Стёкла и плитка могут упасть', axisX(1) + 2.3, 2.3, -0.3],
+          ['roof', 'Оборудование на крыше сдвинулось?', axisX(2), 4, width / 2],
+          ['smell', 'Запах газа, искры, вода: не входить', axisX(3), 0.9, -0.3],
+        ] as const
+      ).map(([id, label, x, y, z]): OverlayItem => ({
+        id,
+        label,
+        labelAt: p(x, y, z),
+        geometry: [ball(x, y, z, 0.12)],
+        look: BAD,
+      })),
+    ],
+  }
+
+  return [zones, rhythm, inertia, shape, soft, short, infill, order, hoops, ages, things, after]
 }

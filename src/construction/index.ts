@@ -44,3 +44,4 @@ export {
   type Operation,
   type OperationId,
 } from './operations'
+export { beamStirrups, columnHoops, HOOPS, STIRRUPS } from './systems/frame'

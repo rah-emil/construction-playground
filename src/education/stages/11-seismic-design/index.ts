@@ -66,6 +66,16 @@ export default defineStage({
       referenceIds: ['cy-seismic-zones-review-2026'],
     },
     {
+      text: 'Коэффициент грунта S для спектра типа 1 на Кипре: 1,0 (A), 1,2 (B), 1,15 (C), 1,35 (D), 1,4 (E).',
+      kind: 'regulation',
+      referenceIds: ['cy-cys-na-en1998-1'],
+    },
+    {
+      text: 'Кипрский сейсмический кодекс применяют к железобетонным зданиям с разрешением после 1 января 1994 года.',
+      kind: 'regulation',
+      referenceIds: ['cy-etek-preseismic-2025'],
+    },
+    {
       text: 'Цель сейсмического расчёта — не допустить обрушения, а не обещать дом без трещин.',
       kind: 'common-practice',
       referenceIds: ['iitk-eq-tip-8'],

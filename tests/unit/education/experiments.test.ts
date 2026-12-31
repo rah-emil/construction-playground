@@ -39,8 +39,8 @@ const falls = (list: number[]) => rises(list.map((value) => -value))
 
 describe('experiments', () => {
   it('covers all examples of the brief with unique ids', () => {
-    expect(EXPERIMENTS).toHaveLength(13)
-    expect(new Set(EXPERIMENTS.map((item) => item.id)).size).toBe(13)
+    expect(EXPERIMENTS).toHaveLength(15)
+    expect(new Set(EXPERIMENTS.map((item) => item.id)).size).toBe(15)
     for (const { stageIds: ids } of EXPERIMENTS) for (const id of ids) expect(stageIds).toContain(id)
   })
 
@@ -120,6 +120,23 @@ describe('experiments', () => {
     expect(falls(series('groundwater-level', 1, [0.5, 0.6, 0.7]))).toBe(true)
     expect(falls(series('tile-format', 0, [0.2, 0.4, 0.8, 1.2]))).toBe(true)
     expect(falls(series('tile-format', 2, [0.2, 0.4, 0.8, 1.2]))).toBe(true)
+  })
+
+  it('answers an earthquake by the Cyprus annex, checked by hand', () => {
+    // House 3.3 m: T = 0.075 x 3.3^0.75 = 0.184 s. A: plateau 0.25 x 2.5. D: 0.3375 x (1 + 0.184 / 0.2 x 1.5).
+    const [rock, , , soft] = series('ground-shaking', 2, ['rock', 'gravel', 'sand', 'soft-saturated'])
+    expect(rock).toBeCloseTo(0.625, 3)
+    expect(soft).toBeCloseTo(0.3375 * (1 + (0.18364 / 0.2) * 1.5), 3)
+    // Tower 25 m: T = 0.8385 s, behind the plateau: 0.625 x 0.4 / 0.8385 and 0.84375 x 0.8 / 0.8385.
+    const tower = series('ground-shaking', 3, ['rock', 'soft-saturated'])
+    expect(tower[0]).toBeCloseTo(0.2981, 3)
+    expect(tower[1]).toBeCloseTo(0.805, 3)
+    expect(tower[1]! / tower[0]!).toBeGreaterThan(soft! / rock!)
+  })
+
+  it('makes a taller storey more flexible', () => {
+    expect(falls(series('storey-height', 1, [3.2, 3.6, 4]))).toBe(true)
+    expect(rises(series('storey-height', 2, [3.2, 3.6, 4]))).toBe(true)
   })
 
   it('knows how the sun moves', () => {

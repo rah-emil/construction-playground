@@ -7,6 +7,7 @@ import {
   PARAM_LIMITS,
   validateModel,
 } from '@/construction'
+import { beamStirrups, columnHoops } from '@/construction/systems/frame'
 import type { HouseParams } from '@/domain/building'
 import type { SiteConditions, SoilType } from '@/domain/environment'
 import { MATERIAL_UNITS, unitOf } from '@/catalog/units'
@@ -234,5 +235,41 @@ describe('validity', () => {
     expect(
       validateModel({ ...model, elements: [...model.elements, copy] }).some((i) => i.severity === 'warning'),
     ).toBe(true)
+  })
+})
+
+describe('steel of the frame, checked by hand', () => {
+  const hoops = columnHoops(2.8, 3.3)
+  const gaps = (values: number[]) => values.slice(1).map((v, i) => v - values[i]!)
+
+  it('sets the hoops closer at the ends of a column and inside the joint', () => {
+    // Lap 0.05-0.80: 10 gaps of 75 mm. Middle 0.80-2.30: 8 gaps of 187.5 mm. End 2.30-2.79: 5 gaps of 98 mm.
+    // Joint 2.89-3.20: 4 gaps of 77.5 mm. The step from the end to the joint is 100 mm.
+    expect(hoops).toHaveLength(11 + 8 + 5 + 5)
+    const list = gaps(hoops)
+    expect(Math.max(...list.slice(0, 10))).toBeCloseTo(0.075, 6)
+    expect(Math.max(...list.slice(10, 18))).toBeCloseTo(0.1875, 6)
+    expect(Math.max(...list.slice(18))).toBeCloseTo(0.1, 6)
+  })
+
+  it('keeps the spacing in a house of any height and span', () => {
+    for (let height = 3.2; height <= 4.001; height += 0.05) {
+      const list = columnHoops(height - 0.5, height)
+      expect(Math.max(...gaps(list))).toBeLessThanOrEqual(0.2 + 1e-6)
+      expect(Math.min(...gaps(list))).toBeGreaterThan(0.05)
+    }
+    for (const span of [3.8, 4.6, 5.6]) {
+      const list = beamStirrups(0.3, 0.3 + span)
+      expect(list[0]).toBeCloseTo(0.35, 6)
+      expect(list.at(-1)).toBeCloseTo(0.25 + span, 6)
+      expect(Math.max(...gaps(list))).toBeLessThanOrEqual(0.2 + 1e-6)
+    }
+  })
+
+  it('counts the steel of a column with the hooks', () => {
+    // 8 bars from 0.02 to 3.25. A hoop: 4 x 0.224 + 2 x (0.02 + 0.08) = 1.096 m.
+    const bars = 8 * 3.23 * 256 * 0.00617
+    const ties = 29 * 1.096 * 64 * 0.00617
+    expect(quantity(model, 'rebar-b500', 'rebar.column.B1')).toBeCloseTo(bars + ties, 4)
   })
 })
