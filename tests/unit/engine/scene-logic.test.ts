@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { Overlay } from '@/domain/education'
 import { createTransition, poseAt } from '@/engine/animation'
 import { fitRadius, nearestAngle, presetPose } from '@/engine/cameras'
-import { overlaps, placeLabels, project, projectSegment } from '@/engine/labels'
+import { overlaps, placeLabels, project, projectSegment, wrapText } from '@/engine/labels'
 import { sunVector } from '@/engine/lighting'
 import { arrowPrimitives, overlayAnnotations } from '@/engine/overlays'
 import { NEUTRAL, PATTERN_SIZE, patternPixels, PATTERNS } from '@/engine/patterns'
@@ -57,6 +57,18 @@ describe('labels', () => {
     const segment = projectSegment({ x: 1, y: 0, z: 5 }, { x: 1, y: 0, z: -5 }, matrix, 200, 100)!
     expect(segment.every((p) => Number.isFinite(p.x) && p.w > 0)).toBe(true)
     expect(projectSegment({ x: 0, y: 0, z: -1 }, { x: 0, y: 0, z: -5 }, matrix, 200, 100)).toBeNull()
+  })
+  it('wraps long texts evenly and never cuts them', () => {
+    const measure = (text: string): number => text.length * 7
+    expect(wrapText('Щебень', measure)).toEqual(['Щебень'])
+    const text = 'Вода поднимается по порам грунта и останавливается у щебня'
+    const lines = wrapText(text, measure)
+    expect(lines.join(' ')).toBe(text)
+    expect(lines.length).toBeLessThanOrEqual(3)
+    expect(Math.min(...lines.map((l) => l.length))).toBeGreaterThan(10)
+    const long = `${text} ${text} ${text}`
+    expect(wrapText(long, measure)).toHaveLength(3)
+    expect(wrapText(long, measure).join(' ')).toBe(long)
   })
   it('hides labels that find no free place', () => {
     const label = { anchor: { x: 150, y: 100, w: 1 }, width: 80, height: 20, centred: false }

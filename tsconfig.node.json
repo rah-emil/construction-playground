@@ -1,8 +1,23 @@
 {
-  "include": ["vite.config.ts", "playwright.config.ts", "eslint.config.ts", "tests/e2e/**/*.ts", "scripts/**/*.ts"],
+  "include": [
+    "vite.config.ts",
+    "playwright.config.ts",
+    "eslint.config.ts",
+    "tests/e2e/**/*.ts",
+    "scripts/**/*.ts",
+    "src/app/e2e.d.ts"
+  ],
   "compilerOptions": {
     "tsBuildInfoFile": "./node_modules/.tmp/node.tsbuildinfo",
-    "target": "ES2023", "lib": ["ES2023", "DOM"], "module": "ESNext", "moduleResolution": "bundler",
-    "strict": true, "noEmit": true, "skipLibCheck": true, "types": ["node"], "allowImportingTsExtensions": true
+    "target": "ES2023",
+    "lib": ["ES2023", "DOM"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": ["node"],
+    "allowImportingTsExtensions": true,
+    "paths": { "@/*": ["./src/*"] }
   }
 }

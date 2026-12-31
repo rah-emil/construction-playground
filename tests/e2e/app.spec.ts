@@ -1,0 +1,196 @@
+import { expect, test, type Page } from '@playwright/test'
+
+/** Fails the test on any console error or uncaught exception. */
+test.beforeEach(({ page }) => {
+  const errors: string[] = []
+  page.on('console', (message) => message.type() === 'error' && errors.push(message.text()))
+  page.on('pageerror', (error) => errors.push(error.message))
+  Object.assign(page, { collectedErrors: errors })
+})
+test.afterEach(({ page }) => {
+  expect((page as Page & { collectedErrors: string[] }).collectedErrors).toEqual([])
+})
+
+const id = (page: Page, testId: string) => page.getByTestId(testId)
+
+async function open(page: Page, path: string) {
+  await page.goto(`/#${path}`)
+  await page.waitForFunction(() => window.__cp?.ready === true)
+}
+
+/** Share of pixels that differ from the top-left corner: an empty scene is one flat colour. */
+async function sceneVariety(page: Page): Promise<number> {
+  const shot = (await id(page, 'scene-canvas').screenshot()).toString('base64')
+  return page.evaluate(async (data) => {
+    const image = new Image()
+    image.src = `data:image/png;base64,${data}`
+    await image.decode()
+    const canvas = document.createElement('canvas')
+    canvas.width = 160
+    canvas.height = 100
+    const context = canvas.getContext('2d')!
+    context.drawImage(image, 0, 0, 160, 100)
+    const pixels = context.getImageData(0, 0, 160, 100).data
+    const colours = new Set<number>()
+    for (let i = 0; i < pixels.length; i += 4)
+      colours.add(((pixels[i]! >> 4) << 8) | ((pixels[i + 1]! >> 4) << 4) | (pixels[i + 2]! >> 4))
+    return colours.size
+  }, shot)
+}
+
+test('starts on the first lesson with a rendered scene', async ({ page }) => {
+  await open(page, '/')
+  await expect(id(page, 'stage-title')).toContainText('Знакомство с домом')
+  await expect(id(page, 'theory')).toContainText(/\S{4,}/)
+  await expect.poll(() => sceneVariety(page)).toBeGreaterThan(20)
+})
+
+test('opens a late stage directly with everything built before it', async ({ page }) => {
+  await open(page, '/learn/30-tiles-floors-paint')
+  await expect(id(page, 'stage-title')).toContainText('Плитка')
+  const meshes = await page.evaluate(() => window.__cp!.stats()!.meshes)
+  expect(meshes).toBeGreaterThan(20)
+})
+
+test('walks through substages forwards and back', async ({ page }) => {
+  await open(page, '/learn/17-foundation')
+  await id(page, 'substage-next').click()
+  await expect(page).toHaveURL(/read-ground/)
+  await id(page, 'substage-next').click()
+  await expect(page).toHaveURL(/gravel/)
+  await id(page, 'substage-prev').click()
+  await expect(page).toHaveURL(/read-ground/)
+})
+
+test('shows material, quantity and cost of a selected element', async ({ page }) => {
+  await open(page, '/explore')
+  await page.evaluate(() => window.__cp!.pickElement('column.B2'))
+  const panel = id(page, 'element-panel')
+  await expect(panel).toContainText('Колонна')
+  await expect(panel).toContainText('м³')
+  await expect(panel).toContainText('€')
+})
+
+test('selects an element with a real click on the canvas', async ({ page }) => {
+  await open(page, '/explore')
+  await page.waitForTimeout(1200)
+  const box = (await id(page, 'scene-canvas').boundingBox())!
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
+  await expect(id(page, 'element-panel')).toContainText(/м²|м³|шт|кг| м/)
+})
+
+test('hides and shows a layer', async ({ page }) => {
+  await open(page, '/explore')
+  await id(page, 'layers-toggle').click()
+  const before = await sceneVariety(page)
+  expect(before).toBeGreaterThan(20)
+  const picture = async () => (await id(page, 'scene-canvas').screenshot()).toString('base64')
+  const withRoof = await picture()
+  await id(page, 'layer-roof').click()
+  await expect.poll(async () => (await picture()) !== withRoof).toBe(true)
+})
+
+test('explains what a new scenario changes', async ({ page }) => {
+  await open(page, '/learn/17-foundation')
+  await id(page, 'scenario-select').selectOption({ label: 'Холодный континентальный' })
+  if (!(await id(page, 'env-panel').isVisible())) await id(page, 'env-open').click()
+  await expect(id(page, 'env-changes')).toContainText(/промерзан/i)
+})
+
+test('changes climate and soil independently', async ({ page }) => {
+  await open(page, '/learn/06-geology-geotechnics')
+  await id(page, 'env-open').click()
+  const climate = await id(page, 'climate-select').inputValue()
+  await id(page, 'soil-select').selectOption('rock')
+  await expect(id(page, 'climate-select')).toHaveValue(climate)
+  await expect(id(page, 'env-changes')).toContainText(/скал/i)
+})
+
+test('solves a task and a quiz, keeps the progress after a reload', async ({ page }) => {
+  await open(page, '/learn/17-foundation')
+  await id(page, 'tab-task').click()
+  await id(page, 'task-option-more-gravel').click()
+  await id(page, 'task-check').click()
+  await expect(id(page, 'task-result')).toContainText('просядет')
+  await id(page, 'task-retry').click()
+  await id(page, 'task-option-stop').click()
+  await id(page, 'task-check').click()
+  await expect(id(page, 'task-result')).toContainText('Проект рассчитан на другой грунт')
+
+  await id(page, 'tab-quiz').click()
+  const correct = [1, 2, 1, 0, 2, 0]
+  for (const [question, option] of correct.entries())
+    await id(page, `quiz-option-${question}-${option}`).click()
+  const check = page.getByRole('button', { name: /провер/i })
+  if (await check.isVisible()) await check.click()
+  await expect(id(page, 'quiz-result')).toContainText('6')
+
+  const progress = await id(page, 'progress-value').textContent()
+  await page.waitForTimeout(1500) // debounced save
+  await page.reload()
+  await page.waitForFunction(() => window.__cp?.ready === true)
+  await expect(id(page, 'progress-value')).toHaveText(progress!)
+})
+
+test('exports the estimate as CSV and JSON', async ({ page }) => {
+  await page.goto('/#/budget')
+  await expect(id(page, 'budget-total')).toContainText('€')
+  const read = async (testId: string) => {
+    const [download] = await Promise.all([page.waitForEvent('download'), id(page, testId).click()])
+    const chunks: Buffer[] = []
+    for await (const chunk of await download.createReadStream()) chunks.push(chunk as Buffer)
+    return Buffer.concat(chunks).toString('utf8')
+  }
+  const csv = await read('export-csv')
+  expect(csv.split('\n').length).toBeGreaterThan(60)
+  expect(csv).toContain(';')
+  const json = JSON.parse(await read('export-json')) as object
+  expect(JSON.stringify(json)).toContain('ready-mix-concrete')
+})
+
+test('runs an experiment with the shared model', async ({ page }) => {
+  await open(page, '/playground')
+  const list = page.locator('[data-testid^="experiment-"]:not([data-testid="experiment-control"])')
+  expect(await list.count()).toBeGreaterThanOrEqual(6)
+  await list.first().click()
+  await expect(id(page, 'experiment')).toBeVisible()
+})
+
+test('compares two variants and frees the second scene', async ({ page }) => {
+  await open(page, '/compare')
+  await expect(id(page, 'scene-canvas-b')).toBeVisible()
+  await expect(id(page, 'compare-metrics')).toContainText('Бетон')
+  await id(page, 'mode-explore').click()
+  await expect(id(page, 'scene-canvas-b')).toHaveCount(0)
+})
+
+test('does not leak meshes when stages are switched many times', async ({ page }) => {
+  await open(page, '/learn/17-foundation')
+  await page.waitForTimeout(1500)
+  const stats = () => page.evaluate(() => window.__cp!.stats()!)
+  const before = await stats()
+  for (let round = 0; round < 4; round++)
+    for (const stage of [
+      '06-geology-geotechnics',
+      '19-concrete-frame',
+      '26-electrical',
+      '33-landscape',
+      '17-foundation',
+    ]) {
+      await page.evaluate((next) => (location.hash = `/learn/${next}`), stage)
+      await page.waitForTimeout(350)
+    }
+  await page.waitForTimeout(1500)
+  const after = await stats()
+  expect(after.meshes).toBe(before.meshes)
+  expect(after.geometries).toBe(before.geometries)
+  await expect.poll(() => sceneVariety(page)).toBeGreaterThan(20)
+})
+
+test('is readable on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 })
+  await page.goto('/#/learn/17-foundation')
+  await expect(id(page, 'stage-title')).toBeVisible()
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
+  expect(overflow).toBeLessThanOrEqual(0)
+})
