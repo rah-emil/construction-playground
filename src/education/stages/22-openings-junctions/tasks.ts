@@ -2,10 +2,11 @@ import type { SceneContext, StageTask, StageView } from '@/domain/education'
 
 const text = (value: number, digits = 1) => value.toFixed(digits).replace('.', ',')
 
-/** Facade area taken by concrete: a 0.5 m band of beam and slab, and 14 faces of columns 0.3 x 2.8 m. */
+/** Facade area taken by concrete: a 0.5 m band of beam and slab, and 14 faces of columns 0.3 m wide below it. */
 const mean = ({ model }: SceneContext) => {
   const wall = model.metrics.externalWallArea
-  const frame = 2 * (model.params.length + model.params.width) * 0.5 + 14 * 0.3 * 2.8
+  const frame =
+    2 * (model.params.length + model.params.width) * 0.5 + 14 * 0.3 * (model.params.storeyHeight - 0.5)
   return { wall, frame, value: ((wall - frame) * 1.4 + frame * 2.8) / wall }
 }
 const JOINT_VIEW: StageView = {
@@ -52,9 +53,9 @@ export const tasks: StageTask[] = [
         solved,
         feedback: solved
           ? 'Готово. Помогла дверь: она занимает мало места, но пропускала почти весь звук.'
-          : share > 70
-            ? 'Почти весь звук идёт через дверь. Утолщать стену бесполезно, улучшайте дверь.'
-            : 'Теперь слабее стена. Добавьте ей звукоизоляции.',
+          : share >= 50
+            ? 'Больше звука идёт через дверь, поэтому обычно выгоднее улучшить её. Стена тоже может помочь, но дверь ограничит выигрыш.'
+            : 'Теперь больше звука идёт через стену. Добавьте ей звукоизоляции.',
       }
     },
     view: {
@@ -111,7 +112,7 @@ export const tasks: StageTask[] = [
       },
       {
         id: 'foam',
-        label: 'Заполнить пеной и сразу оштукатурить',
+        label: 'Заполнить пеной и сразу оштукатурить сверху',
         verdict: 'bad',
         explanation:
           'Пена податлива, но штукатурка поверх неё жёсткая и треснет. К тому же неизвестно, что удерживает верх стены при толчке.',
@@ -119,10 +120,10 @@ export const tasks: StageTask[] = [
       },
       {
         id: 'detail',
-        label: 'Оставить шов открытым и получить узел у конструктора',
+        label: 'Оставить шов и получить узел у конструктора',
         verdict: 'good',
         explanation:
-          'Открытый шов легко закончить завтра. В узле указаны ширина, материал и связи. Стена выдержит паузу, а переделка потребует ломать готовую кладку.',
+          'Открытый шов легко закончить позже, а переделка потребует ломать кладку. В узле указаны ширина, материал и связи. Но верх стены пока свободен, и ветер может её повалить. До ухода бригады ответственный за устойчивость проверяет стену, при необходимости ставит подпорки и закрывает проход рядом.',
         view: { ...JOINT_VIEW, highlight: ['joint.top', 'joint.ties'] },
       },
     ],
