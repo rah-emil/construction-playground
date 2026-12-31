@@ -190,7 +190,12 @@ export interface ParameterResult {
 export interface CalculationTask extends TaskBase {
   type: 'calculation'
   givens: (context: SceneContext) => { label: string; value: number; unit: string }[]
-  answer: (context: SceneContext) => { value: number; unit: string; tolerance: number; solution: string }
+  answer: (context: SceneContext) => {
+    value: number
+    unit: string
+    /** Absolute, in `unit`. */ tolerance: number
+    solution: string
+  }
 }
 
 export type StageTask = ChoiceTask | OrderTask | SortTask | FindTask | ParameterTask | CalculationTask

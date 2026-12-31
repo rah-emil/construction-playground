@@ -1,0 +1,389 @@
+[
+  {
+    "id": "nasa-power-climatology",
+    "title": "NASA POWER Climatology API: monthly and annual climatology 2001–2025, point 34.71 N, 33.02 E",
+    "url": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=ALLSKY_SFC_SW_DWN,T2M,T2M_MAX,T2M_MIN,PRECTOTCORR,RH2M,WS10M&community=RE&longitude=33.02&latitude=34.71&format=JSON",
+    "publisher": "NASA Langley Research Center, POWER Project",
+    "region": "Универсально (данные по точкам)",
+    "supports": [
+      "Окрестности Лимассола: средние месячные температуры от 13,9 до 28,1 °C, около 376 мм осадков в год, средняя влажность 69 %",
+      "Окрестности Лимассола: около 1914 кВт·ч/м² солнечной энергии на горизонтальную поверхность в год (сумма месячных средних)",
+      "Тем же запросом для других координат получены ряды точек 55,8° с. ш. 49,1° в. д.; 24,7° с. ш. 46,7° в. д.; 52,4° с. ш. 4,9° в. д.; 1,35° с. ш. 103,8° в. д.; 60,4° с. ш. 5,3° в. д."
+    ],
+    "checkedAt": "2026-12-31",
+    "access": "full"
+  },
+  {
+    "id": "nasa-power-methodology",
+    "title": "POWER Data Methodology",
+    "url": "https://power.larc.nasa.gov/docs/methodology/",
+    "publisher": "NASA Langley Research Center, POWER Project",
+    "region": "Универсально",
+    "supports": [
+      "Данные POWER получены из спутниковых наблюдений и моделей и полезны там, где мало наземных измерений"
+    ],
+    "checkedAt": "2026-12-31",
+    "access": "full"
+  },
+  {
+    "id": "gsd-ground-suitability",
+    "title": "Ground Suitability",
+    "url": "https://www.moa.gov.cy/moa/gsd/gsd.nsf/page37_en/page37_en?OpenDocument",
+    "publisher": "Cyprus Geological Survey Department",
+    "region": "Кипр",
+    "supports": [
+      "Геологическая служба Кипра составляет карты зон геологической пригодности и наблюдает за оползнями, особенно в районах Пафоса и Лимассола",
+      "На момент публикации карты пригодности покрывали только часть острова, поэтому отсутствие участка на карте не означает отсутствие риска",
+      "Служба изучает влияние набухания и усадки грунта на фундаменты"
+    ],
+    "checkedAt": "2026-12-31",
+    "access": "full"
+  },
+  {
+    "id": "gsd-sedimentary-sequence",
+    "title": "Autochthonous Sedimentary Sequence",
+    "url": "https://www.moa.gov.cy/moa/gsd/gsd.nsf/page50_en/page50_en?OpenDocument",
+    "publisher": "Cyprus Geological Survey Department",
+    "region": "Кипр",
+    "supports": [
+      "Формации Каннавиу и Мони содержат бентонитовые глины; формация Мони находится южнее Лимассольского леса",
+      "Формация Лефкара сложена мергелями и мелами"
+    ],
+    "checkedAt": "2026-12-31",
+    "access": "full"
+  },
+  {
+    "id": "gsd-groundwater",
+    "title": "Groundwater",
+    "url": "https://www.moa.gov.cy/moa/gsd/gsd.nsf/page53_en/page53_en?OpenDocument",
+    "publisher": "Cyprus Geological Survey Department",
+    "region": "Кипр",
+    "supports": [
+      "На Кипре есть водоносные слои в песке и гравии, в карстовых породах и в трещиноватой скале",
+      "Чрезмерная откачка привела к проникновению морской воды в прибрежный водоносный слой",
+      "Гипс и известняк могут содержать пустоты растворения"
+    ],
+    "checkedAt": "2026-12-31",
+    "access": "full"
+  },
+  {
+    "id": "cys-na-1998-3",
+    "title": "National Annex to CYS EN 1998-3:2005 (Including AC:2013)",
+    "url": "https://www.etek.org.cy/uploads/Ekgikloi/2021/88d7872147.pdf",
+    "publisher": "Cyprus Organisation for Standardisation (CYS), опубликовано ETEK",
+    "region": "Кипр",
+    "supports": [
+      "Для Кипра указаны три сейсмические зоны с опорным ускорением 0,15 g, 0,20 g и 0,25 g",
+      "Зоны определяет карта национального приложения к CYS EN 1998-1; сама карта в этом документе не приведена"
+    ],
+    "checkedAt": "2026-12-31",
+    "access": "full"
+  },
+  {
+    "id": "argyriou-2024-swelling",
+    "title": "Integration of Multi-Source Datasets for Assessing Ground Swelling/Shrinking Risk in Cyprus: The Case Studies of Pyrgos–Parekklisia and Moni",
+    "url": "https://mdpi-res.com/d_attachment/remotesensing/remotesensing-16-03185/article_deploy/remotesensing-16-03185.pdf",
+    "publisher": "Remote Sensing 16 (2024) 3185, MDPI",
+    "region": "Кипр, восточные окрестности Лимассола",
+    "supports": [
+      "В Пиргосе, Парекклисии и Мони изучены сезонные набухание и усадка грунта",
+      "Бентонитовые глины этих мест имеют высокую пластичность и высокий потенциал набухания",
+      "При росте влажности глинистый грунт набухает, при высыхании сжимается"
+    ],
+    "checkedAt": "2026-12-31",
+    "access": "full"
+  },
+  {
+    "id": "eu-flood-cyprus-2019",
+    "title": "First Flood Risk Management Plans – Member State: Cyprus, SWD(2019) 61 final",
+    "url": "https://data.consilium.europa.eu/doc/document/ST-6926-2019-ADD-34/en/pdf",
+    "publisher": "European Commission",
+    "region": "Кипр",
+    "supports": [
+      "На Кипре опубликованы карты опасности и риска затопления для выделенных районов",
+      "Эти районы связаны с быстрыми речными паводками; ливневые, морские и грунтовые затопления карты первого цикла не показывают"
+    ],
+    "checkedAt": "2026-12-31",
+    "access": "full"
+  },
+  {
+    "id": "bgs-shrink-swell",
+    "title": "BGS GeoSure: shrink–swell",
+    "url": "https://www.bgs.ac.uk/datasets/bgs-geosure-shrink-swell/",
+    "publisher": "British Geological Survey",
+    "region": "Великобритания; механизм универсален",
+    "supports": [
+      "Глинистые минералы впитывают воду и набухают, а при высыхании сжимаются",
+      "Движение зависит от вида и количества глины и сезонной влажности; особенно заметно в верхних двух метрах",
+      "На влажность влияют погода, деревья и деятельность человека"
+    ],
+    "checkedAt": "2026-12-31",
+    "access": "full"
+  },
+  {
+    "id": "bgs-shrink-swell-property",
+    "title": "Shrink–swell: property hazard information",
+    "url": "https://www.bgs.ac.uk/?p=6008",
+    "publisher": "British Geological Survey",
+    "region": "Великобритания",
+    "supports": [
+      "Для пластичных глин рекомендуют проверять пластичность и учитывать их при проектировании фундамента",
+      "Посадка и удаление деревьев рядом с домом меняют влажность грунта"
+    ],
+    "checkedAt": "2026-12-31",
+    "access": "full"
+  },
+  {
+    "id": "nrc-cbd-184",
+    "title": "CBD-184. Foundations on Swelling or Shrinking Subsoils",
+    "url": "https://web.mit.edu/parmstr/Public/NRCan/CanBldgDigests/cbd184_e.html",
+    "publisher": "National Research Council Canada",
+    "region": "Канада; механизм универсален",
+    "supports": [
+      "Набухающие глины могут давить на жёсткие конструкции и двигаться вверх и вниз при смене влажности",
+      "Глубину активной зоны определяют растительность, климат и застройка",
+      "Доля глины и число пластичности помогают предварительно оценить риск"
+    ],
+    "checkedAt": "2026-12-31",
+    "access": "full"
+  },
+  {
+    "id": "nrc-cbd-182",
+    "title": "CBD-182. Frost Action and Foundations",
+    "url": "https://web.mit.edu/parmstr/Public/NRCan/CanBldgDigests/cbd182_e.html",
+    "publisher": "National Research Council Canada",
+    "region": "Канада; механизм универсален",
+    "supports": [
+      "Для морозного пучения нужны одновременно подходящий грунт, вода и промерзание",
+      "Пески и гравий обычно не пучатся, глины, пылеватые грунты и очень мелкие пески способны к пучению",
+      "Замена грунта, отвод воды и утепление могут убрать одно из условий"
+    ],
+    "checkedAt": "2026-12-31",
+    "access": "full"
+  },
+  {
+    "id": "nrc-cbd-26",
+    "title": "CBD-26. Ground Freezing and Frost Heaving",
+    "url": "https://web.mit.edu/parmstr/Public/NRCan/CanBldgDigests/cbd026_e.html",
+    "publisher": "National Research Council Canada",
+    "region": "Канада; механизм универсален",
+    "supports": [
+      "Подъём грунта вызывают линзы льда, которые притягивают воду, а не только расширение замёрзшей воды",
+      "Глубина промерзания зависит от температуры воздуха, влажности, вида грунта и снега"
+    ],
+    "checkedAt": "2026-12-31",
+    "access": "full"
+  },
+  {
+    "id": "ndgs-frost-heave",
+    "title": "Frost Heave (Geo News, July 2011)",
+    "url": "https://www.dmr.nd.gov/ndgs/documents/newsletter/2011Summer/FrostHeave.pdf",
+    "publisher": "North Dakota Geological Survey",
+    "region": "США, Северная Дакота; механизм универсален",
+    "supports": [
+      "Пучение требует мороза, подходящего грунта и доступной воды",
+      "Линзы льда могут поднять поверхность намного сильнее, чем простое расширение воды"
+    ],
+    "checkedAt": "2026-12-31",
+    "access": "full"
+  },
+  {
+    "id": "nrc-cbd-148",
+    "title": "CBD-148. Foundation Movements",
+    "url": "https://web.mit.edu/parmstr/Public/NRCan/CanBldgDigests/cbd148_e.html",
+    "publisher": "National Research Council Canada",
+    "region": "Универсально",
+    "supports": [
+      "Неравномерная осадка опаснее общей",
+      "Глина может сжиматься много лет, пока вода выходит из пор",
+      "Осадка различается из-за толщины и сжимаемости слоёв и из-за нагрузки"
+    ],
+    "checkedAt": "2026-12-31",
+    "access": "full"
+  },
+  {
+    "id": "nrc-cbd-12",
+    "title": "CBD-12. House foundations",
+    "url": "https://web.mit.edu/parmstr/Public/NRCan/CanBldgDigests/cbd012_e.html",
+    "publisher": "National Research Council Canada",
+    "region": "Канада; общие принципы универсальны",
+    "supports": [
+      "Органические и насыпные грунты часто дают большую осадку и требуют отдельного внимания",
+      "Крупнозернистые грунты хорошо пропускают воду, мелкозернистые осушаются плохо",
+      "Уровень воды нужно оценивать с учётом сезона",
+      "Риск затопления и устойчивость склона проверяют при выборе места"
+    ],
+    "checkedAt": "2026-12-31",
+    "access": "full"
+  },
+  {
+    "id": "nrc-cbd-81",
+    "title": "CBD-81. Selecting the Foundation",
+    "url": "https://web.mit.edu/parmstr/Public/NRCan/CanBldgDigests/cbd081_e.html",
+    "publisher": "National Research Council Canada",
+    "region": "Канада; общие принципы универсальны",
+    "supports": [
+      "Выбор фундамента зависит от нагрузок, грунта и воды",
+      "Глубина скалы может резко меняться на небольшом расстоянии"
+    ],
+    "checkedAt": "2026-12-31",
+    "access": "full"
+  },
+  {
+    "id": "nrc-cbd-30",
+    "title": "CBD-30. Water and Building Materials",
+    "url": "https://web.mit.edu/parmstr/Public/NRCan/CanBldgDigests/cbd030_e.html",
+    "publisher": "National Research Council Canada",
+    "region": "Универсально",
+    "supports": [
+      "Разрушение от мороза зависит от насыщения водой, числа циклов, скорости замерзания и строения пор",
+      "Кристаллы солей под поверхностью могут отслаивать материал",
+      "Вода нужна для коррозии металла, а соли способствуют электрохимическому процессу"
+    ],
+    "checkedAt": "2026-12-31",
+    "access": "full"
+  },
+  {
+    "id": "nrc-cbd-123",
+    "title": "CBD-123. Cold Weather Masonry Construction",
+    "url": "https://web.mit.edu/parmstr/Public/NRCan/CanBldgDigests/cbd123_e.html",
+    "publisher": "National Research Council Canada",
+    "region": "Канада; механизм универсален",
+    "supports": ["На холоде твердение цемента замедляется, и раствор дольше уязвим для замерзания"],
+    "checkedAt": "2026-12-31",
+    "access": "full"
+  },
+  {
+    "id": "nrc-cbd-37",
+    "title": "CBD-37. Snow Loads on Roofs",
+    "url": "https://web.mit.edu/parmstr/Public/NRCan/CanBldgDigests/cbd037_e.html",
+    "publisher": "National Research Council Canada",
+    "region": "Канада; механизм универсален",
+    "supports": [
+      "Снеговая нагрузка зависит от места, открытости и формы крыши",
+      "Ветер переносит снег и создаёт местные скопления у высоких частей крыши"
+    ],
+    "checkedAt": "2026-12-31",
+    "access": "full"
+  },
+  {
+    "id": "nrc-cbd-28",
+    "title": "CBD-28. Wind on Buildings",
+    "url": "https://web.mit.edu/parmstr/Public/NRCan/CanBldgDigests/cbd028_e.html",
+    "publisher": "National Research Council Canada",
+    "region": "Универсально",
+    "supports": [
+      "Ветер может отрывать плохо закреплённые крыши, а местное разрежение — поднимать кровельные материалы"
+    ],
+    "checkedAt": "2026-12-31",
+    "access": "full"
+  },
+  {
+    "id": "nrc-cbd-34",
+    "title": "CBD-34. Wind Pressures On Buildings",
+    "url": "https://web.mit.edu/parmstr/Public/NRCan/CanBldgDigests/cbd034_e.html",
+    "publisher": "National Research Council Canada",
+    "region": "Универсально",
+    "supports": [
+      "Разница давления ветра может проталкивать дождь через примыкания и швы",
+      "Давление ветра растёт с квадратом скорости"
+    ],
+    "checkedAt": "2026-12-31",
+    "access": "full"
+  },
+  {
+    "id": "usgs-liquefaction",
+    "title": "Liquefaction Susceptibility",
+    "url": "https://earthquake.usgs.gov/education/geologicmaps/liquefaction.php",
+    "publisher": "U.S. Geological Survey",
+    "region": "США, район Сан-Франциско; механизм универсален",
+    "supports": [
+      "Насыщенные водой песок и пылеватый грунт при сильной тряске могут вести себя как жидкость",
+      "Особенно уязвимы старые насыпи на бывшем дне залива и молодые рыхлые русловые отложения"
+    ],
+    "checkedAt": "2026-12-31",
+    "access": "full"
+  },
+  {
+    "id": "usgs-landslides-2004",
+    "title": "Landslide Types and Processes, Fact Sheet 2004-3072",
+    "url": "https://pubs.usgs.gov/fs/2004/3072/fs-2004-3072.html",
+    "publisher": "U.S. Geological Survey",
+    "region": "Универсально",
+    "supports": [
+      "Причины оползней включают слабые породы, неудачный наклон слоёв, подмыв и подрезку подножия, нагрузку на склон",
+      "Разжижение возникает в рыхлых водонасыщенных несвязных грунтах обычно при быстрой тряске"
+    ],
+    "checkedAt": "2026-12-31",
+    "access": "full"
+  },
+  {
+    "id": "fhwa-nhi-01-031",
+    "title": "Subsurface Investigations — Geotechnical Site Characterization, FHWA NHI-01-031",
+    "url": "https://research.engineering.ucdavis.edu/sil/wp-content/uploads/sites/16/2016/04/NHI-2002-Manual-Suburface-Investigations.pdf",
+    "publisher": "Federal Highway Administration, National Highway Institute",
+    "region": "США; методы универсальны",
+    "supports": [
+      "Изыскания сочетают бурение, образцы, зондирование, геофизику и лабораторные испытания",
+      "Уровень воды измеряют с учётом его сезонных изменений",
+      "Набухающие, просадочные и органические грунты требуют подбора специальных испытаний"
+    ],
+    "checkedAt": "2026-12-31",
+    "access": "full"
+  },
+  {
+    "id": "psu-aquifers",
+    "title": "EARTH 111, 6.1 Aquifers and Properties",
+    "url": "https://courses.ems.psu.edu/earth111/book/export/html/681",
+    "publisher": "Penn State University, College of Earth and Mineral Sciences",
+    "region": "Универсально",
+    "supports": [
+      "Пористость и проницаемость — разные свойства",
+      "Глины и пылеватые породы обычно задерживают поток воды, крупные осадки и трещиноватые породы его проводят",
+      "Над уровнем воды есть зона капиллярного подъёма"
+    ],
+    "checkedAt": "2026-12-31",
+    "access": "full"
+  },
+  {
+    "id": "hse-excavations",
+    "title": "Excavations",
+    "url": "https://www.hse.gov.uk/construction/safetytopics/excavations.htm",
+    "publisher": "Health and Safety Executive",
+    "region": "Великобритания; физические риски универсальны",
+    "supports": [
+      "Нельзя считать, что стенка котлована удержится без опоры при любых условиях",
+      "Котлован может подорвать опору соседних фундаментов",
+      "Техника и материалы у края увеличивают риск обрушения"
+    ],
+    "checkedAt": "2026-12-31",
+    "access": "full"
+  },
+  {
+    "id": "chloride-bridge-2020",
+    "title": "Chloride Distribution and Steel Corrosion in a Concrete Bridge after Long-Term Exposure to Natural Marine Environment",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7503823",
+    "publisher": "Рецензируемая статья, открытый архив PubMed Central",
+    "region": "Универсально",
+    "supports": [
+      "Хлориды проникают в бетон и при достаточном содержании разрушают защитный слой на стали",
+      "Продукты коррозии расширяются и могут вызвать трещины и отслоение бетона",
+      "В трещиноватом бетоне перенос хлоридов идёт глубже"
+    ],
+    "checkedAt": "2026-12-31",
+    "access": "full"
+  },
+  {
+    "id": "epa-mold-course-2",
+    "title": "Mold Course Chapter 2",
+    "url": "https://www.epa.gov/mold/mold-course-chapter-2",
+    "publisher": "U.S. Environmental Protection Agency",
+    "region": "США; механизм универсален",
+    "supports": [
+      "Плесень часто появляется в холодных углах за мебелью, где образуется конденсат",
+      "Протечки и конденсат — обычные причины сырости"
+    ],
+    "checkedAt": "2026-12-31",
+    "access": "full"
+  }
+]

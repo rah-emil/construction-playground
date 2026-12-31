@@ -1,0 +1,741 @@
+[
+  {
+    "id": "cy-planning-permission",
+    "title": "Planning permission",
+    "url": "https://www.businessincyprus.gov.cy/business-sectors/planning-permission/",
+    "publisher": "Point of Single Contact, Министерство энергетики, торговли и промышленности Кипра",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Планировочное разрешение нужно до начала любой застройки; заявка подаётся электронно через ИППОДАМОС.",
+      "Проект проверяют на соответствие плану развития территории; архитектурные чертежи и генплан подписывает ответственный проектировщик.",
+      "Целевой срок решения — 3 месяца, его могут продлить; разрешение действует 3 года, если в нём не указано иное.",
+      "Для участка, который не является зарегистрированным plot, нужно подтверждение заявки на сертификат внешних границ.",
+      "Предварительное мнение органа планирования можно запросить до полной заявки; оно действует 1 год."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-building-permission",
+    "title": "Building permission",
+    "url": "https://www.businessincyprus.gov.cy/business-sectors/building-permission/",
+    "publisher": "Point of Single Contact, Министерство энергетики, торговли и промышленности Кипра",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "После планировочного разрешения нужно отдельное разрешение на строительство от районной организации (EOA).",
+      "Примерный состав заявки: архитектура, расчёт конструкций, электрика, механика с канализацией, геологическое исследование, документы по энергоэффективности, поручение надзора.",
+      "Заявку подаёт собственник через проектировщика в системе ИППОДАМОС."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-eoa-licensing-faq",
+    "title": "Frequently Asked Questions – Licensing",
+    "url": "https://eoalemesos.org.cy/en/faqs-licensing",
+    "publisher": "EOA Лимасола (Районная организация местного самоуправления)",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "С 1 июля 2024 года заявки на планировочные и строительные разрешения в районе Лимасола подаются только электронно.",
+      "Планировочная зона задаёт коэффициент застройки, процент покрытия участка, число этажей и высоту.",
+      "Базовые условия застройки: достаточный подъезд, разрешённый вид использования, соблюдение коэффициентов.",
+      "Для участков, которые не являются plot, нужен сертификат внешней разбивки границ; возможны требования по дорогам и озеленению.",
+      "До двух домов на plot без отступлений от правил: вместо планировочного разрешения возможен сертификат (KDP 322/2024), сбор 60 евро, 20 рабочих дней; проверяется выборка.",
+      "Заявка A9 — свидетельство об одобрении (Certificate of Approval)."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-eoa-planning-guide",
+    "title": "Συνοπτικός Ηλεκτρονικός Οδηγός Υποβολής Πολεοδομικών Αιτήσεων ΕΟΑ Λεμεσού",
+    "url": "https://eoalemesos.org.cy/uploads/docs/7198e21e74.pdf",
+    "publisher": "EOA Лимасола (Районная организация местного самоуправления)",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Состав электронной планировочной заявки: генплан в масштабе 1:100, 1:200 или 1:250, не менее 4 фотографий, годовая лицензия ETEK у проектировщика.",
+      "Если участок не зарегистрирован как plot, отдельно проверяют подъезд или право прохода и внешнюю разбивку границ."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-eoa-larnaca-building",
+    "title": "Τομέας Οικοδομικής Αδειοδότησης: Τύποι Αιτήσεων, Διαδικασίες Αδειοδότησης & Συνηθέστερα Προβλήματα",
+    "url": "https://etek.org.cy/uploads/2026/c3c8e1012w.pdf",
+    "publisher": "EOA Ларнаки, опубликовано ETEK",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Подробный список документов к заявке A1: конструкции, электрика, механика, дренаж, сертификат энергоэффективности, геологическое исследование, заявление о доступности.",
+      "Финальное свидетельство об одобрении (A9) подтверждает, что дом построен по разрешению и действующим нормам.",
+      "При быстрой процедуре A12 инженер надзора сообщает органу не позднее чем за 5 рабочих дней о завершении опалубки фундамента и о завершении несущего каркаса; проверки на площадке идут как минимум выборочно.",
+      "Процедура A12 требует plot или plot в стадии создания; неверные существенные данные прекращают действие разрешения.",
+      "Часть малых построек до 20 м² и пристроек, включая фотоэлектрические системы, освобождается от разрешения на строительство по отдельной процедуре A4 (KDP 384/2022), но с документами и не во всех зонах."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-etek-permits-2026",
+    "title": "Αδειοδότηση Αναπτύξεων – Σημεία που χρήζουν βελτίωσης και δυσκολίες που αντιμετωπίζουν οι μελετητές",
+    "url": "https://etek.org.cy/uploads/2026/df75a5c311.pdf",
+    "publisher": "ETEK (Научно-техническая палата Кипра)",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Быстрая процедура A12 рассчитана на проекты низкого и среднего риска, включая застройку до четырёх домов.",
+      "Реформа ещё не устранила задержки и недостатки системы ИППОДАМОС; единый чек-лист для финального свидетельства только предлагается."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-news-fast-track-2026",
+    "title": "Govt heralds fast-tracked housing licensing reform",
+    "url": "https://cyprus-mail.com/2026/06/25/govt-heralds-fast-tracked-housing-licensing-reform",
+    "publisher": "Cyprus Mail",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "По словам министра, около 3000 домов получили разрешение за 40 рабочих дней и около 1000 многоквартирных зданий — за 80."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-etek-contractor-2026",
+    "title": "Εγκύκλιος 01/26: Υποχρεώσεις Μελετητών και Επιβλεπόντων Μηχανικών (Ν. 29(I)/2001-2013)",
+    "url": "https://etek.org.cy/uploads/2026/2bdd23f6cd.pdf",
+    "publisher": "ETEK (Научно-техническая палата Кипра)",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Работы можно поручать только подрядчику из реестра Совета подрядчиков с годовой лицензией нужного класса и категории.",
+      "Поручение незарегистрированному подрядчику — нарушение, а договор недействителен (закон 29(I)/2001).",
+      "Проектировщики и инженеры надзора должны проверять регистрацию подрядчика."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-etek-mep-circular-2026",
+    "title": "Εγκύκλιος ΕΤΕΚ 05/2026: Μηχανολογικές και Ηλεκτρολογικές Εγκαταστάσεις",
+    "url": "https://www.etek.org.cy/uploads/2026/2e056aa98e.pdf",
+    "publisher": "ETEK (Научно-техническая палата Кипра)",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Для заявок после 11.03.2026 отдельные дома тоже должны иметь проект отопления, кондиционирования и горячей воды.",
+      "К сертификату завершения работ прикладывают подтверждения инженера-механика и инженера-электрика; он нужен для финального одобрения.",
+      "Требование состоять в реестре проектировщиков и инженеров надзора ETEK для этих проектов начнёт действовать в июле 2028 года."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-kdp-129-2026",
+    "title": "Κ.Δ.Π. 129/2026: Μηχανολογικές και Ηλεκτρολογικές Εγκαταστάσεις",
+    "url": "https://www.etek.org.cy/uploads/2026/2a30302cb8.pdf",
+    "publisher": "Официальная газета Республики Кипр, копия на сайте ETEK",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Проект электрической или механической установки подаётся для новых зданий вместе с заявкой на разрешение на строительство.",
+      "Для технических систем здания проект включает расчёт размеров, общую энергоэффективность и требования к правильному монтажу.",
+      "Проектировщик установки, который ведёт надзор, письменно подтверждает выполнение по проекту; изменения требуют его согласия и исправленных чертежей."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-dls-faq",
+    "title": "Frequently Asked Questions (DLS Portal)",
+    "url": "https://portal.dls.moi.gov.cy/en/?p=7624",
+    "publisher": "Департамент земель и съёмки Кипра (Department of Lands and Surveys)",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Интерактивную карту с площадью, стоимостью и характеристиками участка можно смотреть без учётной записи.",
+      "Владельца участка портал не раскрывает; сведения даёт платное свидетельство о поиске (форма N50).",
+      "Слой планировочных зон доступен бесплатно; разбивку границ можно заказать онлайн."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-ejustice-land",
+    "title": "Land registers in EU countries (Cyprus)",
+    "url": "https://e-justice.europa.eu/topics/registers-business-insolvency-land/land-registers-eu-countries/cy_en",
+    "publisher": "European e-Justice Portal",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Земельный реестр хранит привязку к съёмке, расположение, площадь, обременения, договоры продажи, сервитуты и ограничительные условия.",
+      "Реестр не открыт для всех: сведения получают заинтересованные лица, в том числе возможный покупатель."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-etek-geo-zones-2023",
+    "title": "Εγκύκλιος 01/23: απαιτήσεις σε σχέση με Ζώνες Γεωλογικής Καταλληλότητας",
+    "url": "https://www.etek.org.cy/uploads/Ekgikloi/2023/297bbe3c0f.pdf",
+    "publisher": "ETEK (Научно-техническая палата Кипра)",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Карта зон геологической пригодности покрывает 85 % свободной территории Кипра (данные 2023 года).",
+      "Зона 00 — застройка не допускается; 00A — новое строительство не рекомендуется; 01 — исследование для любой застройки.",
+      "Зона 02 — исследование для новых зданий и пристроек выше двух этажей и/или с подвалом и/или бассейном; зона 03 — исследование по этой схеме не требуется.",
+      "Зону проверяют в геопортале Геологической службы до эскизного проекта; исследование готовит геолог или инженер-геотехник, член ETEK."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-etek-geo-stage-2023",
+    "title": "Εγκύκλιος 03/2023: Επιστολή του Τμήματος Πολεοδομίας και Οικήσεως για Ζώνες Γεωλογικής Καταλληλότητας",
+    "url": "https://www.etek.org.cy/uploads/News/c64e0c1440.pdf",
+    "publisher": "ETEK (Научно-техническая палата Кипра)",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Геологическое или геотехническое исследование подают на этапе разрешения на строительство, а не планировочного.",
+      "Исследование выполняют по Еврокоду 7 и национальным приложениям; его выводы могут потребовать изменить проект."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-etek-geo-2026",
+    "title": "Ερωτήματα Μελών ΕΤΕΚ – Διευκρινήσεις Τμήματος Πολεοδομίας και Οικήσεως",
+    "url": "https://www.etek.org.cy/uploads/2026/9e2d0e8f4c.pdf",
+    "publisher": "ETEK и Департамент градостроительства и жилья",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Исследование для зон 01 и 02 остаётся условием выдачи разрешения на строительство и при ускоренной процедуре."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-gsd-suitability",
+    "title": "Ground Suitability",
+    "url": "https://www.moa.gov.cy/moa/gsd/gsd.nsf/page37_en/page37_en?OpenDocument",
+    "publisher": "Геологическая служба Кипра (Geological Survey Department)",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Служба составляет зоны пригодности и наблюдает оползни, в том числе в районах Пафоса и Лимасола (Писсури).",
+      "Среди изучаемых опасностей — оползни и провалы, связанные с карстом.",
+      "На странице указано старое покрытие зонирования 9,65 %: для текущего состояния её использовать нельзя."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-gsd-survey-permit",
+    "title": "Carrying out a geological survey",
+    "url": "https://www.moa.gov.cy/moa/gsd/gsd.nsf/page21_en/page21_en?OpenDocument",
+    "publisher": "Геологическая служба Кипра (Geological Survey Department)",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Для геологических изысканий нужно разрешение директора Геологической службы (закон 140(I)/2013); заявку подаёт квалифицированный специалист."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-gsd-limassol-microzonation",
+    "title": "Seismic Microzonation in greater urban Limassol area, 1999 – 2000",
+    "url": "https://www.moa.gov.cy/moa/gsd/gsd.nsf/All/915D3A965BAE962CC22585FA002FFA0D?OpenDocument",
+    "publisher": "Геологическая служба Кипра (Geological Survey Department)",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "В 1999–2000 годах провели сейсмическое микрозонирование Лимасола; одной из целей было выявить участки, склонные к разжижению грунта."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-nicosia-marl",
+    "title": "Seasonal Ground Movement Due to Swelling/Shrinkage of Nicosia Marl",
+    "url": "https://agris.fao.org/search/fr/records/65df6a000f3e94b9e5d856d4",
+    "publisher": "AGRIS, FAO",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "В Никосии мергели сезонно поднимаются и оседают, и это связано с их пластичностью. Для Лимасола источник ничего не доказывает."
+    ],
+    "access": "abstract"
+  },
+  {
+    "id": "cy-cys-na-en1998-1",
+    "title": "National Annex to CYS EN 1998-1:2004 (Including A1:2013 and AC:2009)",
+    "url": "https://www.cys.org.cy/wp-content/uploads/2024/08/Cyprus_National_Annex_to_CYS_EN_1998-1_2004_Including_A1_2013__Corrigendum_AC_2009_1.pdf",
+    "publisher": "CYS (Кипрская организация по стандартизации)",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Карта сейсмических зон: зона 1 — 0,15; зона 2 — 0,20; зона 3 — 0,25 (расчётное ускорение αgR на грунте типа A в долях g), вероятность превышения 10 % за 50 лет.",
+      "На карте город Лимасол и прибрежная полоса лежат в зоне 3; севернее, в холмах (Матиколони, Келлаки), — зона 2.",
+      "Коэффициент важности γI: 0,8 для класса I, 1,2 для III и 1,4 для IV.",
+      "Низкий класс пластичности L разрешён только для зданий класса важности I."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-cys-na-en1998-3",
+    "title": "National Annex to CYS EN 1998-3:2005 (Including AC:2013)",
+    "url": "https://www.etek.org.cy/uploads/Ekgikloi/2021/88d7872147.pdf",
+    "publisher": "CYS, опубликовано ETEK",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Еврокоды обязательны на Кипре с 1 января 2012 года.",
+      "Сейсмические зоны 1, 2 и 3 имеют αgR 0,15 g, 0,20 g и 0,25 g; для новых конструкций период повторяемости — 475 лет."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-cys-na-en1997-1",
+    "title": "National Annex to CYS EN 1997-1:2004 (Including A1:2013 and AC:2009)",
+    "url": "https://www.cys.org.cy/wp-content/uploads/2024/08/Cyprus_National_Annex_EN_1997-1_2004_AC_2009_A1_2013.pdf",
+    "publisher": "CYS (Кипрская организация по стандартизации)",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Для Кипра выбран расчётный подход 2 Еврокода 7, для общей устойчивости (склоны) — подход 3."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-cys-annexes",
+    "title": "Εθνικά Προσαρτήματα Ευρωκωδίκων",
+    "url": "https://www.cys.org.cy/protypa-typopoiisi/ethnika-prosartimata-evrokodikon/",
+    "publisher": "CYS (Кипрская организация по стандартизации)",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "CYS публикует кипрские национальные приложения к Еврокодам бесплатно; при расхождении главной считается английская версия."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-seismic-zones-review-2026",
+    "title": "Cyprus Reviewing Seismic Zones, Says Geological Survey Seismologist",
+    "url": "https://en.politis.com.cy/news/1025442/cyprus-reviewing-seismic-zones-says-geological-survey-seismologist",
+    "publisher": "Politis",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": ["Действующие сейсмические зоны изданы в 2004 году; на август 2026 года идёт их пересмотр."],
+    "access": "full"
+  },
+  {
+    "id": "cy-whe-rc-frame",
+    "title": "Housing Report 13: Gravity designed reinforced concrete frame buildings with unreinforced masonry infill (Cyprus)",
+    "url": "https://world-housing.net/wp-content/uploads/2024/09/record_13.pdf",
+    "publisher": "World Housing Encyclopedia (EERI / IAEE)",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Железобетонный каркас с кладочным заполнением широко распространён на Кипре.",
+      "У старых зданий без сейсмического расчёта уязвимы мягкие первые этажи и нерегулярно расставленные колонны; заполнение получает диагональные трещины.",
+      "Землетрясения 1995, 1996 и 1999 годов затронули Пафос и Лимасол."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-energy-kdp-121-2020",
+    "title": "Ανακοίνωση: Νέες Απαιτήσεις Ελάχιστης Ενεργειακής Απόδοσης Κτιρίου",
+    "url": "https://etek.org.cy/uploads/Genikes-Eidiseis/2020/25-05/7b1c01vTXG.pdf",
+    "publisher": "Энергетическая служба, Министерство энергетики, торговли и промышленности Кипра (копия на сайте ETEK)",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "KDP 121/2020 задаёт минимальную энергоэффективность новых зданий, крупных реконструкций и элементов оболочки; применяется с 1 июля 2020 года."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-energy-law-2020",
+    "title": "Τροποποίηση του περί Ρύθμισης της Ενεργειακής Απόδοσης των Κτιρίων Νόμου (2020)",
+    "url": "https://www.etek.org.cy/uploads/Blog/2020/ccc224d8e1.pdf",
+    "publisher": "Энергетическая служба, Министерство энергетики, торговли и промышленности Кипра (копия на сайте ETEK)",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "В новых зданиях температура должна регулироваться отдельно в каждой комнате или зоне.",
+      "В новых жилых зданиях более чем с двумя парковочными местами нужна кабельная инфраструктура для зарядки электромобиля у каждого места."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-energy-requirements-history",
+    "title": "Εισαγωγή στο Ευρωπαϊκό και Εθνικό Νομοθετικό Πλαίσιο για την Ενεργειακή Απόδοση των Κτιρίων",
+    "url": "https://www.etek.org.cy/uploads/Genikes-Eidiseis/2019/30-12/1ec5015e3f.pdf",
+    "publisher": "Энергетическая служба, Министерство энергетики, торговли и промышленности Кипра (копия на сайте ETEK)",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Требования ужесточались: для стен новых зданий с 0,85 Вт/м²К (2007) до 0,72 (2013) и 0,4 (с 2017); для горизонтальных элементов с 0,75 до 0,63 и 0,4; для окон с 3,8 до 3,23 и 2,9.",
+      "В требованиях 2009 и 2013 годов указан солнечный нагрев горячей воды для жилья. Источник не описывает нормы после 2020 года."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-energy-nzeb-leaflet",
+    "title": "Κτίρια με σχεδόν μηδενική κατανάλωση ενέργειας",
+    "url": "https://etek.org.cy/uploads/ENIMEROSI/alli-enimerosi/nomothesies/25ad1e49f5.pdf",
+    "publisher": "Энергетическая служба, Министерство энергетики, торговли и промышленности Кипра (копия на сайте ETEK)",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Рекомендуемые приёмы для Кипра: наружное затенение, естественное проветривание, правильно ориентированный солнечный нагрев воды, тепловые насосы."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-energy-res-buildings",
+    "title": "Heating & Cooling support – Building obligations (Cyprus)",
+    "url": "https://clean-energy-islands.ec.europa.eu/countries/cyprus/legal/res-heating-and-cooling/res-h-building-obligations-minimum-energy-efficiency",
+    "publisher": "Clean energy for EU islands, Европейская комиссия",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Для зданий с почти нулевым потреблением возобновляемые источники покрывают не менее 25 % первичной энергии (KDP 122/2020).",
+      "Все новые здания должны быть почти нулевого потребления с 31 декабря 2020 года."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-energy-reform-2026",
+    "title": "Cyprus Prepares New Energy Efficiency Requirements for Buildings",
+    "url": "https://dom.com.cy/en/live/digest/cyprus-is-preparing-to-introduce-new-requirements-for-energy-efficiency-of-buildings/",
+    "publisher": "DOM LiVE",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "В августе 2026 года правительство одобрило законопроект: нулевые выбросы для всех новых зданий с 2030 года и солнечные установки на новом жилье к концу 2029 года. Принятие закона не проверено."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-tabula-stock",
+    "title": "CY Cyprus – Country Page (Residential Building Typology)",
+    "url": "https://episcope.eu/building-typology/country/cy/",
+    "publisher": "EPISCOPE / Cyprus Energy Agency",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Типовые значения: кирпичная стена 20 см со штукатуркой — 1,4 Вт/м²К, с 3 см утеплителя — 0,614; плоская железобетонная крыша — 3,3, с 5 см утеплителя — 0,553.",
+      "Неутеплённые железобетонные балки и колонны теряют больше тепла (2,8 Вт/м²К), чем кирпичная стена: это мостики холода.",
+      "По данным примерно 2011–2013 годов: солнечный нагрев только воды у 92,4 % отдельных домов, сплит-системы у 82 % жилья, 54,4 % зданий без утепления."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-cut-house-typology",
+    "title": "Energy Efficient Refurbishment and the Contribution of RES towards Nearly Zero Energy Houses",
+    "url": "https://www.iene.gr/symposium-cyprus2015/articlefiles/4thSession/Sergidi_Despina.pdf",
+    "publisher": "Cyprus University of Technology / IENE",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Пример старого дома в Никосии: неутеплённая плоская бетонная крыша, оштукатуренные кирпичные стены, сплит-системы и солнечный водонагреватель с электрическим резервом на крыше.",
+      "В этом примере на охлаждение приходится 73 % потребления."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-cut-cost-optimal",
+    "title": "Nearly-Zero Energy Buildings: Cost-Optimal Analysis of Building Envelope Characteristics",
+    "url": "https://ktisis.cut.ac.cy/bitstreams/6b6bb56c-25b3-4b86-bbc6-706eaaa470d3/download",
+    "publisher": "Cyprus University of Technology (Ktisis)",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Исследование оптимальной по стоимости оболочки для Лимасола, Никосии и Саиттаса рассматривает кирпичные стены 200 мм с утеплителем и воздушные тепловые насосы."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-brunel-insulation",
+    "title": "Thermal performance of dwellings in Cyprus and approaches for energy conservation",
+    "url": "https://bura.brunel.ac.uk/handle/2438/9204?mode=full",
+    "publisher": "Brunel University London",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "В выборке из 500 домов более 80 % не имели утеплённой оболочки.",
+      "Для новых домов автор считает выгодными теплоизоляционный кирпич или утепляющую штукатурку на стенах и пенополистирол на крыше."
+    ],
+    "access": "abstract"
+  },
+  {
+    "id": "cy-modern-housing",
+    "title": "Modern Housing, Regionalism and Mediterraneanism in Cyprus (1930–1974)",
+    "url": "https://www.mdpi.com/2075-5309/15/24/4492",
+    "publisher": "Buildings (MDPI)",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "С 1950-х годов железобетонный каркас сменил камень как основную несущую систему; он сделал обычными большие проёмы и плоские крыши."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-odyssee-solar",
+    "title": "Energy consumption by end-use",
+    "url": "https://odyssee-mure.eu/publications/efficiency-by-sector/households/energy-consumption-by-end-use.html",
+    "publisher": "ODYSSEE-MURE",
+    "region": "ЕС",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "На Кипре солнечные водонагреватели есть почти в 100 % жилья; солнечное облучение — 1886 кВт·ч/м² в год.",
+      "На Кипре расход на охлаждение воздуха — 0,15 toe на жильё, самый большой из приведённых в источнике."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-solar-hot-water",
+    "title": "‘You basically have free hot water’: how Cyprus became a world leader in solar heating",
+    "url": "https://grist.org/energy/you-basically-have-free-hot-water-how-cyprus-became-a-world-leader-in-solar-heating",
+    "publisher": "Grist",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": ["Обычная система — солнечные панели и бак на крыше; оценка доли домохозяйств — 93,5 %."],
+    "access": "full"
+  },
+  {
+    "id": "cy-eac-connection",
+    "title": "Network user connection",
+    "url": "https://www.eac.com.cy/EN/RegulatedActivities/Distribution/ElectricitySupplyInformation/Pages/default.aspx",
+    "publisher": "EAC (Управление электроэнергетики Кипра)",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Подключение дома к сети ведёт электрик с кипрской лицензией; сначала заявка в распределительную сеть, затем выбор поставщика."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-eac-inspection",
+    "title": "Electrical installation inspection",
+    "url": "https://pilot.eac.com.cy/en/distribution/external-partners/electrical-installation-inspection/",
+    "publisher": "EAC (Управление электроэнергетики Кипра)",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Новую электроустановку проверяет EAC; до проверки нужны заявления лицензированных проектировщика и монтажника и договор с поставщиком.",
+      "Есть отдельные проверки для временного однофазного питания и для фотоэлектрических систем."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-eac-net-billing",
+    "title": "Net Billing and Virtual Net Billing",
+    "url": "https://pilot.eac.com.cy/en/?p=28536",
+    "publisher": "EAC (Управление электроэнергетики Кипра)",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "По заявкам с 1 января 2026 года EAC заключает только договоры Net Billing или Virtual Net Billing.",
+      "Излишек энергии учитывается деньгами и переносится на следующий расчётный период."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-news-net-billing",
+    "title": "Applications plummet: the latest twist in the PV saga",
+    "url": "https://cyprus-mail.com/2026/08/30/applications-plummet-the-latest-twist-in-the-pv-saga",
+    "publisher": "Cyprus Mail",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "При Net Billing отданная в сеть энергия оплачивается по более низкой оптовой цене, поэтому выгоднее потреблять её сразу."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-news-grid-delay",
+    "title": "Finished, but not deliverable: homes without electricity",
+    "url": "https://cyprus-mail.com/2026/11/04/finished-but-not-deliverable-homes-without-electricity",
+    "publisher": "Cyprus Mail (колонка юриста)",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Там, где на новых участках ещё нет сети, подключение готового дома может задержаться на 2–2,5 года (оценка автора колонки)."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-vat-kpmg",
+    "title": "Reduced VAT rate (5%) on the supply or construction of a new dwelling",
+    "url": "https://kpmg.com/cy/en/insights/tax-alerts/reduced-vat-rate-5-percent-on-the-supply-or-construction-of-a-new-dwelling.html",
+    "publisher": "KPMG Cyprus",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Закон 42(I)/2023 действует с 16 июня 2023 года; закон 109(I)/2026 продлил переходный приём заявлений до 31 декабря 2026 года при условиях.",
+      "Старый режим относится к проектам, где планировочное разрешение получено или запрошено до 31 октября 2023 года."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-vat-limits",
+    "title": "Cyprus VAT on First Homes: Legislative Reform and Extension of Transitional Relief to 31 December 2026",
+    "url": "https://www.mondaq.com/cyprus/property-taxes/1780844/cyprus-vat-on-first-homes-legislative-reform-and-extension-of-transitional-relief-to-31-december-2026",
+    "publisher": "Mondaq / Legal 500",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "НДС 5 % на первые 130 м² основного жилья при стоимости до 350 000 евро; условие — общая площадь не больше 190 м² и сделка не дороже 475 000 евро. Остальное — 19 %.",
+      "Если предел 190 м² или 475 000 евро превышен, ставка 19 % на всё; с 1 января 2027 года остаётся только этот режим."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-eoa-water-faq",
+    "title": "Frequently Asked Questions – Water Supply",
+    "url": "https://eoalemesos.org.cy/en/faqs-water-supply",
+    "publisher": "EOA Лимасола (Районная организация местного самоуправления)",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Для водомера нужны разрешение на строительство, чертежи и титул.",
+      "EOA отвечает за сеть до водомера, собственник — после него; на field добавляются расходы на продление сети."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-eoa-sewer-connection",
+    "title": "Sewerage (подключение к канализации)",
+    "url": "https://eoalemesos.org.cy/en/sewerage-connection",
+    "publisher": "EOA Лимасола (Районная организация местного самоуправления)",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Частную канализацию до точки подключения собственник строит за свой счёт; до подключения нужно согласие.",
+      "Трубы осматривают до засыпки; старые септики и поглощающие ямы засыпают."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-eoa-sewer-faq",
+    "title": "Frequently Asked Questions – Sewerage",
+    "url": "https://eoalemesos.org.cy/en/faqs-sewerage",
+    "publisher": "EOA Лимасола (Районная организация местного самоуправления)",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Там, где работает канализация, поглощающая яма не разрешена; старые ямы засыпают в течение месяца после подключения.",
+      "Глубина общественного подключения — примерно 1,30 м; если дом ниже дороги, нужен насос.",
+      "Дождевую воду и конденсат кондиционеров нельзя сбрасывать в канализацию.",
+      "С 1 июля 2024 года функции SBLA перешли к EOA Лимасола."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-flood-zones-2026",
+    "title": "43 flood-prone areas have been identified in Cyprus",
+    "url": "https://dom.com.cy/en/live/digest/43-flood-risk-zones-have-been-identified-in-cyprus/",
+    "publisher": "DOM LiVE",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "На Кипре выделено 43 зоны риска внезапных паводков, в том числе 6 зон в районе Лимасола (среди них русла Гариллиса и река Ватья); рассматриваются сценарии 20, 100 и 500 лет."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-wdd-flood-map",
+    "title": "Χάρτης Επικινδυνότητας και Κινδύνων Πλημμύρας",
+    "url": "https://wdd.maps.arcgis.com/apps/webappviewer/index.html?id=479ed86d25ed4e0aaa58875111e3397f",
+    "publisher": "Департамент водного развития Кипра (Water Development Department)",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Существует официальная интерактивная карта опасности и риска паводков. Прочитано только описание карты, сами слои не просматривались."
+    ],
+    "access": "abstract"
+  },
+  {
+    "id": "cy-dli-owner-duties",
+    "title": "Βασικές Υποχρεώσεις του Κυρίου του Έργου (Κ.Δ.Π. 410/2015)",
+    "url": "https://www.etek.org.cy/uploads/ENIMEROSI/alli-enimerosi/nomothesies/bc0aac0233.doc",
+    "publisher": "Департамент инспекции труда Кипра (Department of Labour Inspection) (копия на сайте ETEK)",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Собственник письменно назначает координаторов безопасности этапов проектирования и строительства либо обеспечивает их назначение; это не снимает с него ответственность.",
+      "Координатора проектирования назначают до начала проекта, координатора строительства — до начала работы площадки.",
+      "Собственник обеспечивает план безопасности; досье безопасности он получает в течение трёх месяцев после сдачи и хранит доступным для обслуживания дома.",
+      "Для объектов, где координаторы не требуются, план безопасности готовит проектировщик, а дополняет подрядчик."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-dli-design-coordinator",
+    "title": "Καθήκοντα Συντονιστή Μελέτης (Κ.Δ.Π. 410/2015, Κανονισμός 8(3))",
+    "url": "https://www.etek.org.cy/uploads/ENIMEROSI/alli-enimerosi/nomothesies/7a3e04cfMn.pdf",
+    "publisher": "Департамент инспекции труда Кипра (Department of Labour Inspection) (копия на сайте ETEK)",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Координатор проектирования советует собственнику, готовит или организует план безопасности и собирает досье безопасности."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-dli-execution-coordinator",
+    "title": "Καθήκοντα Συντονιστή Εκτέλεσης (Κ.Δ.Π. 410/2015, Κανονισμός 9(4))",
+    "url": "https://www.etek.org.cy/uploads/ENIMEROSI/alli-enimerosi/nomothesies/563d776d89.doc",
+    "publisher": "Департамент инспекции труда Кипра (Department of Labour Inspection) (копия на сайте ETEK)",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Координатор строительства согласует работу подрядчиков, обновляет план безопасности и организует вводный инструктаж и регулярные встречи."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-dli-campaign-2026",
+    "title": "Εκστρατεία Επιθεώρησης Εργοταξίων (προστασία από πτώσεις) και έλεγχος Θερμικού Φόρτου, 2026",
+    "url": "https://ccci.org.cy/wp-content/uploads/2026/03/circ9750.pdf",
+    "publisher": "Департамент инспекции труда Кипра (Department of Labour Inspection) (копия на сайте CCCI)",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Инспекция проверяет: план безопасности на площадке, щит с именами координаторов, УЗО на 30 мА, опоры и крепление лесов, закрытые проёмы, ограждение краёв и лестниц, защиту от падения.",
+      "Летом проверяют меры против перегрева: измерения, перерывы, тень, прохладная питьевая вода, график работ."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-carbonation-corrosion",
+    "title": "Mapping the variability of carbonation progress using GIS techniques and field data: a case study of the Limassol district",
+    "url": "https://ideas.repec.org/a/spr/nathaz/v83y2016i1d10.1007_s11069-016-2509-4.html",
+    "publisher": "Natural Hazards (Springer), карточка RePEc",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Коррозия арматуры из-за карбонизации названа главной причиной разрушения железобетона в городах; риск картировали для района Лимасола."
+    ],
+    "access": "abstract"
+  },
+  {
+    "id": "cy-corrosion-gis",
+    "title": "Classification of corrosion risk zones using GIS",
+    "url": "https://ktisis.cut.ac.cy/handle/20.500.14279/9245",
+    "publisher": "Cyprus University of Technology (Ktisis)",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Риск коррозии железобетона зависит от расположения здания и условий воздействия среды; его можно картировать."
+    ],
+    "access": "abstract"
+  },
+  {
+    "id": "cy-termite-reticulitermes",
+    "title": "Description of a new termite species from Cyprus and the Aegean area: Reticulitermes aegeus sp. nov.",
+    "url": "https://archive.bulletinofinsectology.org/pdfarticles/vol68-2015-207-210ghesini.pdf",
+    "publisher": "Bulletin of Insectology, University of Bologna",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "На Кипре живёт подземный термит Reticulitermes aegeus. О частоте повреждения домов источник не говорит."
+    ],
+    "access": "full"
+  }
+]

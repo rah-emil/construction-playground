@@ -32,6 +32,8 @@ export function resolveEnvironment(state: EnvironmentState): ResolvedEnvironment
 export function evaluateRules(env: ResolvedEnvironment): EnvironmentRule[]
 export function diffEnvironments(a: EnvironmentState, b: EnvironmentState): { changed: { parameter: EnvironmentParameter; label: string; from: string; to: string }[]; rules: EnvironmentRule[]; cleared: EnvironmentRule[] }
 export function adjustmentsFor(env: ResolvedEnvironment): EnvironmentAdjustments
+// also: AdjustableEnvironmentState (climateOverrides), CLIMATE_PARAMETERS, RULE_REFERENCES, climateParameterOrigin,
+// ADJUSTMENT_LIMITS, highestGroundwater, heightDifference — see docs/environment-model.md
 
 // src/catalog/index.ts — data
 export const MATERIALS: Material[]; getMaterial(id): Material | undefined; MATERIAL_CATEGORIES (labels)
@@ -52,6 +54,7 @@ export class HouseScene {
   onSelect(cb: (elementId: string | null) => void): () => void
   select(elementId: string | null): void
   onMeasure(cb: (m: { from: Vec3; to: Vec3; distance: number } | null) => void): () => void
+  onCamera(cb: (pose: { target: Vec3; alpha: number; beta: number; radius: number }) => void): () => void // not fired by setCamera(pose, { animate: false })
   getStats(): { meshes: number; materials: number; geometries: number; textures: number; fps: number }
   screenshot(): Promise<string>;  resize(): void;  dispose(): void
 }
@@ -63,6 +66,11 @@ interface DisplayOptions {
   sun: { azimuth: number; altitude: number } | null
 }
 ```
+
+## Reading rules
+- `CalculationTask.answer().tolerance` is absolute, in the unit of the answer.
+- `ParameterTask.compute` with `toParams` receives the context of the rebuilt house.
+- `StageView.overlays` omitted = no overlays.
 
 ## Ownership while agents work in parallel
 One directory, one writer. Need a change in a shared contract (`src/domain`, `operations.ts`, `ids.ts`, `package.json`, configs)?

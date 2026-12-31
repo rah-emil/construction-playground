@@ -1,0 +1,480 @@
+[
+  {
+    "id": "nrmca-cip-5",
+    "title": "CIP 5 — Plastic Shrinkage Cracking",
+    "url": "https://www.nrmca.org/wp-content/uploads/2021/01/05pr.pdf",
+    "publisher": "National Ready Mixed Concrete Association (NRMCA)",
+    "region": "США (принципы универсальны)",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Трещины пластической усадки появляются, когда вода испаряется с поверхности быстрее, чем поднимается из бетона",
+      "Ветер, сухой воздух и высокая температура повышают риск; уход начинают как можно раньше"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "nrmca-cip-11",
+    "title": "CIP 11 — Curing In-Place Concrete",
+    "url": "https://www.nrmca.org/wp-content/uploads/2021/01/11pr.pdf",
+    "publisher": "National Ready Mixed Concrete Association (NRMCA)",
+    "region": "США (принципы универсальны)",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Уход за бетоном: сохранение влаги и температуры, обычно 3–7 суток, начинается сразу после укладки и отделки",
+      "В сухой среде бетон может потерять до 50 % потенциальной прочности",
+      "Чередование намокания и высыхания — неприемлемый уход"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "nrmca-cip-12",
+    "title": "CIP 12 — Hot Weather Concreting",
+    "url": "https://www.nrmca.org/wp-content/uploads/2021/01/12pr.pdf",
+    "publisher": "National Ready Mixed Concrete Association (NRMCA)",
+    "region": "США (принципы универсальны)",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Жара, ветер, солнце и сухой воздух ускоряют испарение и схватывание",
+      "В жару бетонирование планируют заранее и по возможности избегают самого жаркого времени дня"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "nrmca-cip-25",
+    "title": "CIP 25 — Corrosion of Steel in Concrete",
+    "url": "https://www.nrmca.org/wp-content/uploads/2021/01/25pr.pdf",
+    "publisher": "National Ready Mixed Concrete Association (NRMCA)",
+    "region": "США (принципы универсальны)",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Щёлочность бетона защищает сталь; хлориды и карбонизация разрушают эту защиту",
+      "Ржавчина занимает в 2–4 раза больший объём, чем сталь, и откалывает защитный слой",
+      "Достаточный защитный слой замедляет начало коррозии"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "nrmca-cip-26",
+    "title": "CIP 26 — Jobsite Addition of Water",
+    "url": "https://www.nrmca.org/wp-content/uploads/2021/01/26pr.pdf",
+    "publisher": "National Ready Mixed Concrete Association (NRMCA)",
+    "region": "США (принципы универсальны)",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Вода сверх расчётной снижает прочность и долговечность и увеличивает риск трещин",
+      "Добавленную на площадке воду измеряют и записывают в накладную; подвижность можно поднять пластификатором"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "nrmca-cip-29",
+    "title": "CIP 29 — Vapor Retarders Under Slabs on Grade",
+    "url": "https://www.nrmca.org/wp-content/uploads/2021/01/29pr.pdf",
+    "publisher": "National Ready Mixed Concrete Association (NRMCA)",
+    "region": "США (принципы универсальны)",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Пароизоляция под плитой уменьшает поступление влаги из грунта в плиту",
+      "Под плитой показаны уплотнённое основание и слой, прерывающий капиллярный подъём"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "aci-309r-preview",
+    "title": "ACI 309R-05 — Guide for Consolidation of Concrete (preview)",
+    "url": "https://www.concrete.org/Portals/0/Files/PDF/Previews/30905_2pager.pdf",
+    "publisher": "American Concrete Institute",
+    "region": "США (принципы универсальны)",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Неуплотнённый бетон содержит защемлённый воздух: он пористый, малопрочный, проницаемый и плохо сцеплен с арматурой"
+    ],
+    "access": "abstract"
+  },
+  {
+    "id": "npca-vibration",
+    "title": "Proper Vibration Processes Save Time, Money",
+    "url": "https://precast.org/blog/proper-vibration-processes-save-time-money/",
+    "publisher": "National Precast Concrete Association",
+    "region": "США (принципы универсальны)",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Неправильное вибрирование — частая причина раковин и пустот",
+      "Нельзя перетаскивать вибратор сквозь бетон: остаётся ослабленная растворная полоса",
+      "Простое выравнивание поверхности не удаляет защемлённый воздух"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "concrete-centre-formwork",
+    "title": "Formwork",
+    "url": "https://www.concretecentre.com/Building-Elements/Formwork.aspx",
+    "publisher": "The Concrete Centre",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Опалубка формует бетон и держит его, пока он не сможет держать себя сам; поддерживающая система несёт опалубку"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "osha-1926-701",
+    "title": "29 CFR 1926.701 — General requirements (concrete)",
+    "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.701",
+    "publisher": "Occupational Safety and Health Administration",
+    "region": "США",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Нельзя нагружать бетонную конструкцию, пока компетентный специалист не подтвердил её несущую способность",
+      "Торчащая арматура, на которую можно упасть, должна быть защищена"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "osha-1926-703",
+    "title": "29 CFR 1926.703 — Requirements for cast-in-place concrete",
+    "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.703",
+    "publisher": "Occupational Safety and Health Administration",
+    "region": "США",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Опалубку и стойки снимают по подтверждённой прочности бетона или условиям проекта, а не «по календарю»",
+      "Стойки проверяют до, во время и сразу после бетонирования",
+      "Вертикальную арматуру раскрепляют от опрокидывания"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "construct-early-loading",
+    "title": "Early age construction loading: St George Wharf case study",
+    "url": "https://construct.org.uk/wp-content/uploads/2020/11/Construction-Loading.pdf",
+    "publisher": "CONSTRUCT / BRE / The Concrete Centre",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Нагрузка на молодое перекрытие во время стройки может быть определяющей",
+      "Порядок установки и снятия поддерживающих стоек важен"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "hse-temporary-works",
+    "title": "Temporary Works",
+    "url": "https://www.hse.gov.uk/construction/safetytopics/temporary-works.htm",
+    "publisher": "Health and Safety Executive (HSE)",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Опалубка, стойки, леса и ограждения — временные работы: их проектируют, монтируют и осматривают",
+      "Кроме самых простых случаев нужен проект с расчётом"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "hse-temporary-works-faq",
+    "title": "Temporary works (TW) FAQs",
+    "url": "https://www.hse.gov.uk/construction/faq-temporary-works.htm",
+    "publisher": "Health and Safety Executive (HSE)",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Временным конструкциям нужна та же тщательность, что и постоянным",
+      "Подбор винтовых стоек требует данных о нагрузке"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "hse-excavations",
+    "title": "Excavations",
+    "url": "https://www.hse.gov.uk/construction/safetytopics/excavations.htm",
+    "publisher": "Health and Safety Executive (HSE)",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Способ удержания стенок выбирают до начала копки",
+      "Технику и отвалы не ставят у края: дополнительная нагрузка может обрушить стенку",
+      "Компетентный человек осматривает выемку в начале смены",
+      "Выемка не должна подкапывать соседние фундаменты; приток воды учитывают заранее"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "hse-underground-cables",
+    "title": "Electricity – underground cables",
+    "url": "https://www.hse.gov.uk/construction/safetytopics/underground.htm",
+    "publisher": "Health and Safety Executive (HSE)",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "До копки получают планы сетей, ищут трассы прибором и делают шурфы вручную",
+      "Планы показывают положение кабелей только приблизительно"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "hse-roof-work",
+    "title": "Roof work",
+    "url": "https://www.hse.gov.uk/construction/safetytopics/roofwork.htm",
+    "publisher": "Health and Safety Executive (HSE)",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Работа на крыше опасна, даже если длится несколько минут",
+      "На плоской кровле падение предотвращают двойное ограждение и бортовая доска по краю"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "hse-cement",
+    "title": "Construction hazardous substances: Cement",
+    "url": "https://www.hse.gov.uk/construction/healthrisks/hazardous-substances/cement.htm",
+    "publisher": "Health and Safety Executive (HSE)",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": ["Влажный цемент вызывает ожоги и дерматит; нужны щёлочестойкие перчатки и быстрое смывание"],
+    "access": "full"
+  },
+  {
+    "id": "hse-silica-dust",
+    "title": "Cancer and construction: Silica",
+    "url": "https://www.hse.gov.uk/construction/healthrisks/cancer-and-construction/silica-dust.htm",
+    "publisher": "Health and Safety Executive (HSE)",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Мелкая кварцевая пыль не видна при обычном свете; длительное воздействие ведёт к раку лёгких и другим болезням"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cbd-81-foundation",
+    "title": "CBD-81. Selecting the Foundation",
+    "url": "https://web.mit.edu/parmstr/Public/NRCan/CanBldgDigests/cbd081_e.html",
+    "publisher": "National Research Council Canada (копия на web.mit.edu)",
+    "region": "Канада (принципы универсальны)",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Фундамент безопасно передаёт нагрузку здания грунту; отдельные подошвы можно объединить в плиту",
+      "Чрезмерная осадка встречается намного чаще исчерпания несущей способности грунта",
+      "Глубина скалы на одном участке может резко меняться, поэтому нужны скважины"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cbd-148-movements",
+    "title": "CBD-148. Foundation Movements",
+    "url": "https://web.mit.edu/parmstr/Public/NRCan/CanBldgDigests/cbd148_e.html",
+    "publisher": "National Research Council Canada (копия на web.mit.edu)",
+    "region": "Канада (принципы универсальны)",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Три вида осадки: равномерная, крен и неравномерная; трещины вызывает прежде всего неравномерная",
+      "Осадка глин может продолжаться годами из-за выдавливания воды из пор",
+      "Насыпь под домом тоже нагружает слабый грунт"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "iitk-eq-tip-8",
+    "title": "Earthquake Tip 8: Seismic Design Philosophy",
+    "url": "https://www.iitk.ac.in/nicee/EQTips/EQTip08.pdf",
+    "publisher": "NICEE, Indian Institute of Technology Kanpur",
+    "region": "Индия (принципы универсальны)",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Цель сейсмопроекта — предотвратить обрушение при сильном землетрясении, а не гарантировать отсутствие повреждений"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "iitk-eq-tip-9",
+    "title": "Earthquake Tip 9: How to make buildings ductile",
+    "url": "https://www.iitk.ac.in/nicee/EQTips/EQTip09.pdf",
+    "publisher": "NICEE, Indian Institute of Technology Kanpur",
+    "region": "Индия (принципы универсальны)",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Пластичная сталь удлиняется до разрыва, бетон и кладка разрушаются хрупко",
+      "Избыток растянутой арматуры может сделать разрушение хрупким"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "iitk-eq-tip-17",
+    "title": "Earthquake Tip 17: How do earthquakes affect RC buildings?",
+    "url": "https://www.iitk.ac.in/nicee/EQTips/EQTip17.pdf",
+    "publisher": "NICEE, Indian Institute of Technology Kanpur",
+    "region": "Индия (принципы универсальны)",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Путь сейсмических сил: перекрытие → балки → колонны и стены → фундамент → грунт",
+      "Заполнение кладут после твердения каркаса; стены жёсткие и притягивают горизонтальную силу",
+      "Слишком высокая или длинная тонкая стена может выпасть из плоскости"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "iitk-eq-tip-19",
+    "title": "Earthquake Tip 19: How do columns resist earthquakes?",
+    "url": "https://www.iitk.ac.in/nicee/EQTips/EQTip19.pdf",
+    "publisher": "NICEE, Indian Institute of Technology Kanpur",
+    "region": "Индия (принципы универсальны)",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Частые замкнутые хомуты несут сдвиг, удерживают стержни от выпучивания и обжимают бетон",
+      "Концы сейсмических хомутов загибают на 135°"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "iitk-eq-tip-20",
+    "title": "Earthquake Tip 20: Beam-column joints",
+    "url": "https://www.iitk.ac.in/nicee/EQTips/EQTip20.pdf",
+    "publisher": "NICEE, Indian Institute of Technology Kanpur",
+    "region": "Индия (принципы универсальны)",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Узел «балка — колонна» нуждается в собственных хомутах и хорошем бетоне",
+      "Арматурный каркас балок собирают над опалубкой уровня и опускают на место"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "iitk-eq-tip-21",
+    "title": "Earthquake Tip 21: Open-ground storey buildings",
+    "url": "https://www.iitk.ac.in/nicee/EQTips/EQTip21.pdf",
+    "publisher": "NICEE, Indian Institute of Technology Kanpur",
+    "region": "Индия (принципы универсальны)",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Открытый нижний этаж под жёсткими верхними — мягкий этаж: перемещения собираются в его колоннах"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "iitk-eq-tip-22",
+    "title": "Earthquake Tip 22: Short columns",
+    "url": "https://www.iitk.ac.in/nicee/EQTips/EQTip22.pdf",
+    "publisher": "NICEE, Indian Institute of Technology Kanpur",
+    "region": "Индия (принципы универсальны)",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Стена неполной высоты укорачивает свободную часть колонны, и та притягивает большую силу",
+      "Характерное повреждение короткой колонны — X-образные трещины сдвига"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "iitk-eq-tip-28",
+    "title": "Earthquake Tip 28: Confined masonry",
+    "url": "https://www.iitk.ac.in/nicee/EQTips/EQTip28.pdf",
+    "publisher": "NICEE, Indian Institute of Technology Kanpur",
+    "region": "Индия (принципы универсальны)",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "В обрамлённой кладке сначала строят стены, затем бетонируют элементы вокруг них; стены несущие",
+      "Каркас с заполнением похож внешне, но работает иначе"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "iitk-eq-tip-30",
+    "title": "Earthquake Tip 30: Foundations of earthquake-resistant buildings",
+    "url": "https://www.iitk.ac.in/nicee/EQTips/EQTip30.pdf",
+    "publisher": "NICEE, Indian Institute of Technology Kanpur",
+    "region": "Индия (принципы универсальны)",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Мягкие грунты могут усиливать колебания",
+      "Отдельные фундаменты под колоннами связывают балками"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "iitk-behaviour-book",
+    "title": "Some Concepts in Earthquake Behaviour of Buildings",
+    "url": "https://www.iitk.ac.in/nicee/IITK-GSDMA/EBB_001_30May2013.pdf",
+    "publisher": "Murty, Goswami, Vijayanarayanan, Mehta / GSDMA",
+    "region": "Индия (принципы универсальны)",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Принцип «сильная колонна — слабая балка»: повреждения направляют в концы балок, а не в колонны",
+      "Расчёт по несущей способности предотвращает хрупкий сдвиг",
+      "Нагрузкам нужны прямые пути в обоих направлениях плана"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "kaushik-2006-infill",
+    "title": "Code Approaches to Seismic Design of Masonry-Infilled RC Frames",
+    "url": "https://www.iitk.ac.in/nicee/RP/2006_Infill_Review_EQSpectra.pdf",
+    "publisher": "Kaushik, Rai, Jain / Earthquake Spectra",
+    "region": "Международный обзор норм",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Нормы разных стран либо учитывают заполнение, либо отделяют его от каркаса",
+      "Обзор описывает меры Еврокода 8 (2003) от выпадения тонкого заполнения: сетки, связи со стеной"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "confined-masonry-network",
+    "title": "Confined Masonry Network",
+    "url": "https://confinedmasonry.org/",
+    "publisher": "Confined Masonry Network",
+    "region": "Универсально",
+    "checkedAt": "2026-12-31",
+    "supports": ["Обрамлённая кладка — отдельная система: стены раньше колонн и балок"],
+    "access": "full"
+  },
+  {
+    "id": "ad-a-structure",
+    "title": "Approved Document A — Structure (2013)",
+    "url": "https://assets.publishing.service.gov.uk/media/5a80437640f0b623026927b2/BR_PDF_AD_A_2013.pdf",
+    "publisher": "HM Government (GOV.UK)",
+    "region": "Англия",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Для малых кладочных зданий опирание перемычки 150 мм и более; при пролёте в свету до 1200 мм допускается 100 мм"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "catnic-lintels",
+    "title": "Installing a Lintel: 5 Essential Tips",
+    "url": "https://catnic.com/resources/guides/5-top-tips-for-installing-steel-lintels",
+    "publisher": "Catnic (Tata Steel)",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Стальные перемычки Catnic: опирание не менее 150 мм с каждой стороны на растворе, установка по уровню",
+      "Однослойным стеновым перемычкам нужны временные стойки"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "labcw-movement-joints",
+    "title": "Guidance on the use of Movement Joints",
+    "url": "https://www.labcwarranty.co.uk/hubfs/Blog/Blog%20PDFs/LABCW%20-%20Guidance%20on%20the%20use%20of%20Movement%20Joints.pdf",
+    "publisher": "LABC Warranty",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Кладка меняет размеры, поэтому длинным стенам нужны деформационные швы",
+      "Швы не ведут через окна и двери"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "ancon-head-restraints",
+    "title": "Internal Head Restraints — Installation Guide",
+    "url": "https://www.ancon.co.uk/downloads/38/11%20-%20Internal%20Head%20Restraints.pdf",
+    "publisher": "Ancon",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Скользящий анкер держит верх стены из плоскости и допускает вертикальное перемещение конструкции"
+    ],
+    "access": "full"
+  }
+]
