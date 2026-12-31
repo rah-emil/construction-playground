@@ -178,7 +178,7 @@ export const substages: Substage[] = [
     view: {
       at: 'empty-plot',
       layers: [],
-      camera: { target: { x: 7, y: 1.7, z: 0 }, alpha: -1.53, beta: 1.42, radius: 19 },
+      camera: { target: { x: 7, y: 1.7, z: 0 }, alpha: -1.53, beta: 1.42, radius: 24 },
       overlays: ['infill'],
     },
   },
@@ -246,7 +246,7 @@ export const substages: Substage[] = [
     equipment: ['Копия дела в районной организации (EOA)'],
     people: ['Владелец', 'Инженер-конструктор'],
     visualChange:
-      'Пять домов стоят на ленте времени. Чем левее дом, тем меньше сейсмических правил знал его проектировщик.',
+      'Пять домов стоят на ленте времени. Чем левее дом, тем меньше сейсмических правил знал его проектировщик. Три левых нарисованы на колоннах: открытый низ у старых домов опаснее всего.',
     doneWhen: [
       'Известен год разрешения, а не только год заселения',
       'Инженер осмотрел дом до задатка',
@@ -261,7 +261,7 @@ export const substages: Substage[] = [
     view: {
       at: 'empty-plot',
       layers: [],
-      camera: { target: { x: 9.5, y: 1.5, z: 0 }, alpha: -1.5, beta: 1.36, radius: 27 },
+      camera: { target: { x: 9.7, y: 1.5, z: 0 }, alpha: -1.53, beta: 1.36, radius: 34 },
       overlays: ['old-house'],
     },
   },
