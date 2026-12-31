@@ -1,0 +1,59 @@
+[
+  "fc-lbl-thermal-mass",
+  "fc-epa-mold-course-9",
+  "bsc-perfect-wall",
+  "bsc-thermal-control",
+  "bsc-vapor-barriers",
+  "bsc-air-barriers",
+  "bsc-rain-control",
+  "schoeck-thermal-bridges",
+  "level-thermal-mass",
+  "iitk-eq-tip-9",
+  "iitk-eq-tip-17",
+  "cbd-81-foundation",
+  "nrc-cbd-34",
+  "nrc-cbd-28",
+  "psu-aquifers",
+  "epa-mold-course-2",
+  "cy-tabula-stock",
+  {
+    "id": "openstax-stress-strain",
+    "title": "University Physics Volume 1, 12.3 Stress, Strain, and Elastic Modulus",
+    "url": "https://openstax.org/books/university-physics-volume-1/pages/12-3-stress-strain-and-elastic-modulus",
+    "publisher": "OpenStax, Rice University",
+    "region": "Универсально",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Напряжение — это сила, делённая на площадь; растягивающие силы удлиняют тело, сжимающие укорачивают",
+      "При изгибе одна сторона бруса растянута, другая сжата; тяжёлые балки прогибаются и под собственным весом"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "nws-dew-point",
+    "title": "Dew Point vs. Humidity",
+    "url": "https://www.weather.gov/arx/why_dewpoint_vs_humidity",
+    "publisher": "US National Weather Service",
+    "region": "Универсально",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Точка росы — температура, до которой нужно охладить воздух, чтобы относительная влажность стала 100 %",
+      "При дальнейшем охлаждении лишний водяной пар становится жидкостью",
+      "Одна и та же относительная влажность при разной температуре означает разное количество влаги"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "nrc-cbd-104",
+    "title": "CBD-104. Stack Effect in Buildings",
+    "url": "https://web.mit.edu/parmstr/Public/NRCan/CanBldgDigests/cbd104_e.html",
+    "publisher": "National Research Council Canada (копия MIT)",
+    "region": "Канада; механизм универсален",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Тёплый воздух легче: он выходит через верхние отверстия, а холодный входит через нижние",
+      "Зимой эффект заметен даже в одно- и двухэтажных домах и растёт с высотой и разницей температур"
+    ],
+    "access": "full"
+  }
+]

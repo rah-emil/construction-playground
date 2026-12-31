@@ -1,0 +1,280 @@
+[
+  {
+    "id": "nrmca-cip-28",
+    "title": "CIP 28 — Concrete Slab Moisture",
+    "url": "https://www.nrmca.org/wp-content/uploads/2021/01/28pr.pdf",
+    "publisher": "National Ready Mixed Concrete Association (NRMCA)",
+    "region": "США (принципы универсальны)",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Влажная плита может отслоить покрытие; сушка занимает от недель до месяцев",
+      "Срок зависит от воды в смеси, толщины, влажности и температуры; дождь возвращает влагу",
+      "Относительную влажность бетона измеряют датчиками внутри плиты"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "bca-ceramic-tiling",
+    "title": "Ceramic Tiling: Preparatory Works",
+    "url": "https://bca.gov.sg/publications/EnhancementSeries/others/tile4.pdf",
+    "publisher": "Building and Construction Authority, Singapore",
+    "region": "Сингапур",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Основание плитки чистое, прочное и ровное, без пустот; влажность проверяют до укладки",
+      "Невыдержанное основание может вызвать отслоение плитки или пятна в швах"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "level-tiled-showers",
+    "title": "Waterproofing tiled showers",
+    "url": "https://www.level.org.nz/wet-areas/waterproofing-tiled-showers/",
+    "publisher": "BRANZ (Level)",
+    "region": "Новая Зеландия",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Мембрана находится под плиткой и за ней: плитка сама не гидроизоляция",
+      "Все проходки герметизируют, компоненты берут одной системы",
+      "Уклон пола открытого душа не менее 1:50 (правило Новой Зеландии)"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "sika-wet-rooms",
+    "title": "Solutions for Wet Rooms",
+    "url": "https://www.sika.com/en/solutions-for-projects/wet-rooms.html",
+    "publisher": "Sika",
+    "region": "Международно",
+    "checkedAt": "2026-12-31",
+    "supports": ["Производитель предлагает мокрые помещения как систему подготовки, гидроизоляции и укладки"],
+    "access": "full"
+  },
+  {
+    "id": "custom-exterior-tile",
+    "title": "Exterior Installations — Technical White Paper WP145",
+    "url": "https://www.custombuildingproducts.com/media/61571167/WP145_Exterior_Installations_10-20.pdf",
+    "publisher": "Custom Building Products",
+    "region": "США (принципы универсальны)",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Наружной плитке нужны уклон, отвод воды и деформационные швы",
+      "Ориентир швов 8–10 футов в обоих направлениях; нехватка швов — частая причина отказа"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "usg-paint-prep",
+    "title": "Preparation for Painting (PM15)",
+    "url": "https://www.usg.com/content/dam/USG_Marketing_Communications/united_states/product_promotional_materials/finished_assets/plastering-technical-guide-preparation-for-painting-en-PM15.pdf",
+    "publisher": "USG",
+    "region": "США",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Гипсовая штукатурка должна полностью высохнуть до окраски: влага резко снижает сцепление",
+      "Проба плёнкой за 24 часа показывает лишнюю влагу",
+      "Нужен щёлочестойкий грунт"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "eae-etics-guideline",
+    "title": "European Guideline for the Application of ETICS (2011)",
+    "url": "https://www.inca-ltd.org.uk/wp-content/uploads/2016/09/EAE_European_Guidelines_ETICS_Application_2011.pdf",
+    "publisher": "European Association for ETICS (EAE)",
+    "region": "Европа",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Начинают после прокладки коммуникаций в основании, закрытия горизонтальных поверхностей и почти полного высыхания штукатурки и стяжек",
+      "Температура воздуха, основания и материала не ниже +5 °C; выше +30 °C, ветер и солнце ухудшают свойства",
+      "Сетку перехлёстывают на 100 мм, у углов проёмов ставят диагональные полосы",
+      "Площадь приклейки не менее 40 %",
+      "ETICS не отвечает за воздухонепроницаемость стены"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "baumit-etics-guide",
+    "title": "ETICS Installation Guidelines",
+    "url": "https://www.backtoearth.co.uk/wp-content/uploads/2023/11/Baumit_Practical_Installation_guide_Full_version_April2011.pdf",
+    "publisher": "Baumit",
+    "region": "Европа",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Сетка лежит в верхней трети базового слоя, перехлёст не менее 100 мм",
+      "Диагональные куски сетки у углов проёмов не менее 250 × 250 мм"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "iko-bs6229-summary",
+    "title": "BS 6229:2018 — A summary of changes",
+    "url": "https://ikogroup.co.uk/wp-content/uploads/2025/02/IKO-Technical-Guidance-BS-6229.pdf",
+    "publisher": "IKO",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Редакция 2018 года: уклон 1:40 закладывают, чтобы получить не менее 1:80 после допусков и прогибов",
+      "Тёплая кровля: плита → воздухо- и пароизоляция → утеплитель → гидроизоляция",
+      "Примыкания поднимают не менее чем на 150 мм",
+      "В инверсионной кровле утеплитель выше гидроизоляции"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cbd-99-roof",
+    "title": "CBD-99. Application of Roof Design Principles",
+    "url": "https://web.mit.edu/parmstr/Public/NRCan/CanBldgDigests/cbd099_e.html",
+    "publisher": "National Research Council Canada (копия на web.mit.edu)",
+    "region": "Канада (принципы универсальны)",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Прогиб плиты создаёт низкие места и лужи; уклон к воронкам уменьшает протечки",
+      "Пароизоляция может удержать попавшую в кровлю воду и скрыть протечку"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "basc-low-slope-roof",
+    "title": "Low-Slope (\"Flat\") Roofs",
+    "url": "https://basc.pnnl.gov/resource-guides/low-slope-flat-roofs",
+    "publisher": "Building America Solution Center (PNNL / US DOE)",
+    "region": "США (принципы универсальны)",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Ветер создаёт отсос над кровлей, особенно у краёв; утечки воздуха изнутри усиливают нагрузку на ковёр"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "bsc-perfect-wall",
+    "title": "BSI-001: The Perfect Wall",
+    "url": "https://buildingscience.com/documents/insights/bsi-001-the-perfect-wall",
+    "publisher": "Building Science Corporation",
+    "region": "США (принципы универсальны)",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Порядок важности контроля: дождь, воздух, пар, тепло",
+      "Защитные слои лучше ставить снаружи несущей конструкции"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "bsc-air-barriers",
+    "title": "BSD-104: Understanding Air Barriers",
+    "url": "https://buildingscience.com/documents/digests/bsd-104-understanding-air-barriers",
+    "publisher": "Building Science Corporation",
+    "region": "США (принципы универсальны)",
+    "checkedAt": "2026-12-31",
+    "supports": ["Воздушный барьер — непрерывная прочная система по всей оболочке, а не один материал"],
+    "access": "full"
+  },
+  {
+    "id": "bsc-vapor-barriers",
+    "title": "BSD-106: Understanding Vapor Barriers",
+    "url": "https://buildingscience.com/documents/digests/bsd-106-understanding-vapor-barriers",
+    "publisher": "Building Science Corporation",
+    "region": "США (принципы универсальны)",
+    "checkedAt": "2026-12-31",
+    "supports": ["Стене полезна возможность высыхать; пригодность решения зависит от климата"],
+    "access": "full"
+  },
+  {
+    "id": "bsc-rain-control",
+    "title": "BSD-013: Rain Control in Buildings",
+    "url": "https://buildingscience.com/documents/digests/bsd-013-rain-control-in-buildings",
+    "publisher": "Building Science Corporation",
+    "region": "США (принципы универсальны)",
+    "checkedAt": "2026-12-31",
+    "supports": ["Контроль дождя: отклонить, отвести или удержать, дать высохнуть"],
+    "access": "full"
+  },
+  {
+    "id": "bsc-thermal-control",
+    "title": "BSD-011: Thermal Control in Buildings",
+    "url": "https://buildingscience.com/documents/digests/bsd-011-thermal-control-in-buildings",
+    "publisher": "Building Science Corporation",
+    "region": "США (принципы универсальны)",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Мостик холода — место, где тепло идёт намного быстрее, чем рядом",
+      "Тепловой контроль требует и утепления, и герметичности, и контроля солнца"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "schoeck-thermal-bridges",
+    "title": "Examples of structural thermal bridges",
+    "url": "https://www.schoeck.com/en-gb/structural-thermal-bridges",
+    "publisher": "Schöck",
+    "region": "Европа",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Балконы, края плит и парапеты — типичные мостики холода; холодная поверхность повышает риск конденсата и плесени"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "basc-flashing",
+    "title": "Windows and Doors are Fully Flashed",
+    "url": "https://basc.pnnl.gov/resource-guides/windows-and-doors-are-fully-flashed",
+    "publisher": "Building America Solution Center (PNNL / US DOE)",
+    "region": "США (принципы универсальны)",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Снизу проёма делают водоотводящий поддон, затем боковые и верхние слои внахлёст",
+      "Зазор герметизируют изнутри; нижний край снаружи герметиком не заклеивают"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "basc-air-barrier",
+    "title": "Continuous Air Barrier in Exterior Walls",
+    "url": "https://basc.pnnl.gov/resource-guides/continuous-air-barrier-exterior-walls",
+    "publisher": "Building America Solution Center (PNNL / US DOE)",
+    "region": "США (принципы универсальны)",
+    "checkedAt": "2026-12-31",
+    "supports": ["Воздушный барьер непрерывен и совмещён с утеплением; его показывают на чертежах"],
+    "access": "full"
+  },
+  {
+    "id": "ad-c-moisture",
+    "title": "Approved Document C — Resistance to contaminants and moisture (2013)",
+    "url": "https://assets.publishing.service.gov.uk/media/5a8192a0e5274a2e8ab54b5f/BR_PDF_AD_C_2013.pdf",
+    "publisher": "HM Government (GOV.UK)",
+    "region": "Англия",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Отсечная гидроизоляция наружной стены не ниже 150 мм над землёй",
+      "Мембрана пола непрерывно связана с отсечной гидроизоляцией стен"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "epa-mold-guide",
+    "title": "A Brief Guide to Mold, Moisture and Your Home",
+    "url": "https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home",
+    "publisher": "U.S. Environmental Protection Agency",
+    "region": "США",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Мокрые материалы сушат за 24–48 часов; влажность держат ниже 60 %",
+      "Чистят желоба и дренаж кондиционера, грунт уклоняют от дома"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cpsc-pool-barriers",
+    "title": "Safety Barrier Guidelines for Residential Pools (Pub. 362)",
+    "url": "https://www.cpsc.gov/s3fs-public/SafetyBarrierGuidelinesPub362_0423.pdf",
+    "publisher": "U.S. Consumer Product Safety Commission",
+    "region": "США",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Рекомендован барьер не ниже 48 дюймов с самозакрывающейся калиткой и защёлкой",
+      "Просвет между вертикальными стойками: до 4 дюймов, а если горизонтальные перекладины ближе 45 дюймов друг к другу — до 1¾ дюйма",
+      "Барьер не заменяет присмотр взрослых"
+    ],
+    "access": "full"
+  }
+]

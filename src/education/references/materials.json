@@ -1,0 +1,464 @@
+[
+  {
+    "id": "mat-concretecentre-rebar",
+    "title": "Standards for reinforcement",
+    "url": "https://concretecentre.com/Codes/European-standards-for-reinforcement.aspx",
+    "publisher": "The Concrete Centre (MPA)",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "BS 4449 описывает марки B500A, B500B и B500C с характеристическим пределом текучести 500 МПа",
+      "Удлинение Agt: 2,5 / 5,0 / 7,5 %; отношение Rm/Re: 1,05 / 1,08 / от 1,15 до 1,35"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "mat-nrmca-cip11",
+    "title": "CIP 11 – Curing In-Place Concrete",
+    "url": "https://www.nrmca.org/wp-content/uploads/2021/01/11pr.pdf",
+    "publisher": "National Ready Mixed Concrete Association",
+    "region": "США",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Цель ухода: сохранить влагу и благоприятную температуру для гидратации",
+      "В сухой среде бетон может потерять до 50 % возможной прочности",
+      "Типичная длительность внешнего ухода 3–7 суток"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "mat-psu-curing",
+    "title": "Curing Concrete – Normal, Hot and Cold Weather",
+    "url": "https://www.engr.psu.edu/ce/courses/ce584/concrete/library/construction/curing/curing.html",
+    "publisher": "Pennsylvania State University",
+    "region": "США (учебный курс)",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "При температуре выше 5 °C уход для большинства конструкций длится не менее 7 суток или до 70 % заданной прочности",
+      "Способы ухода: полив и мокрые покрытия, плёнка и составы, прогрев"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "mat-cement-org",
+    "title": "How Cement Is Made",
+    "url": "https://www.cement.org/cement-concrete/how-cement-is-made/",
+    "publisher": "American Cement Association",
+    "region": "США",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Бетон образуется, когда паста из портландцемента и воды связывает песок и камень и твердеет"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "mat-nist-aac",
+    "title": "A Review of Autoclaved Aerated Concrete Products (NBSIR 87-3670)",
+    "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir87-3670.pdf",
+    "publisher": "National Bureau of Standards (ныне NIST)",
+    "region": "Универсально (обзор 1988 года)",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Плотность изделий из автоклавного газобетона примерно 300–1000 кг/м³, для несущих чаще от 500 кг/м³",
+      "Теплопроводность при 500 кг/м³: около 0,11 Вт/(м·К) в сухом виде и 0,15 при влажности 10 %",
+      "Газобетон не горит, набухает при увлажнении и даёт усадку при высыхании"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "mat-nbs-celcon",
+    "title": "Standard Grade Celcon Block",
+    "url": "https://source.thenbs.com/product/standard-grade-celcon-block/oHoXsnxSNG3oL7gj8LzCn9",
+    "publisher": "NBS Source (данные производителя)",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Пример газобетонного блока: 600 кг/м³, не более 0,15 Вт/(м·К), средняя прочность не менее 3,6 Н/мм²",
+      "Euroclass A1, движение от влаги 0,4 мм/м"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "mat-wienerberger",
+    "title": "Porotherm: UK Cavity and Monolithic range (брошюра)",
+    "url": "https://www.wienerberger.co.uk/content/dam/wienerberger/united-kingdom/marketing/documents-magazines/brochures/UK_MKT_DOC_POR_Porotherm_Cavity_Sales_Brochure.pdf",
+    "publisher": "Wienerberger",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Блоки Porotherm PLS: плотность 850–950 кг/м³, прочность не менее 10 Н/мм², реакция на огонь A1"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "mat-ctu-masonry",
+    "title": "CM02 Masonry units (материалы курса)",
+    "url": "https://people.fsv.cvut.cz/~bilypet1/vyuka/_archiv/CM02/CM02_Masonry_units.pdf",
+    "publisher": "Czech Technical University in Prague",
+    "region": "Чехия (учебный курс)",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Porotherm 30 Profi Dryfix: 247 × 300 × 249 мм, 800–850 кг/м³, λu 0,19 Вт/(м·К), 16 шт./м²",
+      "Перемычка Porotherm 7: 70 × 238 мм, длина 1,00–3,25 м, 35 кг/м"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "mat-dibt-fibran",
+    "title": "ETA-17/0910: FIBRANxps 300-L, 500-L, 700-L",
+    "url": "https://www.dibt.de/pdf_storage/2025/ETA-17!0910(8.12.01-14!24)e.pdf",
+    "publisher": "Deutsches Institut für Bautechnik (DIBt)",
+    "region": "ЕС",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "FIBRANxps 300-L: 29–38 кг/м³, прочность на сжатие не менее 300 кПа, класс E",
+      "λ 0,036 Вт/(м·К) при 50–120 мм и 0,039 при 120–200 мм",
+      "Водопоглощение при длительном погружении не более 0,7 % объёма"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "mat-nbs-eps70",
+    "title": "Mannok EPS 70 Insulation Boards",
+    "url": "https://source.thenbs.com/product/mannok-eps-70-insulation-boards/rdGJTMNZdNFjmjwwWtXh58",
+    "publisher": "NBS Source (данные производителя Mannok)",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "EPS 70: номинально 15 кг/м³, не более 0,038 Вт/(м·К), 70 кПа при 10 % сжатия",
+      "Euroclass F, с антипиреном E"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "mat-rockwool-hd",
+    "title": "External Wall HD Slab",
+    "url": "https://www.rockwool.com/uk/products/external-wall-hd-slab",
+    "publisher": "ROCKWOOL",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Плита для ETICS: 0,038 Вт/(м·К) при 30–40 мм и 0,039 при большей толщине",
+      "Euroclass A1, прочность на сжатие не менее 10 кПа"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "mat-aau-thermal",
+    "title": "Thermal properties of common building materials (DCE Technical Report No. 216)",
+    "url": "https://vbn.aau.dk/ws/files/294603722/Thermal_properties_of_common_building_materials.pdf",
+    "publisher": "Aalborg University",
+    "region": "Универсально",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Чем больше плотность пористого материала, тем обычно выше его теплопроводность: воздух в порах проводит тепло плохо",
+      "Свойства одного материала в разных источниках расходятся и зависят от температуры и влажности"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "mat-eae-etics",
+    "title": "European Guideline for the application of ETICS (2011)",
+    "url": "https://www.inca-ltd.org.uk/wp-content/uploads/2016/09/EAE_European_Guidelines_ETICS_Application_2011.pdf",
+    "publisher": "European Association for ETICS (EAE)",
+    "region": "Европа",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Воздух, основание и материал не ниже +5 °C, для некоторых силикатных штукатурок +7 °C; выше +30 °C нужны дополнительные меры",
+      "Способ «рамка и точки»: площадь клея не менее 40 %",
+      "Нахлёст стеклосетки не менее 10 см; слой раствора над ней не менее 1 мм, в зоне нахлёста 0,5 мм"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "mat-iso-13006",
+    "title": "ISO 13006:2018 Ceramic tiles (официальный ознакомительный фрагмент)",
+    "url": "https://cdn.standards.iteh.ai/samples/63406/a03b7383d17748109d5df8d56a2cb9db/ISO-13006-2018.pdf",
+    "publisher": "ISO / iTeh Standards",
+    "region": "Международный",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Определение керамогранита: водопоглощение не более 0,5 % массы, группы AIa и BIa",
+      "Деление плиток на группы I, II и III по водопоглощению; BIII: сухое прессование, более 10 %"
+    ],
+    "access": "abstract"
+  },
+  {
+    "id": "mat-sika-205",
+    "title": "SikaCeram-205 Medium, Product Data Sheet",
+    "url": "https://ita.sika.com/dam/dms/itgen/m/sikaceram_-205_medium.pdf",
+    "publisher": "Sika",
+    "region": "Италия / ЕС",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Плиточный клей класса C2TE, слой до 10 мм, мешок 25 кг",
+      "Расход 2,5 / 3 / 4 кг/м² при зубе 6 / 8 / 10 мм",
+      "Воздух и основание от +5 до +35 °C, сцепление не менее 1,0 Н/мм²"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "mat-sika-e65",
+    "title": "SikaShield E65 S 4 mm, Product Data Sheet",
+    "url": "https://dnk.sika.com/dms/getdocument.get/a926f515-0c11-438a-a9d9-67f895a8203e/sikashield-e65-s4mm.pdf",
+    "publisher": "Sika",
+    "region": "Дания / ЕС",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "SBS-мембрана 4,0 ± 0,2 мм, рулон 1 × 10 м, гибкость −20 °C, теплостойкость 100 °C, класс E",
+      "Нахлёст не менее 100 мм сбоку и 150 мм в торце",
+      "Хранить стоя при +5…+35 °C; работать при +5…+30 °C"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "mat-sikaplan-g20",
+    "title": "Sikaplan G-20, Product Data Sheet",
+    "url": "https://deu.sika.com/dms/getdocument.get/22d7e5f8-74bd-499a-8de6-8b245120668b/sikaplan-g-20.pdf",
+    "publisher": "Sika",
+    "region": "Германия / ЕС",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "ПВХ-мембрана 2 мм, армированная полиэфиром; швы сваривают горячим воздухом",
+      "Недопустим прямой контакт с битумом, EPS, XPS, PUR, PIR",
+      "Хранение +5…+30 °C лёжа; постоянная температура среды при эксплуатации до +50 °C"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "mat-sika-152",
+    "title": "Sikalastic-152",
+    "url": "https://nzl.sika.com/en/diy-trade/tile-installation-systems/facades/sikalastic-152.html",
+    "publisher": "Sika",
+    "region": "Новая Зеландия (страница производителя)",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Двухкомпонентная гидроизоляция под плитку, декларация по EN 14891",
+      "Около 3 мм не менее чем в два слоя, плотность около 1,8 кг/л, +5…+35 °C"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "mat-knauf-mp75",
+    "title": "Knauf MP 75, техническая карта (румынское издание)",
+    "url": "https://media.hornbach.ro/hb/technicaldatasheet/as.73694678.pdf",
+    "publisher": "Knauf Gips",
+    "region": "Румыния / ЕС",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Гипсовая штукатурка: около 1000 кг/м³, 0,35 Вт/(м·К), прочность более 3,5 Н/мм²",
+      "Слой 8–30 мм, расход 10 кг/м² на 10 мм, +5…+35 °C, хранение 6 месяцев"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "mat-knauf-epd",
+    "title": "Environmental Product Declaration 02-10/2023: gypsum plasters",
+    "url": "https://icimb.lukasiewicz.gov.pl/wp-content/uploads/sites/46/2025/12/pdf38.pdf",
+    "publisher": "Łukasiewicz – ICiMB / Knauf",
+    "region": "Польша / ЕС",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Гипсовые штукатурки Knauf MP 75, MP 75 L и MP 75 SL: класс A1, теплопроводность от 0,26 до 0,39 Вт/(м·К)"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "mat-placo-bc13",
+    "title": "PLACO BC 13 1200, техническая карта",
+    "url": "https://www.placo.es/documents/fichas-tecnicas/ft-placo-bc-13-1200-en.pdf",
+    "publisher": "Saint-Gobain Placo",
+    "region": "Испания / ЕС",
+    "checkedAt": "2026-12-31",
+    "supports": ["Гипсокартон 12,5 мм: 8,6 кг/м², 0,25 Вт/(м·К), A2-s1, d0, EN 520 тип A"],
+    "access": "full"
+  },
+  {
+    "id": "mat-danfoss-pexa",
+    "title": "FH PEX-a pipes, Data sheet",
+    "url": "https://assets.danfoss.com/documents/latest/317011/AI422751788507en-020301.pdf",
+    "publisher": "Danfoss",
+    "region": "ЕС",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Труба PEX-a с барьером EVOH: рабочая температура до 95 °C, λ 0,35–0,38 Вт/(м·К)",
+      "Допустимое давление падает с температурой: 15 бар при 20 °C, 8 бар при 60 °C, 7 бар при 70 °C",
+      "Радиус изгиба 5 наружных диаметров; размеры 16 × 2, 18 × 2, 20 × 2 мм"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "mat-uponor-pvc",
+    "title": "Uponor PVC sewer pipes, Datasheet",
+    "url": "https://brandportal.uponor.com/asset/04c01537-9e9e-4986-82f8-b8108b61c88e/Uponor_PVC_sewer_pipes_datasheet_EN.pdf",
+    "publisher": "Uponor",
+    "region": "ЕС (данные производителя)",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Канализационная труба ПВХ: 1410 кг/м³, 0,16 Вт/(м·К), расширение 0,06 мм/(м·К), SN4 и SN8",
+      "Постоянно до 45 °C, кратко до 65 °C; EN 1401-1"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "mat-nkt-h07vk",
+    "title": "H07V-K building wire",
+    "url": "https://www.nkt.com/products-solutions/low-voltage/building-wires/h07v-k",
+    "publisher": "NKT",
+    "region": "Европа",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Провод H07V-K: 450/750 В, жила до +70 °C, до +160 °C при коротком замыкании, прокладка не ниже −5 °C"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "mat-pveducation",
+    "title": "Effect of Temperature",
+    "url": "https://www.pveducation.org/pvcdrom/solar-cell-operation/effect-of-temperature",
+    "publisher": "PVEducation",
+    "region": "Универсально",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Максимальная мощность кремниевого элемента падает на 0,4–0,5 % на каждый градус",
+      "Сильнее всего нагрев снижает напряжение холостого хода"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "mat-psu-pv",
+    "title": "Temperature and PV Performance Optimization (AE 868)",
+    "url": "https://courses.ems.psu.edu/ae868/node/878",
+    "publisher": "Pennsylvania State University",
+    "region": "Универсально",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Паспортная мощность PV-модуля относится к 25 °C; температурный коэффициент дают производители",
+      "Температура модуля может заметно отличаться от температуры воздуха"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "mat-cut-solar",
+    "title": "Environmental friendly energy sources in Cyprus",
+    "url": "https://ktisis.cut.ac.cy/bitstream/20.500.14279/2456/3/C87-EcoForum.pdf",
+    "publisher": "S. A. Kalogirou, Higher Technical Institute (репозиторий Cyprus University of Technology)",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Типичная система: термосифон, два плоских коллектора с 3–4 м² поглотителя, бак 150–180 л",
+      "Расчётная годовая доля солнца в горячей воде около 80 %",
+      "Коллектор: медный поглотитель и трубки, стекло с малым содержанием железа"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "mat-solarthermalworld",
+    "title": "Stable development for sunny Cyprus",
+    "url": "https://solarthermalworld.org/news/stable-development-for-sunny-cyprus/",
+    "publisher": "Solarthermalworld",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": ["В 2022 году на Кипре установили около 74 000 м² новых коллекторов"],
+    "access": "full"
+  },
+  {
+    "id": "mat-hse-cement",
+    "title": "Construction hazardous substances: Cement",
+    "url": "https://www.hse.gov.uk/construction/healthrisks/hazardous-substances/cement.htm",
+    "publisher": "Health and Safety Executive (HSE)",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Мокрый цемент сильно щелочной и может вызвать ожоги и дерматит",
+      "Нужны стойкие к щёлочи перчатки, сапоги, быстрое смывание; мешки используют до указанной даты"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "mat-hse-silica",
+    "title": "Cancer and construction: Silica",
+    "url": "https://www.hse.gov.uk/construction/healthrisks/cancer-and-construction/silica-dust.htm",
+    "publisher": "Health and Safety Executive (HSE)",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Кирпич, плитка, бетон и раствор содержат кварц; резка и шлифовка создают опасную для лёгких пыль"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "mat-hse-excavation",
+    "title": "Excavations",
+    "url": "https://www.hse.gov.uk/construction/safetytopics/excavations.htm",
+    "publisher": "Health and Safety Executive (HSE)",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Ни один грунт не считают устойчивым без крепления во всех условиях",
+      "Края ограждают, технику и грузы держат в стороне, воду отводят, подземные сети ищут заранее"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "mat-hse-scaffold",
+    "title": "Scaffolds",
+    "url": "https://www.hse.gov.uk/construction/safetytopics/scaffoldinginfo.htm",
+    "publisher": "Health and Safety Executive (HSE)",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Леса ставят на прочное ровное основание, раскрепляют и привязывают к зданию",
+      "Верхнее ограждение не ниже 950 мм, просвет не более 470 мм"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "mat-hse-roof",
+    "title": "Roof work",
+    "url": "https://www.hse.gov.uk/construction/safetytopics/roofwork.htm",
+    "publisher": "Health and Safety Executive (HSE)",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Основные причины гибели: падение с края, через проёмы и хрупкие покрытия",
+      "На плоской кровле край защищают двойным ограждением и бортовой доской"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "mat-cyprusmail-m2",
+    "title": "Hotels lead Cyprus construction costs",
+    "url": "https://cyprus-mail.com/2025/08/11/hotels-lead-cyprus-construction-costs-professionals-say-real-prices-higher",
+    "publisher": "Cyprus Mail (по данным CYSTAT)",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "По CYSTAT дома, завершённые в 2023 году, стоили в среднем 1214 €/м², квартиры 1075 €/м², без земли",
+      "Специалисты называли для 2025 года около 1700 €/м² и до 2500 €/м²"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "mat-cbn-index",
+    "title": "Construction material prices rise 3.33% year-on-year in July",
+    "url": "https://www.cbn.com.cy/article/132730",
+    "publisher": "CBN (по данным CYSTAT)",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": ["Индекс цен на стройматериалы в июле 2026 года: 123,00, плюс 3,33 % за год"],
+    "access": "full"
+  },
+  {
+    "id": "mat-brussels-cppi",
+    "title": "EU residential construction costs surged 48% over a decade",
+    "url": "https://www.brusselstimes.com/2206804/eu-residential-construction-costs-surged-48-over-a-decade",
+    "publisher": "The Brussels Times (по данным Eurostat)",
+    "region": "ЕС",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Цены строительства новых жилых домов в ЕС выросли на 48,2 % с 2015 по 2025 год (вторичный источник)"
+    ],
+    "access": "full"
+  }
+]

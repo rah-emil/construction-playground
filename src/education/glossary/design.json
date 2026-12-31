@@ -1,0 +1,194 @@
+[
+  {
+    "id": "architect",
+    "ru": "Архитектор",
+    "en": "Architect",
+    "definition": "Проектирует дом целиком: планировку, вид, связь с участком — и собирает работу других специалистов.",
+    "related": ["structural-engineer", "building-permit"],
+    "stageIds": ["01-house-overview", "09-architecture-layout", "13-permits-budget"]
+  },
+  {
+    "id": "structural-engineer",
+    "ru": "Инженер-конструктор",
+    "en": "Structural engineer",
+    "definition": "Рассчитывает фундамент, колонны, балки и плиты и отвечает за то, что дом выдержит нагрузки.",
+    "related": ["structural-frame", "load-path"],
+    "stageIds": ["01-house-overview", "10-structural-loads", "11-seismic-design"]
+  },
+  {
+    "id": "geotechnical-engineer",
+    "ru": "Геотехник",
+    "en": "Geotechnical engineer",
+    "definition": "Изучает грунт под домом и объясняет, сколько он выдержит и как будет проседать.",
+    "related": ["site-investigation", "bearing-capacity"],
+    "stageIds": ["06-geology-geotechnics", "16-foundation-concepts"]
+  },
+  {
+    "id": "quantity-surveyor",
+    "ru": "Сметчик",
+    "en": "Quantity surveyor",
+    "definition": "Считает объёмы и стоимость, сверяет счета с выполненной работой.",
+    "related": ["estimate", "bill-of-quantities"],
+    "stageIds": ["13-permits-budget", "34-handover"]
+  },
+  {
+    "id": "floor-plan",
+    "ru": "План этажа",
+    "en": "Floor plan",
+    "definition": "Чертёж дома, разрезанного горизонтально и показанного сверху. Видны стены, двери, окна и размеры.",
+    "related": ["section-drawing", "elevation-drawing"],
+    "stageIds": ["03-drawings", "09-architecture-layout"]
+  },
+  {
+    "id": "section-drawing",
+    "ru": "Разрез",
+    "en": "Section",
+    "definition": "Чертёж дома, разрезанного вертикально, как торт. Показывает высоты и слои.",
+    "related": ["floor-plan", "elevation-drawing"],
+    "stageIds": ["03-drawings"]
+  },
+  {
+    "id": "elevation-drawing",
+    "ru": "Чертёж фасада",
+    "en": "Elevation",
+    "definition": "Вид на дом прямо, без перспективы. По нему измеряют высоты и расположение окон.",
+    "related": ["floor-plan", "facade"],
+    "stageIds": ["03-drawings", "09-architecture-layout"]
+  },
+  {
+    "id": "drawing-scale",
+    "ru": "Масштаб чертежа",
+    "en": "Drawing scale",
+    "definition": "Во сколько раз чертёж меньше дома. При 1:50 один сантиметр на бумаге равен 50 сантиметрам в жизни.",
+    "related": ["floor-plan"],
+    "stageIds": ["03-drawings"]
+  },
+  {
+    "id": "level-mark",
+    "ru": "Высотная отметка",
+    "en": "Level mark",
+    "definition": "Высота точки относительно нуля дома, обычно в метрах со знаком плюс или минус.",
+    "related": ["benchmark", "floor-plan"],
+    "stageIds": ["03-drawings", "15-setting-out-earthworks"]
+  },
+  {
+    "id": "grid-lines",
+    "ru": "Координационные оси",
+    "en": "Grid lines",
+    "definition": "Условные линии с цифрами и буквами, от которых отмеряют колонны, стены и фундамент.",
+    "related": ["setting-out", "floor-plan"],
+    "stageIds": ["03-drawings", "15-setting-out-earthworks"]
+  },
+  {
+    "id": "tolerance",
+    "ru": "Допуск",
+    "en": "Tolerance",
+    "definition": "Разрешённое отклонение от точного размера. Нулевых отклонений на стройке не бывает.",
+    "related": ["spirit-level-check", "snag-list"],
+    "stageIds": ["03-drawings", "34-handover"]
+  },
+  {
+    "id": "orientation",
+    "ru": "Ориентация дома",
+    "en": "Orientation",
+    "definition": "Куда смотрят фасады относительно сторон света. Определяет солнце, ветер и вид.",
+    "related": ["solar-gain", "shading"],
+    "stageIds": ["04-land-selection", "09-architecture-layout"]
+  },
+  {
+    "id": "setback",
+    "ru": "Отступ от границы",
+    "en": "Setback",
+    "definition": "Наименьшее расстояние от дома до края участка по правилам планирования.",
+    "related": ["plot-boundary", "planning-permission"],
+    "stageIds": ["04-land-selection", "09-architecture-layout", "13-permits-budget"]
+  },
+  {
+    "id": "building-density",
+    "ru": "Коэффициент плотности застройки",
+    "en": "Building density",
+    "definition": "Площадь всех этажей, делённая на площадь участка. Наибольшее значение задаёт планировочная зона.",
+    "related": ["plot-coverage", "planning-permission"],
+    "stageIds": ["04-land-selection", "13-permits-budget"]
+  },
+  {
+    "id": "plot-coverage",
+    "ru": "Коэффициент застройки (процент застройки)",
+    "en": "Plot coverage",
+    "definition": "Площадь пятна дома на земле, делённая на площадь участка. Для процентов умножают на 100. Этажи не складывают.",
+    "related": ["building-density", "setback"],
+    "stageIds": ["04-land-selection", "13-permits-budget"]
+  },
+  {
+    "id": "planning-permission",
+    "ru": "Планировочное разрешение",
+    "en": "Planning permission",
+    "definition": "Согласие властей на то, что именно и где можно построить на участке.",
+    "related": ["building-permit", "setback"],
+    "stageIds": ["13-permits-budget"]
+  },
+  {
+    "id": "building-permit",
+    "ru": "Разрешение на строительство",
+    "en": "Building permit",
+    "definition": "Документ, который позволяет начать стройку по проверенному проекту.",
+    "related": ["planning-permission", "certificate-of-approval"],
+    "stageIds": ["13-permits-budget", "14-site-setup"]
+  },
+  {
+    "id": "bill-of-quantities",
+    "ru": "Ведомость объёмов",
+    "en": "Bill of quantities",
+    "definition": "Список работ и материалов с количеством. По нему подрядчики называют сравнимые цены.",
+    "related": ["estimate", "quantity-surveyor"],
+    "stageIds": ["13-permits-budget"]
+  },
+  {
+    "id": "estimate",
+    "ru": "Смета",
+    "en": "Cost estimate",
+    "definition": "Расчёт стоимости: объём каждой работы, цена и сумма, плюс доставка, запас и сборы.",
+    "related": ["bill-of-quantities", "contingency"],
+    "stageIds": ["13-permits-budget", "34-handover"]
+  },
+  {
+    "id": "contingency",
+    "ru": "Резерв на непредвиденное",
+    "en": "Contingency",
+    "definition": "Деньги в бюджете для того, что нельзя узнать заранее, например скалы в котловане.",
+    "related": ["estimate", "variation-order"],
+    "stageIds": ["13-permits-budget"]
+  },
+  {
+    "id": "contractor",
+    "ru": "Подрядчик",
+    "en": "Contractor",
+    "definition": "Компания или мастер, который выполняет работы по договору.",
+    "related": ["site-manager", "retention"],
+    "stageIds": ["13-permits-budget", "14-site-setup"]
+  },
+  {
+    "id": "site-manager",
+    "ru": "Прораб",
+    "en": "Site manager",
+    "definition": "Руководит работой на площадке: люди, порядок, поставки, качество и безопасность.",
+    "related": ["contractor", "site-diary"],
+    "stageIds": ["14-site-setup"]
+  },
+  {
+    "id": "variation-order",
+    "ru": "Согласованное изменение",
+    "en": "Variation order",
+    "definition": "Письменное изменение договора: что делаем иначе, сколько стоит и как сдвинется срок.",
+    "related": ["contractor", "final-account"],
+    "stageIds": ["13-permits-budget", "34-handover"]
+  },
+  {
+    "id": "work-schedule",
+    "ru": "График работ",
+    "en": "Construction programme",
+    "definition": "План, где видно, что за чем идёт, сколько длится и что можно делать одновременно.",
+    "related": ["site-manager"],
+    "stageIds": ["13-permits-budget"]
+  }
+]

@@ -1,0 +1,355 @@
+[
+  {
+    "id": "ad-h-drainage",
+    "title": "Approved Document H — Drainage and waste disposal (2015)",
+    "url": "https://assets.publishing.service.gov.uk/media/5a80cf9ded915d74e33fc8ae/BR_PDF_AD_H_2015.pdf",
+    "publisher": "HM Government (GOV.UK)",
+    "region": "Англия",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Водяной затвор не пускает газы; при работе и испытании в сифоне остаётся не менее 25 мм воды",
+      "Стояку нужна вентиляция; воздушные клапаны внутри здания применяют с ограничениями",
+      "Наименьшие уклоны зависят от расхода и диаметра (таблица 6)",
+      "Труба под зданием имеет гибкую обсыпку, проход через стену защищён от повреждения",
+      "Канализацию внутри проверяют воздухом"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "ad-g-water",
+    "title": "Approved Document G — Sanitation, hot water safety and water efficiency (с изменениями 2024)",
+    "url": "https://assets.publishing.service.gov.uk/media/66f6c6ce3b919067bb4828cc/ADG_with_2024_amendments.pdf",
+    "publisher": "HM Government (GOV.UK)",
+    "region": "Англия",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Горячая вода, подаваемая в ванну, — не выше 48 °C",
+      "Температура в баке не должна превысить 100 °C; сброс защитных устройств отводят безопасно и видимо"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "ad-f-ventilation",
+    "title": "Approved Document F, Volume 1 — Ventilation: dwellings (2021)",
+    "url": "https://assets.publishing.service.gov.uk/media/61deba42d3bf7f054fcc243d/ADF1.pdf",
+    "publisher": "HM Government (GOV.UK)",
+    "region": "Англия",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Вентиляция сочетает общий воздухообмен, вытяжку из влажных комнат и быстрое проветривание",
+      "Под внутренними дверями нужен проход воздуха, эквивалентный зазору 10 мм при двери 760 мм",
+      "Механическую вентиляцию налаживают и сдают с измерением расхода"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "ad-p-electrical",
+    "title": "Approved Document P — Electrical safety: dwellings (2013)",
+    "url": "https://assets.publishing.service.gov.uk/media/5a802da7ed915d74e622ceed/BR_PDF_AD_P_2013.pdf",
+    "publisher": "HM Government (GOV.UK)",
+    "region": "Англия",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Электроустановку осматривают и испытывают, заказчику передают сертификат",
+      "Пространство у ванны и душа — особая зона",
+      "Соединения заземления, щит и УЗО имеют постоянные надписи"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "ad-e-sound",
+    "title": "Approved Document E — Resistance to the passage of sound (2015)",
+    "url": "https://assets.publishing.service.gov.uk/media/5a809c4fe5274a2e87dbacb9/ADE_LOCKED.pdf",
+    "publisher": "HM Government (GOV.UK)",
+    "region": "Англия",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Различают воздушный и ударный шум; важны и обходные пути",
+      "Требования к внутренним стенам спален и туалетов"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "level-noise",
+    "title": "Controlling noise",
+    "url": "https://www.level.org.nz/passive-design/controlling-noise/",
+    "publisher": "BRANZ (Level)",
+    "region": "Новая Зеландия",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Шум бывает воздушным и структурным; акустику решают рано планировкой и конструкцией",
+      "Воздуховод сквозь готовую звукоизоляцию портит её"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "level-ventilation",
+    "title": "Ventilation",
+    "url": "https://www.level.org.nz/passive-design/ventilation/",
+    "publisher": "BRANZ (Level)",
+    "region": "Новая Зеландия",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Вентиляция удаляет влагу, летучие вещества и CO₂",
+      "Чем герметичнее дом, тем важнее продуманная вентиляция"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "level-thermal-mass",
+    "title": "Thermal mass",
+    "url": "https://www.level.org.nz/passive-design/thermal-mass/",
+    "publisher": "BRANZ (Level)",
+    "region": "Новая Зеландия",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Тепловая масса сглаживает колебания температуры; летом тепло надо удалять проветриванием, когда оно выделяется"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "level-shading",
+    "title": "Shading",
+    "url": "https://www.level.org.nz/passive-design/shading/",
+    "publisher": "BRANZ (Level)",
+    "region": "Новая Зеландия",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Восточные и западные окна затенять труднее из-за низкого солнца; затенение строят по пути солнца на участке"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "concrete-centre-thermal-mass",
+    "title": "Thermal mass",
+    "url": "https://www.concretecentre.com/Performance-Sustainability/Thermal-Mass.aspx",
+    "publisher": "The Concrete Centre",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Летом тепловая масса полезна, только если ночное проветривание или другое охлаждение удаляет накопленное тепло"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "level-water-layout",
+    "title": "Water supply: system layout and pipework",
+    "url": "https://www.level.org.nz/water/water-supply/system-layout-and-pipework/",
+    "publisher": "BRANZ (Level)",
+    "region": "Новая Зеландия",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Водопровод проектируют на нужные давление и расход и защищают от загрязнения",
+      "Слишком высокое давление тратит воду и изнашивает систему"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "nwl-pressure-testing",
+    "title": "Guidance Note 3: Pressure testing of new water service pipework",
+    "url": "https://www.nwl.co.uk/globalassets/customer-pdfs/business-pdfs/water-regs/nwl-guidance-notes/pressure-testing---guidance-document-3-nw.pdf",
+    "publisher": "Northumbrian Water",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Новые водяные системы испытывают гидравлически до ввода в работу",
+      "При испытании пластиковых труб учитывают их расширение под давлением"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "manx-commissioning",
+    "title": "Commissioning plumbing systems",
+    "url": "https://manxutilities.im/water/commissioning-plumbing-systems/",
+    "publisher": "Manx Utilities",
+    "region": "Остров Мэн",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Монтаж испытывают давлением; грязь после плохой промывки портит воду и помогает росту бактерий"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "csemag-dhw-balancing",
+    "title": "Balancing a domestic hot water system",
+    "url": "https://www.csemag.com/balancing-a-domestic-hot-water-system/",
+    "publisher": "Consulting-Specifying Engineer",
+    "region": "США (принципы универсальны)",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Без точек измерения расхода, давления и температуры систему горячей воды трудно проверить и настроить (статья о крупных системах)"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "hse-hot-cold-water",
+    "title": "Hot and cold water systems (legionella)",
+    "url": "https://www.hse.gov.uk/legionnaires/hot-and-cold.htm",
+    "publisher": "Health and Safety Executive (HSE)",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Горячую воду хранят не холоднее 60 °C, холодную держат ниже 20 °C, где возможно",
+      "Горячая вода достигает 50 °C у крана за 1 минуту",
+      "Тупиковые и редко используемые участки повышают риск",
+      "Риск ожога есть при температуре воды в кране выше 44 °C"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "who-legionellosis",
+    "title": "Legionellosis",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/legionellosis",
+    "publisher": "World Health Organization",
+    "region": "Универсально",
+    "checkedAt": "2026-12-31",
+    "supports": ["Чаще всего легионеллами заражаются, вдыхая загрязнённый водяной аэрозоль"],
+    "access": "full"
+  },
+  {
+    "id": "maine-legionella-heater",
+    "title": "Legionella: Hot Water Heater checklist",
+    "url": "https://www1.maine.gov/dhhs/mecdc/sites/maine.gov.dhhs.mecdc/files/epi/legionella-water-heater-checklist.pdf",
+    "publisher": "Maine CDC",
+    "region": "США",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "В электрическом баке у дна остаётся более холодный слой, удобный для легионелл",
+      "Совет штата: бак на 140 °F (60 °C); такая вода обжигает, поэтому нужна защита от ожога"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "hse-electricity-buildings",
+    "title": "Electricity – Systems in buildings",
+    "url": "https://www.hse.gov.uk/construction/safetytopics/systems.htm",
+    "publisher": "Health and Safety Executive (HSE)",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "УЗО обнаруживает не все неисправности; на стройке его ежедневно проверяют",
+      "На площадке предпочтительны аккумуляторный инструмент или пониженное напряжение"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "abb-rcd-home",
+    "title": "RCDs: the best way to guarantee electrical safety at home",
+    "url": "https://library.e.abb.com/public/29c96bfe38c80719c1257a800048e533/2CSC420003B0201.pdf",
+    "publisher": "ABB",
+    "region": "Международно (IEC)",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "УЗО не более 30 мА даёт дополнительную защиту при прямом прикосновении",
+      "УЗО без встроенной защиты от сверхтока не заменяет автоматический выключатель"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "iet-rcd-testing",
+    "title": "Inspection and testing: residual current devices",
+    "url": "https://electrical.theiet.org/media/1482/rcd.pdf",
+    "publisher": "Institution of Engineering and Technology",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Работу УЗО проверяют прибором независимо от кнопки «Тест»",
+      "В помещениях с ванной или душем цепи защищают УЗО"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "obo-earthing-guide",
+    "title": "Earthing systems guide",
+    "url": "https://www.obo.ch/out/media/Leitfaden_Erdungssysteme_en.pdf",
+    "publisher": "OBO Bettermann",
+    "region": "Германия / IEC (по старой редакции DIN 18014)",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Фундаментный заземлитель — замкнутое кольцо в бетоне, соединённое с арматурой, со слоем бетона не менее 5 см",
+      "Если бетон отделён от грунта гидроизоляцией или утеплителем, нужен кольцевой заземлитель снаружи или под фундаментом",
+      "Выводы заземления маркируют; систему документируют"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "basc-mini-split",
+    "title": "Ductless (Mini-Split) Heat Pumps",
+    "url": "https://basc.pnnl.gov/resource-guides/ductless-mini-split-heat-pumps",
+    "publisher": "Building America Solution Center (PNNL / US DOE)",
+    "region": "США (принципы универсальны)",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Сплит-система включает блоки, трассу хладагента, отвод конденсата и проводку; после монтажа её налаживают",
+      "Заправка зависит от длины трассы и требует сертифицированного специалиста",
+      "Блок чистят от пыли и плесени"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "pbc-ufh-screeds",
+    "title": "Technical advice: Underfloor heating & floor screeds",
+    "url": "https://www.pbctoday.co.uk/news/building-control-news/ufh-systems/51320/",
+    "publisher": "PBC Today",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Контуры укладывают после окон и дверей, когда дом защищён от воды",
+      "Контуры испытывают давлением до стяжки; стыки внутри стяжки не делают",
+      "Испытание давлением — не пусконаладка; прогрев выполняют до чистового пола",
+      "Поверхность пола: не выше 29 °C, под плитку 27 °C (по статье со ссылкой на BS EN 1264-2)"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "usfa-smoke-alarms",
+    "title": "Smoke Alarms",
+    "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/smoke-alarms/",
+    "publisher": "U.S. Fire Administration",
+    "region": "США",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Датчики ставят в каждой спальне, рядом со спальнями и на каждом уровне",
+      "Проверка раз в месяц, замена датчика каждые 10 лет"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "basc-thermosiphon",
+    "title": "Solar Hot Water Heater Thermosiphon",
+    "url": "https://basc.pnnl.gov/resource-guides/solar-hot-water-heater-thermosiphon",
+    "publisher": "Building America Solution Center (PNNL / US DOE)",
+    "region": "США (принципы универсальны)",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "В термосифоне бак выше коллектора, вода движется без насоса из-за разницы плотности",
+      "Крепят комплектом производителя; несущую способность крыши проверяет инженер; проходки герметизируют"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "pvgis-manual",
+    "title": "PVGIS 5 user manual",
+    "url": "https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis/using-pvgis-5/pvgis-5-user-manual_en",
+    "publisher": "European Commission, Joint Research Centre",
+    "region": "ЕС и мир",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Выработка зависит от облучённости, наклона, азимута, температуры, теней горизонта и потерь",
+      "Без движения воздуха сзади модули могут быть горячее до 15 °C"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "hse-domestic-clients",
+    "title": "Domestic clients: roles and responsibilities",
+    "url": "https://www.hse.gov.uk/construction/cdm/2015/domestic-clients.htm",
+    "publisher": "Health and Safety Executive (HSE)",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Обязанности частного заказчика по безопасности обычно переходят подрядчику или проектировщику (правила Великобритании)"
+    ],
+    "access": "full"
+  }
+]

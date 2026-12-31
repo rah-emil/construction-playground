@@ -1,0 +1,112 @@
+[
+  {
+    "id": "fc-bsc-capillarity",
+    "title": "BSI-123: Capillarity Sucks",
+    "url": "https://buildingscience.com/documents/building-science-insights-newsletters/bsi-123-capillarity-sucks",
+    "publisher": "Building Science Corporation",
+    "region": "Универсально",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Капиллярный разрыв под плитой даёт крупный щебень, из которого убрана мелочь: его поры слишком велики для подъёма воды",
+      "Кирпич и бетон пористые, грунтовая вода поднимается и в них"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "fc-heidelberg-concrete-types",
+    "title": "Types of concrete",
+    "url": "https://www.heidelbergmaterials.co.uk/en/ready-mixed-concrete/technical-information/types-of-concrete",
+    "publisher": "Heidelberg Materials UK",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Тощие смеси и подбетонка предназначены для ненесущих работ, для несущих конструкций берут марки железобетона"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "fc-watts-lf3l",
+    "title": "LF3L Pressure Relief Valve",
+    "url": "https://www.watts.com/products/plumbing-flow-control-solutions/relief-valves/pressure-only-relief-valves/lf3l",
+    "publisher": "Watts",
+    "region": "США",
+    "checkedAt": "2026-12-31",
+    "supports": ["У этого клапана давления нет элемента, который реагирует на температуру"],
+    "access": "full"
+  },
+  {
+    "id": "fc-inspectapedia-relief",
+    "title": "Pressure-only water heater relief valves",
+    "url": "https://inspectapedia.com/plumbing/Pressure-Only-Water-Heater-Relief-Valves.php",
+    "publisher": "InspectApedia",
+    "region": "США",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Клапан только давления не реагирует на перегрев воды",
+      "Клапан температуры и давления (T&P) реагирует на оба опасных состояния"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "fc-sma-battery",
+    "title": "Battery inverters: retrofitting",
+    "url": "https://www.sma.de/en/products/battery-inverters",
+    "publisher": "SMA",
+    "region": "Универсально",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Батарею добавляют к готовой солнечной системе отдельным аккумуляторным инвертором, прежний инвертор остаётся",
+      "Другой путь — гибридный инвертор, который выполняет обе работы"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "fc-hsa-diisocyanates",
+    "title": "Training requirement for products containing diisocyanates",
+    "url": "https://hsa.ie/eng/your_industry/chemicals/legislation_enforcement/chemical_agents_and_carcinogens/diisocyanates/training_requirements/",
+    "publisher": "Health and Safety Authority (Ирландия)",
+    "region": "ЕС",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Профессиональные и промышленные пользователи составов с 0,1 % диизоцианатов и больше проходят обучение, срок — 24 августа 2023 года",
+      "Цель ограничения — снизить риск аллергии дыхательных путей и кожи"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "fc-longi-himo6",
+    "title": "Hi-MO 6 Scientist LR5-54HTH 440–450M, Data sheet",
+    "url": "https://www.solarquotes.com.au/wp-content/uploads/2023/09/longi-himo6-scientist.pdf",
+    "publisher": "LONGi (копия на сайте SolarQuotes)",
+    "region": "Универсально",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Температурный коэффициент максимальной мощности −0,290 %/°C",
+      "Модуль 1722 × 1134 × 30 мм, 440–450 Вт"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "fc-eu-fire-classes",
+    "title": "Commission Decision 2000/367/EC: resistance to fire (редакция 2011 года)",
+    "url": "https://www.legislation.gov.uk/eudn/2000/367/2011-04-12/data.html",
+    "publisher": "legislation.gov.uk",
+    "region": "ЕС",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "R — несущая способность, E — целостность, I — теплоизоляция",
+      "Для ненесущих перегородок есть классы E и EI без R, для колонн — класс R"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "fc-tsi-iaq",
+    "title": "Indoor Air Quality Handbook",
+    "url": "https://tsi.com/getmedia/c13884bc-df47-48c2-baba-bfced7053d90/IAQ_Handbook_2023_A4_5001020G-web?ext=.pdf",
+    "publisher": "TSI",
+    "region": "Универсально",
+    "checkedAt": "2026-12-31",
+    "supports": ["Расход воздуха равен средней скорости, умноженной на площадь сечения канала"],
+    "access": "full"
+  }
+]

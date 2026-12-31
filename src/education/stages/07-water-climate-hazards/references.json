@@ -1,0 +1,38 @@
+[
+  "fc-caltrans-groundwater",
+  "fc-hrw-roof-drainage",
+  "fc-bsi-123",
+  "psu-aquifers",
+  "nrc-cbd-12",
+  "fhwa-nhi-01-031",
+  "gsd-groundwater",
+  {
+    "id": "usgs-impervious-flooding",
+    "title": "Impervious Surfaces and Flooding",
+    "url": "https://www.usgs.gov/water-science-school/science/impervious-surfaces-and-flooding",
+    "publisher": "USGS Water Science School",
+    "region": "США; механизм универсален",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Дороги, крыши и парковки не дают дождю впитываться, и вода быстрее попадает в ручьи",
+      "С ростом доли твёрдых покрытий сильные паводки случаются чаще",
+      "Наносы со строительных площадок вредят водотокам"
+    ],
+    "access": "full"
+  },
+  "cy-flood-zones-2026",
+  "cy-wdd-flood-map",
+  "eu-flood-cyprus-2019",
+  "usgs-landslides-2004",
+  "usgs-liquefaction",
+  "gsd-ground-suitability",
+  "cy-gsd-suitability",
+  "cy-gsd-limassol-microzonation",
+  "argyriou-2024-swelling",
+  "nasa-power-climatology",
+  "chloride-bridge-2020",
+  "nrc-cbd-34",
+  "bsc-rain-control",
+  "cy-eoa-sewer-faq",
+  "epa-mold-guide"
+]

@@ -1,0 +1,55 @@
+[
+  "osha-1926-703",
+  "construct-early-loading",
+  "hse-temporary-works-faq",
+  "hse-roof-work",
+  "iitk-eq-tip-17",
+  "npca-vibration",
+  "nrmca-cip-5",
+  "nrmca-cip-11",
+  "nrmca-cip-12",
+  "cy-carbonation-corrosion",
+  "hse-cement",
+  {
+    "id": "nrmca-cip-10",
+    "title": "CIP 10 — Strength of In-Place Concrete",
+    "url": "https://www.nrmca.org/wp-content/uploads/2021/01/10pr.pdf",
+    "publisher": "National Ready Mixed Concrete Association (NRMCA)",
+    "region": "США",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Прочность бетона в конструкции обычно ниже, чем у стандартных образцов",
+      "Оценка прочности на месте нужна для решения о снятии опалубки и стоек",
+      "Молоток сравнивает участки между собой, результат подтверждают кернами"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "nrmca-cip-35",
+    "title": "CIP 35 — Testing Compressive Strength of Concrete",
+    "url": "https://www.nrmca.org/wp-content/uploads/2021/01/35pr.pdf",
+    "publisher": "National Ready Mixed Concrete Association (NRMCA)",
+    "region": "США",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Прочность равна разрушающей силе, делённой на площадь сечения; обычный возраст испытания 28 суток",
+      "Американские цилиндры: результат испытания — среднее не менее чем двух образцов",
+      "Образцы, хранившиеся на площадке, помогают оценить прочность в конструкции"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "hmg-approved-document-k",
+    "title": "Approved Document K: Protection from falling, collision and impact",
+    "url": "https://assets.publishing.service.gov.uk/media/60d5bdcde90e07716f516cfd/Approved_Document_K.pdf",
+    "publisher": "HM Government",
+    "region": "Англия",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Частная лестница: подъём 150–220 мм, проступь 220–300 мм, уклон не больше 42°",
+      "Обычное соотношение: два подъёма плюс проступь от 550 до 700 мм; ступени одного марша одинаковы",
+      "Просвет над лестницей не менее 2 м"
+    ],
+    "access": "full"
+  }
+]

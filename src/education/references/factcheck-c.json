@@ -1,0 +1,106 @@
+[
+  {
+    "id": "fc-hse-structural-stability",
+    "title": "Structural stability during alteration, demolition and dismantling",
+    "url": "https://www.hse.gov.uk/Construction/safetytopics/buildings.htm",
+    "publisher": "Health and Safety Executive (HSE)",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "До изменения частей, которые могут быть несущими, компетентный специалист обследует и оценивает конструкцию",
+      "По результатам обследования выбирают меры против обрушения"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "fc-concrete-centre-detailing",
+    "title": "Detailing (Eurocode 2)",
+    "url": "https://www.concretecentre.com/Structural-design/Eurocode-2-concrete/Detailing.aspx",
+    "publisher": "The Concrete Centre",
+    "region": "Великобритания / Еврокод",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Стыки внахлёст по возможности разносят и не располагают в зонах высоких напряжений",
+      "У концов стыкуемых стержней толще 20 мм нужны поперечные стержни"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "fc-iitk-eq-tip-18",
+    "title": "Earthquake Tip 18: How do beams in RC buildings resist earthquakes?",
+    "url": "https://www.iitk.ac.in/nicee/EQTips/EQTip18.pdf",
+    "publisher": "NICEE, Indian Institute of Technology Kanpur",
+    "region": "Индия (принципы универсальны)",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "При избытке растянутой стали бетон разрушается первым, хрупко; при меньшем количестве первой течёт сталь",
+      "Косая трещина среза возникает у опоры; хомуты несут поперечную силу и сдерживают такие трещины"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "fc-worksafe-masonry",
+    "title": "Masonry structures: instability leads to collapse",
+    "url": "https://www.worksafe.vic.gov.au/safety-alerts/masonry-structures-instability-leads-collapse",
+    "publisher": "WorkSafe Victoria",
+    "region": "Австралия",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Недостроенная стена навеса упала во время бури на двух рабочих",
+      "Незавершённую или неустойчивую кладку временно раскрепляют, пока раствор слаб или нет боковой опоры"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "fc-bauder-bs6229-2025",
+    "title": "BS 6229:2025: key changes",
+    "url": "https://www.bauder.co.uk/technical-centre/standards-and-knowledge/bs-6229-2025-key-changes",
+    "publisher": "Bauder",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Общее правило «проектировать 1:40, чтобы получить 1:80» убрано; проектный уклон выводят из расчёта или обмера, 1:60 часто служит начальной точкой",
+      "Наименьший готовый уклон большинства плоских крыш — 1:80"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "fc-bauder-outlets",
+    "title": "Insulated Outlets",
+    "url": "https://www.bauder.co.uk/products/insulated-outlets",
+    "publisher": "Bauder",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Воронка тёплой кровли из двух частей: чаша крепится к основанию, надставку ставят после утеплителя",
+      "Гидроизоляцию приваривают к фланцу надставки"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "fc-nfrc-safe2torch",
+    "title": "Safe2Torch Guidance, v2, April 2024",
+    "url": "https://www.nfrc.co.uk/static/766eec5e-2506-46e6-9e4fe29d7ad01440/MRK057-Safe2Torch-Guidance-v2-April-2024-4b.pdf",
+    "publisher": "National Federation of Roofing Contractors (NFRC)",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Наплавлять прямо на утеплитель не советуют, если он не создан и не испытан для этого",
+      "Где осмотреть крышу полностью нельзя, назначают зону без открытого огня"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "fc-diagonal-cracks-2023",
+    "title": "Simplified Evaluation of Shear Stiffness Degradation of Diagonally Cracked Reinforced Concrete Beams (Materials, 2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10342483/",
+    "publisher": "Zheng K. и др., Materials (MDPI)",
+    "region": "Международное исследование",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Косые трещины появлялись в испытанных балках с хомутами ещё до разрушения",
+      "Проектирование по нормам не исключает косых трещин (вывод о коробчатых балках мостов)"
+    ],
+    "access": "full"
+  }
+]

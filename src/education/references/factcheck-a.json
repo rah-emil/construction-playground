@@ -1,0 +1,129 @@
+[
+  {
+    "id": "fc-dls-right-of-way",
+    "title": "Compulsory Acquisition of Right-of-Way (Section 11A)",
+    "url": "https://portal.dls.moi.gov.cy/en/application_forms/anagkastiki-apoktisi-dikaiomatos-diavasis-arthro-11a-2/",
+    "publisher": "Департамент земель и съёмки Кипра (Department of Lands and Surveys)",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Собственник участка без необходимого выхода к общественной дороге или с недостаточным доступом может требовать право прохода через соседнюю землю за разумную компенсацию."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "fc-dls-charter",
+    "title": "Citizens’ Charter",
+    "url": "https://portal.dls.moi.gov.cy/wp-content/uploads/2022/11/KTIMATOLOGIO_ENG_WEB.pdf",
+    "publisher": "Департамент земель и съёмки Кипра (Department of Lands and Surveys)",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Спор об общей границе сначала решает директор департамента; до его решения суд такой спор не рассматривает.",
+      "Решение директора можно обжаловать в окружном суде в течение 30 дней."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "fc-dli-coordinators",
+    "title": "Construction Coordinators: Duties and Role",
+    "url": "https://www.mlsi.gov.cy/mlsi/dli/dliup.nsf/All/98BA80B481CFEA69C225894F003D2A40/$file/Construction_Coordinators_Duties_Role_ET.pdf",
+    "publisher": "Департамент инспекции труда Кипра (Department of Labour Inspection)",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Координатора проектирования назначает собственник или проектировщик всего проекта, координатора работ — собственник или подрядчик всего проекта.",
+      "Назначение письменное; обязанности остальных участников проекта оно не уменьшает."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "fc-caltrans-groundwater",
+    "title": "Geotechnical Manual: Groundwater",
+    "url": "https://dot.ca.gov/-/media/dot-media/programs/engineering/documents/geotechnical-services/202509-gm-groundwater-a11y.pdf",
+    "publisher": "California Department of Transportation (Caltrans)",
+    "region": "США, Калифорния; механизм универсален",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "В пылеватых и глинистых грунтах уровень воды в скважине может устанавливаться несколько часов или дней, в жирных глинах — дни и недели.",
+      "В крупнозернистых грунтах уровень устанавливается за минуты или часы."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "fc-hrw-roof-drainage",
+    "title": "Manual for the design of roof drainage systems (SR 620)",
+    "url": "https://eprints.hrwallingford.com/id/eprint/495/1/Manual-roof-drainage-system-HRWallingford-SR620.pdf",
+    "publisher": "HR Wallingford",
+    "region": "Великобритания; механизм универсален, величины дождя британские",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Расчётная интенсивность дождя зависит от его продолжительности, места и повторяемости.",
+      "Для непроницаемых крыш принимают критическую продолжительность ливня 2 минуты."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "fc-bsi-123",
+    "title": "BSI-123: Capillarity Sucks",
+    "url": "https://buildingscience.com/documents/building-science-insights-newsletters/bsi-123-capillarity-sucks",
+    "publisher": "Building Science Corporation",
+    "region": "США, Канада; механизм универсален",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Грунтовая вода поднимается по капиллярам в пористом кирпиче, который касается земли.",
+      "Бетон пористый и тоже проводит воду по капиллярам; в чистом гравии и крупном песке подъёма нет."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "fc-lbl-thermal-mass",
+    "title": "Demand Shifting With Thermal Mass",
+    "url": "https://eta-publications.lbl.gov/publications/demand-shifting-thermal-mass-large-0",
+    "publisher": "Lawrence Berkeley National Laboratory",
+    "region": "США; механизм универсален",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Здание можно заранее охладить ночью или утром: конструкции запасают холод, и дневная пиковая нагрузка на охлаждение уменьшается."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "fc-epa-mold-course-9",
+    "title": "Mold Course Chapter 9",
+    "url": "https://www.epa.gov/mold/mold-course-chapter-9",
+    "publisher": "US Environmental Protection Agency",
+    "region": "США; механизм универсален",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Чтобы уменьшить влажность, усиливают вентиляцию, если наружный воздух холодный и сухой, или осушают воздух, если снаружи тепло и влажно.",
+      "Вентиляцию усиливают, когда наружный воздух холодный и сухой",
+      "Если наружный воздух тёплый и влажный, воздух осушают"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "fc-memphis-transformed",
+    "title": "Transformed Sections (Chapter 5.2)",
+    "url": "https://www.ce.memphis.edu/4135/PDF/Notes/Chap_5_2_flex-trans.pdf",
+    "publisher": "University of Memphis, Civil Engineering",
+    "region": "США; принцип универсален",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "В примере железобетонной балки нейтральная ось после появления трещин сместилась к сжатой грани: с 7,78 до 4,24 дюйма от верха."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "fc-solar-profile-angle",
+    "title": "Environmental Characteristics (Chapter 2)",
+    "url": "https://academics.uccs.edu/rtirado/PES_1600_SolarEnergy/Text_2e/ch_2.pdf",
+    "publisher": "Материалы курса PES 1600, University of Colorado Colorado Springs",
+    "region": "Универсально",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Тангенс профильного угла равен тангенсу высоты солнца, делённому на косинус разницы азимутов солнца и поверхности."
+    ],
+    "access": "full"
+  }
+]

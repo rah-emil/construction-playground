@@ -1,0 +1,266 @@
+[
+  {
+    "id": "load-path",
+    "ru": "Путь нагрузки",
+    "en": "Load path",
+    "definition": "Дорога, по которой вес идёт от крыши через балки и колонны в фундамент и грунт.",
+    "related": ["column", "beam", "foundation"],
+    "stageIds": ["10-structural-loads"]
+  },
+  {
+    "id": "dead-load",
+    "ru": "Постоянная нагрузка",
+    "en": "Dead load",
+    "definition": "Собственный вес дома: бетон, стены, полы, крыша.",
+    "related": ["live-load", "load-path"],
+    "stageIds": ["10-structural-loads"]
+  },
+  {
+    "id": "live-load",
+    "ru": "Временная нагрузка",
+    "en": "Live load",
+    "definition": "То, что меняется: люди, мебель, вода в ванне.",
+    "related": ["dead-load"],
+    "stageIds": ["10-structural-loads"]
+  },
+  {
+    "id": "wind-load",
+    "ru": "Ветровая нагрузка",
+    "en": "Wind load",
+    "definition": "Давление и отсос ветра. Стены он толкает, а крышу тянет вверх.",
+    "related": ["load-path", "anchorage"],
+    "stageIds": ["10-structural-loads"]
+  },
+  {
+    "id": "compression",
+    "ru": "Сжатие",
+    "en": "Compression",
+    "definition": "Усилие, которое сдавливает элемент. Так работает колонна.",
+    "related": ["tension-force", "column"],
+    "stageIds": ["10-structural-loads"]
+  },
+  {
+    "id": "tension-force",
+    "ru": "Растяжение",
+    "en": "Tension",
+    "definition": "Усилие, которое тянет элемент в разные стороны, как канат.",
+    "related": ["compression", "rebar"],
+    "stageIds": ["10-structural-loads"]
+  },
+  {
+    "id": "bending",
+    "ru": "Изгиб",
+    "en": "Bending",
+    "definition": "Одна сторона балки сжимается, другая растягивается. В середине пролёта под грузом обычно растянут низ, а над промежуточной опорой — верх.",
+    "related": ["beam", "span"],
+    "stageIds": ["10-structural-loads", "19-concrete-frame"]
+  },
+  {
+    "id": "shear-force",
+    "ru": "Сдвиг",
+    "en": "Shear",
+    "definition": "Усилие, которое стремится срезать элемент, как ножницы бумагу.",
+    "related": ["stirrup", "earthquake-load"],
+    "stageIds": ["10-structural-loads", "11-seismic-design"]
+  },
+  {
+    "id": "buckling",
+    "ru": "Потеря устойчивости",
+    "en": "Buckling",
+    "definition": "Тонкая стойка внезапно выгибается вбок, хотя материал ещё не разрушен.",
+    "related": ["column", "compression"],
+    "stageIds": ["10-structural-loads"]
+  },
+  {
+    "id": "span",
+    "ru": "Пролёт",
+    "en": "Span",
+    "definition": "Расстояние между опорами балки или плиты. Удвоить его намного труднее, чем кажется.",
+    "related": ["beam", "deflection"],
+    "stageIds": ["10-structural-loads", "19-concrete-frame"]
+  },
+  {
+    "id": "deflection",
+    "ru": "Прогиб",
+    "en": "Deflection",
+    "definition": "Насколько балка или плита опускается под нагрузкой.",
+    "related": ["span", "bending"],
+    "stageIds": ["10-structural-loads", "20-slabs-stairs-quality"]
+  },
+  {
+    "id": "structural-frame",
+    "ru": "Несущий каркас",
+    "en": "Structural frame",
+    "definition": "Колонны, балки и плиты, соединённые в скелет дома. Стены между ними не держат перекрытие, но при землетрясении влияют на работу каркаса.",
+    "related": ["column", "beam", "floor-slab"],
+    "stageIds": ["10-structural-loads", "19-concrete-frame"]
+  },
+  {
+    "id": "column",
+    "ru": "Колонна",
+    "en": "Column",
+    "definition": "Вертикальный стержень каркаса. Собирает вес сверху и передаёт в фундамент.",
+    "related": ["structural-frame", "compression"],
+    "stageIds": ["10-structural-loads", "19-concrete-frame"]
+  },
+  {
+    "id": "beam",
+    "ru": "Балка",
+    "en": "Beam",
+    "definition": "Горизонтальный элемент, который переносит нагрузку к опорам и работает на изгиб.",
+    "related": ["bending", "span", "lintel"],
+    "stageIds": ["10-structural-loads", "19-concrete-frame"]
+  },
+  {
+    "id": "floor-slab",
+    "ru": "Плита перекрытия",
+    "en": "Floor slab",
+    "definition": "Плоская железобетонная плита между этажами или под крышей.",
+    "related": ["beam", "falsework"],
+    "stageIds": ["19-concrete-frame", "20-slabs-stairs-quality"]
+  },
+  {
+    "id": "beam-column-joint",
+    "ru": "Узел балки и колонны",
+    "en": "Beam-column joint",
+    "definition": "Место встречи элементов каркаса. При землетрясении ему достаётся больше всего.",
+    "related": ["stirrup", "ductility"],
+    "stageIds": ["11-seismic-design", "19-concrete-frame"]
+  },
+  {
+    "id": "lintel",
+    "ru": "Перемычка",
+    "en": "Lintel",
+    "definition": "Короткая балка над окном или дверью. Несёт кладку над проёмом.",
+    "related": ["beam", "masonry"],
+    "stageIds": ["21-masonry-walls", "22-openings-junctions"]
+  },
+  {
+    "id": "anchorage",
+    "ru": "Анкеровка",
+    "en": "Anchorage",
+    "definition": "Надёжное закрепление стержня или детали, чтобы их не вырвало из опоры.",
+    "related": ["rebar", "lap-length"],
+    "stageIds": ["10-structural-loads", "19-concrete-frame"]
+  },
+  {
+    "id": "earthquake-load",
+    "ru": "Сейсмическая нагрузка",
+    "en": "Seismic load",
+    "definition": "Силы инерции: земля сдвинулась, а масса дома отстаёт. Чем тяжелее дом, тем они больше.",
+    "related": ["ductility", "shear-wall"],
+    "stageIds": ["10-structural-loads", "11-seismic-design"]
+  },
+  {
+    "id": "epicentre",
+    "ru": "Эпицентр",
+    "en": "Epicentre",
+    "definition": "Точка на поверхности земли прямо над местом, где началось землетрясение.",
+    "related": ["magnitude", "earthquake-intensity"],
+    "stageIds": ["11-seismic-design"]
+  },
+  {
+    "id": "magnitude",
+    "ru": "Магнитуда",
+    "en": "Magnitude",
+    "definition": "Мера энергии самого землетрясения. Одна для всего события.",
+    "related": ["earthquake-intensity", "epicentre"],
+    "stageIds": ["11-seismic-design"]
+  },
+  {
+    "id": "earthquake-intensity",
+    "ru": "Интенсивность землетрясения",
+    "en": "Intensity",
+    "definition": "Насколько сильно трясло в конкретном месте и что там случилось.",
+    "related": ["magnitude", "epicentre"],
+    "stageIds": ["11-seismic-design"]
+  },
+  {
+    "id": "ductility",
+    "ru": "Пластичность каркаса",
+    "en": "Ductility",
+    "definition": "Способность гнуться и поглощать энергию, не разрушаясь внезапно.",
+    "related": ["stirrup", "beam-column-joint"],
+    "stageIds": ["11-seismic-design"]
+  },
+  {
+    "id": "shear-wall",
+    "ru": "Диафрагма жёсткости",
+    "en": "Shear wall",
+    "definition": "Железобетонная стена, которая не даёт зданию сильно качаться вбок.",
+    "related": ["earthquake-load", "structural-frame"],
+    "stageIds": ["11-seismic-design"]
+  },
+  {
+    "id": "soft-storey",
+    "ru": "Мягкий этаж",
+    "en": "Soft storey",
+    "definition": "Этаж заметно податливее вбок, чем соседние, например открытая парковка внизу. При землетрясении перекос собирается в нём. Слабый этаж (weak storey) — другое: ему не хватает прочности.",
+    "related": ["shear-wall", "structural-frame"],
+    "stageIds": ["11-seismic-design"]
+  },
+  {
+    "id": "natural-period",
+    "ru": "Период колебаний",
+    "en": "Natural period",
+    "definition": "Время одного качания здания туда и обратно. Опасно, если грунт качает его в том же ритме.",
+    "related": ["earthquake-load"],
+    "stageIds": ["11-seismic-design"]
+  },
+  {
+    "id": "masonry",
+    "ru": "Кладка",
+    "en": "Masonry",
+    "definition": "Стена из кирпичей или блоков на растворе или клее.",
+    "related": ["hollow-clay-block", "aerated-concrete", "bond-pattern"],
+    "stageIds": ["21-masonry-walls"]
+  },
+  {
+    "id": "hollow-clay-block",
+    "ru": "Керамический блок",
+    "en": "Hollow clay block",
+    "definition": "Обожжённый глиняный блок с пустотами. Воздух внутри делает его легче и теплее.",
+    "related": ["masonry", "aerated-concrete"],
+    "stageIds": ["21-masonry-walls"]
+  },
+  {
+    "id": "aerated-concrete",
+    "ru": "Газобетон",
+    "en": "Autoclaved aerated concrete",
+    "definition": "Лёгкий блок с миллионами пузырьков. Тёплый, легко пилится, но требует защиты от воды.",
+    "related": ["masonry", "hollow-clay-block"],
+    "stageIds": ["21-masonry-walls"]
+  },
+  {
+    "id": "bond-pattern",
+    "ru": "Перевязка швов",
+    "en": "Bond",
+    "definition": "Сдвиг блоков в соседних рядах, чтобы вертикальные швы не выстроились в одну линию.",
+    "related": ["masonry"],
+    "stageIds": ["21-masonry-walls"]
+  },
+  {
+    "id": "partition",
+    "ru": "Перегородка",
+    "en": "Partition",
+    "definition": "Внутренняя стена, которая делит комнаты и не несёт перекрытие.",
+    "related": ["masonry", "acoustic-insulation"],
+    "stageIds": ["21-masonry-walls", "22-openings-junctions"]
+  },
+  {
+    "id": "wall-tie",
+    "ru": "Гибкая связь",
+    "en": "Wall tie",
+    "definition": "Металлическая полоска, которая соединяет кладку с колонной.",
+    "related": ["masonry", "column"],
+    "stageIds": ["21-masonry-walls", "22-openings-junctions"]
+  },
+  {
+    "id": "movement-joint",
+    "ru": "Деформационный шов",
+    "en": "Movement joint",
+    "definition": "Намеренный зазор с мягким заполнением, чтобы части дома двигались без трещин.",
+    "related": ["thermal-expansion", "shrinkage"],
+    "stageIds": ["22-openings-junctions", "30-tiles-floors-paint"]
+  }
+]

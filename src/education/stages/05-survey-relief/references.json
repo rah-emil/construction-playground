@@ -1,0 +1,59 @@
+[
+  "cy-eoa-licensing-faq",
+  "cy-dls-faq",
+  "cy-eoa-sewer-faq",
+  "usgs-landslides-2004",
+  "epa-mold-guide",
+  "hse-underground-cables",
+  "hse-excavations",
+  "cbd-148-movements",
+  {
+    "id": "usgs-topographic-map",
+    "title": "What is a topographic map?",
+    "url": "https://www.usgs.gov/faqs/what-a-topographic-map",
+    "publisher": "U.S. Geological Survey",
+    "region": "США; принцип универсален",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Горизонтали — воображаемые линии, соединяющие точки одинаковой высоты над исходной поверхностью",
+      "Горизонтали позволяют показать высоту и крутизну рельефа"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "db-benchmarking",
+    "title": "Benchmarking in the construction industry",
+    "url": "https://www.designingbuildings.co.uk/wiki/Benchmarking_in_the_construction_industry",
+    "publisher": "Designing Buildings — The Construction Wiki",
+    "region": "Великобритания; принципы универсальны",
+    "checkedAt": "2026-12-31",
+    "supports": ["Физический репер — постоянная отметка, к которой привязывают все высоты стройплощадки"],
+    "access": "full"
+  },
+  {
+    "id": "ngs-mark-recovery",
+    "title": "Survey Mark Recovery",
+    "url": "https://geodesy.noaa.gov/surveys/mark-recovery/",
+    "publisher": "NOAA National Geodetic Survey",
+    "region": "США; принцип универсален",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Геодезический знак — постоянная отметка с известным положением или высотой",
+      "Повреждённый знак ставит под сомнение все измерения от него"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "db-types-of-excavation",
+    "title": "Types of excavation",
+    "url": "https://www.designingbuildings.co.uk/wiki/Types_of_excavation",
+    "publisher": "Designing Buildings — The Construction Wiki",
+    "region": "Великобритания; принципы универсальны",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Срезка и насыпь: вынутый грунт используют, чтобы поднять низкую часть площадки",
+      "Растительный слой сжимаем и не годится как основание; в Великобритании его толщина обычно 150–300 мм"
+    ],
+    "access": "full"
+  }
+]

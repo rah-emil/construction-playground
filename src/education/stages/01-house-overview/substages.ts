@@ -1,0 +1,200 @@
+import type { Substage } from '@/domain/education'
+import { EXPLODE } from './scene'
+
+const ENVELOPE = [
+  'foundation',
+  'frame',
+  'slab',
+  'walls',
+  'partitions',
+  'openings',
+  'roof',
+  'insulation',
+  'waterproofing',
+  'facade',
+  'solar',
+] as const
+const NETWORKS = ['plumbing', 'sewer', 'electrical', 'low-current', 'ventilation', 'hvac', 'solar'] as const
+
+export const substages: Substage[] = [
+  {
+    id: 'whole',
+    title: 'Дом целиком',
+    purpose: 'Запомнить, где юг, терраса, вход и крыша: дальше всё привязано к этим ориентирам.',
+    inputs: [],
+    materials: [],
+    tools: [],
+    equipment: [],
+    people: ['Собственник', 'Архитектор'],
+    visualChange: 'Готовый дом на участке. Подписаны терраса, крыша, солнечное оборудование и север.',
+    doneWhen: ['Можете показать южную сторону и вход', 'Знаете длину и ширину дома'],
+    commonMistakes: [
+      {
+        mistake: 'Обсуждать дом только по картинке фасада',
+        consequence: 'Самые дорогие решения — грунт, каркас и сети — остаются без вопросов.',
+      },
+    ],
+    view: {
+      at: 'complete',
+      camera: { target: { x: 8.6, y: 0.6, z: 4 }, alpha: -1.05, beta: 1.0, radius: 35 },
+      overlays: ['orientation'],
+      dimensions: true,
+    },
+  },
+  {
+    id: 'skeleton',
+    title: 'Скелет: что держит дом',
+    purpose: 'Увидеть путь веса от крыши до грунта и убедиться, что стены в нём не участвуют.',
+    inputs: ['Проект каркаса', 'Отчёт о грунте'],
+    materials: ['ready-mix-concrete', 'rebar-b500'],
+    tools: [],
+    equipment: [],
+    people: ['Инженер-конструктор'],
+    visualChange: 'Остаются фундамент, колонны, балки и плита. Стрелки 1–4 показывают путь нагрузки.',
+    doneWhen: ['Можете провести пальцем путь веса от крыши до земли'],
+    commonMistakes: [
+      {
+        mistake: 'Считать любую толстую стену несущей, а тонкую — нет',
+        consequence: 'Толщина ничего не доказывает. Ошибка ведёт к опасной перепланировке.',
+      },
+    ],
+    view: {
+      at: { operation: 'slab.strip' },
+      layers: ['foundation', 'frame', 'slab'],
+      camera: { target: { x: 7.8, y: 1.2, z: 3.4 }, alpha: -1.15, beta: 1.2, radius: 24 },
+      overlays: ['skeleton'],
+    },
+  },
+  {
+    id: 'layers',
+    title: 'Слои: дом в разобранном виде',
+    purpose: 'Понять порядок слоёв: что лежит ниже, то строят раньше.',
+    inputs: ['Представление о каркасе'],
+    materials: ['hollow-clay-block', 'eps', 'bitumen-membrane', 'aluminium-window'],
+    tools: [],
+    equipment: [],
+    people: ['Архитектор', 'Подрядчик'],
+    visualChange: 'Дом раздвинут по высоте: фундамент, полы, стены с каркасом, плита, кровля, солнце.',
+    doneWhen: ['Назвали слои снизу вверх', 'Заметили, что на бетонной крыше лежит ещё несколько слоёв'],
+    commonMistakes: [
+      {
+        mistake: 'Думать, что бетонная крыша сама не пропускает воду',
+        consequence: 'Бетон трескается. Без гидроизоляции вода найдёт дорогу в комнату.',
+      },
+    ],
+    view: {
+      at: 'complete',
+      layers: [...ENVELOPE],
+      explode: EXPLODE,
+      camera: { target: { x: 8.5, y: 5.2, z: 4.5 }, alpha: -0.95, beta: 1.2, radius: 32 },
+      overlays: ['layers'],
+    },
+  },
+  {
+    id: 'rooms',
+    title: 'Комнаты',
+    purpose: 'Прочитать планировку: где общие комнаты, где спальни, почему санузлы рядом.',
+    inputs: [],
+    materials: [],
+    tools: ['tape-measure'],
+    equipment: [],
+    people: ['Архитектор', 'Будущие жильцы'],
+    visualChange: 'Верх дома срезан. Видны комнаты с площадями, вид почти сверху.',
+    doneWhen: ['Нашли вход, коридор и техническое помещение', 'Прошли мысленно путь из машины на кухню'],
+    commonMistakes: [
+      {
+        mistake: 'Выбирать планировку только по площади комнат',
+        consequence: 'Неудобный проход или дверь, которая бьётся о шкаф, раздражают каждый день.',
+      },
+    ],
+    view: {
+      at: 'complete',
+      layers: ['frame', 'walls', 'partitions', 'openings', 'finishes', 'furniture', 'facade', 'insulation'],
+      section: { axis: 'y', position: 1.4 },
+      camera: { target: { x: 6.9, y: 0.4, z: 4.7 }, alpha: -Math.PI / 2, beta: 0.12, radius: 25 },
+      overlays: ['rooms'],
+    },
+  },
+  {
+    id: 'services',
+    title: 'Инженерные сети',
+    purpose: 'Увидеть, сколько спрятано в стенах, полу и над потолком.',
+    inputs: ['Планировка', 'Расположение санузлов и кухни'],
+    materials: ['pex-pipe', 'pvc-sewer-pipe', 'copper-cable', 'ventilation-duct', 'split-ac'],
+    tools: [],
+    equipment: [],
+    people: ['Инженеры по сетям', 'Сантехник', 'Электрик'],
+    visualChange: 'Стены и каркас полупрозрачны, видны трубы, кабели, воздуховоды и оборудование.',
+    doneWhen: ['Нашли, откуда начинается каждая система', 'Поняли, зачем дому техническое помещение'],
+    commonMistakes: [
+      {
+        mistake: 'Оставить сети «на потом, электрик разберётся»',
+        consequence: 'Стены штробят заново, трубы идут в обход, оборудованию не хватает места.',
+      },
+    ],
+    view: {
+      at: 'complete',
+      layers: ['frame', 'walls', 'partitions', ...NETWORKS],
+      ghost: ['frame', 'walls', 'partitions'],
+      camera: { target: { x: 7, y: 1, z: 5.4 }, alpha: 2.2, beta: 0.95, radius: 24 },
+      overlays: ['services'],
+    },
+  },
+  {
+    id: 'technologies',
+    title: 'Четыре технологии рядом',
+    purpose: 'Сравнить, что именно держит крышу в разных системах.',
+    inputs: ['Представление о пути нагрузки'],
+    materials: ['ready-mix-concrete', 'hollow-clay-block', 'formwork-timber'],
+    tools: [],
+    equipment: [],
+    people: ['Архитектор', 'Инженер-конструктор', 'Подрядчик'],
+    visualChange:
+      'Вместо дома на участке стоят четыре угла: железобетонный каркас, несущая кладка, дерево, сталь.',
+    doneWhen: ['На каждой модели показали, по чему вес уходит вниз'],
+    commonMistakes: [
+      {
+        mistake: 'Выбрать технологию по ролику в интернете, не найдя местную бригаду с опытом',
+        consequence: 'Узлы придумывают на площадке, а проверить их некому.',
+      },
+    ],
+    view: {
+      at: 'empty-plot',
+      layers: ['terrain'],
+      camera: { target: { x: 6.6, y: 0.6, z: 1.2 }, alpha: -1.4, beta: 0.98, radius: 18 },
+      overlays: ['technologies'],
+    },
+  },
+  {
+    id: 'people',
+    title: 'Кто за что отвечает',
+    purpose: 'Связать каждого участника с местом на стройке, за которое он отвечает.',
+    inputs: [],
+    materials: [],
+    tools: ['total-station', 'scaffold', 'hard-hat'],
+    equipment: ['eq-scaffold'],
+    people: [
+      'Собственник',
+      'Архитектор',
+      'Инженер-конструктор',
+      'Геотехник',
+      'Геодезист',
+      'Подрядчик и прораб',
+      'Инженер надзора',
+      'Координатор безопасности',
+    ],
+    visualChange: 'Стройка в середине кладки. Подписи показывают, чья работа перед вами.',
+    doneWhen: ['Для любого вопроса о стройке можете назвать, к кому идти первым'],
+    commonMistakes: [
+      {
+        mistake: 'Дать подрядчику проверять самого себя',
+        consequence: 'Ошибку закроют следующим слоем, и о ней никто не скажет.',
+      },
+    ],
+    view: {
+      at: { operation: 'walls.to-lintel' },
+      camera: { target: { x: 7.5, y: 0.4, z: 2.4 }, alpha: -1.35, beta: 1.1, radius: 29 },
+      overlays: ['people'],
+    },
+  },
+]

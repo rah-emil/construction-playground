@@ -1,0 +1,279 @@
+import type { Primitive } from '@/domain/geometry'
+import { degToRad, formatNumber as n } from '@/utils/units'
+import type { BuildContext } from '../context'
+import { rect } from '../elements/rects'
+import { cyl, gridSolid, runLength, slab, tube, v3 } from '../elements/shapes'
+import { equipment, material, pair, work } from '../elements/takeoff'
+import { facingBox, facingPoint, roomById, roomSides } from '../plan'
+import type { HouseLayout } from './layout'
+import type { RoofSurfaces } from './roof'
+
+const PV = {
+  width: 1.72,
+  height: 1.13,
+  tilt: 15,
+  perRow: 6,
+  gap: 0.04,
+  thickness: 0.035,
+  clear: 0.22,
+} as const
+const COLLECTOR = { width: 1, length: 2, tilt: 40, thickness: 0.08, clear: 0.2 } as const
+
+export function buildSolar(ctx: BuildContext, layout: HouseLayout, roof: RoofSurfaces): void {
+  const { add, plan, params } = ctx
+  const L = plan.length
+  // Upstands cross the waterproofing: they start on the screed and end above the gravel.
+  const supports: Primitive[] = []
+  const foot = (x: number, z: number, size = 0.1) => {
+    const top = roof.top(x, z) + 0.05
+    supports.push(slab(rect(x - size, z - size, x + size, z + size), roof.screed(x, z) + 0.005, top))
+    return top
+  }
+
+  // PV rows face the terrace side. Fewer modules fill the southern rows first.
+  const rows = Math.ceil(params.pvPanels / PV.perRow)
+  const rowStart = [0.8, 2.45, plan.axesZ[1]!]
+  const depth = PV.height * Math.cos(degToRad(PV.tilt))
+  const rise = PV.height * Math.sin(degToRad(PV.tilt))
+  const x0 = (L - PV.perRow * (PV.width + PV.gap)) / 2
+  const modules: Primitive[] = []
+  const frames: Primitive[] = []
+  for (let r = 0; r < rows; r++) {
+    const count = Math.floor(params.pvPanels / rows) + (r < params.pvPanels % rows ? 1 : 0)
+    const z0 = rowStart[r]!
+    const base = roof.top(L / 2, z0) + PV.clear
+    for (let i = 0; i < count; i++) {
+      const x = x0 + i * (PV.width + PV.gap)
+      const top = (_x: number, z: number) => base + PV.thickness + ((z - z0) * rise) / depth
+      modules.push(
+        gridSolid(rect(x, z0, x + PV.width, z0 + depth), 1, 1, top, (a, z) => top(a, z) - PV.thickness),
+      )
+    }
+    for (let i = 0; i <= count; i++) {
+      const x = x0 + i * (PV.width + PV.gap) - PV.gap / 2
+      const front = foot(x, z0 + 0.12, 0.09)
+      const back = foot(x, z0 + depth - 0.12, 0.09)
+      const at = (z: number) => base + ((z - z0) * rise) / depth - 0.015
+      frames.push(
+        cyl(v3(x, front, z0 + 0.12), v3(x, at(z0 + 0.12), z0 + 0.12), 0.015),
+        cyl(v3(x, back, z0 + depth - 0.12), v3(x, at(z0 + depth - 0.12), z0 + depth - 0.12), 0.015),
+        cyl(v3(x, at(z0), z0), v3(x, at(z0 + depth), z0 + depth), 0.015),
+      )
+    }
+  }
+
+  // Thermosiphon heater: the tank stands higher than the collectors.
+  const tech = roomById(plan, 'technical')
+  const cx = Math.max(1.1, tech.x0 + 0.7)
+  const cz = plan.width - 2.75
+  const cDepth = COLLECTOR.length * Math.cos(degToRad(COLLECTOR.tilt))
+  const cRise = COLLECTOR.length * Math.sin(degToRad(COLLECTOR.tilt))
+  const cBase = roof.top(cx + 1, cz) + COLLECTOR.clear
+  const heaterFeet = [cx + 0.1, cx + 1.95].flatMap((x) =>
+    [cz + 0.12, cz + cDepth, cz + cDepth + 0.55].map((z) => ({ x, z, top: foot(x, z) })),
+  )
+  add({
+    id: 'solar.supports',
+    kind: 'device',
+    layer: 'solar',
+    ru: 'Опоры солнечного оборудования',
+    en: 'Solar supports',
+    material: 'ready-mix-concrete',
+    description:
+      'Бетонные тумбы ставят до гидроизоляции, и ковёр заводят на них. Если сверлить готовую крышу, она почти наверняка потечёт.',
+    geometry: supports,
+    addedBy: 'solar.supports',
+    takeoff: pair('ready-mix-concrete', 'work-concreting', supportVolume(supports), 'Σ сторона² × высота', {
+      Количество: [supports.length, 'шт'],
+      Объём: [supportVolume(supports), 'м³'],
+    }),
+    facts: {
+      Количество: String(supports.length),
+      Нагрузка: 'бак с водой весит сотни килограммов: его место задаёт конструктор',
+    },
+  })
+
+  const plates: Primitive[] = [0, 1].map((i) => {
+    const x = cx + i * (COLLECTOR.width + 0.05)
+    const top = (_x: number, z: number) => cBase + COLLECTOR.thickness + ((z - cz) * cRise) / cDepth
+    return gridSolid(
+      rect(x, cz, x + COLLECTOR.width, cz + cDepth),
+      1,
+      1,
+      top,
+      (a, z) => top(a, z) - COLLECTOR.thickness,
+    )
+  })
+  const op = 'solar.thermal' as const
+  add({
+    id: 'solar.collector',
+    kind: 'solar-panel',
+    layer: 'solar',
+    ru: 'Солнечные коллекторы',
+    en: 'Solar thermal collectors',
+    material: 'solar-collector',
+    description:
+      'Чёрная пластина под стеклом греет воду для душа и кухни. Это не электричество: коллектор даёт только тепло.',
+    geometry: plates,
+    addedBy: op,
+    takeoff: [
+      material('solar-collector', 2, 'количество', { Количество: [2, 'шт'] }),
+      work('work-solar-thermal', 1, 'один комплект', { Комплект: [1, 'компл.'] }),
+      equipment('eq-crane', 2, 'подъём бака и панелей', { Время: [2, 'ч'] }),
+    ],
+    facts: { Площадь: '4,0 м²', Наклон: `${COLLECTOR.tilt}° (учебное значение)` },
+  })
+  const tankY = cBase + cRise + 0.38
+  const tankZ = cz + cDepth + 0.27
+  const legs = heaterFeet.map((f) => {
+    const collector = f.z < cz + cDepth - 0.01
+    return cyl(
+      v3(f.x, f.top, f.z),
+      v3(f.x, collector ? cBase + ((f.z - cz) * cRise) / cDepth : tankY - 0.2, f.z),
+      0.02,
+    )
+  })
+  add({
+    id: 'solar.tank',
+    kind: 'appliance',
+    layer: 'solar',
+    ru: 'Бак горячей воды',
+    en: 'Hot water tank',
+    material: 'hot-water-tank',
+    description:
+      'Хранит нагретую воду до вечера. Бак выше коллекторов, и вода ходит по кругу сама, без насоса.',
+    geometry: [
+      cyl(v3(cx + 0.1, tankY, tankZ), v3(cx + 1.95, tankY, tankZ), 0.27),
+      ...legs,
+      tube(
+        [
+          v3(cx + 0.02, cBase + cRise, cz + cDepth - 0.03),
+          v3(cx + 0.02, tankY + 0.1, tankZ),
+          v3(cx + 0.12, tankY + 0.1, tankZ),
+        ],
+        0.015,
+      ),
+      tube(
+        [
+          v3(cx + 2.1, cBase + 0.1, cz + 0.05),
+          v3(cx + 2.1, cBase + 0.1 + cRise, cz + cDepth),
+          v3(cx + 2.1, tankY - 0.1, tankZ),
+          v3(cx + 1.93, tankY - 0.1, tankZ),
+        ],
+        0.015,
+      ),
+    ],
+    addedBy: op,
+    takeoff: [material('hot-water-tank', 1, 'количество', { Количество: [1, 'шт'] })],
+    facts: { Объём: '300 л, условно', Резерв: 'внутри электрический нагреватель на пасмурные дни' },
+  })
+  // Pipes go down along the west wall of the technical room to the manifold.
+  const mz = layout.technical.manifoldZ
+  const pipes = [-0.05, 0.05].map((d) =>
+    tube(
+      [
+        v3(cx + 0.5 + d, tankY - 0.25, tankZ),
+        v3(cx + 0.5 + d, roof.top(cx, tankZ) + 0.12, tankZ),
+        v3(tech.x0 + 0.2, roof.top(cx, tankZ) + 0.12, mz + d),
+        v3(tech.x0 + 0.2, 0.92, mz + d),
+      ],
+      0.014,
+    ),
+  )
+  const length = runLength(pipes)
+  add({
+    id: 'solar.pipes',
+    kind: 'pipe',
+    layer: 'solar',
+    ru: 'Трубы к водонагревателю',
+    en: 'Solar water pipes',
+    material: 'pex-pipe',
+    description:
+      'Холодная вода идёт в бак, горячая возвращается в дом. Трубы на крыше утепляют: зимой тепло теряется, летом вода перегревается. Это трубы между баком и домом; годится ли пластик у самого бака, смотрят в инструкции водонагревателя. В контуре коллектора обычный PEX не ставят.',
+    geometry: pipes,
+    addedBy: op,
+    takeoff: [
+      ...pair('pex-pipe', 'work-water-pipe', length, 'Σ длина двух труб', { Длина: [length, 'м'] }),
+      material('pipe-insulation', length, 'длина труб', { Длина: [length, 'м'] }),
+    ],
+    facts: { Длина: `${n(length, 1)} м` },
+  })
+
+  if (params.pvPanels === 0) return
+  add({
+    id: 'solar.pv',
+    kind: 'solar-panel',
+    layer: 'solar',
+    ru: 'Солнечные электропанели',
+    en: 'PV modules',
+    material: 'pv-module',
+    description:
+      'Превращают свет в электричество. Тень даже на одной панели снижает выработку, поэтому ряды раздвигают.',
+    geometry: [...modules, ...frames],
+    addedBy: 'solar.pv',
+    takeoff: [
+      ...pair('pv-module', 'work-pv', params.pvPanels, 'количество из параметров дома', {
+        Количество: [params.pvPanels, 'шт'],
+      }),
+      equipment('eq-crane', 1, 'подъём панелей', { Время: [1, 'ч'] }),
+    ],
+    facts: {
+      Количество: String(params.pvPanels),
+      'Размер панели': '1,72 × 1,13 м',
+      Наклон: `${PV.tilt}° (учебное значение)`,
+    },
+  })
+  const wall = roomSides(plan, tech).find((s) => s.side === 'east')!
+  const u = layout.technical.panelZ
+  add({
+    id: 'solar.inverter',
+    kind: 'device',
+    layer: 'solar',
+    ru: 'Инвертор',
+    en: 'PV inverter',
+    material: 'pv-inverter',
+    description:
+      'Делает из постоянного тока панелей обычный ток розетки. При отключении сети он сам останавливается, чтобы не ударить током ремонтников.',
+    geometry: [facingBox(wall, u - 0.2, u + 0.2, 2.02, 2.45, 0.02, 0.17)],
+    addedBy: 'solar.pv',
+    takeoff: pair('pv-inverter', 'work-device', 1, 'количество', { Количество: [1, 'шт'] }),
+  })
+  const end = facingPoint(wall, u, 2.45, 0.08)
+  const zs = 0.6
+  const yr = Math.max(roof.top(end.x, zs), roof.top(end.x, u)) + 0.08
+  // Between the west edge of the modules and the drain, then to the shaft above the technical room.
+  const west = Math.max(0.35, x0 - 0.3)
+  const cable = tube(
+    [
+      v3(x0 + 0.1, yr + 0.1, zs),
+      v3(x0 + 0.1, yr, zs),
+      v3(west, yr, zs),
+      v3(west, yr, cz - 0.3),
+      v3(end.x, yr, cz - 0.3),
+      v3(end.x, yr, u),
+      end,
+    ],
+    0.012,
+  )
+  const cableLength = runLength([cable])
+  add({
+    id: 'solar.pv-cable',
+    kind: 'cable',
+    layer: 'solar',
+    ru: 'Кабель солнечных панелей',
+    en: 'PV cable',
+    material: 'copper-cable',
+    description:
+      'Линия постоянного тока от крыши до инвертора. Пока светит солнце, она под напряжением, поэтому у неё есть свой выключатель.',
+    geometry: [cable],
+    addedBy: 'solar.pv',
+    takeoff: [
+      ...pair('copper-cable', 'work-cabling', cableLength, 'длина трассы', { Длина: [cableLength, 'м'] }),
+      material('conduit', cableLength, 'длина трассы', { Длина: [cableLength, 'м'] }),
+    ],
+    facts: { Длина: `${n(cableLength, 1)} м` },
+  })
+}
+
+const supportVolume = (boxes: Primitive[]) =>
+  boxes.reduce((s, b) => s + (b.type === 'box' ? b.size.x * b.size.y * b.size.z : 0), 0)

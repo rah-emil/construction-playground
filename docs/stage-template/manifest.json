@@ -1,0 +1,23 @@
+{
+  "id": "36-example",
+  "order": 36,
+  "block": "L",
+  "title": "Название этапа",
+  "titleEn": "Stage title",
+  "summary": "Одно-два предложения: о чём этап.",
+  "goal": "Что человек сможет понять или решить после этапа.",
+  "outcomes": ["Результат 1", "Результат 2", "Результат 3"],
+  "prerequisites": ["Что нужно знать заранее"],
+  "placeInProcess": "Когда это происходит на реальной стройке и что идёт параллельно.",
+  "dependsOn": ["34-handover"],
+  "topics": [],
+  "durationMin": 20,
+  "status": "draft",
+  "progress": {
+    "done": [],
+    "simplifications": ["Что упрощено"],
+    "needsResearch": [],
+    "next": ["Что сделать в следующей итерации"],
+    "reviews": []
+  }
+}

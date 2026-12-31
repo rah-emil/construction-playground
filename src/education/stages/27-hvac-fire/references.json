@@ -1,0 +1,69 @@
+[
+  "ad-f-ventilation",
+  "level-ventilation",
+  "basc-mini-split",
+  "pbc-ufh-screeds",
+  "usfa-smoke-alarms",
+  "cy-tabula-stock",
+  "cy-cut-house-typology",
+  "cy-eoa-sewer-faq",
+  "cy-kdp-129-2026",
+  "cy-etek-mep-circular-2026",
+  "fc-nationwide-alarm",
+  "fc-usfa-children",
+  {
+    "id": "iea-heat-pump",
+    "title": "The Future of Heat Pumps: How a heat pump works",
+    "url": "https://www.iea.org/reports/the-future-of-heat-pumps/how-a-heat-pump-works",
+    "publisher": "International Energy Agency",
+    "region": "Универсально",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Большая часть тепла переносится, а не производится",
+      "Коэффициент бытового теплового насоса около 4",
+      "Многие тепловые насосы умеют и охлаждать"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "ready-escape",
+    "title": "Practice Your Home Fire Escape Plan",
+    "url": "https://www.ready.gov/home-fire-escape-plan",
+    "publisher": "Ready.gov",
+    "region": "США",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Из каждой комнаты нужны два пути выхода",
+      "Под дымом двигаются низко, дверь проверяют тыльной стороной ладони",
+      "Тренировку проводят не реже двух раз в год"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "nm-escape",
+    "title": "Home Fire Escape Planning",
+    "url": "https://www.dhsem.nm.gov/?p=3972",
+    "publisher": "New Mexico Department of Homeland Security and Emergency Management",
+    "region": "США",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Закрытые двери спален ограничивают распространение дыма и жара",
+      "Два выхода из комнаты: например, дверь и окно"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cdc-carbon-monoxide",
+    "title": "Carbon Monoxide Poisoning Basics",
+    "url": "https://www.cdc.gov/carbon-monoxide/about/index.html",
+    "publisher": "CDC",
+    "region": "США",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Угарный газ не имеет запаха и цвета",
+      "Генератор не включают в доме и гараже даже при открытых дверях и окнах, уголь не жгут в помещении",
+      "Датчики ставят у каждой зоны сна; отопление и дымоход ежегодно проверяет специалист"
+    ],
+    "access": "full"
+  }
+]

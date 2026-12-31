@@ -1,0 +1,236 @@
+import type { Substage } from '@/domain/education'
+
+export const substages: Substage[] = [
+  {
+    id: 'control-points',
+    title: 'Опорные точки',
+    purpose: 'Привязать дом к границам участка и к известной высоте.',
+    inputs: ['Топографическая съёмка', 'Генплан с отступами', 'Координаты углов границы'],
+    materials: [],
+    tools: ['total-station', 'gnss-receiver', 'optical-level'],
+    equipment: ['Колышки и краска'],
+    people: ['Геодезист', 'Прораб'],
+    visualChange: 'От прибора идут линии к точкам границы и к углам будущего дома, рядом отмечен репер.',
+    doneWhen: [
+      'Опорные точки сохранены вне зоны работ',
+      'Отступы до границ совпадают с разрешением',
+      'Высота репера записана',
+    ],
+    commonMistakes: [
+      {
+        mistake: 'Отмерить дом от существующего забора',
+        consequence:
+          'Забор стоит не по границе, и дом нарушает отступ. Исправлять придётся готовый фундамент.',
+      },
+    ],
+    view: {
+      at: { operation: 'earth.topsoil' },
+      layers: ['terrain', 'soil', 'site', 'earthworks'],
+      camera: { target: { x: 7.5, y: -0.5, z: 1.5 }, alpha: -1.25, beta: 0.75, radius: 50 },
+      overlays: ['control-points'],
+    },
+  },
+  {
+    id: 'topsoil',
+    title: 'Снять растительный слой',
+    purpose: 'Убрать из-под дома сжимаемую почву и сберечь её для сада.',
+    inputs: [
+      'Граница зоны работ',
+      'Подземные сети найдены и размечены на земле',
+      'Согласованный способ работы возле сетей',
+      'Место отдельного отвала',
+    ],
+    materials: [],
+    tools: ['excavator', 'dump-truck'],
+    equipment: ['eq-excavator'],
+    people: ['Машинист', 'Прораб'],
+    visualChange: 'Под домом снят весь растительный слой, почва лежит отдельной кучей на северо-западе.',
+    doneWhen: ['В пятне дома нет корней и перегноя', 'Почва не смешана с другим грунтом'],
+    commonMistakes: [
+      {
+        mistake: 'Сложить почву и глину в одну кучу',
+        consequence: 'Смесь не годится ни для сада, ни для засыпки: платят за вывоз и за новую землю.',
+      },
+      {
+        mistake: 'Снимать почву до поиска сетей: «это же только верхний слой»',
+        consequence: 'Кабель может лежать ближе к поверхности, чем ждут, и ковш заденет его первым.',
+      },
+    ],
+    view: {
+      at: { operation: 'earth.topsoil' },
+      layers: ['terrain', 'soil', 'earthworks'],
+      highlight: ['earth.topsoil-heap'],
+      camera: { target: { x: -2, y: -0.2, z: 11 }, alpha: -2.3, beta: 1.05, radius: 24 },
+      overlays: ['topsoil-story'],
+    },
+  },
+  {
+    id: 'batter-boards',
+    title: 'Обноска и диагонали',
+    purpose: 'Сохранить оси за пределами выемки и доказать, что углы прямые.',
+    inputs: ['Точки осей от геодезиста'],
+    materials: ['formwork-timber'],
+    tools: ['string-line', 'tape-measure', 'total-station'],
+    equipment: [],
+    people: ['Геодезист', 'Плотники', 'Прораб'],
+    visualChange: 'Вокруг дома стоят короткие доски, между ними шнуры. Синие линии — две равные диагонали.',
+    doneWhen: ['Стороны совпали с проектом', 'Диагонали равны в пределах допуска', 'Доски не шатаются'],
+    commonMistakes: [
+      {
+        mistake: 'Проверить только стороны',
+        consequence: 'Получается параллелограмм. Его заметят, когда плитка у стены пойдёт клином.',
+      },
+      {
+        mistake: 'Поставить обноску вплотную к выемке',
+        consequence: 'Край осыпается вместе с доской, и оси теряются.',
+      },
+    ],
+    view: {
+      at: { operation: 'earth.setout' },
+      layers: ['soil', 'site'],
+      highlight: ['setout.boards'],
+      camera: { target: { x: 7.5, y: 0, z: 4.8 }, alpha: -Math.PI / 2, beta: 0.35, radius: 28 },
+      overlays: ['diagonals'],
+    },
+  },
+  {
+    id: 'excavate',
+    title: 'Выемка грунта',
+    purpose: 'Дойти до проектной отметки, не разрыхлив основание.',
+    inputs: ['Обноска', 'Найденные сети', 'Выбранный способ удержания стенок'],
+    materials: ['crushed-stone'],
+    tools: ['excavator', 'dump-truck', 'laser-level'],
+    equipment: ['eq-excavator', 'eq-truck'],
+    people: ['Машинист', 'Помощник с рейкой', 'Прораб'],
+    visualChange:
+      'Площадку выровняли уплотнённой подсыпкой, в ней и в грунте появился котлован с углублениями под рёбра. Отвал стоит далеко от края.',
+    doneWhen: [
+      'Подсыпка уплотнена слоями, результат проверен',
+      'Последний слой снят аккуратно, без разрыхления дна',
+      'Отвал и техника стоят в стороне от бровки',
+      'Есть безопасный спуск',
+    ],
+    commonMistakes: [
+      {
+        mistake: 'Копать «с запасом» и подсыпать обратно',
+        consequence: 'Рыхлая подсыпка осядет сильнее нетронутого грунта рядом.',
+      },
+    ],
+    view: {
+      at: { operation: 'earth.excavate' },
+      layers: ['terrain', 'soil', 'earthworks'],
+      camera: { target: { x: 11, y: -0.8, z: 0.5 }, alpha: -1.1, beta: 0.95, radius: 23 },
+      overlays: ['digging'],
+    },
+  },
+  {
+    id: 'level-check',
+    title: 'Проверка глубины',
+    purpose: 'Измерить дно от нулевой отметки, а не от травы.',
+    inputs: ['Репер с известной высотой'],
+    materials: [],
+    tools: ['laser-level', 'optical-level', 'tape-measure'],
+    equipment: ['Рейка'],
+    people: ['Прораб', 'Геодезист'],
+    visualChange: 'На разрезе красный луч лазера, рейка на дне и линия ±0,000 — верх будущей плиты.',
+    doneWhen: ['Отметки сняты в нескольких точках', 'Результаты записаны на схему дна'],
+    commonMistakes: [
+      {
+        mistake: 'Мерить глубину рулеткой от края',
+        consequence: 'Край на склоне везде разный, и дно получится наклонным вместе с ним.',
+      },
+    ],
+    view: {
+      at: { operation: 'earth.excavate' },
+      layers: ['terrain', 'soil', 'earthworks'],
+      section: { axis: 'x', position: 7.4 },
+      camera: { target: { x: 7.4, y: -0.2, z: 0.7 }, alpha: -0.12, beta: 1.35, radius: 12.5 },
+      overlays: ['zero-level'],
+    },
+  },
+  {
+    id: 'banks',
+    title: 'Стенка: откос или крепление',
+    purpose: 'Понять, почему вертикальный край опасен и чем его заменяют.',
+    inputs: ['Отчёт о грунте', 'Глубина', 'Свободное место вокруг'],
+    materials: [],
+    tools: ['penetrometer'],
+    equipment: ['Щиты и распорки', 'Лестница'],
+    people: ['Инженер-геотехник', 'Прораб', 'Компетентный осматривающий'],
+    visualChange: 'Дом скрыт. Рядом стоят три среза: обвал вертикальной стенки, откос и крепление щитами.',
+    doneWhen: [
+      'Способ удержания выбран до копки',
+      'Выемку осматривают в начале смены и после ливня, обвала или удара техники',
+      'У края нет техники и отвалов',
+    ],
+    commonMistakes: [
+      {
+        mistake: 'Спуститься «на минутку» в узкую траншею без крепления',
+        consequence: 'Обвал происходит за секунды, человек не успевает выбраться.',
+      },
+    ],
+    view: {
+      at: { operation: 'earth.excavate' },
+      layers: [],
+      camera: { target: { x: 7.5, y: -0.4, z: -1 }, alpha: -Math.PI / 2 + 0.18, beta: 1.2, radius: 23 },
+      overlays: ['bank-types'],
+    },
+  },
+  {
+    id: 'dewater',
+    title: 'Отвод воды',
+    purpose: 'Сохранить дно сухим до бетона.',
+    inputs: ['Уклон участка', 'Уровень грунтовой воды', 'Разрешённое место сброса'],
+    materials: ['drainage-pipe', 'geotextile', 'crushed-stone'],
+    tools: ['excavator', 'laser-level'],
+    equipment: ['Насос с поплавком', 'Шланг'],
+    people: ['Бригада земляных работ', 'Прораб'],
+    visualChange: 'В юго-восточном углу появился приямок с насосом. Стрелки показывают путь воды.',
+    doneWhen: [
+      'Вода сверху обходит котлован',
+      'Дно рабочей полосы имеет уклон к приямку',
+      'Насос проверен, место сброса согласовано',
+    ],
+    commonMistakes: [
+      {
+        mistake: 'Купить насос после первого ливня',
+        consequence: 'Глина размокла за ночь, слой приходится снимать и заменять.',
+      },
+    ],
+    view: {
+      at: { operation: 'earth.drainage' },
+      layers: ['terrain', 'soil', 'earthworks', 'water'],
+      highlight: ['earth.sump'],
+      camera: { target: { x: 8.5, y: -0.6, z: 3.6 }, alpha: -0.6, beta: 0.85, radius: 30 },
+      overlays: ['water-paths'],
+    },
+  },
+  {
+    id: 'accept-bottom',
+    title: 'Приёмка дна',
+    purpose: 'Последний раз увидеть грунт, на котором будет стоять дом.',
+    inputs: ['Чистое сухое дно', 'Отчёт о грунте на площадке'],
+    materials: [],
+    tools: ['penetrometer', 'laser-level'],
+    equipment: ['Фотокамера, схема дна'],
+    people: ['Инженер-геотехник', 'Инженер-конструктор', 'Прораб'],
+    visualChange: 'Точки на дне: зелёные приняты, красная — рыхлое место, синяя — размокший участок.',
+    doneWhen: [
+      'Грунт совпал с отчётом',
+      'Слабые места исправлены по решению инженера',
+      'Есть запись и фотографии',
+    ],
+    commonMistakes: [
+      {
+        mistake: 'Засыпать дно щебнем до осмотра',
+        consequence: 'Рыхлое место скрыто, и о нём узнают по трещине в стене.',
+      },
+    ],
+    view: {
+      at: { operation: 'earth.drainage' },
+      layers: ['soil', 'earthworks'],
+      camera: { target: { x: 7.5, y: -0.8, z: 4.8 }, alpha: -1.75, beta: 0.7, radius: 25 },
+      overlays: ['bottom-check'],
+    },
+  },
+]

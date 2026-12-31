@@ -1,0 +1,45 @@
+[
+  "cy-eoa-planning-guide",
+  "cy-planning-permission",
+  "hse-temporary-works",
+  "bsc-air-barriers",
+  {
+    "id": "db-scale-drawing",
+    "title": "Scale drawing",
+    "url": "https://www.designingbuildings.co.uk/wiki/Scale_drawing",
+    "publisher": "Designing Buildings — The Construction Wiki",
+    "region": "Великобритания; принципы универсальны",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Типичные масштабы: ситуационный план 1:1000, генплан 1:200, план этажа 1:100, помещение 1:50, узел 1:5",
+      "На листе указывают исходный размер бумаги: после печати на другом формате масштаб меняется"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "db-section-drawing",
+    "title": "Section drawing",
+    "url": "https://www.designingbuildings.co.uk/wiki/Section_drawing",
+    "publisher": "Designing Buildings — The Construction Wiki",
+    "region": "Великобритания; принципы универсальны",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Разрез показывает здание так, будто его рассекли плоскостью; план — это горизонтальный разрез",
+      "Место разреза обозначают на плане линией с буквами и стрелками, рассечённые части выделяют штриховкой"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "db-floor-plan",
+    "title": "Floor plan",
+    "url": "https://www.designingbuildings.co.uk/wiki/Floor_plan",
+    "publisher": "Designing Buildings — The Construction Wiki",
+    "region": "Великобритания; принципы универсальны",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Для разных специалистов делают отдельные планы, чтобы не перегружать один лист",
+      "В штампе указывают масштаб, дату и номер изменения, на плане — направление на север"
+    ],
+    "access": "full"
+  }
+]

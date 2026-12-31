@@ -1,0 +1,162 @@
+[
+  {
+    "id": "heat-flow",
+    "ru": "Тепловой поток",
+    "en": "Heat flow",
+    "definition": "Количество тепла, которое проходит через поверхность за секунду. Всегда идёт от тёплого к холодному.",
+    "related": ["thermal-conductivity", "u-value", "heat-loss"],
+    "stageIds": ["02-building-physics", "12-systems-energy-design"]
+  },
+  {
+    "id": "thermal-conductivity",
+    "ru": "Теплопроводность",
+    "en": "Thermal conductivity (λ)",
+    "definition": "Способность материала проводить тепло. У металла и бетона высокая, у пенопласта низкая. Единица — Вт/(м·К).",
+    "related": ["thermal-resistance", "insulation"],
+    "stageIds": ["02-building-physics", "21-masonry-walls"]
+  },
+  {
+    "id": "thermal-resistance",
+    "ru": "Тепловое сопротивление",
+    "en": "Thermal resistance (R)",
+    "definition": "Насколько слой мешает теплу пройти: толщина, делённая на теплопроводность. Сопротивления слоёв складываются.",
+    "related": ["thermal-conductivity", "u-value"],
+    "stageIds": ["02-building-physics", "32-facade"]
+  },
+  {
+    "id": "u-value",
+    "ru": "Коэффициент теплопередачи",
+    "en": "U-value",
+    "definition": "Сколько ватт проходит через квадратный метр стены или окна при разнице в один градус. Чем меньше, тем теплее.",
+    "related": ["thermal-resistance", "heat-loss"],
+    "stageIds": ["02-building-physics", "12-systems-energy-design", "24-windows-airtightness"]
+  },
+  {
+    "id": "heat-loss",
+    "ru": "Теплопотери",
+    "en": "Heat loss",
+    "definition": "Тепло, которое дом отдаёт улице через стены, крышу, окна, пол и щели.",
+    "related": ["u-value", "infiltration"],
+    "stageIds": ["02-building-physics", "12-systems-energy-design"]
+  },
+  {
+    "id": "thermal-bridge",
+    "ru": "Тепловой мост",
+    "en": "Thermal bridge",
+    "definition": "Место, где тепло уходит легче, чем рядом: колонна, край плиты, откос окна. Поверхность внутри там холоднее.",
+    "related": ["thermal-resistance", "condensation", "etics"],
+    "stageIds": ["02-building-physics", "22-openings-junctions", "32-facade"]
+  },
+  {
+    "id": "thermal-mass",
+    "ru": "Тепловая масса",
+    "en": "Thermal mass",
+    "definition": "Способность тяжёлых стен и плит накопить тепло днём и отдать ночью. Сглаживает скачки температуры.",
+    "related": ["thermal-conductivity", "solar-gain"],
+    "stageIds": ["02-building-physics", "12-systems-energy-design"]
+  },
+  {
+    "id": "condensation",
+    "ru": "Конденсат",
+    "en": "Condensation",
+    "definition": "Вода, которая выпадает из влажного воздуха на холодной поверхности, как капли на бутылке из холодильника.",
+    "related": ["dew-point", "relative-humidity", "thermal-bridge"],
+    "stageIds": ["02-building-physics", "27-hvac-fire"]
+  },
+  {
+    "id": "dew-point",
+    "ru": "Точка росы",
+    "en": "Dew point",
+    "definition": "Температура, при охлаждении до которой воздух больше не удерживает весь свой пар и появляется роса.",
+    "related": ["condensation", "relative-humidity"],
+    "stageIds": ["02-building-physics"]
+  },
+  {
+    "id": "relative-humidity",
+    "ru": "Относительная влажность",
+    "en": "Relative humidity",
+    "definition": "Сколько пара в воздухе по сравнению с наибольшим возможным при этой температуре, в процентах.",
+    "related": ["dew-point", "condensation"],
+    "stageIds": ["02-building-physics", "27-hvac-fire"]
+  },
+  {
+    "id": "water-vapour",
+    "ru": "Водяной пар",
+    "en": "Water vapour",
+    "definition": "Вода в виде невидимого газа. Появляется от дыхания, душа, кухни и проходит через щели и материалы.",
+    "related": ["vapour-permeability", "vapour-barrier"],
+    "stageIds": ["02-building-physics", "23-flat-roof"]
+  },
+  {
+    "id": "vapour-permeability",
+    "ru": "Паропроницаемость",
+    "en": "Vapour permeability",
+    "definition": "Насколько легко пар проходит сквозь материал. Штукатурка пропускает пар хорошо, битум почти не пропускает.",
+    "related": ["water-vapour", "vapour-barrier"],
+    "stageIds": ["02-building-physics", "32-facade"]
+  },
+  {
+    "id": "capillary-rise",
+    "ru": "Капиллярный подъём",
+    "en": "Capillary rise",
+    "definition": "Движение воды вверх по тонким порам, как чай поднимается по кусочку сахара.",
+    "related": ["damp-proof-course", "waterproofing"],
+    "stageIds": ["02-building-physics", "16-foundation-concepts", "18-underground-services"]
+  },
+  {
+    "id": "solar-gain",
+    "ru": "Солнечный нагрев",
+    "en": "Solar gain",
+    "definition": "Тепло, которое солнце приносит в дом, прежде всего через стекло.",
+    "related": ["shading", "orientation", "g-value"],
+    "stageIds": ["02-building-physics", "09-architecture-layout", "12-systems-energy-design"]
+  },
+  {
+    "id": "shading",
+    "ru": "Затенение",
+    "en": "Shading",
+    "definition": "Навес, ставни, деревья и всё, что не пускает солнце к окну. Лучше работает снаружи стекла.",
+    "related": ["solar-gain", "orientation"],
+    "stageIds": ["09-architecture-layout", "12-systems-energy-design", "24-windows-airtightness"]
+  },
+  {
+    "id": "infiltration",
+    "ru": "Инфильтрация",
+    "en": "Air infiltration",
+    "definition": "Случайное движение воздуха через щели дома. Его нельзя выключить и трудно предсказать.",
+    "related": ["airtightness", "ventilation"],
+    "stageIds": ["02-building-physics", "24-windows-airtightness"]
+  },
+  {
+    "id": "airtightness",
+    "ru": "Воздухонепроницаемость",
+    "en": "Airtightness",
+    "definition": "Насколько плотно собрана оболочка дома. Плотный дом тратит меньше энергии, но ему нужна устроенная вентиляция.",
+    "related": ["infiltration", "ventilation"],
+    "stageIds": ["24-windows-airtightness", "27-hvac-fire"]
+  },
+  {
+    "id": "building-envelope",
+    "ru": "Оболочка здания",
+    "en": "Building envelope",
+    "definition": "Всё, что отделяет помещения от улицы: пол, стены, окна, двери и крыша.",
+    "related": ["insulation", "airtightness", "waterproofing"],
+    "stageIds": ["01-house-overview", "02-building-physics", "24-windows-airtightness"]
+  },
+  {
+    "id": "acoustic-insulation",
+    "ru": "Звукоизоляция",
+    "en": "Sound insulation",
+    "definition": "Защита от шума. Воздушный шум останавливают масса и герметичность, ударный — мягкая прослойка.",
+    "related": ["screed", "partition"],
+    "stageIds": ["02-building-physics", "22-openings-junctions", "30-tiles-floors-paint"]
+  },
+  {
+    "id": "thermal-expansion",
+    "ru": "Тепловое расширение",
+    "en": "Thermal expansion",
+    "definition": "Увеличение размеров при нагреве. Из-за него длинным стенам, плитке и трубам оставляют швы и петли.",
+    "related": ["movement-joint"],
+    "stageIds": ["02-building-physics", "22-openings-junctions", "30-tiles-floors-paint"]
+  }
+]
