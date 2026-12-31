@@ -29,7 +29,7 @@ export const overlays: StageOverlays = ({ model }) => {
   const axisX = (i: number) => 0.15 + (i * (length - 0.3)) / 3
   const axisZ = (i: number) => 0.15 + (i * (width - 0.3)) / 2
 
-  // Height of a bar = design ground acceleration on rock, 0.1 g = 2 m.
+  // Height of a bar = reference peak ground acceleration on rock (agR), 0.1 g = 2 m.
   const zones: Overlay = {
     id: 'zones',
     title: 'Зоны Кипра: ускорение скального грунта',

@@ -1,4 +1,7 @@
-/** Layers from inside to outside. Conductivity, W/(mK): declared or typical values, see the lesson. */
+/**
+ * Layers from inside to outside. Conductivity, W/(mK): declared or typical values, see the lesson.
+ * XPS 0.036 is kept for every thickness as a teaching assumption: the cited product has 0.039 above 120 mm.
+ */
 export interface EnvelopeLayer {
   id: string
   name: string

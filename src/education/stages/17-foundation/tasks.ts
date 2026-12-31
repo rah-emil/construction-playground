@@ -102,7 +102,7 @@ export const tasks: StageTask[] = [
       'Учебная нагрузка на одну колонну задана ползунком. Подберите сторону квадратной подушки так, чтобы среднее давление на грунт стало не больше 150 кПа, но бетона ушло не больше 1,1 м³.',
     controls: [
       { id: 'load', label: 'Нагрузка на колонну', unit: 'кН', min: 200, max: 400, step: 50, initial: 300 },
-      { id: 'side', label: 'Сторона подушки', unit: 'м', min: 0.8, max: 2.4, step: 0.1, initial: 0.9 },
+      { id: 'side', label: 'Сторона подушки', unit: 'м', min: 0.8, max: 2.4, step: 0.05, initial: 0.9 },
     ],
     compute: ({ load = 300, side = 0.9 }) => {
       const area = side * side
