@@ -7,6 +7,7 @@ import { useUiStore } from '@/stores/ui'
 import EmptyState from '@/components/ui/EmptyState.vue'
 import CaseCard from './CaseCard.vue'
 import MistakeCard from './MistakeCard.vue'
+import StepBudget from './StepBudget.vue'
 
 const lesson = useLessonStore()
 const ui = useUiStore()
@@ -61,6 +62,7 @@ const cases = computed(
         <dd>{{ step.people.join(', ') }}</dd>
       </div>
     </dl>
+    <StepBudget :key="step.id" :step="`${lesson.stageId}/${step.id}`" />
     <section v-if="step.doneWhen.length">
       <h3 class="section-title">Готово, когда</h3>
       <ul class="bullets">

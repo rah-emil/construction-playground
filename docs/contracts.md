@@ -38,6 +38,7 @@ export function adjustmentsFor(env: ResolvedEnvironment): EnvironmentAdjustments
 // src/catalog/index.ts — data
 export const MATERIALS: Material[]; getMaterial(id): Material | undefined; MATERIAL_CATEGORIES (labels)
 export const TOOLS, WORKS, EQUIPMENT, PRODUCTS, SUPPLIERS, PRICES + getTool/getWork/getEquipment/getPrice(itemId): PriceOffer | undefined
+export const TOOL_BUDGET: Record<ToolId, ToolBudget>; budgetMoments('stage/substage')  // managing without a tool
 
 // src/education/index.ts
 export const STAGES: StageManifest[] (sorted by order); BLOCKS: { id, title }[]

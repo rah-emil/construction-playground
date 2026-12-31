@@ -1,13 +1,15 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
+import BudgetTag from '@/components/catalog/BudgetTag.vue'
 import BulletGroup from '@/components/catalog/BulletGroup.vue'
 import CatalogLayout from '@/components/catalog/CatalogLayout.vue'
 import CatalogPhoto from '@/components/catalog/CatalogPhoto.vue'
 import StageLinks from '@/components/catalog/StageLinks.vue'
+import ToolBudgetNote from '@/components/catalog/ToolBudgetNote.vue'
 import ToolIcon from '@/components/catalog/ToolIcon.vue'
 import ToolOffers from '@/components/catalog/ToolOffers.vue'
-import { TOOLS, TOOL_PHOTOS, TOOL_TYPES, getTool, type ToolId } from '@/catalog'
+import { TOOLS, TOOL_BUDGET, TOOL_PHOTOS, TOOL_TYPES, getTool, type ToolId } from '@/catalog'
 import type { Tool } from '@/domain/catalog'
 import { matchesSearch } from '@/services/search'
 import { photoUrl } from '@/services/catalogPhotos'
@@ -103,6 +105,13 @@ void toolStages().then((map) => (stages.value = map))
           </div>
         </header>
         <ToolOffers :tool-id="tool.id" />
+        <section data-testid="tool-budget">
+          <h2 class="section-title mb-1">
+            Если бюджет тесный
+            <BudgetTag :verdict="TOOL_BUDGET[tool.id as ToolId].verdict" class="ml-1" />
+          </h2>
+          <ToolBudgetNote :tool-id="tool.id" />
+        </section>
         <div class="grid gap-6 sm:grid-cols-2">
           <section>
             <h2 class="section-title">Как выглядит</h2>

@@ -1,0 +1,244 @@
+[
+  {
+    "id": "tb-aci-air-voids",
+    "title": "Technical Questions: air voids and strength (FAQ 657)",
+    "url": "https://www.concrete.org/tools/frequentlyaskedquestions.aspx?faqid=657",
+    "publisher": "American Concrete Institute",
+    "region": "США",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Любые воздушные пустоты снижают прочность бетона: примерно на 5 % на каждый 1 % объёма пустот"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "tb-gps-accuracy",
+    "title": "GPS Accuracy",
+    "url": "https://archive.gps.gov/systems/gps/performance/accuracy/",
+    "publisher": "GPS.gov (правительство США)",
+    "region": "Универсально",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Телефон с GPS под открытым небом обычно ошибается в пределах круга радиусом 4,9 м; у зданий и деревьев хуже",
+      "Двухчастотные приёмники с поправками дают точность до нескольких сантиметров"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "tb-hse-confined",
+    "title": "Confined spaces: introduction",
+    "url": "https://www.hse.gov.uk/confinedspace/introduction.htm",
+    "publisher": "Health and Safety Executive",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "В замкнутом пространстве опасны ядовитые газы, нехватка кислорода и пожар",
+      "Случай: в закрытом отсеке крана ржавчина забрала кислород; один человек потерял сознание, двое пошли его спасать и тоже потеряли; двое из троих погибли",
+      "Проверка кислорода до входа позволила бы избежать смертей",
+      "Никого не пускают внутрь, пока не убедились, что там безопасно"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "tb-hse-ladders",
+    "title": "How and when to use a ladder at work",
+    "url": "https://www.hse.gov.uk/work-at-height/ladders/when-how-to-use-ladders-safely.htm",
+    "publisher": "Health and Safety Executive",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Лестница подходит только для короткой работы с малым риском",
+      "Если на ней нужно стоять дольше 30 минут подряд, советуют взять другое оборудование"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "tb-hse-scaffold-people",
+    "title": "Scaffolds: competence and inspection",
+    "url": "https://www.hse.gov.uk/construction/safetytopics/scaffoldinginfo.htm",
+    "publisher": "Health and Safety Executive",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Леса проектируют, собирают, меняют и разбирают только компетентные люди под присмотром компетентного руководителя"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "tb-hse-height-order",
+    "title": "Work at height: step-by-step guide",
+    "url": "https://www.hse.gov.uk/work-at-height/step-by-step-guide.htm",
+    "publisher": "Health and Safety Executive",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Сначала думают, как не работать на высоте, потом как не дать упасть, и только затем как смягчить падение",
+      "Общая защита, например ограждение или леса, важнее личной привязи"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "tb-hse-head",
+    "title": "Personal protective equipment: head protection",
+    "url": "https://www.hse.gov.uk/construction/faq-ppe.htm",
+    "publisher": "Health and Safety Executive",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Повреждённую каску выбрасывают",
+      "Каску берут у надёжного продавца: на рынке встречаются подделки"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "tb-hse-gs38",
+    "title": "Electrical test equipment for use on low voltage electrical systems (GS38)",
+    "url": "https://www.hse.gov.uk/pubns/priced/gs38.pdf",
+    "publisher": "Health and Safety Executive",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Бесконтактный индикатор годится, чтобы найти провод под напряжением, но не чтобы доказать, что напряжения нет",
+      "Самодельная контрольная лампа и мультиметр в неверном режиме названы среди причин несчастных случаев",
+      "Исправность указателя проверяют"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "tb-nrmca-cip-10",
+    "title": "CIP 10 — Strength of In-Place Concrete",
+    "url": "https://www.nrmca.org/wp-content/uploads/2021/01/10pr.pdf",
+    "publisher": "National Ready Mixed Concrete Association",
+    "region": "США",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Молоток показывает относительную прочность: слабые и сильные места сравнивают между собой",
+      "Из подозрительных и хороших мест высверливают керны, чтобы подтвердить показания",
+      "На отскок влияют влажность, поверхность и заполнитель"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "tb-multiquip-compaction",
+    "title": "Soil Compaction Handbook",
+    "url": "https://www.multiquip.com/multiquip/pdfs/Soil_Compaction_Handbook_low_res_0212_DataId_59525_Version_1.pdf",
+    "publisher": "Multiquip (производитель техники)",
+    "region": "США",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Если слой слишком толстый, внутри него остаётся неуплотнённая часть",
+      "Виброплита рассчитана на песок и гравий, глину уплотняют ударом"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "tb-ec2-bending",
+    "title": "Lecture 9: Detailing to Eurocode 2 (Autumn 2017)",
+    "url": "https://concretecentre.com/TCC/media/TCCMediaLibrary/PDF%20attachments/Lecture-9-Detailing-PHG-A1-Rev-12-16-Nov-17.pdf",
+    "publisher": "The Concrete Centre",
+    "region": "Еврокод 2, Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Чтобы не повредить стержень, до 16 мм его гнут вокруг оправки не тоньше 4 диаметров, толще 16 мм — не тоньше 7"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "tb-psu-transport",
+    "title": "Transporting concrete: modes of transportation",
+    "url": "https://www.engr.psu.edu/ce/courses/ce584/concrete/library/construction/mixingtransport/Modes%20of%20Transportation.htm",
+    "publisher": "Penn State College of Engineering",
+    "region": "США",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Тачкой возят бетон на небольших работах, недалеко и по ровной земле",
+      "Если миксер может подъехать, бетон выгружают по лотку прямо у места заливки"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "tb-hia-hand-mix",
+    "title": "Using hand-mixed concrete",
+    "url": "https://hia.com.au/resources-and-advice/getting-it-right-on-site/using-hand-mixed-concrete",
+    "publisher": "Housing Industry Association",
+    "region": "Австралия",
+    "checkedAt": "2026-12-31",
+    "supports": ["К маленькому объёму бетона те же требования прочности и качества, что и к большому"],
+    "access": "full"
+  },
+  {
+    "id": "tb-cover-check",
+    "title": "Pre-concrete checks for reinforcement and its cover",
+    "url": "https://www.theconstructor.org/practical-guide/reinforcement-cover-and-pre-concrete-checks/6196/",
+    "publisher": "The Constructor",
+    "region": "Универсально",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "До бетонирования защитный слой проверяют стальной рулеткой, упавшие и сломанные фиксаторы заменяют"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "tb-sika-self-adhesive",
+    "title": "Bitumen cap sheets",
+    "url": "https://irl.sika.com/en/construction/roofing/bitumen-membranes/cap-sheets.html",
+    "publisher": "Sika",
+    "region": "Ирландия",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Верхний слой битумной кровли бывает наплавляемым и самоклеящимся; самоклеящийся кладут без огня"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "tb-doe-home-assessment",
+    "title": "Home Energy Assessments",
+    "url": "https://www.energy.gov/sites/default/files/2021-08/ES-Home%20Energy%20Assessments_080221.pdf",
+    "publisher": "U.S. Department of Energy",
+    "region": "США",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Сквозняк ищут дымом ароматической палочки у возможных щелей",
+      "Тепловизор показывает разницу температур; вместе с испытанием на герметичность щели видны чёрными полосами"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "tb-fluke-insulation",
+    "title": "Insulation tester or megohmmeter",
+    "url": "https://www.fluke.com/en-gb/learn/blog/insulation-testers/insulation-tester-or-megohmmeter",
+    "publisher": "Fluke (производитель приборов)",
+    "region": "Универсально",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Для оборудования на 250 В изоляцию испытывают постоянным напряжением 500 В",
+      "До подключения прибора проверяют, что цепь отключена"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "tb-fhb-water-level",
+    "title": "How to Use a Water Level",
+    "url": "https://www.finehomebuilding.com/2003/03/01/how-to-use-a-water-level",
+    "publisher": "Fine Homebuilding",
+    "region": "США",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Вода в соединённой трубке стоит на одном уровне; водяной уровень так же точен, как нивелир и лазер"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "tb-hse-excavation",
+    "title": "Excavations",
+    "url": "https://www.hse.gov.uk/construction/safetytopics/excavations.htm",
+    "publisher": "Health and Safety Executive",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Ни один грунт не считают устойчивым без крепления во всех условиях",
+      "Кубометр грунта может весить больше 1,5 тонны"
+    ],
+    "access": "full"
+  }
+]

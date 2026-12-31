@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
+import BudgetTag from '@/components/catalog/BudgetTag.vue'
+import ToolBudgetNote from '@/components/catalog/ToolBudgetNote.vue'
 import ToolIcon from '@/components/catalog/ToolIcon.vue'
 import EmptyState from '@/components/ui/EmptyState.vue'
-import { getTool } from '@/catalog'
+import { TOOL_BUDGET, getTool, type ToolId } from '@/catalog'
 import { useLessonStore } from '@/stores/lesson'
 
 const lesson = useLessonStore()
@@ -20,12 +22,19 @@ const tools = computed(() => {
       <span class="grid size-10 flex-none place-items-center border border-rule-2 bg-white">
         <ToolIcon :name="tool.icon" :size="22" />
       </span>
-      <div class="text-sm">
+      <div class="min-w-0 flex-1 text-sm">
         <RouterLink :to="`/tools/${tool.id}`" class="link font-bold">{{ tool.name.ru }}</RouterLink>
         <span class="ml-1.5 text-ink-3">{{ tool.name.en }}</span>
         <span v-if="current" class="tag ml-1.5 text-accent">этот шаг</span>
         <p class="mt-0.5">{{ tool.purpose }}</p>
         <p v-if="tool.needsTrainedOperator" class="mt-0.5 text-warn">{{ tool.operatorNote }}</p>
+        <details class="mt-1">
+          <summary class="cursor-pointer">
+            <span class="link">Если бюджет тесный</span>
+            <BudgetTag :verdict="TOOL_BUDGET[tool.id as ToolId].verdict" class="ml-1.5" />
+          </summary>
+          <ToolBudgetNote :tool-id="tool.id" class="mt-2 border-l-2 border-rule-2 pl-3" />
+        </details>
       </div>
     </li>
   </ul>
