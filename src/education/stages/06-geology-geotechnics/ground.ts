@@ -22,7 +22,7 @@ const BY_NAME: Record<string, number> = {
   'Stiff marl': 40,
 }
 /** Blows after which the test in rock is stopped, and how far the tube went by then, m. */
-export const REFUSAL = { blows: 50, reached: 0.05 }
+export const REFUSAL = { blows: 50, reached: 0.025 }
 /** Below this count EN 1998-1 speaks of ground type D. It classifies the whole profile, not one layer. */
 export const LOOSE = 15
 

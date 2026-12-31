@@ -57,11 +57,15 @@ function blowChart(
   const [x0, z0, z1] = [5, 1.6, 2.4]
   const unit = 8 / 60
   const colorOf = (n: number | null) =>
-    n === null || n > REFUSAL.blows ? '#4d7c0f' : n < LOOSE ? '#c0262d' : '#e0a100'
+    n === null ? '#1f2933' : n > REFUSAL.blows ? '#4d7c0f' : n < LOOSE ? '#c0262d' : '#e0a100'
   return [
     ...tests.map(({ depth, blows: n }, i): OverlayItem => {
-      const end = x0 + (n ?? 60) * unit
-      const text = n === null ? `${REFUSAL.blows} / ${REFUSAL.reached * 100} см: стоп` : String(n)
+      // A refused test has no number for 0.3 m, so it gets a stop mark instead of a bar.
+      const end = x0 + (n === null ? 0.36 : n * unit)
+      const text =
+        n === null
+          ? `Стоп: ${REFUSAL.blows} ударов, вошла на ${formatNumber(REFUSAL.reached * 100, 1)} см`
+          : String(n)
       return {
         id: `test-${i}`,
         look: look(colorOf(n)),

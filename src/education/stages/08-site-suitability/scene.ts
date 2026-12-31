@@ -143,7 +143,7 @@ export const overlays: StageOverlays = ({ model, environment }) => {
       },
       {
         id: 'sewer',
-        label: `Канализация: около ${CONNECTION_DEPTH.toFixed(2).replace('.', ',')} м ниже улицы`,
+        label: `Канализация: около ${CONNECTION_DEPTH.toFixed(2).replace('.', ',')} м под землёй`,
         labelAt: p(2.6, -CONNECTION_DEPTH - 1.1, 0.4),
         geometry: [
           {
