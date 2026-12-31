@@ -34,6 +34,8 @@ export function lessonStub(id: StageId = '17-foundation'): LoadedStage {
     manifest: STAGES.find((stage) => stage.id === id)!,
     theory: '',
     references: [],
+    mistakes: {},
+    cases: [],
     quiz: [{ id: 'q', question: '?', options: ['1', '2'], correct: 1, explanations: ['нет', 'да'] }],
     module: {
       id,

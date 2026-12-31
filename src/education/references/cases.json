@@ -1,0 +1,640 @@
+[
+  {
+    "id": "case-pissouri-2015",
+    "title": "Pissouri homes: ministry on the cause of the landslide (26.06.2015)",
+    "url": "https://archive.cyprus-mail.com/?p=55426",
+    "publisher": "Cyprus Mail",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "В 2015 году министерство назвало главной причиной подземную воду близко к поверхности вместе с геологией; рыхлый материал старого оползня — до 16 м"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "case-pissouri-2023",
+    "title": "Eviction orders issued for 25 homes in Pissouri (13.10.2023)",
+    "url": "https://cyprus-mail.com/2023/10/13/eviction-orders-issued-for-25-homes-in-pissouri",
+    "publisher": "Cyprus Mail",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "В 2023 году вынесено ещё 25 предписаний о выселении; положение названо намного худшим, чем считали сначала"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "case-pissouri-2026",
+    "title": "Minister inspects Pissouri homes, landslide damage (26.10.2026)",
+    "url": "https://cyprus-mail.com/2026/10/26/minister-inspects-pissouri-homes-landslide-damage",
+    "publisher": "Cyprus Mail",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": ["В 2026 году просят сделать канализацию и отвод дождя, чтобы в грунт попадало меньше воды"],
+    "access": "full"
+  },
+  {
+    "id": "case-armou",
+    "title": "British couple win landmark case (19.11.2023)",
+    "url": "https://cyprus-mail.com/2023/11/19/british-couple-win-landmark-case",
+    "publisher": "Cyprus Mail",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Дом в Арму куплен в 2008 году за 250 000 евро; после дождей 2011 года началась просадка, обнажилось около 3 м свай",
+      "Суд Пафоса присудил цену покупки, проценты и расходы; разрешения выдали без геологического исследования и условий"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "case-cy-floods-2009",
+    "title": "Shoddy planning led to flood damage (31.10.2009)",
+    "url": "https://archive.cyprus-mail.com/?p=640870",
+    "publisher": "Cyprus Mail",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "После ливней 2009 года жители и газета связали ущерб с домами и дорогами на сухих руслах",
+      "В Лимасоле вода у некоторых домов была глубже метра"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "case-limassol-props",
+    "title": "ETEK calls for construction companies to obey laws after building collapse (27.03.2026)",
+    "url": "https://cyprus-mail.com/2026/03/27/etek-calls-for-construction-companies-to-obey-laws-after-building-collapse",
+    "publisher": "Cyprus Mail",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "В Лимасоле при бетонировании обрушился верхний этаж строящегося здания",
+      "Инженеры говорят об отказе части временных опор; ETEK напоминает, что их рассчитывает компетентный специалист"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "case-yermasoyia-cm",
+    "title": "Collapsed Yermasoyia building had been declared dangerous (13.04.2026)",
+    "url": "https://cyprus-mail.com/2026/04/13/collapsed-yermasoyia-building-had-been-declared-dangerous",
+    "publisher": "Cyprus Mail",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": ["Дом осмотрели в феврале, признали опасным 10 марта 2026 года; работ до обрушения не было"],
+    "access": "full"
+  },
+  {
+    "id": "case-yermasoyia-politis",
+    "title": "Collapse of two-storey apartment building in Germasogeia",
+    "url": "https://en.politis.com.cy/social-lens/998356/collapse-of-two-storey-apartment-building-in-germasogeia-everyone-did-their-job-but-it-fell",
+    "publisher": "Politis",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": ["Полиция проверяет ремонты и возможные несогласованные переделки"],
+    "access": "full"
+  },
+  {
+    "id": "case-paphos-defects",
+    "title": "Defective buildings: court cases (George Coucounis)",
+    "url": "https://archive.cyprus-mail.com/?p=659530",
+    "publisher": "Cyprus Mail",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Суд Пафоса присудил владельцу дома 55 391 фунт из 57 864 за дефекты: неподходящая засыпка и уплотнение, нет изоляции, просели мощение бассейна и лестница",
+      "Доказывать дефекты помогают эксперты"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "case-cy-demolition",
+    "title": "Building without a permit and demolition orders (George Coucounis)",
+    "url": "https://archive.cyprus-mail.com/?p=188644",
+    "publisher": "Cyprus Mail",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Строительство без разрешения — уголовное нарушение, суд может приказать снести постройку",
+      "21.05.2018 Верховный суд оставил в силе штраф и снос переделок, сделанных без разрешения"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "case-cy-extra-floor",
+    "title": "Erection of an extra floor by the developer (01.07.2024)",
+    "url": "https://cyprus-mail.com/2024/07/01/erection-of-extra-floor-by-developer",
+    "publisher": "Cyprus Mail",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Верховный суд: лишний этаж против чертежей договора — существенное нарушение, даже если разрешение получено потом (C.A. 246/2015)"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "case-coral-bay",
+    "title": "Ten-year-old girl dies in swimming pool in Paphos (20.07.2023)",
+    "url": "https://cyprus-mail.com/2023/07/20/ten-year-old-girl-dies-in-swimming-pool-in-paphos",
+    "publisher": "Cyprus Mail",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": ["Девочка десяти лет утонула в бассейне частной виллы в Корал-Бэй"],
+    "access": "full"
+  },
+  {
+    "id": "case-hawaii-lot",
+    "title": "A legal fight is unfolding over a $500K house built on the wrong Big Island lot (28.03.2024)",
+    "url": "https://www.hawaiipublicradio.org/local-news/2024-03-28/a-legal-fight-is-unfolding-over-a-500k-house-built-on-the-wrong-big-island-lot",
+    "publisher": "Hawaiʻi Public Radio",
+    "region": "США",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Дом стоимостью около 500 000 долларов построили на чужом участке",
+      "По словам адвоката подрядчика, застройщик не захотел нанимать геодезиста"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "case-laufenburg",
+    "title": "The bridges of a meddlesome canton (03.09.2010)",
+    "url": "https://www.thelocal.com/20100903/29599",
+    "publisher": "The Local",
+    "region": "Германия, Швейцария",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "В 2003 году две половины моста не сошлись по высоте на 54 см, немецкую сторону пришлось опустить"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "case-transcona",
+    "title": "Case of foundation soil failure: Transcona Grain Elevator",
+    "url": "https://www.geotech.hr/en/case-of-foundation-soil-failure-transcona-grain-elevator",
+    "publisher": "Geotech d.o.o.",
+    "region": "Канада",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Элеватор наклонился примерно на 27° за сутки в 1913 году при заполнении на 87,5 %",
+      "Под жёсткой глиной лежала более слабая; глубоких скважин не делали"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "case-millennium",
+    "title": "What really happened at the Millennium Tower (10.11.2021)",
+    "url": "https://practical.engineering/blog/2021/11/10/what-really-happened-at-the-millennium-tower",
+    "publisher": "Practical Engineering",
+    "region": "США",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "950 свай опирались на плотный песок, а ниже лежала сжимаемая глина",
+      "Откачка воды при своих и соседних котлованах ускорила осадку"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "case-shanghai-wiki",
+    "title": "Collapse of Lotus Riverside Block 7",
+    "url": "https://en.wikipedia.org/wiki/Collapse_of_Lotus_Riverside_Block_7",
+    "publisher": "Wikipedia (пересказ Shanghai Daily)",
+    "region": "Китай",
+    "checkedAt": "2026-12-31",
+    "supports": ["Предварительная версия: котлован под гараж и гора вынутого грунта у ручья"],
+    "access": "full"
+  },
+  {
+    "id": "case-thredbo",
+    "title": "1997 Thredbo landslide",
+    "url": "https://en.wikipedia.org/wiki/1997_Thredbo_landslide",
+    "publisher": "Wikipedia (пересказ доклада коронера и суда)",
+    "region": "Австралия",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Оползень разрушил два домика, погибли 18 человек",
+      "Коронер назвал воду от дождя, снега и протекающей водопроводной трубы; суд — ещё и дорогу на насыпи"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "case-bgs-shrink",
+    "title": "Swelling and shrinking soils",
+    "url": "https://www.bgs.ac.uk/geology-projects/shallow-geohazards/clay-shrink-swell/",
+    "publisher": "British Geological Survey",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Набухание и усадка глин — самая разорительная грунтовая опасность в Британии: 540 млн фунтов после засухи 1991 года, более 10 000 заявлений за июль–сентябрь 2018 года"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "case-pyrite",
+    "title": "2019 Annual Report, Chapter 13: The Pyrite Remediation Scheme",
+    "url": "https://www.audit.gov.ie/en/Find-Report/Publications/2020/2019-Annual-Report-Chapter-13-The-Pyrite-Remediation-Scheme.pdf",
+    "publisher": "Comptroller and Auditor General",
+    "region": "Ирландия",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "До 10 300 домов в 74 посёлках могут иметь реактивный пирит в засыпке под полом",
+      "К концу 2019 года исправили 1 890 домов"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "case-pool-florida",
+    "title": "Woman’s in-ground pool pops out of the ground",
+    "url": "https://abc7chicago.com/archive/9282501/",
+    "publisher": "ABC7",
+    "region": "США",
+    "checkedAt": "2026-12-31",
+    "supports": ["Бассейн слили для чистки, ночью его вытолкнула грунтовая вода"],
+    "access": "full"
+  },
+  {
+    "id": "case-oxgangs",
+    "title": "Report on school infrastructure: summary of evidence",
+    "url": "https://www.parliament.scot/chamber-and-committees/committees/committee-reports/es/2017/10/2/ess052017r11/summary-of-evidence",
+    "publisher": "Scottish Parliament",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "В январе 2016 года упала наружная стена школы массой около 9 тонн",
+      "Связи были недостаточно заделаны во внешний слой; дефекты нашли в 17 школах; независимого контроля заказчика не хватало"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "case-hyatt",
+    "title": "The Hyatt Regency Walkway Collapse (январь 2007)",
+    "url": "https://www.asce.org/publications-and-news/civil-engineering-source/civil-engineering-magazine/article/2007/01/the-hyatt-regency-walkway-collapse",
+    "publisher": "American Society of Civil Engineers",
+    "region": "США",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Изменение подвески предложили по телефону и устно одобрили; письменной заявки не было",
+      "Погибли 114 человек; исходный проект тоже не отвечал нормам"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "case-ber",
+    "title": "Embattled Berlin Brandenburg finally opens (ноябрь 2020)",
+    "url": "https://www.flightglobal.com/europe/2020/11/capacity-concerns-forgotten-as-embattled-berlin-brandenburg-finally-opens/",
+    "publisher": "FlightGlobal",
+    "region": "Германия",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "За несколько недель до открытия 3 июня 2012 года выяснилось, что пожарная система не отвечает требованиям",
+      "Переложили десятки километров кабелей; аэропорт открылся 31 октября 2020 года"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "case-walkie",
+    "title": "Spending Millions To Fix ‘Walkie Talkie’ Glaring Error (14.02.2014)",
+    "url": "https://www.enr.com/articles/524-spending-millions-to-fix-walkie-talkie-glaring-error",
+    "publisher": "Engineering News-Record",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Изогнутый южный фасад собирал солнечные лучи; на этажи 3–34 поставили рёбра за миллионы долларов"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "case-surfside-enr",
+    "title": "NIST report details how design, construction flaws led to Surfside condo collapse",
+    "url": "https://www.enr.com/articles/63213-nist-report-details-how-design-construction-flaws-led-to-surfside-condo-collapse",
+    "publisher": "Engineering News-Record",
+    "region": "США",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Погибли 98 человек",
+      "Недостатки проекта, отклонения при строительстве, добавленные нагрузки и многолетняя коррозия вместе"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "case-surfside-nist",
+    "title": "Video transcript: NIST’s technical findings of the NCST investigation",
+    "url": "https://www.nist.gov/disaster-and-failure-studies/video-transcript-nists-technical-findings-ncst-investigation-june-24",
+    "publisher": "NIST",
+    "region": "США",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Большие кашпо, позже плитка и песок добавили вес; местами прочность была меньше половины требуемой"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "case-rana",
+    "title": "Factory generators caused Bangladesh disaster",
+    "url": "https://www.industryweek.com/global-economy/factory-generators-caused-bangladesh-disaster",
+    "publisher": "IndustryWeek",
+    "region": "Бангладеш",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Следователь назвал вибрацию четырёх незаконных генераторов наверху",
+      "Трещины заметили накануне, но людей вернули к работе"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "case-ctv",
+    "title": "Canterbury Earthquakes Royal Commission, Final Report, Volume 6 (раздел 8)",
+    "url": "https://canterbury.royalcommission.govt.nz/vwluResources/Final-Report-Vol-6-Pt-5/$file/Vol%206_Sections%206_to_end-Page-196-324.pdf",
+    "publisher": "Canterbury Earthquakes Royal Commission",
+    "region": "Новая Зеландия",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Поперечная арматура узлов балка — колонна не отвечала нормам: шаг 250 мм при требуемых 200 мм",
+      "Проектировщик не проследил путь сил через узлы"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "case-northridge",
+    "title": "The January 17, 1994 Northridge earthquake (OFR 95-92)",
+    "url": "https://pubs.usgs.gov/of/1995/0092/report.pdf",
+    "publisher": "U.S. Geological Survey",
+    "region": "США",
+    "checkedAt": "2026-12-31",
+    "supports": ["Фотография и описание: корпус Northridge Meadows обрушился и стал ниже соседнего на этаж"],
+    "access": "full"
+  },
+  {
+    "id": "case-willow",
+    "title": "Investigation of construction failure of reinforced concrete cooling tower at Willow Island",
+    "url": "https://www.nist.gov/node/599976",
+    "publisher": "NIST",
+    "region": "США",
+    "checkedAt": "2026-12-31",
+    "supports": ["Самая вероятная причина: нагрузку дали раньше, чем бетон яруса 28 набрал прочность"],
+    "access": "abstract"
+  },
+  {
+    "id": "case-willow-dead",
+    "title": "Willow Island cooling tower collapse",
+    "url": "https://www.nist.gov/node/1093316",
+    "publisher": "NIST",
+    "region": "США",
+    "checkedAt": "2026-12-31",
+    "supports": ["Погиб 51 рабочий"],
+    "access": "full"
+  },
+  {
+    "id": "case-harbour",
+    "title": "Investigation of construction failure of Harbour Cay Condominium",
+    "url": "https://www.nist.gov/publications/investigation-construction-failure-harbour-cay-condominium-cocoa-beach-florida-nbs-bss",
+    "publisher": "NIST",
+    "region": "США",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Самая вероятная причина: плите пятого этажа не хватило прочности на продавливание колонной"
+    ],
+    "access": "abstract"
+  },
+  {
+    "id": "case-mica-rte",
+    "title": "Nearly 6,000 homes affected by concrete issues (13.06.2017)",
+    "url": "https://www.rte.ie/news/environment/2017/0613/882485-donegal-mayo-homes-report",
+    "publisher": "RTÉ News",
+    "region": "Ирландия",
+    "checkedAt": "2026-12-31",
+    "supports": ["До 5 700 домов в Донеголе и Мейо пострадали от слюды и пирита в бетонных блоках"],
+    "access": "full"
+  },
+  {
+    "id": "case-mica-nsai",
+    "title": "NSAI welcomes publication of Mica Expert Group Report",
+    "url": "https://www.nsai.ie/about/news/nsai-welcomes-publication-of-mica-expert-group-report/",
+    "publisher": "NSAI",
+    "region": "Ирландия",
+    "checkedAt": "2026-12-31",
+    "supports": ["Экспертная группа указала на отклонение блоков от действовавших стандартов"],
+    "access": "full"
+  },
+  {
+    "id": "case-leaky-nhbc",
+    "title": "Learning the lessons from systemic building failures",
+    "url": "https://www.nhbc.co.uk/binaries/content/assets/nhbc/foundation/learning-the-lessons-from-systemic-building-failures.pdf",
+    "publisher": "NHBC Foundation",
+    "region": "Канада, Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Почти все протечки были у деталей: окон, балконов, проходок",
+      "У домов без проблем было меньше сложных деталей и больше отливов; к 2002 году нашли около 50 000 домов"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "case-leaky-cbc",
+    "title": "B.C.’s leaky condo crisis",
+    "url": "https://www.cbc.ca/news/canada/british-columbia/bc-leaky-condo-crisis-1.4609418",
+    "publisher": "CBC News",
+    "region": "Канада",
+    "checkedAt": "2026-12-31",
+    "supports": ["Кризис связывали с плохим проектированием и небрежной стройкой"],
+    "access": "full"
+  },
+  {
+    "id": "case-grenfell",
+    "title": "Grenfell Tower Inquiry Phase 2 report: government response",
+    "url": "https://www.gov.uk/government/publications/grenfell-tower-inquiry-phase-2-report-government-response/grenfell-tower-inquiry-phase-2-report-government-response-html",
+    "publisher": "UK Government",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Погибли 72 человека; огонь вышел из квартиры на фасад и охватил почти весь дом",
+      "Одна из важнейших причин — нечестность производителей горючих панелей и утеплителя"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "case-awaab",
+    "title": "Awaab Ishak: Prevention of future deaths report",
+    "url": "https://www.judiciary.uk/wp-content/uploads/2022/11/Awaab-Ishak-Prevention-of-future-deaths-report-2022-0365_Published.pdf",
+    "publisher": "Courts and Tribunals Judiciary",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Ребёнок умер от долгого воздействия плесени в квартире",
+      "Семье советовали закрасить плесень; вентиляция ванной работала плохо, на кухне её не было"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "case-mchenry",
+    "title": "Fire that gutted 2 downtown McHenry shops started from roofing torch (26.03.2026)",
+    "url": "https://www.shawlocal.com/northwest-herald/2026/03/26/fire-that-gutted-2-downtown-mchenry-shops-started-from-roofing-torch-caused-2-injuries-official-report",
+    "publisher": "Shaw Local",
+    "region": "США",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Горелка нагрела сухие доски под кровлей; работу закончили около 11:30, вызов пожарных в 12:07",
+      "Ущерб зданию около 1 млн долларов, имуществу около 500 000"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "case-kemper",
+    "title": "Kemper Arena (Hy-Vee Arena)",
+    "url": "https://en.wikipedia.org/wiki/Hy-Vee_Arena",
+    "publisher": "Wikipedia",
+    "region": "США",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "4 июня 1979 года часть крыши рухнула в ливень с ветром; крыша медленно сбрасывала воду, и та скапливалась; расчёт болтов был ошибочным"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "case-shaw",
+    "title": "Inadequate testing leads to unlawful killing verdict",
+    "url": "https://electrical.theiet.org/media/1524/inadequate-testing-leads-to-unlawful-killing-verdict.pdf",
+    "publisher": "Institution of Engineering and Technology",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Саморез гипсокартона попал в кабель, металлический каркас стены оказался под напряжением",
+      "Испытания провели ненадлежащим образом, УЗО на этой цепи не было"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "case-amoy",
+    "title": "Amoy Gardens: WHO environmental health report",
+    "url": "https://www.info.gov.hk/info/sars/who-amoye.pdf",
+    "publisher": "World Health Organization",
+    "region": "Гонконг",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Сифоны трапов пересохли; при включённом вентиляторе капли могли попадать в ванные из стояка"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "case-star-edweek",
+    "title": "The shock lingers after Oklahoma explosion (март 1982)",
+    "url": "https://www.edweek.org/education/the-shock-lingers-after-oklahoma-explosion-as-officials-seek/1982/03",
+    "publisher": "Education Week",
+    "region": "США",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Предохранительный клапан водонагревателя установили неправильно, в нём не хватало датчика температуры"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "case-star-buildings",
+    "title": "Hot water heaters: cold-blooded killers",
+    "url": "https://www.buildings.com/articles/29466/hot-water-heaters-cold-blooded-killers",
+    "publisher": "Buildings",
+    "region": "США",
+    "checkedAt": "2026-12-31",
+    "supports": ["Погибли учитель и шестеро детей; щуп клапана срезали, чтобы он вошёл в фитинг"],
+    "access": "full"
+  },
+  {
+    "id": "case-twin-parks",
+    "title": "Faulty self-closing doors at Twin Parks (23.06.2022)",
+    "url": "https://www.thecity.nyc/2022/06/23/faulty-self-closing-doors-twin-parks-fire-cited-inspectors/",
+    "publisher": "The City",
+    "region": "США",
+    "checkedAt": "2026-12-31",
+    "supports": ["Погибли 17 человек; двери не закрывались сами, и дым поднялся по дому"],
+    "access": "full"
+  },
+  {
+    "id": "case-mvhr",
+    "title": "Assessment of MVHR systems and air quality in zero carbon homes",
+    "url": "https://www.nhbc.co.uk/binaries/content/assets/nhbc/foundation/assessment-of-mvhr-systems-and-air-quality-in-zero-carbon-homes.pdf",
+    "publisher": "NHBC Foundation / BRE",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "В 10 домах первая наладка вентиляции признана неудовлетворительной",
+      "После года жизни 9 установок наладили заново, часть деталей заменили"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "case-hdb",
+    "title": "2,000 HDB flats experience popping and cracking floor tiles a year (январь 2018)",
+    "url": "https://mothership.sg/2018/01/floor-tiles-popped-cracked-hdb",
+    "publisher": "Mothership",
+    "region": "Сингапур",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "В 2015 и 2016 годах было около 2 000 обращений в год; среди причин — разное тепловое расширение и старение"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "case-hse-fence",
+    "title": "Fencing contractor fined after employee suffers electric shock and burns (27.05.2026)",
+    "url": "https://press.hse.gov.uk/2026/05/27/fencing-contractor-fined-after-employee-suffers-electric-shock-and-burns/",
+    "publisher": "Health and Safety Executive",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": ["Рабочий пробил отбойным молотком кабель под напряжением при установке забора"],
+    "access": "full"
+  },
+  {
+    "id": "case-hse-roadbreaker",
+    "title": "Road breaker struck an 11,000 V cable",
+    "url": "https://www.hse.gov.uk/electricity/excavations/roadbreaker.htm",
+    "publisher": "Health and Safety Executive",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Молоток попал в кабель 11 000 В, ожоги 16 % тела; планов не было, искатель не использовали"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "case-hse-bovingdon",
+    "title": "Construction company fined after man died on ‘death trap’ site (03.06.2026)",
+    "url": "https://press.hse.gov.uk/2026/06/03/construction-company-fined-after-man-died-on-death-trap-site/",
+    "publisher": "Health and Safety Executive",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Рабочий ночью упал в открытую траншею с дождевой водой и утонул; проходы — доски без перил и света"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "case-hse-shaft",
+    "title": "Construction firm fined after death of teenage labourer (19.03.2026)",
+    "url": "https://press.hse.gov.uk/2026/03/19/construction-firm-fined-after-death-of-teenage-labourer/",
+    "publisher": "Health and Safety Executive",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Шахта вентиляции была закрыта листом гипсокартона и пеной; рабочий 19 лет упал на шесть этажей"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "case-hse-lima",
+    "title": "Construction company sentenced after a worker fell to his death (25.06.2026)",
+    "url": "https://press.hse.gov.uk/2026/06/25/construction-company-sentenced-after-a-worker-fell-to-his-death/",
+    "publisher": "Health and Safety Executive",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Рабочий упал с лесов в незастеклённый проём с высоты больше трёх метров; еженедельные осмотры лесов прекратились"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "case-hse-lightwell",
+    "title": "“His best years have been taken away from him” (30.06.2026)",
+    "url": "https://press.hse.gov.uk/2026/06/30/his-best-years-have-been-taken-away-from-him-wife-pays-tribute-to-husband-left-with-life-changing-injuries-after-fall-at-leamington-spa-property-as-construction-firm-fined-for-health-and-safety/",
+    "publisher": "Health and Safety Executive",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": ["Каменщик 65 лет упал на 2,6 м через промежуток, где накануне сняли перила"],
+    "access": "full"
+  }
+]

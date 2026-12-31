@@ -3,7 +3,8 @@ import { MATERIAL_IDS, TOOL_IDS } from '@/catalog/ids'
 import { DEFAULT_PARAMS, elementsAt, generateBuilding, type TimelinePoint } from '@/construction'
 import { OPERATIONS } from '@/construction/operations'
 import type { FindTask, SceneContext, StageTask, StageView } from '@/domain/education'
-import { GLOSSARY, loadStage, STAGES } from '@/education'
+import { GLOSSARY, loadStage, REFERENCES, ROLES, STAGES } from '@/education'
+import { CASES } from '@/education/cases'
 import { DEFAULT_ENVIRONMENT, resolveEnvironment, SCENARIOS } from '@/environment'
 
 /** Structure and content gate for every stage. A new stage is covered without touching this file. */
@@ -72,6 +73,41 @@ describe('programme', () => {
   })
 })
 
+describe('real cases', () => {
+  it('have unique ids, known people, opened sources and stated limits', () => {
+    expect(new Set(CASES.map((item) => item.id)).size).toBe(CASES.length)
+    for (const item of CASES) {
+      for (const text of [
+        item.title,
+        item.place,
+        item.year,
+        item.happened,
+        item.cause,
+        item.lesson,
+        item.limits,
+      ])
+        expect(String(text).length, item.id).toBeGreaterThan(3)
+      expect(item.who.length, item.id).toBeGreaterThan(0)
+      for (const who of item.who) expect(Object.keys(ROLES), item.id).toContain(who)
+      expect(item.referenceIds.length, item.id).toBeGreaterThan(0)
+      for (const reference of item.referenceIds) {
+        expect(REFERENCES.get(reference)?.url, reference).toMatch(/^https?:/)
+        expect(REFERENCES.get(reference)?.checkedAt, reference).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+      }
+    }
+  })
+
+  it('point to existing substages', async () => {
+    const steps = new Set<string>()
+    for (const { id } of STAGES)
+      for (const step of (await loadStage(id)).module.substages) steps.add(`${id}/${step.id}`)
+    for (const item of CASES) {
+      expect(item.steps.length, item.id).toBeGreaterThan(0)
+      for (const step of item.steps) expect(steps, item.id).toContain(step)
+    }
+  })
+})
+
 describe.each(stages.map((stage) => [stage.id, stage] as const))('%s', (id, manifest) => {
   it('has a complete manifest', () => {
     for (const text of [manifest.summary, manifest.goal, manifest.placeInProcess])
@@ -113,6 +149,29 @@ describe.each(stages.map((stage) => [stage.id, stage] as const))('%s', (id, mani
       for (const tool of step.tools) expect(TOOL_IDS as readonly string[]).toContain(tool)
       expect(step.doneWhen.length, step.id).toBeGreaterThan(0)
       expect(step.commonMistakes.length, step.id).toBeGreaterThan(0)
+    }
+  })
+
+  it('explains every common mistake', async () => {
+    const { module, mistakes, references } = await loadStage(id)
+    const referenceIds = references.map((reference) => reference.id)
+    expect(Object.keys(mistakes).sort()).toEqual(module.substages.map((step) => step.id).sort())
+    for (const step of module.substages) {
+      const notes = mistakes[step.id]!
+      // Same texts in the same order: a corrected lesson must not keep an outdated explanation.
+      expect(
+        notes.map((note) => note.mistake),
+        step.id,
+      ).toEqual(step.commonMistakes.map((item) => item.mistake))
+      for (const note of notes) {
+        expect(note.who.length, note.mistake).toBeGreaterThanOrEqual(1)
+        expect(note.who.length, note.mistake).toBeLessThanOrEqual(3)
+        for (const who of note.who) expect(Object.keys(ROLES), note.mistake).toContain(who)
+        for (const text of [note.says, note.why, note.right, note.check])
+          expect(text.length, note.mistake).toBeGreaterThan(15)
+        for (const reference of note.referenceIds ?? [])
+          expect(referenceIds, note.mistake).toContain(reference)
+      }
     }
   })
 

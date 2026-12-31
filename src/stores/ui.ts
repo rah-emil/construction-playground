@@ -5,6 +5,7 @@ import { isRecord } from '@/services/json'
 export const LESSON_TABS = [
   { id: 'theory', label: 'Теория' },
   { id: 'step', label: 'Шаг' },
+  { id: 'mistakes', label: 'Ошибки' },
   { id: 'task', label: 'Задание' },
   { id: 'quiz', label: 'Вопросы' },
   { id: 'quality', label: 'Контроль' },
