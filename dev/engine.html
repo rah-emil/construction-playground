@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Проверка 3D-движка</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+      }
+      body {
+        display: flex;
+      }
+      .view {
+        position: relative;
+        flex: 1;
+        min-width: 0;
+      }
+      .view[hidden] {
+        display: none;
+      }
+      canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .labels {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="view" id="a">
+      <canvas></canvas>
+      <div class="labels"></div>
+    </div>
+    <div class="view" id="b" hidden>
+      <canvas></canvas>
+      <div class="labels"></div>
+    </div>
+    <script type="module" src="./engine.ts"></script>
+  </body>
+</html>

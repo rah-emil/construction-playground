@@ -1,0 +1,66 @@
+# Architecture
+
+```mermaid
+graph LR
+  P[HouseParams + EnvironmentState<br/>Pinia, IndexedDB] --> G[construction<br/>generateBuilding]
+  Env[environment<br/>profiles, rules, adjustments] --> G
+  G --> M[BuildingModel<br/>elements, rooms, metrics]
+  M --> T[elementsAt timeline point]
+  T --> E[engine<br/>Babylon scene]
+  M --> C[buildEstimate] --> UI[Vue views]
+  Cat[catalog] --> C
+  Edu[education<br/>stages, experiments] --> UI
+  Edu -- StageView, overlays --> E
+  E -- element id --> UI
+```
+
+## Modules
+| Folder | Role | May import |
+|---|---|---|
+| `src/domain` | Types only: the shared language | – |
+| `src/construction` | Parametric house, timeline, take-off, estimate, calculators, validators | domain, catalog, environment |
+| `src/environment` | Climates, soils, scenarios, rules, effects on the model | domain |
+| `src/catalog` | Materials, tools, works, prices, importer | domain |
+| `src/education` | Stages (lazy), experiments, glossary, sources | domain, construction, environment, catalog |
+| `src/engine` | The only Babylon code; draws elements and overlays | domain |
+| `src/stores`, `services`, `composables`, `components`, `views`, `app` | Vue application | everything above through entry files |
+
+Signatures: `docs/contracts.md`. House geometry and ids: `docs/house-spec.md`.
+
+## Data flow
+1. The project store holds `HouseParams` and `EnvironmentState`: plain JSON, the only saved description of the house.
+2. `generateBuilding(params, resolvedEnvironment)` is pure and returns all elements of the whole construction, each with
+   `addedBy` / `removedBy` operations. Results are memoised in computed values.
+3. A screen asks for a moment: `elementsAt(model, point)`. That is why any stage opens directly and going back is free:
+   nothing is "played" to reach a state.
+4. `HouseScene.setContent` compares ids and content with what is drawn and adds, keeps or disposes meshes.
+5. A click returns an element id; the panel reads the element from the model, never from a mesh.
+6. `buildEstimate(model, scope)` sums take-off lines. Packs are rounded once per scope, so the sum of stage purchases can
+   be slightly higher than the purchase for the whole house; net quantities are always equal.
+
+## Two orders
+`OPERATIONS` is the order of work on site. Stage `order` is the order of learning. They differ on purpose: buried pipes
+are taught in stage 18 but laid before the slab of stage 17. Stage dependencies form an acyclic graph, checked by tests.
+
+## State
+- `project`: parameters, environment, variants for comparison. `learning`: progress, task and quiz results, last place.
+  `ui` / `scene`: panels, layers, section.
+- IndexedDB through `src/services/persistence.ts`: one versioned snapshot, debounced; a chain of migrations upgrades old
+  versions; damaged data falls back to defaults. If IndexedDB is blocked the app works without saving.
+- Babylon objects never enter reactive state.
+
+## Life of 3D objects
+One `HouseScene` lives as long as the main canvas and is shared by Learn, Explore and Playground. Compare creates a second
+one and disposes it on leaving. Per element: one merged mesh; materials and pattern textures are cached per look. Elements that
+disappear are disposed at once (or after their closing animation). Frames are drawn on demand. Physics (Havok) is loaded
+only when the stability demo is opened, in its own canvas.
+
+## Loading
+Manifests, catalogue data and the engine load at start or with the first scene; lesson text, scenes, tasks and quizzes are
+separate chunks loaded by `loadStage`. `base: './'` and hash routes make the build work from any static folder.
+
+## Extension points
+New stage: a folder (guide: `stage-development-guide.md`). New element: a function in `src/construction` plus an
+operation. New material: id + card + unit + price. New climate, soil, rule: `src/environment`. Supplier prices:
+`importOffers`. New house types (basement, two storeys, timber, pitched roof): a second generator that returns the same
+`BuildingModel`. Decisions: `docs/decisions/`.

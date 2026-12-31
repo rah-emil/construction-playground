@@ -68,6 +68,9 @@ interface DisplayOptions {
 ```
 
 ## Reading rules
+- `StabilityDemo` loads lazily: `const Demo = await loadStabilityDemo()`, then `Demo.create(canvas)`.
+- Call `setDisplay` before `setCamera`: the iso view turns towards an open section.
+- `sun.azimuth` is clockwise from north; the caller applies `params.orientation`. `select(id)` does not fire `onSelect`.
 - `CalculationTask.answer().tolerance` is absolute, in the unit of the answer.
 - `ParameterTask.compute` with `toParams` receives the context of the rebuilt house.
 - `StageView.overlays` omitted = no overlays.

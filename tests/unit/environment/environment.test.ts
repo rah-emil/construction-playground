@@ -79,6 +79,7 @@ const SOIL_IDS: SoilType[] = [
   'expansive-clay',
   'mixed',
 ]
+const references = [...REFERENCES.values()]
 const referenceIds = new Set(REFERENCES.keys())
 
 const withSite = (

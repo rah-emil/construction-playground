@@ -224,6 +224,21 @@ describe('gridSolid', () => {
       bottom: heights(bottom),
     }
   }
+  it('draws no edge where two tiles of one element meet flush', () => {
+    const tile = grid(
+      1,
+      1,
+      () => 1,
+      () => 0,
+    )
+    const next = { ...tile, x0: 1, x1: 2 }
+    const lower = { ...next, top: next.top.map(() => 0.5) }
+    /** Distance to the east edge at the west end of the top face. */
+    const eastEdge = (primitives: GridSolidPrimitive[]): number => buildMeshData(primitives).edges[1]!
+    expect(eastEdge([tile])).toBeCloseTo(1)
+    expect(eastEdge([tile, next])).toBeGreaterThan(100)
+    expect(eastEdge([tile, lower])).toBeCloseTo(1)
+  })
   it('flat and sloping layers', () => {
     closed(
       grid(
