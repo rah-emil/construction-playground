@@ -11,5 +11,8 @@
   "pvgis-manual",
   "cy-eac-net-billing",
   "cy-news-net-billing",
-  "cy-energy-res-buildings"
+  "cy-energy-res-buildings",
+  "fc-hse-tmv",
+  "fc-rheem-solar-pipes",
+  "fc-rec-alpha"
 ]

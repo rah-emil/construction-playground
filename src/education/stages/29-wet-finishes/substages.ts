@@ -15,7 +15,7 @@ export const substages: Substage[] = [
     inputs: ['Испытанные трубы', 'Измеренные кабели', 'Установленные окна'],
     materials: ['fibreglass-mesh', 'cement-plaster'],
     tools: ['spirit-level', 'angle-grinder', 'laser-level'],
-    equipment: ['Строительный пылесос', 'Распылитель воды'],
+    equipment: ['Промышленный пылесос класса M или H', 'Респиратор', 'Распылитель воды'],
     people: ['Штукатур', 'Прораб'],
     visualChange: 'Видны голые стены с кабелями и стыками бетона и кирпича. Подписи показывают слабые места.',
     doneWhen: [

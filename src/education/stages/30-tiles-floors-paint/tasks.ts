@@ -1,6 +1,8 @@
 import type { SceneContext, StageTask, StageView } from '@/domain/education'
 
 const SPARE = 1.1
+/** Narrowest allowed cut, share of a tile. The margin absorbs binary rounding: exactly 40 % must pass. */
+const MIN_CUT = 0.4 - 1e-6
 const living = ({ model }: SceneContext) =>
   model.rooms.find((room) => room.id === 'living') ?? model.rooms[0]!
 const comma = (value: number, digits: number) => value.toFixed(digits).replace('.', ',')
@@ -67,7 +69,7 @@ export const tasks: StageTask[] = [
       const right = lastPiece(room.x1 - room.x0, tile, (tile * column) / 100)
       const top = lastPiece(room.z1 - room.z0, tile, (tile * row) / 100)
       const narrow = Math.min(column / 100, row / 100, right / tile, top / tile)
-      const solved = narrow >= 0.4
+      const solved = narrow >= MIN_CUT
       return {
         outputs: [
           {
@@ -95,9 +97,9 @@ export const tasks: StageTask[] = [
         solved,
         feedback: solved
           ? 'Хорошая раскладка. Плитки понадобится почти столько же, а глаз больше не цепляется за край.'
-          : right / tile < 0.4
+          : right / tile < MIN_CUT
             ? 'У дальней стены вдоль комнаты осталась полоска. Обрежьте первую плитку, и полоска станет шире.'
-            : top / tile < 0.4
+            : top / tile < MIN_CUT
               ? 'Вдоль уже хорошо. Теперь сдвиньте ряды поперёк.'
               : 'Первая плитка слишком узкая. Ищите середину.',
       }

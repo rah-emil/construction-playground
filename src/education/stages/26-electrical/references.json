@@ -8,6 +8,11 @@
   "cy-eac-connection",
   "cy-eac-inspection",
   "cy-energy-law-2020",
+  "fc-qld-shocks",
+  "fc-iet-earth-leakage",
+  "fc-hse-rcd-limits",
+  "fc-schneider-tt",
+  "fc-iet-bonding",
   {
     "id": "psu-lighting",
     "title": "EGEE 102: 8.3 How Much Lighting is Needed",
