@@ -153,6 +153,12 @@ export interface CatalogPhoto {
   height: number
 }
 
+/** The material as it is bought, and the same material on a building site or in a finished house. */
+export interface MaterialPhotos {
+  item?: CatalogPhoto
+  use?: CatalogPhoto
+}
+
 /** A price read on an opened page of the seller. Never typed from memory. */
 export interface ToolOffer {
   kind: 'buy' | 'rent'

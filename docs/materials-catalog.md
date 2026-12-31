@@ -8,6 +8,7 @@ Entry file: `src/catalog/index.ts`. Pure data: no Vue, no Babylon, no network.
 | Tools | `src/catalog/tools/{measuring,site,finishing}.ts` | 50 |
 | Works, equipment | `src/catalog/works/` | 54 + 8 |
 | Tool photos, their licences | `src/catalog/tools/photos.ts`, files in `public/photos/tools` | 48 |
+| Material photos, their licences | `src/catalog/materials/photos.ts`, files in `public/photos/materials` | 130, for 74 materials |
 | Tool prices of shops and hire companies | `src/catalog/tools/offers.ts` | 96 |
 | Units, block formats, consumption rates | `src/catalog/units.ts` | |
 | Demo prices | `src/catalog/prices.ts` | one per item, 145 |
@@ -150,6 +151,12 @@ real shop name on an invented price.
 - Any change besides the size goes into `edit`.
 
 No free photo was found for `cover-meter` and `hot-air-welder`.
+
+A material has up to two photos, `<id>-item.webp` (the material itself) and `<id>-use.webp` (the same material at work). The
+list shows the first one there is, so only that one has a small copy. When the author of a photo does not name the grade or
+the composition, the caption says so. No free photo was found for `liquid-waterproofing`,
+`sealing-tape`, `parapet-coping`, `thin-bed-adhesive`, `precast-lintel`, `wall-tie`, `etics-adhesive`, `fibreglass-mesh` and
+`aluminium-window`.
 
 ## Tool prices
 Every offer in `offers.ts` was read on the seller's own page. VAT is `not-stated` unless the seller says otherwise. An offer from

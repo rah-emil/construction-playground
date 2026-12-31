@@ -2,7 +2,7 @@
 import type { CatalogPhoto } from '@/domain/catalog'
 import { photoUrl } from '@/services/catalogPhotos'
 
-defineProps<{ photo: CatalogPhoto }>()
+defineProps<{ photo: CatalogPhoto; heading?: string }>()
 </script>
 
 <template>
@@ -23,7 +23,7 @@ defineProps<{ photo: CatalogPhoto }>()
       />
     </a>
     <figcaption class="mt-1 text-xs text-ink-2">
-      {{ photo.shows }}
+      <b v-if="heading">{{ heading }}. </b>{{ photo.shows }}
       <span class="mt-0.5 block text-ink-3">
         Фото:
         <a

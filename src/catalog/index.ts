@@ -1,5 +1,6 @@
 /** Public entry of the catalogue: materials, tools, works, equipment and prices. Pure data, no UI. */
 export { MATERIALS, MATERIAL_CATEGORIES, getMaterial } from './materials'
+export { MATERIAL_PHOTOS } from './materials/photos'
 export { TOOLS, TOOL_TYPES, getTool } from './tools'
 export { TOOL_PHOTOS } from './tools/photos'
 export { BUDGET_VERDICTS, TOOL_BUDGET, budgetMoments } from './tools/budget'
