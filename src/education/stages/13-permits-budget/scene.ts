@@ -1,6 +1,19 @@
 import type { MaterialLook } from '@/domain/catalog'
 import type { Overlay, OverlayItem, StageOverlays } from '@/domain/education'
 import type { Primitive, Vec3 } from '@/domain/geometry'
+import { formatNumber } from '@/services/format'
+import {
+  cashFlow,
+  fullOffer,
+  homeVat,
+  MISSING,
+  OFFER_LINES,
+  OFFERS,
+  offerTotal,
+  OWN_MONEY,
+  permitFee,
+  PUBLISHED,
+} from './money'
 import { BASE_ORDER, schedule, WEEKS } from './schedule'
 
 const look = (color: string, opacity?: number): MaterialLook => ({ color, pattern: 'plain', opacity })
@@ -286,5 +299,198 @@ export const overlays: StageOverlays = ({ model }) => {
     ],
   }
 
-  return [paper, gates, roles, holds, budget, reserve, changes, gantt, handover]
+  const euro = (value: number) => `${formatNumber(value, 0)} €`
+  const plate = (x0: number, z0: number, x1: number, z1: number, h: number) => box(x0, 0.02, z0, x1, h, z1)
+  // Areas are drawn to scale: 15 x 9.6 house, 10 x 2 veranda, 5 x 4 car port, 8 x 4 pool.
+  const feeParts: {
+    id: string
+    label: string
+    area: number
+    pool?: boolean
+    at: Vec3
+    shape: Primitive
+    look: MaterialLook
+  }[] = [
+    {
+      id: 'rooms',
+      label: 'Дом',
+      area: 144,
+      at: p(7.5, 0.7, 6.5),
+      shape: plate(0, 2, 15, 11.6, 0.5),
+      look: BLUE,
+    },
+    {
+      id: 'veranda',
+      label: 'Веранда под плитой',
+      area: 20,
+      at: p(2.4, 0.6, 0.9),
+      shape: plate(0, -0.1, 10, 1.9, 0.4),
+      look: YELLOW,
+    },
+    {
+      id: 'car',
+      label: 'Навес из плиты',
+      area: 20,
+      at: p(17.8, 0.6, 9),
+      shape: plate(15.3, 6, 20.3, 10, 0.4),
+      look: YELLOW,
+    },
+    {
+      id: 'pool',
+      label: 'Вода бассейна',
+      area: 32,
+      pool: true,
+      at: p(6, 0.4, -4),
+      shape: plate(2, -6, 10, -2, 0.2),
+      look: look('#38a3c7'),
+    },
+  ]
+  const fees: Overlay = {
+    id: 'fees',
+    title: 'Что меряет новый сбор',
+    items: feeParts.map((part): OverlayItem => ({
+      id: part.id,
+      label: `${part.label}: ${part.area} м² → ${euro(permitFee(part.pool ? { covered: 0, pool: part.area } : { covered: part.area }))}`,
+      labelAt: part.at,
+      geometry: [part.shape],
+      look: part.look,
+    })),
+  }
+
+  // 1 m of the drawing = 200 EUR per m².
+  const perMetre: Overlay = {
+    id: 'per-metre',
+    title: 'Три источника, три ответа',
+    items: [
+      { id: 'axis', geometry: [box(0, -0.2, 0, 16, 0, 1)], look: GREY },
+      ...[0, 1000, 2000, 3000].map((value): OverlayItem => ({
+        id: `tick-${value}`,
+        label: value ? euro(value) : '0',
+        labelAt: p(value / 200, -0.9, 0),
+        geometry: [box(value / 200 - 0.04, -0.6, 0, value / 200 + 0.04, 7.4, 0.1)],
+        look: GREY,
+      })),
+      ...PUBLISHED.map((row, i): OverlayItem => {
+        const y = 5.6 - i * 2.4
+        const to = row.to ?? row.from
+        return {
+          id: row.id,
+          label: `${row.label}: ${row.to ? `${row.from}–${row.to}` : row.from}`,
+          labelAt: p(row.to ? (row.from + to) / 400 : row.from / 200, y + 1.2, 0),
+          geometry: [
+            box(
+              row.to ? row.from / 200 : row.from / 200 - 0.15,
+              y,
+              0.1,
+              row.to ? to / 200 : row.from / 200 + 0.15,
+              y + 1,
+              1,
+            ),
+          ],
+          look: [GREY, GREEN, BLUE][i],
+        }
+      }),
+    ],
+  }
+
+  // 1 m of the drawing = 25 000 EUR.
+  const tower = (key: 'a' | 'b', x: number): OverlayItem[] => {
+    let y = 0
+    return OFFERS[key].lines.map((amount, i): OverlayItem => {
+      const from = y
+      y += (amount ?? MISSING[i]!) / 25_000
+      return {
+        id: `${key}-${i}`,
+        label:
+          amount === null
+            ? `Нет в цене: ${OFFER_LINES[i]!.toLowerCase()}`
+            : `${OFFER_LINES[i]}: ${euro(amount)}`,
+        labelAt: p(key === 'a' ? x - 0.4 : x + 3.6, (from + y) / 2, 0),
+        geometry: [box(x, from + 0.03, 0, x + 3.2, y - 0.03, 3)],
+        look: amount === null ? look('#d9480f', 0.35) : [GREY, BLUE, GREEN, YELLOW][i],
+      }
+    })
+  }
+  const tender: Overlay = {
+    id: 'tender',
+    title: 'Два предложения по одному списку',
+    items: [
+      ...tower('a', 2),
+      ...tower('b', 8),
+      { id: 'sum-a', label: `А: в договоре ${euro(offerTotal(OFFERS.a.lines))}`, labelAt: p(3.6, -0.8, 0) },
+      { id: 'sum-b', label: `Б: в договоре ${euro(offerTotal(OFFERS.b.lines))}`, labelAt: p(9.6, -0.8, 0) },
+      { id: 'full-a', label: `На самом деле ${euro(fullOffer(OFFERS.a.lines))}`, labelAt: p(3.6, 9.9, 0) },
+    ],
+  }
+
+  // 1 m of the drawing = 10 000 EUR.
+  const vat: Overlay = {
+    id: 'vat',
+    title: 'Один метр за порогом',
+    items: [130, 160, 190, 191].map((area, i): OverlayItem => {
+      const tax = homeVat(area, 2000)
+      return {
+        id: `vat-${area}`,
+        label: `${area} м²: налог ${euro(tax.vat)}`,
+        labelAt: p(i * 4 + 1.2, tax.vat / 10_000 + 0.1, 0),
+        geometry: [box(i * 4, 0, 0, i * 4 + 2.4, tax.vat / 10_000, 2.4)],
+        look: tax.lost ? RED : GREEN,
+      }
+    }),
+  }
+
+  // 1 m of the drawing = 20 000 EUR.
+  const flow = (id: string, title: string, plan: { advance: number; finishParts: number }): Overlay => {
+    const result = cashFlow(plan)
+    const last = result.points.length
+    const bars = [
+      ...result.points.map((x) => ({ label: x.label, own: x.own })),
+      { label: 'После банка', own: result.final },
+    ]
+    return {
+      id,
+      title,
+      items: [
+        ...bars.map((x, i): OverlayItem => ({
+          id: `own-${i}`,
+          label: `${x.label}: ${formatNumber(x.own / 1000, 0)}`,
+          labelAt: p(i * 3 + 1, x.own / 20_000 + (i % 2 ? 1.1 : 0.1), 0),
+          geometry: [
+            box(i * 3, 0, 0, i * 3 + 2, x.own / 20_000, 2),
+            ...(i % 2
+              ? [box(i * 3 + 0.97, x.own / 20_000, 0, i * 3 + 1.03, x.own / 20_000 + 1.1, 0.06)]
+              : []),
+          ],
+          look: i === last ? GREEN : x.own > OWN_MONEY ? RED : BLUE,
+        })),
+        {
+          id: 'limit',
+          label: `Есть ${OWN_MONEY / 1000}`,
+          labelAt: p(-1.4, OWN_MONEY / 20_000, 0),
+          geometry: [
+            box(-1.4, OWN_MONEY / 20_000 - 0.05, 2.1, last * 3 + 2.6, OWN_MONEY / 20_000 + 0.05, 2.2),
+          ],
+          look: YELLOW,
+        },
+      ],
+    }
+  }
+  const cash = flow('cash', 'Сколько своих денег уже вложено, тысяч евро', { advance: 0.1, finishParts: 1 })
+
+  return [
+    paper,
+    gates,
+    fees,
+    roles,
+    holds,
+    perMetre,
+    budget,
+    tender,
+    vat,
+    reserve,
+    changes,
+    cash,
+    gantt,
+    handover,
+  ]
 }

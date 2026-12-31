@@ -43,5 +43,98 @@
   },
   "fc-cy-pwc-vat-2023",
   "fc-cy-cap96",
-  "cy-etek-geo-zones-2023"
+  "cy-etek-geo-zones-2023",
+  "mat-cyprusmail-m2",
+  {
+    "id": "cy-permit-fees-politis",
+    "title": "Ιδού οι αλλαγές στις άδειες οικοδομής που αποφάσισε το Υπουργικό Συμβούλιο",
+    "url": "https://www.politis.com.cy/politis-news/politiki/1059205/idou-oi-allaghes-stis-adeies-oikodomis-poy-apofasise-to-ypoyrghiko-simvoulio",
+    "publisher": "Politis",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "27 октября 2026 года правительство одобрило новую таблицу сборов; для применения нужно одобрение парламента",
+      "Жильё — 3 € за м² всего, что под плитой, на любом этаже; бассейн — 18 € за м² воды",
+      "Свидетельство об одобрении — 5 % сбора, не меньше 35 €"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-permit-fees-collegium",
+    "title": "Τέλη Άδειας Οικοδομής στην Κύπρο μετά τη Μεταρρύθμιση",
+    "url": "https://collegiumdeveloping.com/el/cyprus-building-permit-fees-2026/",
+    "publisher": "Collegium (застройщик, Пафос)",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Разбор той же таблицы: веранда, навес из плиты и подвал входят в покрытую площадь",
+      "На начало ноября 2026 года парламент её ещё не рассматривал"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-planning-fee-calculator",
+    "title": "Υπολογισμός Δικαιωμάτων Πολεοδομικής Άδειας",
+    "url": "http://feecalc.tph.moi.gov.cy/home61.html",
+    "publisher": "Τμήμα Πολεοδομίας και Οικήσεως",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Планировочное разрешение, новая квартира или дом: до 200 м² — 80 €, 201–300 м² — 125 €, дальше плюс 2 € за каждый м²; дата таблицы на странице не указана"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-cost-collegium",
+    "title": "Building a House in Cyprus 2026",
+    "url": "https://collegiumdeveloping.com/building-a-house-in-cyprus-2026/",
+    "publisher": "Collegium (застройщик, Пафос)",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "1700–2500 € за м² частного дома вместе с внешними работами, без земли",
+      "Около 1200 € за м² — цена оболочки в документах на разрешение, без внешних работ"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-cost-cfl",
+    "title": "Cost of Building a House in Cyprus 2026",
+    "url": "https://cflarchitects.com/insights/cost-of-building-a-house-in-cyprus-2026/",
+    "publisher": "C.F.L. Architects",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Собственная оценка бюро: 1900–3000 € за м² покрытой площади, только стройка",
+      "Проект, сборы, подключения, двор и НДС добавляют 30–50 %",
+      "Съёмка и геология 1500–4000 €; подключения от 2000 до 25 000 € и больше; двор, ограда и бассейн от 15 000 до 80 000 € и больше"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-cost-index",
+    "title": "Building a House in Cyprus: guide",
+    "url": "https://index.cy/articles/building-a-house-in-cyprus-guide/",
+    "publisher": "INDEX.cy",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Банки обычно дают 60–70 % стоимости участка и стройки и платят по этапам, после проверки готовых работ",
+      "Стройка обычного дома — примерно 12–18 месяцев после разрешений",
+      "Не платить крупные суммы вперёд; платежи привязать к готовым этапам"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-material-index-2026-10",
+    "title": "Price Index of Construction Materials: October 2026",
+    "url": "https://www.gov.cy/en/economy-and-finance/price-index-of-construction-materials-october-2026/",
+    "publisher": "CYSTAT",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Индекс цен на материалы в октябре 2026 года — 123,90 (2021 год = 100), за год рост 4,09 %; цены без НДС"
+    ],
+    "access": "full"
+  }
 ]

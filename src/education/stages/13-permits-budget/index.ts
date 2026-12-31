@@ -78,7 +78,22 @@ export default defineStage({
       referenceIds: ['cmu-scheduling'],
     },
     {
-      text: 'Недели в графике и высоты столбиков придуманы для урока.',
+      text: 'Новая таблица сборов: 3 € за метр под плитой и 18 € за метр воды. Правительство её одобрило, но нужен ещё парламент.',
+      kind: 'regulation',
+      referenceIds: ['cy-permit-fees-politis'],
+    },
+    {
+      text: 'Если жильё больше 190 м² или дороже 475 000 €, по общему правилу 19 % НДС платят со всей суммы.',
+      kind: 'regional-practice',
+      referenceIds: ['cy-vat-limits'],
+    },
+    {
+      text: 'Опубликованные цены за метр расходятся, потому что считают разный список работ.',
+      kind: 'regional-practice',
+      referenceIds: ['mat-cyprusmail-m2', 'cy-cost-collegium', 'cy-cost-cfl'],
+    },
+    {
+      text: 'Недели, предложения подрядчиков, график платежей и высоты столбиков придуманы для урока.',
       kind: 'demo-assumption',
       referenceIds: [],
     },

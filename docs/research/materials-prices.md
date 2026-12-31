@@ -32,16 +32,32 @@ A manufacturer's number describes one product. The cards name that product. HSE 
 - Waste factors, pack sizes and consumption rates are teaching values; only some rates match a data sheet (gypsum plaster,
   tile adhesive).
 - CYSTAT and Eurostat pages could not be read. Their figures come from press reports and are secondary.
-- No supplier price list was opened. Import of real offers, including from a Cyprus DIY shop, is future work.
+- Prices of works: only an old list (about 2021) and an automatic price generator were found, so none is used.
+- Trade prices, ready-mixed concrete, steel, blocks and membranes: no public Cyprus offer was opened.
 - National rules of Cyprus for these materials were not researched here.
+
+## Shop prices (read 2026-12-31)
+`src/catalog/shopPrices.ts` holds 16 offers for 12 materials from the public pages of one shop, Superhome Center. The material
+cards show them next to the teaching price. The estimate does not use them: a single retail offer is not a trade price, the
+products only resemble the cards, and the pages do not say how VAT is treated.
+
+| Material | Teaching price | Shop |
+|---|---|---|
+| Tile adhesive, 25 kg | 13 | 10.09-15.29 |
+| Laminate, per m2 | 15.3 | 13.9 |
+| Split air conditioner, 12 000 BTU | 850 | 269.99-518.99 |
+| Toilet | 260 | 89.99 |
+| Smoke detector | 28 | 9.99 |
 
 ## Are the demo prices of a plausible size?
 | Published figure | EUR/m2 | Includes |
 |---|---|---|
 | CYSTAT, houses completed in 2023 (via Cyprus Mail) | 1214 | labour, fees, permits, VAT where applicable; no land |
 | Professionals quoted for 2025 (same article) | about 1700, up to 2500 | not specified in detail |
+| Collegium, developer in Paphos, 2026 | 1700-2500 | external works; no land |
+| C.F.L. Architects, own working figures, 2026 | 1900-3000 | construction only |
 
-Material price index: 123.00 in July 2026, +3.33 % in a year.
+Material price index: 123.00 in July 2026 (+3.33 % in a year), 123.90 in October 2026 (+4.09 %).
 
 A hand-estimated list of quantities for a one-storey 15.0 x 9.6 m house (`tests/unit/catalog/price-magnitude.test.ts`) gives
 about 96 000 EUR of materials and 103 000 EUR of works and equipment: about **1380 EUR/m2** of direct cost for 144 m2. It

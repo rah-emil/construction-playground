@@ -2,7 +2,15 @@
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import SourceList from '@/components/learn/SourceList.vue'
-import { MATERIAL_CATEGORIES, PRODUCTS, SUPPLIERS, getMaterial, getPrice } from '@/catalog'
+import {
+  MATERIAL_CATEGORIES,
+  PRODUCTS,
+  SHOP,
+  SUPPLIERS,
+  getMaterial,
+  getPrice,
+  shopPricesOf,
+} from '@/catalog'
 import { getOperation } from '@/construction/operations'
 import type { Material } from '@/domain/catalog'
 import { REFERENCES } from '@/education'
@@ -22,6 +30,7 @@ const properties = computed(() => {
   )
 })
 const price = computed(() => getPrice(props.material.id))
+const shopPrices = computed(() => shopPricesOf(props.material.id))
 const line = computed(() =>
   project.estimate.lines.find((item) => item.itemType === 'material' && item.itemId === props.material.id),
 )
@@ -119,6 +128,23 @@ const sourceName = (id: string) =>
         </template>
         <p v-else>не используется</p>
       </div>
+    </section>
+    <section v-if="shopPrices.length" data-testid="shop-prices">
+      <h2 class="section-title">Цена в магазине на Кипре</h2>
+      <ul class="rows mt-1 border-y border-rule text-sm">
+        <li v-for="item in shopPrices" :key="item.url" class="flex flex-wrap justify-between gap-x-4 py-1.5">
+          <a :href="item.url" target="_blank" rel="noopener noreferrer" class="underline hover:text-accent">{{
+            item.product
+          }}</a>
+          <span class="text-ink-2"
+            ><b class="text-ink">{{ formatMoney(item.amount, 2) }}</b> за {{ item.packLabel }}</span
+          >
+        </li>
+      </ul>
+      <p class="mt-1 text-xs text-ink-2">
+        {{ SHOP.name }}, {{ SHOP.date }}. Это примеры похожих товаров. Смета считает по учебной цене: у
+        подрядчика своя закупка, а цены меняются.
+      </p>
     </section>
     <div class="grid gap-6 sm:grid-cols-2">
       <BulletGroup title="Как применять" :items="material.useConditions" />
