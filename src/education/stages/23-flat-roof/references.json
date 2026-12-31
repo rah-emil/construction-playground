@@ -1,0 +1,25 @@
+[
+  "cy-modern-housing",
+  "iko-bs6229-summary",
+  "mat-sika-e65",
+  "mat-sikaplan-g20",
+  "cy-tabula-stock",
+  "cbd-99-roof",
+  "bsc-air-barriers",
+  "bsc-vapor-barriers",
+  "nrc-cbd-28",
+  "hse-roof-work",
+  {
+    "id": "epa-cool-roofs",
+    "title": "Using Cool Roofs to Reduce Heat Islands (archived page)",
+    "url": "https://19january2025snapshot.epa.gov/heatislands/using-cool-roofs-reduce-heat-islands",
+    "publisher": "US Environmental Protection Agency",
+    "region": "USA",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Reflective roofs lower peak cooling demand by 11-27 % in air-conditioned homes",
+      "Winter heating penalty of reflective roofs"
+    ],
+    "access": "full"
+  }
+]

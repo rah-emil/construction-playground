@@ -1,0 +1,22 @@
+[
+  "nrc-cbd-34",
+  "eae-etics-guideline",
+  "bsc-perfect-wall",
+  "bsc-thermal-control",
+  "cy-energy-requirements-history",
+  "mat-rockwool-hd",
+  "baumit-etics-guide",
+  {
+    "id": "vfdb-etics-2017",
+    "title": "Fire Safety of ETICS for facades with polystyrene (EPS) insulation",
+    "url": "https://www.vfdb.de/media/doc/positionspapiere/Fachempfehlungen_WDVS_vfdb-2017-06-final-eng.pdf",
+    "publisher": "vfdb, AGBF, DFV",
+    "region": "Germany",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "About two thirds of the collected fires started outside",
+      "Keep bins and vehicles away, repair damage promptly"
+    ],
+    "access": "full"
+  }
+]

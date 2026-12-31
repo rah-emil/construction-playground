@@ -1,0 +1,38 @@
+[
+  "hse-underground-cables",
+  "hse-excavations",
+  "hse-electricity-buildings",
+  "hse-cement",
+  "nrc-cbd-12",
+  "bgs-shrink-swell-property",
+  "cy-dli-owner-duties",
+  "cy-dli-execution-coordinator",
+  "cy-dli-campaign-2026",
+  "cy-eac-inspection",
+  {
+    "id": "hse-public-protection",
+    "title": "Protecting the public",
+    "url": "https://www.hse.gov.uk/construction/safetytopics/publicprotection.htm",
+    "publisher": "Health and Safety Executive (HSE)",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Границу площадки обозначают ограждением и не пускают посторонних; в населённых местах обычно это сетка или щиты высотой около двух метров",
+      "Материалы хранят внутри площадки, по возможности не у самого забора; выемки закрывают или огораживают"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "hse-site-traffic",
+    "title": "Construction site traffic management",
+    "url": "https://www.hse.gov.uk/construction/safetytopics/vehiclestrafficmanagement.htm",
+    "publisher": "Health and Safety Executive (HSE)",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Большинство транспортных происшествий на стройке связано с плохим разделением людей и машин; входы для них делают отдельными",
+      "Задний ход по возможности исключают; склады размещают так, чтобы доставка не пересекала площадку"
+    ],
+    "access": "full"
+  }
+]

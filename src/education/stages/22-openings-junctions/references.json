@@ -1,0 +1,24 @@
+[
+  "ad-a-structure",
+  "catnic-lintels",
+  "iitk-eq-tip-17",
+  "kaushik-2006-infill",
+  "ancon-head-restraints",
+  "schoeck-thermal-bridges",
+  "cy-tabula-stock",
+  "epa-mold-guide",
+  "ad-e-sound",
+  {
+    "id": "nrc-cbd-239",
+    "title": "CBD-239. Factors Affecting Sound Transmission Loss",
+    "url": "https://web.mit.edu/parmstr/Public/NRCan/CanBldgDigests/cbd239_e.html",
+    "publisher": "National Research Council Canada",
+    "region": "Canada",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "About 6 dB of sound insulation per doubling of mass",
+      "Absorber in the cavity helps, rigid links bypass it"
+    ],
+    "access": "full"
+  }
+]

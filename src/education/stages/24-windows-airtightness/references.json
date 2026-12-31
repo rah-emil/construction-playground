@@ -1,0 +1,27 @@
+[
+  "level-shading",
+  "basc-flashing",
+  "bsc-air-barriers",
+  "eae-etics-guideline",
+  "basc-air-barrier",
+  {
+    "id": "energy-star-ratings",
+    "title": "Independently Tested and Certified Energy Performance",
+    "url": "https://www.energystar.gov/independently-tested-and-certified-energy-performance",
+    "publisher": "ENERGY STAR (US EPA)",
+    "region": "USA",
+    "checkedAt": "2026-12-31",
+    "supports": ["Definitions of U-factor, SHGC, visible transmittance and air leakage"],
+    "access": "full"
+  },
+  {
+    "id": "illbruck-i3",
+    "title": "Understanding the illbruck i3 window sealing system",
+    "url": "https://www.illbruck.com/en-gb/expert-insights/expert-advice/understanding-illbruck-s-i3-system-a-high-performance-window-sealing-solution-8/",
+    "publisher": "illbruck (Tremco CPG)",
+    "region": "UK / Europe",
+    "checkedAt": "2026-12-31",
+    "supports": ["Three layers of a window joint", "Inner layer tighter than the outer one"],
+    "access": "full"
+  }
+]

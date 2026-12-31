@@ -1,0 +1,49 @@
+[
+  "custom-exterior-tile",
+  "ad-c-moisture",
+  "cy-eoa-sewer-faq",
+  "bgs-shrink-swell-property",
+  "cy-energy-law-2020",
+  "cy-etek-geo-zones-2023",
+  "cpsc-pool-barriers",
+  {
+    "id": "epa-permeable-pavement",
+    "title": "Soak Up the Rain: Permeable Pavement (archived page)",
+    "url": "https://19january2025snapshot.epa.gov/soakuptherain/soak-rain-permeable-pavement",
+    "publisher": "US Environmental Protection Agency",
+    "region": "USA",
+    "checkedAt": "2026-12-31",
+    "supports": ["Water passes through the surface into soil or gravel", "Less runoff, some filtering"],
+    "access": "full"
+  },
+  {
+    "id": "epa-watering-tips",
+    "title": "Watering Tips",
+    "url": "https://www.epa.gov/node/169185",
+    "publisher": "US Environmental Protection Agency",
+    "region": "USA",
+    "checkedAt": "2026-12-31",
+    "supports": ["Group plants by water need", "Micro-irrigation, time of watering, monthly leak check"],
+    "access": "full"
+  },
+  {
+    "id": "doe-outdoor-lighting",
+    "title": "Next Steps: Five principles for responsible outdoor lighting",
+    "url": "https://www.energy.gov/eere/ssl/articles/next-steps-five-principles-responsible-outdoor-lighting",
+    "publisher": "US Department of Energy",
+    "region": "USA",
+    "checkedAt": "2026-12-31",
+    "supports": ["Useful, targeted, low level, controlled, warm light"],
+    "access": "full"
+  },
+  {
+    "id": "bgs-tree-subsidence",
+    "title": "Six ways to prepare your home for climate change related subsidence",
+    "url": "https://www.bgs.ac.uk/news/6-ways-to-prepare-your-home-for-climate-change-related-subsidence/",
+    "publisher": "British Geological Survey",
+    "region": "UK",
+    "checkedAt": "2026-12-31",
+    "supports": ["Large trees close to houses", "Do not remove mature trees without advice"],
+    "access": "full"
+  }
+]
