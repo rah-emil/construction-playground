@@ -48,16 +48,23 @@ export function adjustmentsFor(env: ResolvedEnvironment): ExplainedAdjustments {
   const wantedDepth = Math.max(base, forFrost, forWeakSoil, forSwelling)
   const footingDepth = bounded(wantedDepth, ADJUSTMENT_LIMITS.footingDepth)
 
+  // Deep frost can reach the limit of the model: then the base is not below the frost, and the note must say so.
+  const frostReachesFooting = frost >= bounded(forFrost, ADJUSTMENT_LIMITS.footingDepth)
   if (forFrost > base) {
     notes.push({
       topic: 'footing',
       parameter: 'frostDepth',
-      effect: `Подошва фундамента не выше ${m(bounded(forFrost, ADJUSTMENT_LIMITS.footingDepth))} от поверхности`,
+      effect: frostReachesFooting
+        ? `Подошва опущена до учебного предела ${m(footingDepth)}, но мороз достаёт до неё`
+        : `Подошва фундамента не выше ${m(bounded(forFrost, ADJUSTMENT_LIMITS.footingDepth))} от поверхности`,
       reason:
         `Грунт промерзает на ${m(frost)}. ` +
         (isFrostSusceptible(soil)
-          ? 'Этот грунт при замерзании может притягивать воду и подниматься, поэтому подошву показываем ниже мороза. '
-          : 'Чистый песок и гравий обычно не пучинистые, но примесь пыли это меняет, поэтому модель оставляет запас. ') +
+          ? 'Этот грунт при замерзании может притягивать воду и подниматься. '
+          : 'Чистый песок и гравий обычно не пучинистые, но примесь пыли это меняет. ') +
+        (frostReachesFooting
+          ? `Модель не опускает подошву глубже ${m(ADJUSTMENT_LIMITS.footingDepth.max)}, поэтому ниже мороза она не уходит. Защиту от пучения здесь проверяют отдельным расчётом. `
+          : 'Поэтому подошву показываем ниже мороза. ') +
         TEACHING,
     })
   }
@@ -108,7 +115,11 @@ export function adjustmentsFor(env: ResolvedEnvironment): ExplainedAdjustments {
       parameter:
         site.groundwaterRise > 0 && site.groundwaterDepth >= 1 ? 'groundwaterRise' : 'groundwaterDepth',
       effect: 'Щебёночная подготовка толще на 10 см из-за воды',
-      reason: `Вода поднимается до ${m(water)} от поверхности. Крупный щебень прерывает её капиллярный подъём. ${TEACHING}`,
+      reason:
+        `${water > 0 ? `Вода поднимается до ${m(water)} от поверхности` : 'Вода поднимается до самой поверхности'}. ` +
+        'Чистый крупный щебень прерывает капиллярный подъём, только пока часть слоя остаётся выше воды. Если вода ' +
+        'затопит весь слой, одного щебня мало: нужны отвод воды и гидроизоляция, рассчитанная на её давление. ' +
+        TEACHING,
     })
   }
   if (frost >= 0.5 && isFrostSusceptible(soil)) {

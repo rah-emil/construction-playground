@@ -149,6 +149,7 @@ export const HVAC_SOLAR: MaterialCard[] = [
     otherProperties: [prop('Объём', 'типично 150–180 л для системы на Кипре', 'mat-cut-solar')],
     useConditions: [
       'Предохранительный клапан обязателен: вода при нагреве расширяется.',
+      'Клапан только по давлению на перегрев не реагирует. Тип защиты берут из проекта и инструкции бака.',
       'Плита рассчитана на вес полного бака.',
     ],
     storage: ['Стоя, в упаковке.'],
@@ -163,7 +164,7 @@ export const HVAC_SOLAR: MaterialCard[] = [
     packLabel: 'бак 160–200 л',
     wasteFactor: 0,
     look: { color: '#cfd4d8', pattern: 'metal' },
-    references: ['mat-cut-solar'],
+    references: ['mat-cut-solar', 'fc-inspectapedia-relief'],
   },
   {
     id: 'pv-module',
@@ -175,7 +176,12 @@ export const HVAC_SOLAR: MaterialCard[] = [
     composition: 'Кремниевые ячейки, стекло, полимерная плёнка, алюминиевая рама.',
     otherProperties: [
       prop('Мощность', 'примерно 400–460 Вт у модуля около 1,75 × 1,1 м'),
-      prop('Потеря мощности от нагрева', '0,4–0,5 % на каждый градус для кремния', 'mat-pveducation'),
+      prop(
+        'Потеря мощности от нагрева',
+        'зависит от модели, берут из паспорта: у LONGi Hi-MO 6 это 0,29 % на каждый градус выше +25 °C',
+        'fc-longi-himo6',
+      ),
+      prop('Общая оценка для кремния', '0,4–0,5 % на каждый градус', 'mat-pveducation'),
       prop('Точка отсчёта', 'паспортная мощность указана при +25 °C ячейки', 'mat-psu-pv'),
     ],
     useConditions: ['Оставить зазор для охлаждения сзади.', 'Избегать тени от парапета и бака.'],
@@ -191,7 +197,7 @@ export const HVAC_SOLAR: MaterialCard[] = [
     packLabel: 'модуль',
     wasteFactor: 0,
     look: { color: '#1b2a52', pattern: 'tile', scale: 0.18 },
-    references: ['mat-pveducation', 'mat-psu-pv'],
+    references: ['mat-pveducation', 'mat-psu-pv', 'fc-longi-himo6'],
   },
   {
     id: 'pv-inverter',
@@ -204,7 +210,11 @@ export const HVAC_SOLAR: MaterialCard[] = [
     otherProperties: [prop('КПД', 'обычно 96–98 %')],
     useConditions: ['Прохладное проветриваемое место.', 'Подключение согласовать с сетевой компанией.'],
     storage: ['В упаковке, сухо.'],
-    compatibility: ['Напряжение и ток цепочек модулей.', 'Батарея только с гибридной моделью.'],
+    compatibility: [
+      'Напряжение и ток цепочек модулей.',
+      'Батарея: через гибридный инвертор или через отдельный аккумуляторный рядом с обычным.',
+      'Подходит ли батарея и будет ли свет при отключении сети, проверяют по проекту.',
+    ],
     limitations: ['Обычно заменяется раньше панелей.', 'Высокое постоянное напряжение: только специалист.'],
     alternatives: [],
     typicalMistakes: [
@@ -215,6 +225,6 @@ export const HVAC_SOLAR: MaterialCard[] = [
     packLabel: 'шт.',
     wasteFactor: 0,
     look: { color: '#c94f38', pattern: 'metal' },
-    references: ['mat-psu-pv'],
+    references: ['mat-psu-pv', 'fc-sma-battery'],
   },
 ]
