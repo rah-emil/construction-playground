@@ -266,14 +266,18 @@ export const overlays: StageOverlays = ({ model, environment }) => {
         ),
         note('drops-text', 'Под холодным ковром выпадает вода', p(CUT_X, cover(CUT_X, 3.1) + 0.05, 3.35)),
         {
-          id: 'film-1',
-          arrow: { from: p(CUT_X + 0.03, vapourY, 3.0), to: p(CUT_X + 0.03, vapourY, 0.3), width: 0.02 },
+          id: 'film',
+          // The gap is the tear the leak goes through. Thicker than life to be visible.
+          geometry: [
+            [0.25, 3.0],
+            [3.2, middle],
+          ].map(([from, to]): Primitive => ({
+            type: 'tube',
+            radius: 0.012,
+            points: [from!, (from! + to!) / 2, to!].map((z) => p(CUT_X, surface('roof.vapour', CUT_X, z), z)),
+          })),
           look: VAPOUR,
-        },
-        {
-          id: 'film-2',
-          arrow: { from: p(CUT_X + 0.03, vapourY, 3.2), to: p(CUT_X + 0.03, vapourY, 4.4), width: 0.02 },
-          look: VAPOUR,
+          onTop: true,
         },
         note('film-text', 'Пароизоляция на тёплой стороне', p(CUT_X, vapourY, 1.65)),
       ],

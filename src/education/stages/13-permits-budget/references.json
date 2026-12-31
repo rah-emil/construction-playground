@@ -1,0 +1,44 @@
+[
+  "cy-planning-permission",
+  "cy-building-permission",
+  "cy-eoa-licensing-faq",
+  "cy-eoa-larnaca-building",
+  "cy-etek-permits-2026",
+  "cy-news-fast-track-2026",
+  "cy-etek-contractor-2026",
+  "cy-dli-owner-duties",
+  "cy-dli-design-coordinator",
+  "cy-etek-mep-circular-2026",
+  "cy-kdp-129-2026",
+  "cy-etek-geo-2026",
+  "cy-vat-limits",
+  "cy-vat-kpmg",
+  "cy-news-grid-delay",
+  {
+    "id": "cmu-scheduling",
+    "title": "Project Management for Construction, chapter 10: Fundamental Scheduling Procedures",
+    "url": "https://www.cmu.edu/cee/projects/PMbook/10_Fundamental_Scheduling_Procedures.html",
+    "publisher": "Carnegie Mellon University",
+    "region": "США; метод универсален",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Критический путь — самая длинная цепочка работ, она задаёт наименьшую длительность проекта",
+      "Задержка критической работы задерживает весь проект; критических путей может быть несколько",
+      "Запас показывает, насколько работу можно сдвинуть без задержки проекта"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "aia-contingency",
+    "title": "Managing the contingency allowance",
+    "url": "https://www.aia.org/resource-center/managing-the-contingency-allowance",
+    "publisher": "American Institute of Architects",
+    "region": "США",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Резерв закрывает ошибки и пропуски, изменения объёма и неизвестные условия; его размер зависит от риска",
+      "Американский ориентир проектного резерва — обычно 5–10 % стоимости строительства"
+    ],
+    "access": "full"
+  }
+]

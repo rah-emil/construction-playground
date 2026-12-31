@@ -41,6 +41,8 @@ export const overlays: StageOverlays = ({ model }) => {
   const gravel = model.elements.find((e) => e.id === 'earth.backfill')?.geometry.find((g) => g.type === 'box')
   const ring = gravel ? gravel.center.y - gravel.size.y / 2 : -0.85
   const platform = gravel ? gravel.center.y + gravel.size.y / 2 : -0.5
+  const gravelZ = gravel?.center.z ?? -0.43
+  const gravelWidth = gravel?.size.z ?? 0.74
   const chamber = topOf(model.elements.find((e) => e.id === 'sewer.chamber')?.geometry, p(x, -0.3, W + 1.7))
 
   return [
@@ -174,11 +176,24 @@ export const overlays: StageOverlays = ({ model }) => {
       id: 'backfill-layers',
       title: 'Слои засыпки',
       items: [
-        {
-          id: 'joints',
-          label: 'Слой, уплотнили — следующий',
-          labelAt: p(CUT_X, ring + 0.15, -0.45),
-        },
+        // Two lifts of about 20 cm on the face of the cut.
+        ...['#8a6a42', '#c9a36c'].map((color, i): OverlayItem => {
+          const lift = (platform - ring) / 2
+          return {
+            id: `lift-${i}`,
+            label: i === 0 ? 'Слой, уплотнили — следующий' : undefined,
+            labelAt: p(CUT_X, ring + lift, -0.45),
+            geometry: [
+              {
+                type: 'box',
+                center: p(CUT_X + 0.01, ring + lift * (i + 0.5), gravelZ),
+                size: p(0.02, lift - 0.02, gravelWidth),
+              },
+            ],
+            look: flat(color, 0.9),
+            onTop: true,
+          }
+        }),
         {
           id: 'plate',
           label: 'Виброплита',

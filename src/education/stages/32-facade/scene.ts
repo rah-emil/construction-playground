@@ -80,9 +80,13 @@ function peel(
   })
 }
 
-/** Curve on the face of a cut: arrows are drawn over the cut, plain geometry would be hidden inside it. */
-const curve = (id: string, points: Vec3[], look: MaterialLook): OverlayItem[] =>
-  points.slice(1).map((to, i) => ({ id: `${id}-${i}`, arrow: { from: points[i]!, to, width: 0.028 }, look }))
+/** Curve on the face of a cut. */
+const curve = (id: string, points: Vec3[], look: MaterialLook): OverlayItem => ({
+  id,
+  geometry: [line(0.012, ...points)],
+  look,
+  onTop: true,
+})
 
 export const overlays: StageOverlays = ({ model, environment }) => {
   const { params } = model
@@ -208,8 +212,8 @@ export const overlays: StageOverlays = ({ model, environment }) => {
       id: 'temperature',
       title: 'Температура внутри стены',
       items: [
-        ...curve('bare', bare.points, FAULT),
-        ...curve('current', current.points, OK),
+        curve('bare', bare.points, FAULT),
+        curve('current', current.points, OK),
         note('bare-text', `Без утеплителя: внутри на стене ${Math.round(bare.surface)} °C`, bare.points[1]!),
         note(
           'current-text',

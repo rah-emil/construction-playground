@@ -452,7 +452,13 @@ export const overlays: StageOverlays = ({ model, environment }) => {
         {
           id: 'mud',
           label: 'Мягкий слой остался под щебнем',
-          labelAt: p(CUT_X, pit.at(CUT_X - 0.1, 3) - 0.08, 3),
+          labelAt: p(CUT_X, pit.at(CUT_X - 0.1, 3) - 0.12, 3),
+          // On the face of the cut, from the rib trench to the middle rib.
+          geometry: [
+            box(CUT_X, pit.at(CUT_X - 0.1, 3) - 0.22, 0.5, CUT_X + 0.02, pit.at(CUT_X - 0.1, 3), 4.55),
+          ],
+          look: flat('#3f7f9f', 0.75),
+          onTop: true,
         },
         ...[1.4, 2.6, 3.8].map((z, i) => ({
           id: `sink-${i}`,

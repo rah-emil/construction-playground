@@ -1,0 +1,60 @@
+[
+  "iitk-eq-tip-17",
+  "cbd-81-foundation",
+  "construct-early-loading",
+  "iitk-eq-tip-9",
+  "iitk-behaviour-book",
+  "nrc-cbd-28",
+  "nrc-cbd-34",
+  "nrc-cbd-37",
+  "cy-cys-annexes",
+  {
+    "id": "mit-beam-statics",
+    "title": "Statics of Bending: Shear and Bending Moment Diagrams",
+    "url": "https://web.mit.edu/course/3/3.11/www/modules/statics.pdf",
+    "publisher": "David Roylance, MIT",
+    "region": "Универсально",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Под равномерной нагрузкой эпюра изгибающего момента — парабола",
+      "Эпюры показывают, где поперечная сила и момент наибольшие"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "mit-beam-stresses",
+    "title": "Stresses in Beams",
+    "url": "https://web.mit.edu/course/3/3.11/www/modules/bstress.pdf",
+    "publisher": "David Roylance, MIT",
+    "region": "Универсально",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "При изгибе одна сторона балки сжата, другая растянута, на нейтральной оси напряжение равно нулю",
+      "Для прямоугольника I = bh³/12, напряжение σ = My/I"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "mit-beam-displacements",
+    "title": "Beam Displacements",
+    "url": "https://web.mit.edu/course/3/3.11/www/modules/bdisp.pdf",
+    "publisher": "David Roylance, MIT",
+    "region": "Универсально",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Прогиб зависит от пролёта, модуля упругости и момента инерции",
+      "Дополнительные опоры уменьшают деформацию"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "drdrang-uniform-beam",
+    "title": "Simply supported beam—second-order ODE",
+    "url": "https://leancrew.com/all-this/2026/05/simply-supported-beam-second-order-ode/",
+    "publisher": "Dr. Drang, leancrew.com (блог инженера)",
+    "region": "Универсально",
+    "checkedAt": "2026-12-31",
+    "supports": ["Вывод формул: наибольший момент wL²/8, наибольший прогиб 5wL⁴/384EI"],
+    "access": "full"
+  }
+]
