@@ -79,10 +79,13 @@ export interface CageOptions {
 
 /** Straight end of a hook inside the core: 10 diameters of an 8 mm hoop, m. */
 const HOOK = 0.08
+/** The closing side leaves the plane of the hoop this far from the corner, m. */
+const HOOK_STEP = 0.06
 
 /**
  * Closed hoop `width` x `depth`. The hooks embrace the bar in the corner (0, 0). The two ends lie side by side there,
- * `aside` apart along the member: the third argument of `at`.
+ * `aside` apart along the member: the third argument of `at`. Only the last centimetres before the hook step aside, so
+ * the spacing of the hoops is the same along the whole face.
  */
 export function hoopPoints(
   at: (a: number, b: number, c: number) => Vec3,
@@ -98,6 +101,7 @@ export function hoopPoints(
     at(width, 0, 0),
     at(width, depth, 0),
     at(0, depth, 0),
+    at(0, HOOK_STEP, 0),
     at(0, turn + aside, aside),
     at(0, 0, aside),
     at(turn, 0, aside),

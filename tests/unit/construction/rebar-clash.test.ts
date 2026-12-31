@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { hoopPoints } from '@/construction/elements/rebar'
 import { build } from './helpers'
 import type { Vec3 } from '@/domain/geometry'
 
@@ -67,5 +68,12 @@ describe('steel of the frame corner', () => {
       }
     })
     expect([...clashes]).toEqual([])
+  })
+  it('keeps every hoop level except beside its hook', () => {
+    const points = hoopPoints((a, b, c) => ({ x: a, y: c, z: b }), 0.22, 0.22, 0.008)
+    const corner = points[2]!
+    const raised = points.filter((p) => p.y !== corner.y)
+    expect(raised.length).toBeGreaterThan(0)
+    for (const p of points.slice(3, 7)) expect(p.y).toBe(corner.y)
   })
 })

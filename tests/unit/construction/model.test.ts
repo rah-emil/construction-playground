@@ -271,10 +271,10 @@ describe('steel of the frame, checked by hand', () => {
   })
 
   it('counts the steel of a column with the hooks', () => {
-    // 8 bars from 0 to 3.24. A hoop: three sides of 0.224, the fourth shifts by its own 8 mm on 0.196 m,
-    // two hooks of 0.02 + 0.08 m.
+    // 8 bars from 0 to 3.24. A hoop: three sides of 0.224, the fourth stays level for 0.164 m and
+    // shifts by its own 8 mm on the next 0.032 m, two hooks of 0.02 + 0.08 m.
     const bars = 8 * 3.24 * 256 * 0.00617
-    const hoop = 3 * 0.224 + Math.hypot(0.196, 0.008) + 0.028 + 2 * 0.1
+    const hoop = 3 * 0.224 + 0.164 + Math.hypot(0.032, 0.008) + 0.028 + 2 * 0.1
     const ties = 28 * hoop * 64 * 0.00617
     expect(quantity(model, 'rebar-b500', 'rebar.column.B1')).toBeCloseTo(bars + ties, 4)
   })
