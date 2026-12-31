@@ -102,13 +102,25 @@ export const overlays: StageOverlays = ({ model, environment }) => {
   const pool = model.params.pool
     ? { x: water.x, z: water.z }
     : { x: [2, 9] as [number, number], z: [-8.4, -4.9] as [number, number] }
-  const [bx0, bx1, bz0, bz1] = [pool.x[0] - 1, pool.x[1] + 1, pool.z[0] - 0.8, pool.z[1] + 0.9]
-  const posts = (a: Vec3, b: Vec3, count: number): Primitive[] =>
-    Array.from({ length: count + 1 }, (_, i) => {
-      const [x, z] = [a.x + ((b.x - a.x) * i) / count, a.z + ((b.z - a.z) * i) / count]
-      return { type: 'cylinder', from: p(x, -0.3, z), to: p(x, 0.95, z), radius: 0.025 }
-    })
-  const corners = [p(bx0, 0.95, bz0), p(bx1, 0.95, bz0), p(bx1, 0.95, bz1), p(bx0, 0.95, bz1)]
+  // The barrier crosses the terrace: the steps and the terrace edge stay inside, away from climbers.
+  const [bx0, bx1, bz0, bz1] = [pool.x[0] - 0.8, pool.x[1] + 0.6, pool.z[0] - 0.8, -1.9]
+  const TERRACE_EDGE = -3.6
+  const [LAWN_Y, TERRACE_Y] = [-0.3, 0.1]
+  const TOP = TERRACE_Y + 1.3 // measured from the higher approach side
+  const [gate0, gate1] = [bx0 + 5.4, bx0 + 6.4]
+  /** Straight run of pickets 2 cm wide, clear gaps under 10 cm, rails only at the bottom and the top. */
+  const fence = (a: Vec3, b: Vec3): Primitive[] => {
+    const count = Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) / 0.11)
+    const low = a.y + 0.06
+    return [
+      line(0.02, p(a.x, low, a.z), p(b.x, low, b.z)),
+      line(0.025, p(a.x, TOP, a.z), p(b.x, TOP, b.z)),
+      ...Array.from({ length: count + 1 }, (_, i): Primitive => {
+        const [x, z] = [a.x + ((b.x - a.x) * i) / count, a.z + ((b.z - a.z) * i) / count]
+        return box(x - 0.01, low, z - 0.01, x + 0.01, TOP, z + 0.01)
+      }),
+    ]
+  }
 
   return [
     {
@@ -375,34 +387,34 @@ export const overlays: StageOverlays = ({ model, environment }) => {
         {
           id: 'fence',
           geometry: [
-            line(0.03, corners[0]!, corners[1]!, corners[2]!, p(bx0 + 2.2, 0.95, bz1)),
-            line(0.03, p(bx0 + 1.1, 0.95, bz1), corners[3]!, corners[0]!),
-            ...posts(corners[0]!, corners[1]!, 24),
-            ...posts(corners[1]!, corners[2]!, 14),
-            ...posts(corners[2]!, p(bx0 + 2.2, 0, bz1), 20),
-            ...posts(p(bx0 + 1.1, 0, bz1), corners[3]!, 3),
-            ...posts(corners[3]!, corners[0]!, 14),
+            ...fence(p(bx0, LAWN_Y, bz0), p(bx1, LAWN_Y, bz0)),
+            ...[bx0, bx1].flatMap((x) => [
+              ...fence(p(x, LAWN_Y, bz0), p(x, LAWN_Y, TERRACE_EDGE)),
+              ...fence(p(x, TERRACE_Y, TERRACE_EDGE), p(x, TERRACE_Y, bz1)),
+            ]),
+            ...fence(p(bx0, TERRACE_Y, bz1), p(gate0, TERRACE_Y, bz1)),
+            ...fence(p(gate1, TERRACE_Y, bz1), p(bx1, TERRACE_Y, bz1)),
           ],
           look: OK,
-          label: 'Барьер со всех четырёх сторон',
-          labelAt: p(bx1, 0.95, bz0 + 1),
+          label: 'Просветы меньше 10 см',
+          labelAt: p(bx1, 0.9, bz0 + 1.2),
         },
         {
           id: 'gate',
-          geometry: [
-            line(
-              0.045,
-              p(bx0 + 1.1, -0.2, bz1),
-              p(bx0 + 1.1, 1, bz1),
-              p(bx0 + 2.2, 1, bz1),
-              p(bx0 + 2.2, -0.2, bz1),
-              p(bx0 + 1.1, -0.2, bz1),
-            ),
-          ],
+          geometry: fence(p(gate0 + 0.04, TERRACE_Y, bz1), p(gate1 - 0.04, TERRACE_Y, bz1)),
           look: { color: '#f59e0b', pattern: 'plain' },
           label: 'Калитка закрывается сама',
-          labelAt: p(bx0 + 1.65, 1, bz1),
+          labelAt: p((gate0 + gate1) / 2, TOP, bz1),
         },
+        {
+          id: 'height',
+          dimension: {
+            from: p(bx0, TERRACE_Y, bz1 + 0.05),
+            to: p(bx0, TOP, bz1 + 0.05),
+            text: '1,3 м снаружи',
+          },
+        },
+        note('steps', 'Ступени внутри барьера', p(4.2, 0, -3.9)),
         note(
           'water',
           'Вода: только после барьера',

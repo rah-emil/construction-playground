@@ -5,6 +5,7 @@ import type { BuildContext } from '../context'
 import { cyl, runLength, tube, v3 } from '../elements/shapes'
 import { material, pair, work } from '../elements/takeoff'
 import { facingBox, facingPoint, roomById, roomSides, type RoomId } from '../plan'
+import { lightGroup, roomEntry, wallGroup } from './cable-routes'
 import { lightPoints, switchSpot, wallSpots, type HouseLayout, type Spot, besideColumns } from './layout'
 
 const SOCKETS: Record<RoomId, number> = {
@@ -96,25 +97,25 @@ export function buildElectrical(ctx: BuildContext, layout: HouseLayout): void {
       ctx,
       Math.min(Math.max((room.x0 + room.x1) / 2, corridor.x0 + 0.4), corridor.x1 - 0.3),
     )
-    const mid = v3((room.x0 + room.x1) / 2, yc, (room.z0 + room.z1) / 2)
-    const spot = (s: Spot, y: number): Vec3 => facingPoint(s.side, s.u, y, CHASE)
-    const socketRun: Vec3[] = [v3(cx, yc, zc), v3(cx, yc, mid.z)]
-    const drops: Primitive[] = []
-    for (const s of sockets) {
-      socketRun.push(spot(s, yc))
-      drops.push(tube([spot(s, yc), spot(s, socketHeight(room))], R))
-    }
+    // Sockets and lights are two groups; the light group runs a little lower where they cross.
+    const start = v3(cx, yc, zc)
+    const lightStart = room.x0 >= corridor.x1 ? v3(cx, yc - 0.014, zc - 0.05) : v3(cx + 0.05, yc - 0.014, zc)
+    const entry = roomEntry(room, corridor, start)
+    const lightEntry = roomEntry(room, corridor, lightStart)
     const lights = lightPoints(room)
-    const lightRun: Vec3[] = [
-      v3(cx + 0.05, yc, zc),
-      v3(cx + 0.05, yc, mid.z),
-      ...lights.map((l) => v3(l.x, yc, l.z)),
+    const geometry = [
+      ...wallGroup(
+        ctx,
+        room,
+        entry,
+        start,
+        sockets.map((spot) => ({ spot, y: socketHeight(room) })),
+      ),
+      ...lightGroup(lightEntry, lightStart, lights),
+      ...(control
+        ? wallGroup(ctx, room, lightEntry, lightStart, [{ spot: control, y: SWITCH_Y }], 0.04)
+        : []),
     ]
-    if (control) {
-      lightRun.push(spot(control, yc))
-      drops.push(tube([spot(control, yc), spot(control, SWITCH_Y)], R))
-    }
-    const geometry = [tube(socketRun, R), tube(lightRun, R), ...drops]
     const drawn = runLength(geometry)
     // Every group has its own cable from the board: two groups per room.
     const feed = 2 * (Math.abs(cx - hub.x) + pathLength([riser, v3(riser.x, yc, pz), hub]))
@@ -127,7 +128,7 @@ export function buildElectrical(ctx: BuildContext, layout: HouseLayout): void {
       en: `Cables: ${room.name.en}`,
       material: 'copper-cable',
       description:
-        'Розетки и свет питаются отдельными группами: если сработает один автомат, комната не останется в темноте. Опуски в стене строго вертикальные.',
+        'Розетки и свет питаются отдельными группами: если сработает один автомат, комната не останется в темноте. Трассы идут вдоль стен, опуски строго вертикальные: так кабель легко найти.',
       geometry,
       addedBy: 'mep.cables',
       takeoff: [

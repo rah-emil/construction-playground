@@ -93,7 +93,7 @@ export const overlays: StageOverlays = ({ model, environment }) => {
       {
         id: 'volume',
         label: 'Здесь можно разместить дом',
-        labelAt: p(-7.5 + setback.x, 6.7, -11 + setback.z),
+        labelAt: p(7.5, 6.7, 4),
         geometry: [box(-7.5 + setback.x, -0.3, -11 + setback.z, 22.5 - setback.x, 6.7, 19 - setback.z)],
         look: look('#38bdf8', 0.2),
       },

@@ -34,5 +34,19 @@
       "Задний ход по возможности исключают; склады размещают так, чтобы доставка не пересекала площадку"
     ],
     "access": "full"
+  },
+  "hse-overhead-lines",
+  {
+    "id": "hse-manual-filters",
+    "title": "Manual handling assessment: risk filters",
+    "url": "https://www.hse.gov.uk/msd/manual-handling-risk-filters.htm",
+    "publisher": "Health and Safety Executive (HSE)",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Простая оценка переноски подходит, если груз несут у тела не дальше примерно 10 м без отдыха",
+      "Если подъёмы чаще одного раза в две минуты, нужна подробная оценка"
+    ],
+    "access": "full"
   }
 ]

@@ -49,6 +49,7 @@ Four things should be changed, several operations are missing, and some neighbou
 ## Dependency table
 | Operation | Must come after | Why | Basis |
 |---|---|---|---|
+| `site.clear` | service search, `site.fence` | the public is kept away before machines start; the bushes are still there when the fence goes up | `hse-public-protection` (in the references of lesson 14) |
 | `earth.excavate` | service search, `earth.setout` | cables are found first; the hole must be in the right place | `hse-underground-cables` |
 | `fnd.gravel` | `earth.excavate`, ground inspection | the engineer sees the real ground before it is covered | judgement |
 | `ug.sleeves` | `earth.excavate` | pipes under a raft cannot be reached later | `ad-h-drainage` |
@@ -73,6 +74,9 @@ Four things should be changed, several operations are missing, and some neighbou
 | `fac.insulation` | windows, parapet cap, wet trades dry, facade cables | no water may enter behind the boards | `eae-etics-guideline` |
 | `fin.paint` | dry plaster | damp plaster reduces adhesion | `usg-paint-prep` |
 | `solar.*` | roof finished, supports ready | fixing must not break the waterproofing | `basc-thermosiphon` |
+| `fac.scaffold-down` | `fac.finish`, `solar.thermal`, `solar.pv` | the scaffold carries the only guard of the roof edge; the parapet is too low. Its anchor holes are closed while it is taken down | `hse-roof-work` |
+| `walls.scaffold` | `slab.strip`; `slab.edge-guard` stands from `slab.formwork` until then | people never work at an open slab edge | `hse-roof-work` |
+| `mep.rain` | roof outlets | soakaways lie at least 5 m from the building, so water does not soften the ground under it | judgement |
 | `fit.sanitary` | tiles, tested pipes | it stands on the finish | judgement |
 | `fit.detectors` | dusty work | dust would foul the sensor | judgement |
 | `land.terrace` | facade base, backfill, buried routes | paving covers them | judgement |

@@ -2,7 +2,7 @@ import type { MaterialLook } from '@/domain/catalog'
 import type { Overlay, OverlayItem, SceneContext, StageOverlays } from '@/domain/education'
 import type { BoxPrimitive, GridSolidPrimitive, Primitive, Vec3 } from '@/domain/geometry'
 import { PLOT } from '@/construction'
-import { formatFixed, formatNumber } from '@/utils/units'
+import { formatFixed, formatNumber, roundTo } from '@/utils/units'
 import { contour, contourStep, cutAndFill, heightOf, plotRelief, type Relief } from './relief'
 
 const look = (color: string, opacity = 1, pattern: MaterialLook['pattern'] = 'plain'): MaterialLook => ({
@@ -116,8 +116,10 @@ function levelling(context: SceneContext): OverlayItem[] {
     Array.from({ length: 20 }, (_, i) =>
       box(x + 0.06, y + i * 0.2, z - 0.1, x + 0.075, y + i * 0.2 + 0.1, z + 0.02),
     )
-  const back = beam - benchmark.y
-  const front = beam - point.y
+  /** The point height is worked out from the rounded readings, as in a field book. */
+  const known = roundTo(heightOf(benchmark.y), 2)
+  const back = roundTo(beam - benchmark.y, 2)
+  const front = roundTo(beam - point.y, 2)
   return [
     {
       id: 'level',
@@ -132,7 +134,7 @@ function levelling(context: SceneContext): OverlayItem[] {
     {
       id: 'benchmark',
       look: look('#8f9499', 1, 'concrete'),
-      label: `Репер ${formatFixed(heightOf(benchmark.y), 2)}`,
+      label: `Репер ${formatFixed(known, 2)}`,
       labelAt: v(x, benchmark.y, benchmark.z + 0.3),
       geometry: [
         box(
@@ -147,7 +149,7 @@ function levelling(context: SceneContext): OverlayItem[] {
     },
     {
       id: 'point',
-      label: `Точка ${formatFixed(heightOf(point.y), 2)}`,
+      label: `Точка ${formatFixed(known + back - front, 2)}`,
       labelAt: v(x, point.y, point.z - 0.2),
     },
     {

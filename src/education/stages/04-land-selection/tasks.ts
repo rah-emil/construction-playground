@@ -23,7 +23,13 @@ export const tasks: StageTask[] = [
       return {
         outputs: [
           { label: 'Пятно дома', value: area, unit: 'м²', digits: 1, formula: 'длина × ширина' },
-          { label: 'Покрытие', value: share, unit: '%', digits: 1, formula: `пятно ÷ ${PLOT_AREA} × 100` },
+          {
+            label: 'Процент застройки',
+            value: share,
+            unit: '%',
+            digits: 1,
+            formula: `пятно ÷ ${PLOT_AREA} × 100`,
+          },
           {
             label: 'Длина наружных стен',
             value: perimeter,

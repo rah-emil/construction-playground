@@ -147,7 +147,7 @@
     "id": "acoustic-insulation",
     "ru": "Звукоизоляция",
     "en": "Sound insulation",
-    "definition": "Защита от шума. Воздушный шум останавливают масса и плотность, ударный — мягкая прослойка.",
+    "definition": "Защита от шума. Воздушный шум останавливают масса и герметичность, ударный — мягкая прослойка.",
     "related": ["screed", "partition"],
     "stageIds": ["02-building-physics", "22-openings-junctions", "30-tiles-floors-paint"]
   },

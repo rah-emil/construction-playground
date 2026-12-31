@@ -63,7 +63,7 @@ export default defineStage({
       referenceIds: ['mat-cut-solar'],
     },
     {
-      text: 'Горячую воду хранят не холоднее 60 °C, а у крана смешивают до безопасной.',
+      text: 'Горячую воду хранят не холоднее 60 °C, а к душу подают смешанной: выше 44 °C уже есть риск ожога.',
       kind: 'common-practice',
       referenceIds: ['hse-hot-cold-water', 'ad-g-water'],
     },

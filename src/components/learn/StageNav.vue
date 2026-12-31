@@ -51,13 +51,18 @@ watch(
   },
 )
 onMounted(revealCurrent)
+/** As in the timeline: a step chosen by hand shows its description, not the general theory. */
+function openStep(id: string | null) {
+  ui.navigationOpen = false
+  if (id && ui.tab === 'theory') ui.tab = 'step'
+}
 </script>
 
 <template>
   <div class="flex h-full flex-col">
     <header class="flex-none border-b border-rule px-3 py-2">
       <div class="flex items-baseline justify-between gap-2">
-        <span class="font-bold">Дом под Лимассолом</span>
+        <span class="font-bold">Дом под Лимасолом</span>
         <span class="label whitespace-nowrap">
           {{ formatNumber(project.params.length, 1) }} × {{ formatNumber(project.params.width, 1) }} м
         </span>
@@ -121,7 +126,7 @@ onMounted(revealCurrent)
                   class="flex items-baseline gap-2 py-0.5 pr-2 pl-3 text-xs hover:text-accent"
                   :class="index === lesson.stepIndex ? 'font-bold text-accent' : 'text-ink-2'"
                   :aria-current="index === lesson.stepIndex ? 'step' : undefined"
-                  @click="ui.navigationOpen = false"
+                  @click="openStep(step.id)"
                 >
                   <span class="w-3 flex-none text-right text-ink-3">{{ index || '' }}</span>
                   <span class="flex-1">{{ step.title }}</span>

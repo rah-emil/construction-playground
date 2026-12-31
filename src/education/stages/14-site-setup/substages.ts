@@ -34,6 +34,36 @@ export const substages: Substage[] = [
     },
   },
   {
+    id: 'fence',
+    title: 'Ограждение и два входа',
+    purpose: 'Не пустить посторонних и развести людей с машинами.',
+    inputs: ['Граница вынесена геодезистом', 'Согласованный въезд с дороги'],
+    materials: ['temporary-fence'],
+    tools: ['tape-measure', 'string-line'],
+    equipment: ['Щит с данными о стройке'],
+    people: ['Монтажники', 'Прораб'],
+    visualChange: 'По границе встал сетчатый забор. С севера видны ворота для машин и отдельная калитка.',
+    doneWhen: [
+      'Забор сплошной и не качается',
+      'Ворота запираются',
+      'Пешеход не пересекает путь машины у входа',
+      'Щит с именами ответственных виден с улицы',
+    ],
+    commonMistakes: [
+      {
+        mistake: 'Сделать одни ворота для всех',
+        consequence: 'Рабочий идёт за сдающим назад грузовиком, водитель его не видит.',
+      },
+    ],
+    view: {
+      at: { operation: 'site.fence' },
+      layers: ['terrain', 'site'],
+      highlight: ['site.gate'],
+      camera: { target: { x: 7.5, y: 0.8, z: 18 }, alpha: 1.85, beta: 1.15, radius: 19 },
+      overlays: ['two-entrances'],
+    },
+  },
+  {
     id: 'clear',
     title: 'Расчистка рабочей зоны',
     purpose: 'Убрать растения и мусор там, где будет дом, и сохранить почву там, где будет сад.',
@@ -59,36 +89,6 @@ export const substages: Substage[] = [
       layers: ['terrain', 'site'],
       camera: { target: { x: 7.5, y: -0.4, z: 4 }, alpha: -1.9, beta: 0.7, radius: 40 },
       overlays: ['clear-zones'],
-    },
-  },
-  {
-    id: 'fence',
-    title: 'Ограждение и два входа',
-    purpose: 'Не пустить посторонних и развести людей с машинами.',
-    inputs: ['Расчищенная граница', 'Согласованный въезд с дороги'],
-    materials: ['temporary-fence'],
-    tools: ['tape-measure', 'string-line'],
-    equipment: ['Щит с данными о стройке'],
-    people: ['Монтажники', 'Прораб'],
-    visualChange: 'По границе встал сетчатый забор. С севера видны ворота для машин и отдельная калитка.',
-    doneWhen: [
-      'Забор сплошной и не качается',
-      'Ворота запираются',
-      'Пешеход не пересекает путь машины у входа',
-      'Щит с именами ответственных виден с улицы',
-    ],
-    commonMistakes: [
-      {
-        mistake: 'Сделать одни ворота для всех',
-        consequence: 'Рабочий идёт за сдающим назад грузовиком, водитель его не видит.',
-      },
-    ],
-    view: {
-      at: { operation: 'site.fence' },
-      layers: ['terrain', 'site'],
-      highlight: ['site.gate'],
-      camera: { target: { x: 7.5, y: 0.8, z: 18 }, alpha: 1.85, beta: 1.15, radius: 19 },
-      overlays: ['two-entrances'],
     },
   },
   {

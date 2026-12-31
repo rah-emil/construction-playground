@@ -258,7 +258,7 @@ export const overlays: StageOverlays = ({ model, environment }) => {
         mark('tank', { ...tank, y: tank.top + 0.3 }, 'Бак: 60 °C и защита от ожога', YEARLY),
         mark('outdoor', { ...outdoor, y: outdoor.top + 0.3 }, 'Блоки: пыль, листья, крепёж', SEASON),
         mark('valve', meter, 'Главный кран: закрыть и открыть', SEASON),
-        mark('fan', fan, 'Решётка вытяжки: снять пыль', SEASON),
+        mark('fan', fan, 'Вытяжка: без питания снять пыль', SEASON),
         mark('chamber', { ...chamber, y: chamber.top + 0.2 }, 'Колодец: нет ли засора', YEARLY),
       ],
     },

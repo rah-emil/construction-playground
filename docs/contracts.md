@@ -54,6 +54,8 @@ export class HouseScene {
   onSelect(cb: (elementId: string | null) => void): () => void
   select(elementId: string | null): void
   onMeasure(cb: (m: { from: Vec3; to: Vec3; distance: number } | null) => void): () => void
+  faceSection(options?: { animate?: boolean }): void // looks at the open side of the current section
+  setLabelObstacles(rects: { x: number; y: number; width: number; height: number }[]): void // CSS px in the canvas; labels keep clear of toolbars
   onCamera(cb: (pose: { target: Vec3; alpha: number; beta: number; radius: number }) => void): () => void // not fired by setCamera(pose, { animate: false })
   getStats(): { meshes: number; materials: number; geometries: number; textures: number; fps: number }
   screenshot(): Promise<string>;  resize(): void;  dispose(): void
@@ -71,10 +73,14 @@ interface DisplayOptions {
 - Elements with `addedBy: 'site.clear'` exist before the first operation (soil, vegetation): `elementsAt(model, 'empty-plot')`.
 - `StabilityDemo` loads lazily: `const Demo = await loadStabilityDemo()`, then `Demo.create(canvas)`.
 - Call `setDisplay` before `setCamera`: the iso view turns towards an open section.
-- `sun.azimuth` is clockwise from north; the caller applies `params.orientation`. `select(id)` does not fire `onSelect`.
+- `sun.azimuth` is clockwise from north; the caller applies `params.orientation`. `select(id)` does not fire `onSelect`;
+  a repeated click on the selected element does.
 - `CalculationTask.answer().tolerance` is absolute, in the unit of the answer.
 - `ParameterTask.compute` with `toParams` receives the context of the rebuilt house.
 - `StageView.overlays` omitted = no overlays.
+- `OverlayItem.onTop: true` = its geometry and arrow ignore the section plane and are drawn over solids (a zone or a curve
+  on a cut face, a layer in the ground). Without it the plane cuts the geometry and solids hide it; an arrow then shines
+  through faintly. Such an item is visible from every side, so use it only in views with a fixed purpose.
 
 ## Ownership while agents work in parallel
 One directory, one writer. Need a change in a shared contract (`src/domain`, `operations.ts`, `ids.ts`, `package.json`, configs)?

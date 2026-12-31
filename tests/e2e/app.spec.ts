@@ -132,6 +132,58 @@ test('solves a task and a quiz, keeps the progress after a reload', async ({ pag
   await expect(id(page, 'progress-value')).toHaveText(progress!)
 })
 
+test('two tabs keep the progress of both', async ({ page, context }) => {
+  const other = await context.newPage()
+  await open(page, '/learn/17-foundation')
+  await open(other, '/learn/19-concrete-frame')
+  const stateOf = (tab: Page, stage: string) => id(tab, `stage-link-${stage}`).locator('.bubble')
+
+  await id(page, 'substage-next').click()
+  // The other tab shows it without a reload, then saves its own progress on top.
+  await expect(stateOf(other, '17-foundation')).toHaveAttribute('data-state', 'started')
+  await id(other, 'substage-next').click()
+  await expect(stateOf(page, '19-concrete-frame')).toHaveAttribute('data-state', 'started')
+  await other.close()
+
+  await page.reload()
+  await page.waitForFunction(() => window.__cp?.ready === true)
+  await expect(page).toHaveURL(/17-foundation/)
+  for (const stage of ['17-foundation', '19-concrete-frame'])
+    await expect(stateOf(page, stage)).toHaveAttribute('data-state', 'started')
+})
+
+test('saves a change made right before the page is closed', async ({ page }) => {
+  await open(page, '/learn/17-foundation')
+  await page.waitForTimeout(1000)
+  await id(page, 'tab-task').click()
+  await id(page, 'task-option-stop').click()
+  await id(page, 'task-check').click()
+  const progress = await id(page, 'progress-value').textContent()
+  await page.reload()
+  await page.waitForFunction(() => window.__cp?.ready === true)
+  await expect(id(page, 'progress-value')).toHaveText(progress!)
+})
+
+test('replaces an unknown step in the address', async ({ page }) => {
+  await open(page, '/learn/17-foundation/no-such-step')
+  await expect(page).toHaveURL(/\/learn\/17-foundation\/?$/)
+})
+
+test('opens a step from the list with its description', async ({ page }) => {
+  await open(page, '/learn/17-foundation')
+  await page.locator('a[href$="/learn/17-foundation/gravel"]').click()
+  await expect(id(page, 'tab-step')).toHaveAttribute('aria-selected', 'true')
+})
+
+test('returns the focus when the conditions are closed with Escape', async ({ page }) => {
+  await open(page, '/learn/17-foundation')
+  await id(page, 'env-open').click()
+  await expect(id(page, 'env-insulation')).toContainText('сейчас 8 см')
+  await page.keyboard.press('Escape')
+  await expect(id(page, 'env-panel')).toHaveCount(0)
+  await expect(id(page, 'env-open')).toBeFocused()
+})
+
 test('exports the estimate as CSV and JSON', async ({ page }) => {
   await page.goto('/#/budget')
   await expect(id(page, 'budget-total')).toContainText('€')
@@ -166,9 +218,27 @@ test('compares two variants and frees the second scene', async ({ page }) => {
 
 test('does not leak meshes when stages are switched many times', async ({ page }) => {
   await open(page, '/learn/17-foundation')
+  // The first outline creates one shared depth texture for good: have it before counting.
+  await page.evaluate(() => window.__cp!.pickElement('terrain.topsoil-rest'))
+  await page.waitForTimeout(1000)
+  await page.evaluate(() => window.__cp!.pickElement(null))
   await page.waitForTimeout(1500)
-  const stats = () => page.evaluate(() => window.__cp!.stats()!)
-  const before = await stats()
+  const stats = async () => {
+    const { meshes, geometries, materials, textures } = await page.evaluate(() => window.__cp!.stats()!)
+    return JSON.stringify({ meshes, geometries, materials, textures })
+  }
+  // A software renderer needs longer than a graphics card: wait until the counts stop changing.
+  const settled = async () => {
+    let last = await stats()
+    for (let same = 0; same < 3;) {
+      await page.waitForTimeout(500)
+      const next = await stats()
+      same = next === last ? same + 1 : 0
+      last = next
+    }
+    return last
+  }
+  const before = await settled()
   for (let round = 0; round < 4; round++)
     for (const stage of [
       '06-geology-geotechnics',
@@ -180,10 +250,8 @@ test('does not leak meshes when stages are switched many times', async ({ page }
       await page.evaluate((next) => (location.hash = `/learn/${next}`), stage)
       await page.waitForTimeout(350)
     }
-  await page.waitForTimeout(1500)
-  const after = await stats()
-  expect(after.meshes).toBe(before.meshes)
-  expect(after.geometries).toBe(before.geometries)
+  const after = await settled()
+  expect(after).toBe(before)
   await expect.poll(() => sceneVariety(page)).toBeGreaterThan(20)
 })
 

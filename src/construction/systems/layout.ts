@@ -1,8 +1,9 @@
 /** Places of fixtures, kitchen and devices. Pipes, cables and furniture read the same points. */
 import type { Room } from '@/domain/building'
 import type { BuildContext } from '../context'
+import { grow, intersect, type Rect } from '../elements/rects'
 import { SIZE } from '../params'
-import { columnNibs, roomById, roomSides, type RoomSide } from '../plan'
+import { roomById, roomRect, roomSides, type RoomSide } from '../plan'
 
 export interface BathLayout {
   room: Room
@@ -105,19 +106,29 @@ export interface Spot {
   u: number
 }
 
+/** Columns in the walls of a room, also those flush with the masonry: no chases and boxes in concrete. */
+function wallColumns(ctx: BuildContext, room: Room) {
+  const near = grow(roomRect(room), 0.02)
+  return ctx.plan.columns.filter((c) => intersect(c.rect, near)).map((c) => c.rect)
+}
+
+function meetsColumn(side: RoomSide, columns: Rect[], u: number, margin: number): boolean {
+  return columns.some((r) => {
+    const [a, b, c, d] = side.axis === 'x' ? [r.u0, r.u1, r.v0, r.v1] : [r.v0, r.v1, r.u0, r.u1]
+    return side.face > c - 0.06 && side.face < d + 0.06 && u > a - margin && u < b + margin
+  })
+}
+
 /** Even places along the walls of a room that avoid openings and columns. */
 export function wallSpots(ctx: BuildContext, room: Room, count: number, margin = 0.15): Spot[] {
-  const nibs = columnNibs(ctx.plan, room)
+  const columns = wallColumns(ctx, room)
   const free = roomSides(ctx.plan, room).flatMap((side) => {
     const spots: Spot[] = []
     const steps = Math.floor((side.u1 - side.u0 - 0.6) / 0.3)
     for (let i = 0; i <= steps; i++) {
       const u = side.u0 + 0.3 + i * 0.3
       const inOpening = side.openings.some((o) => u > o.u0 - margin && u < o.u1 + margin)
-      const inColumn = nibs.some((r) => {
-        const [a, b] = side.axis === 'x' ? [r.u0, r.u1] : [r.v0, r.v1]
-        return u > a - margin && u < b + margin
-      })
+      const inColumn = meetsColumn(side, columns, u, margin)
       // A socket stays away from the shower at the north wall.
       const inShower = room.wet && (side.side === 'north' || (side.axis === 'z' && u > room.z1 - 1.05))
       if (!inOpening && !inColumn && !inShower) spots.push({ side, u })
@@ -130,12 +141,19 @@ export function wallSpots(ctx: BuildContext, room: Room, count: number, margin =
 
 /** Light switch beside the first door or passage of the room. */
 export function switchSpot(ctx: BuildContext, room: Room): Spot | null {
+  const columns = wallColumns(ctx, room)
   for (const kinds of [['internal-door', 'external-door'], ['passage'], ['gap']]) {
     for (const side of roomSides(ctx.plan, room)) {
       const o = side.openings.find((x) => kinds.includes(x.kind))
       if (!o) continue
-      if (o.u1 + 0.25 < side.u1) return { side, u: o.u1 + 0.18 }
-      if (o.u0 - 0.25 > side.u0) return { side, u: o.u0 - 0.18 }
+      const spots = [o.u1 + 0.18, o.u0 - 0.18].filter(
+        (u) =>
+          u > side.u0 + 0.07 &&
+          u < side.u1 - 0.07 &&
+          !meetsColumn(side, columns, u, 0.06) &&
+          !side.openings.some((x) => u > x.u0 - 0.1 && u < x.u1 + 0.1),
+      )
+      if (spots.length) return { side, u: spots[0]! }
     }
   }
   return null

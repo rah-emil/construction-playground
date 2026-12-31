@@ -48,5 +48,19 @@
       "Два выхода из комнаты: например, дверь и окно"
     ],
     "access": "full"
+  },
+  {
+    "id": "cdc-carbon-monoxide",
+    "title": "Carbon Monoxide Poisoning Basics",
+    "url": "https://www.cdc.gov/carbon-monoxide/about/index.html",
+    "publisher": "CDC",
+    "region": "США",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Угарный газ не имеет запаха и цвета",
+      "Генератор не включают в доме и гараже даже при открытых дверях и окнах, уголь не жгут в помещении",
+      "Датчики ставят у каждой зоны сна; отопление и дымоход ежегодно проверяет специалист"
+    ],
+    "access": "full"
   }
 ]

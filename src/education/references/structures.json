@@ -197,7 +197,8 @@
       "Выемка не должна подкапывать соседние фундаменты; приток воды учитывают заранее",
       "Нельзя считать, что стенка котлована удержится без опоры при любых условиях",
       "Котлован может подорвать опору соседних фундаментов",
-      "Техника и материалы у края увеличивают риск обрушения"
+      "Техника и материалы у края увеличивают риск обрушения",
+      "Осмотр повторяют после любого события, которое могло ослабить стенки"
     ],
     "access": "full"
   },
@@ -477,6 +478,46 @@
     "checkedAt": "2026-12-31",
     "supports": [
       "Скользящий анкер держит верх стены из плоскости и допускает вертикальное перемещение конструкции"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "hse-overhead-lines",
+    "title": "Electricity – overhead power lines",
+    "url": "https://www.hse.gov.uk/construction/safetytopics/overhead.htm",
+    "publisher": "Health and Safety Executive (HSE)",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Работы рядом с воздушной линией обсуждают с её владельцем, у него же узнают безопасный габарит",
+      "Линию считают находящейся под напряжением, пока владелец не подтвердил обратное",
+      "Краны, самосвалы и экскаваторы — техника повышенного риска: её ограничивают так, чтобы она не могла выйти за безопасный габарит"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "osha-rebar-caps",
+    "title": "Mushroom Style Plastic Rebar Covers Used For Impalement Protection",
+    "url": "https://www.osha.gov/laws-regs/standardinterpretations/1997-05-29-0",
+    "publisher": "Occupational Safety and Health Administration",
+    "region": "США",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Обычные пластиковые колпачки-грибки не защитили от прокола в испытаниях, они рассчитаны на защиту от царапин",
+      "Накладки, усиленные сталью, и деревянные короба должны выдерживать падение человека"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "nrc-cbd-239",
+    "title": "CBD-239. Factors Affecting Sound Transmission Loss",
+    "url": "https://web.mit.edu/parmstr/Public/NRCan/CanBldgDigests/cbd239_e.html",
+    "publisher": "National Research Council Canada",
+    "region": "Canada",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "About 6 dB of sound insulation per doubling of mass",
+      "Absorber in the cavity helps, rigid links bypass it"
     ],
     "access": "full"
   }

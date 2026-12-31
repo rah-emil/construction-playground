@@ -1,7 +1,8 @@
 import type { Primitive, Vec3 } from '@/domain/geometry'
 import { formatNumber as n } from '@/utils/units'
 import type { BuildContext } from '../context'
-import { box, cyl, runLength, sphere, tube, v3 } from '../elements/shapes'
+import { rect, type Rect } from '../elements/rects'
+import { box, cyl, runLength, slab, sphere, tube, v3 } from '../elements/shapes'
 import { equipment, material, pair, work } from '../elements/takeoff'
 import type { Terrain } from '../elements/terrain'
 import { PLOT } from '../params'
@@ -103,10 +104,15 @@ export function buildUnderSlabPipes(ctx: BuildContext, layout: HouseLayout): voi
   })
 }
 
-export function buildPlumbing(ctx: BuildContext, layout: HouseLayout, roof: RoofSurfaces): void {
+export function buildPlumbing(
+  ctx: BuildContext,
+  layout: HouseLayout,
+  roof: RoofSurfaces,
+  terrain: Terrain,
+): void {
   buildSewer(ctx, layout, roof)
   buildWater(ctx, layout)
-  buildRain(ctx, roof)
+  buildRain(ctx, roof, terrain)
   buildPressureTest(ctx, layout)
 }
 
@@ -317,18 +323,57 @@ function buildWater(ctx: BuildContext, layout: HouseLayout): void {
   })
 }
 
-function buildRain(ctx: BuildContext, roof: RoofSurfaces): void {
+/** Soakaways stay this far from the walls: water in the ground must not reach the foundation, m. */
+const SOAKAWAY_DISTANCE = 5
+const SOAKAWAY = { x: 0.8, z: 1.2, height: 0.7 } as const
+
+/** Places of the two soakaways: beside the house between the trees, or south-east of it when a long house leaves no room. */
+export function soakawayRects(length: number, wall: number): [west: Rect, east: Rect] {
+  const { x, z } = SOAKAWAY
+  const west = -wall - SOAKAWAY_DISTANCE
+  // 0.5 m stays free along the fence.
+  const east = Math.min(length + wall + SOAKAWAY_DISTANCE, PLOT.x1 - 0.5 - x)
+  const aside = east - length - wall
+  const north =
+    aside > SOAKAWAY_DISTANCE - 1e-6 ? 2.7 : -wall - Math.sqrt(SOAKAWAY_DISTANCE ** 2 - aside ** 2)
+  return [rect(west - x, 3.6, west, 3.6 + z), rect(east, north - z, east + x, north)]
+}
+
+function buildRain(ctx: BuildContext, roof: RoofSurfaces, terrain: Terrain): void {
   const { add, plan, facade } = ctx
   const L = plan.length
   const pipes: Primitive[] = []
   const pits: Primitive[] = []
   const off = facade.offset + 0.07
+  const places = soakawayRects(L, facade.offset)
   for (const [i, d] of roof.drains.entries()) {
-    const y = roof.membrane(d.x, d.z) + 0.05
+    const pit = places[i]!
+    const top = roof.membrane(d.x, d.z) + 0.05
     const x = i === 0 ? -off : L + off
-    const far = i === 0 ? -2.2 : L + 2
-    pipes.push(tube([v3(d.x, y, d.z), v3(x, y, d.z), v3(x, -0.85, d.z), v3(far, -0.9, d.z)], 0.045))
-    pits.push(box(far - 0.4, -1.5, d.z - 0.6, far + 0.4, -0.8, d.z + 0.6))
+    const turn = i === 0 ? x - 1.2 : x + 1.2
+    const z = (pit.v0 + pit.v1) / 2
+    const end = i === 0 ? pit.u1 - 0.2 : pit.u0 + 0.2
+    const ground = Math.min(
+      ...[pit.u0, pit.u1].flatMap((u) => [pit.v0, pit.v1].map((v) => terrain.finished(u, v))),
+    )
+    // Falls all the way and stays under the garden, also on a slope.
+    const start = -0.85
+    const bend = Math.min(start - 0.01 * (1.2 + Math.abs(z - d.z)), terrain.finished(turn, z) - 0.5)
+    const inlet = Math.min(bend - 0.01 * Math.abs(end - turn), ground - 0.5)
+    pipes.push(
+      tube(
+        [
+          v3(d.x, top, d.z),
+          v3(x, top, d.z),
+          v3(x, start, d.z),
+          v3(turn, start - 0.012, d.z),
+          v3(turn, bend, z),
+          v3(end, inlet, z),
+        ],
+        0.045,
+      ),
+    )
+    pits.push(slab(pit, inlet + 0.1 - SOAKAWAY.height, inlet + 0.1))
   }
   const length = runLength(pipes)
   add({
@@ -345,7 +390,7 @@ function buildRain(ctx: BuildContext, roof: RoofSurfaces): void {
     takeoff: pair('pvc-sewer-pipe', 'work-sewer', length, 'Σ длина труб по оси', { Длина: [length, 'м'] }),
     facts: { Диаметр: '90 мм', Длина: `${n(length, 1)} м` },
   })
-  const volume = 2 * 0.8 * 0.7 * 1.2
+  const volume = 2 * SOAKAWAY.x * SOAKAWAY.height * SOAKAWAY.z
   add({
     id: 'rain.soakaways',
     kind: 'foundation',
@@ -354,19 +399,19 @@ function buildRain(ctx: BuildContext, roof: RoofSurfaces): void {
     en: 'Rainwater soakaways',
     material: 'crushed-stone',
     description:
-      'Ямы с щебнем, где дождевая вода уходит в грунт. В плотной глине так делать нельзя: воду отводят или собирают в бак.',
+      'Ямы с щебнем, где дождевая вода уходит в грунт. Их держат не ближе 5 м от дома, чтобы не размочить основание. В плотной глине так делать нельзя: воду отводят или собирают в бак.',
     geometry: pits,
     addedBy: 'mep.rain',
     takeoff: [
       material('crushed-stone', volume, 'количество × длина × ширина × высота', {
         Количество: [2, 'шт'],
-        Длина: [1.2, 'м'],
-        Ширина: [0.8, 'м'],
-        Высота: [0.7, 'м'],
+        Длина: [SOAKAWAY.z, 'м'],
+        Ширина: [SOAKAWAY.x, 'м'],
+        Высота: [SOAKAWAY.height, 'м'],
       }),
       work('work-drainage', 2.4, 'Σ длина колодцев', { Количество: [2, 'шт'], Длина: [1.2, 'м'] }),
     ],
-    facts: { Размер: '0,8 × 1,2 × 0,7 м, условно' },
+    facts: { Размер: '0,8 × 1,2 × 0,7 м, условно', 'До стен дома': `не меньше ${n(SOAKAWAY_DISTANCE, 1)} м` },
   })
 }
 

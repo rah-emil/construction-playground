@@ -5,6 +5,7 @@ import type { LoadedStage, StageId, StageView } from '@/domain/education'
 import { STAGES, getStage, loadStage } from '@/education'
 import { evaluateRules } from '@/environment'
 import type { SceneRequest } from '@/services/scenePlan'
+import { useDraftsStore } from './drafts'
 import { useLearningStore } from './learning'
 import { useProjectStore } from './project'
 import { useSceneStore } from './scene'
@@ -13,6 +14,7 @@ export const useLessonStore = defineStore('lesson', () => {
   const project = useProjectStore()
   const learning = useLearningStore()
   const scene = useSceneStore()
+  const drafts = useDraftsStore()
 
   const active = ref(false)
   const stageId = ref<StageId | null>(null)
@@ -101,6 +103,7 @@ export const useLessonStore = defineStore('lesson', () => {
   function resetStage() {
     if (!stage.value) return
     learning.resetStage(stage.value.manifest.id)
+    drafts.clear(stage.value.manifest.id)
     learning.visit(stage.value, substageId.value)
   }
   function showTaskView(taskId: string, view: StageView | null) {

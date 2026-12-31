@@ -51,6 +51,7 @@ function toggleTool(tool: 'walk' | 'measure') {
 
 <template>
   <div
+    data-chrome
     class="tools absolute top-2 left-2 flex flex-col border border-rule-2 bg-white"
     role="toolbar"
     aria-label="Виды и инструменты"
@@ -129,7 +130,7 @@ function toggleTool(tool: 'walk' | 'measure') {
     </button>
   </div>
 
-  <div class="panel-toggles absolute top-2 right-2 flex border border-rule-2 bg-white">
+  <div data-chrome class="panel-toggles absolute top-2 right-2 flex border border-rule-2 bg-white">
     <button
       type="button"
       class="icon-btn max-desk:hidden"
@@ -165,6 +166,7 @@ function toggleTool(tool: 'walk' | 'measure') {
 
   <p
     v-if="hint"
+    data-chrome
     class="pointer-events-none absolute top-2 left-1/2 -translate-x-1/2 border border-ink bg-ink px-3 py-1 text-sm text-white"
     role="status"
   >

@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, watch } from 'vue'
 import RangeField from '@/components/ui/RangeField.vue'
+import { useDraft } from '@/composables/useDraft'
 import type { ParameterTask } from '@/domain/education'
 import { formatNumber, unitLabel } from '@/services/format'
 import { getContext } from '@/services/model'
@@ -14,12 +15,14 @@ const lesson = useLessonStore()
 const project = useProjectStore()
 
 const initial = () => Object.fromEntries(props.task.controls.map((control) => [control.id, control.initial]))
-const values = ref<Record<string, number>>(initial())
+const { values, checked } = useDraft(`task/${props.task.id}`, () => ({
+  values: initial() as Record<string, number>,
+  checked: false,
+}))
 const params = computed(() => props.task.toParams?.({ ...values.value }) ?? {})
 /** With a model link the formulas read the rebuilt house, not the original one. */
 const context = computed(() => getContext({ ...project.params, ...params.value }, project.environment))
 const result = computed(() => props.task.compute({ ...values.value }, context.value))
-const checked = ref(false)
 
 const baseView = computed(() => props.task.view ?? lesson.substage?.view ?? lesson.stage!.module.view)
 watch(

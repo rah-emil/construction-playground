@@ -46,7 +46,11 @@ are taught in stage 18 but laid before the slab of stage 17. Stage dependencies 
 - `project`: parameters, environment, variants for comparison. `learning`: progress, task and quiz results, last place.
   `ui` / `scene`: panels, layers, section.
 - IndexedDB through `src/services/persistence.ts`: one versioned snapshot, debounced; a chain of migrations upgrades old
-  versions; damaged data falls back to defaults. If IndexedDB is blocked the app works without saving.
+  versions; damaged data falls back to defaults. Nothing is written before a load has succeeded: if IndexedDB is
+  blocked or slow, the app works in memory, says so, and merges when the database opens.
+- Several tabs: every write compares the `revision` in its transaction and merges on a difference (`services/merge.ts`,
+  three-way, so resets stay resets); a BroadcastChannel tells the other tabs to reload. Changes made in the last moment
+  before closing wait in localStorage for the next start.
 - Babylon objects never enter reactive state.
 
 ## Life of 3D objects

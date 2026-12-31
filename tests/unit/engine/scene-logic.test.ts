@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import type { Overlay } from '@/domain/education'
 import { createTransition, poseAt } from '@/engine/animation'
-import { fitRadius, nearestAngle, presetPose } from '@/engine/cameras'
-import { overlaps, placeLabels, project, projectSegment, wrapText } from '@/engine/labels'
+import { facingCut, fitRadius, nearestAngle, presetPose } from '@/engine/cameras'
+import { nudge, overlaps, placeLabels, project, projectSegment, wrapText } from '@/engine/labels'
 import { sunVector } from '@/engine/lighting'
 import { arrowPrimitives, overlayAnnotations } from '@/engine/overlays'
 import { NEUTRAL, PATTERN_SIZE, patternPixels, PATTERNS } from '@/engine/patterns'
@@ -31,6 +31,20 @@ describe('camera', () => {
     expect(Math.sin(presetPose('iso', house, 1.6, 'z')!.alpha)).toBeGreaterThan(0)
     expect(Math.cos(presetPose('iso', house, 1.6, 'x')!.alpha)).toBeGreaterThan(0)
     expect(presetPose('free', house, 1.6)).toBeNull()
+  })
+  it('turns to the open side of a cut and keeps a good view', () => {
+    const pose = { target: centre, alpha: -1, beta: 1.1, radius: 7 }
+    const open = (alpha: number, axis: 'x' | 'z'): number => {
+      const next = facingCut({ ...pose, alpha }, axis)
+      expect(next.radius).toBe(7)
+      return (axis === 'x' ? Math.cos(next.alpha) : Math.sin(next.alpha)) * Math.sin(next.beta)
+    }
+    for (let alpha = -3; alpha <= 3; alpha += 0.5) {
+      expect(open(alpha, 'x')).toBeGreaterThan(0.3)
+      expect(open(alpha, 'z')).toBeGreaterThan(0.3)
+    }
+    expect(facingCut({ ...pose, alpha: 1 }, 'z').alpha).toBe(1)
+    expect(facingCut({ ...pose, beta: 1.5 }, 'y').beta).toBeLessThan(1)
   })
   it('moves back for a narrow window and turns the short way', () => {
     expect(fitRadius(house, centre, -1, 1, 0.6)).toBeGreaterThan(fitRadius(house, centre, -1, 1, 1.6))
@@ -69,6 +83,26 @@ describe('labels', () => {
     const long = `${text} ${text} ${text}`
     expect(wrapText(long, measure)).toHaveLength(3)
     expect(wrapText(long, measure).join(' ')).toBe(long)
+  })
+  it('moves labels out from under toolbars and back into the canvas', () => {
+    const viewport = { width: 400, height: 300 }
+    const toolbar = { x: 8, y: 8, width: 40, height: 200 }
+    const size = { width: 100, height: 20, centred: false }
+    const inside = (r: { x: number; y: number; width: number; height: number }): boolean =>
+      r.x >= 0 && r.y >= 0 && r.x + r.width <= 400 && r.y + r.height <= 300
+    for (const anchor of [
+      { x: 20, y: 100, w: 1 },
+      { x: 399, y: 5, w: 1 },
+      { x: 60, y: 299, w: 1 },
+    ]) {
+      const [rect] = placeLabels([{ ...size, anchor }], viewport, [toolbar])
+      expect(rect && inside(rect) && !overlaps(rect, toolbar)).toBe(true)
+    }
+    const free = { x: 200, y: 150, width: 100, height: 20 }
+    expect(nudge(free, viewport, [toolbar])).toEqual(free)
+    expect(nudge({ ...free, width: 500 }, viewport, [])).toBeNull()
+    const mark = { ...size, anchor: { x: 20, y: 100, w: 1 }, centred: true, fixed: true }
+    expect(placeLabels([mark], viewport, [toolbar])).toEqual([null])
   })
   it('hides labels that find no free place', () => {
     const label = { anchor: { x: 150, y: 100, w: 1 }, width: 80, height: 20, centred: false }

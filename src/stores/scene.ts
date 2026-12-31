@@ -50,6 +50,8 @@ export const useSceneStore = defineStore('scene', () => {
 
   let sequence = 0
   function lookFrom(preset: CameraPreset | NonNullable<StageView['camera']>) {
+    // A walker does not see the orbit camera: a view button ends the walk.
+    if (tool.value === 'walk') tool.value = 'orbit'
     camera.value = { preset, at: ++sequence }
   }
   function change(target: typeof base, next: SceneRequest | null) {

@@ -67,7 +67,7 @@ const SEASONS = [
         <p class="text-xs text-ink-3">
           {{
             altitude > 0
-              ? `Высота над горизонтом ${formatNumber(altitude, 0)}°. Широта Лимассола, солнечное время.`
+              ? `Высота над горизонтом ${formatNumber(altitude, 0)}°. Широта Лимасола, солнечное время.`
               : 'Солнце за горизонтом.'
           }}
         </p>

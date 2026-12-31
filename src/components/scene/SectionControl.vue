@@ -30,6 +30,7 @@ function setPosition(event: Event) {
 
 <template>
   <div
+    data-chrome
     class="absolute right-2 bottom-2 flex w-[min(330px,calc(100%-56px))] items-center gap-2 border border-rule-2 bg-white py-1 pr-1 pl-2"
     role="group"
     aria-label="Разрез"

@@ -65,12 +65,12 @@ Kitchen: north wall of the living room, x 5.25..9.25. Sewer trunk and shaft: x =
 | Operation | Adds | Removes |
 |---|---|---|
 | (empty plot) | nature.vegetation, terrain.topsoil, nature.soil.N, nature.groundwater | |
-| site.clear | | nature.vegetation |
 | site.fence | site.fence, site.gate | |
+| site.clear | | nature.vegetation |
 | site.facilities | site.cabin, .store, .toilet, .power-water, .pallets | |
 | earth.topsoil | terrain.topsoil-rest, earth.topsoil-heap | terrain.topsoil |
 | earth.setout | setout.boards, setout.axes | |
-| earth.excavate | earth.pit, earth.soil.N, earth.groundwater, earth.spoil-heap | nature.soil.N, nature.groundwater |
+| earth.excavate | earth.pit, earth.soil.N, earth.platform-fill, earth.groundwater, earth.spoil-heap | nature.soil.N, nature.groundwater |
 | earth.drainage | earth.sump; earth.drain-pipe when the environment asks for drainage | |
 | fnd.gravel | foundation.gravel; pile: foundation.piles, rebar.piles | |
 | earth.ring-electrode | earthing.ring | |
@@ -87,12 +87,12 @@ Kitchen: north wall of the living room, x 5.25..9.25. Sewer trunk and shaft: x =
 | frame.column-formwork / -strip | formwork.columns / – | – / formwork.columns |
 | frame.column-pour | column.`<col>` | |
 | frame.beam-formwork / -rebar | formwork.beams, props.beams / rebar.beam.1..3, rebar.beam.A..D | |
-| slab.formwork / .rebar | formwork.roof-slab, props.roof-slab / rebar.roof-slab | |
+| slab.formwork / .rebar | formwork.roof-slab, props.roof-slab, slab.edge-guard (layer `formwork`) / rebar.roof-slab | |
 | slab.pour | roof-slab, beam.1..3, beam.A..D | |
 | slab.cure / slab.strip | roof-slab.curing / – | – / curing, formwork.beams, formwork.roof-slab, props.* |
 | walls.dpc | walls.dpc | |
 | walls.first-course, .to-sill, .to-lintel, .to-beam | wall.`<side>`.first, .sill, .lintel, .beam | |
-| walls.scaffold | scaffold.frame, scaffold.guard-rail | |
+| walls.scaffold | scaffold.frame, scaffold.guard-rail | slab.edge-guard |
 | walls.lintels | lintel.`<opening>` | |
 | walls.partitions | partition.`<name>`, lintel.partition.`<name>`; names: corridor-south, corridor-north, living-bedroom, technical-hall, hall-bathroom, bathrooms, bathroom-bedroom, bedroom-2 | |
 | walls.junctions | joint.top, joint.ties | |
@@ -108,19 +108,22 @@ Kitchen: north wall of the living room, x 5.25..9.25. Sewer trunk and shaft: x =
 | fin.plaster | plaster.`<room>`, plaster.reveals | site.pallets, test.gauges |
 | fin.heating / .screed / .wet-waterproof | heating.insulation, heating.`<room>`, heating.manifold / screed.`<room>` / wet-seal.`<room>` | |
 | fac.insulation / .basecoat / .finish | facade.insulation (facade.levelling without insulation) / facade.basecoat / facade.finish, facade.plinth | |
-| fac.scaffold-down | | scaffold.* |
 | solar.thermal / solar.pv | solar.collector, solar.tank, solar.pipes / solar.pv, solar.inverter, solar.pv-cable | |
+| fac.scaffold-down | | scaffold.* |
 | fin.wall-tiles / .ceilings / .paint / .floors | wall-tiles.`<room>` / ceiling.`<room>` / paint.`<room>` / floor.`<room>`, floor.grout | |
 | fit.doors / .sanitary | door.`<room>` / sanitary.toilet.`<room>`, .basin.`<room>`, .shower.`<room>` | |
 | fit.kitchen / .electrical / .detectors | kitchen.units, kitchen.appliances / device.`<room>`, luminaire.`<room>` / detector.smoke | |
-| land.pool | pool.shell, pool.water (pool = true) or landscape.patio (false); earth.soil-pool.N | earth.soil.N with a pool |
+| land.pool | pool.shell, pool.water (pool = true) or landscape.patio (false); earth.soil-pool.N, earth.fill-pool | earth.soil.N, earth.platform-fill with a pool |
 | ug.connections | sewer.chamber, sewer.connection, water.connection, power.connection | |
 | land.terrace / .paths | landscape.terrace, landscape.apron, landscape.porch, landscape.pergola / landscape.path, landscape.parking | |
 | land.fence / .lighting | landscape.fence, landscape.gate / landscape.lights | site.fence, site.gate |
 | land.planting | landscape.lawn, landscape.trees, landscape.shrubs, landscape.irrigation | earth.topsoil-heap |
 | handover.cleanup / .tests | furniture.* (sofa, dining, hall, bedroom-1..3), handover.doormat / handover.documents | site.cabin, .store, .toilet, .power-water |
 
-"Empty plot" = elements with `addedBy: 'site.clear'`: they exist before the first operation.
+N in `*.soil.N` is the number of the layer in the soil profile. A layer that is stripped completely has no element: with loam
+the first one is `nature.soil.2`. `earth.platform-fill` exists only where the stripped ground is below the platform.
+
+"Empty plot" = elements with `addedBy: 'site.clear'`: they exist before the first operation (`isPreExisting`), although `site.clear` itself is the second.
 
 ## Take-off rules
 - Units come from `src/catalog/units.ts`. Quantities are net; waste and packs are added only in `buildEstimate`, once per scope.
@@ -128,10 +131,23 @@ Kitchen: north wall of the living room, x 5.25..9.25. Sewer trunk and shaft: x =
 - Rebar: length of every drawn bar x d² x 0.00617. Laps, anchorage and bends beyond the drawing are excluded.
 - Masonry, plaster, paint, facade: net area without openings and columns. Reveals are separate elements.
 - Soil: volume in place, no bulking factor. Heaps are symbolic.
+- Topsoil: platform and banks x stripping depth. The depth is the organic top layer of the active profile (0.15..0.30; loam 0.30),
+  0.20 where the profile has none (made ground), at most 0.50 on peat. `SIZE.topsoil` (0.20) is only the layer put back in the garden.
+- Platform fill (`earth.platform-fill`): mineral soil between the stripped ground and -0.50, `work-backfill` for all of it. Dug mineral
+  soil left after the backfill goes in first, the rest is bought as `crushed-stone`. Soft, organic, made and swelling soil is not reused.
+- `work-soil-removal` = excavation - backfill - own soil in the fill, not below 0. `metrics.excavationVolume` = `work-excavation`.
+  Default house (loam, 3°): topsoil 141.8 m3, excavation 39.9 m3, removal 0; backfill and fill together 164.7 m3.
 - Pipes, ducts, cables: length of the drawn route.
+- Room cables run parallel to the walls above the ceiling and drop vertically; sockets and switches keep clear of columns. Default
+  house: `copper-cable` 412.7 m, `conduit` 302.0 m, `data-cable` 59.6 m.
 - Delivery: 4 % of purchased materials except concretes, whose pack is already "delivered". A teaching rule. Tax: `null`.
 
 ## Simplifications
+- Peat deeper than 0.50 stays under the platform in the model. A real project replaces it or crosses it with piles.
+- Roof edge: `slab.edge-guard` until `walls.scaffold`, then `scaffold.guard-rail` until the last roof work (`solar.pv`). Both are priced
+  inside the formwork and the scaffold.
+- Soakaways are at least 5 m from the walls, 0.5 m from the plot border. In houses longer than about 16 m the east one moves to the
+  south-east, where 5 m still fits. Their pipes fall all the way.
 - Strip footings fill the whole trench; pads, their fill and the ground slab are one operation.
 - Partitions stop just above the ceiling, under the beams. Services share the space above the ceiling and may touch there.
 - Pipes and cables run through walls without drawn holes; soil is not cut around pipes and piles.

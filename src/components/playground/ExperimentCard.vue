@@ -30,7 +30,7 @@ const rows = computed(() =>
       from,
       to,
       delta: to - from,
-      share: from ? ((to - from) / Math.abs(from)) * 100 : null,
+      share: from && !metric.unit.startsWith('°') ? ((to - from) / Math.abs(from)) * 100 : null,
     }
   }),
 )
@@ -117,7 +117,7 @@ watch(
           <td class="num">
             {{ formatDelta(row.delta, row.digits) }}
             <span v-if="row.share !== null" class="block text-xs text-ink-3">{{
-              formatDelta(row.share, 0, ' %')
+              formatDelta(row.share, Math.abs(row.share) < 1 ? 1 : 0, ' %')
             }}</span>
           </td>
         </tr>

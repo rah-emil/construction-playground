@@ -181,6 +181,8 @@ function layers(context: SceneContext): OverlayItem[] {
   const x = CUT_X
   const z = 4
   const shown = visibleDepth(context)
+  /** The boreholes end here; the block of the model can go deeper. */
+  const described = Math.min(shown, depthsOf(soil).at(-1)!.to)
   const items: OverlayItem[] = depthsOf(soil)
     .filter((layer) => layer.from < shown - 0.05)
     .map((layer, i) => ({
@@ -200,10 +202,16 @@ function layers(context: SceneContext): OverlayItem[] {
     id: 'scale',
     dimension: {
       from: v(x, ground(-6), -6),
-      to: v(x, ground(-6) - shown, -6),
-      text: `${formatNumber(shown, 1)} м`,
+      to: v(x, ground(-6) - described, -6),
+      text: `${formatNumber(described, 2)} м`,
     },
   })
+  if (shown - described > 0.3)
+    items.push({
+      id: 'unknown',
+      label: 'Ниже не исследовано',
+      labelAt: v(x, ground(0) - (described + shown) / 2, 0),
+    })
   if (wet > shown)
     items.push({
       id: 'deep-water',

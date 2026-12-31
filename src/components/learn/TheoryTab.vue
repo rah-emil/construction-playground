@@ -41,7 +41,8 @@ const SHORT_LIST = 3
 </script>
 
 <template>
-  <div class="grid gap-4">
+  <!-- One column of minmax(0, 1fr): a wide table scrolls in its own box and does not stretch the panel. -->
+  <div class="grid grid-cols-1 gap-4">
     <section v-if="stage.manifest.goal || stage.manifest.outcomes.length">
       <p>{{ stage.manifest.goal }}</p>
       <details class="mt-1.5 text-sm">

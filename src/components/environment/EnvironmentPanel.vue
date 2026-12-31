@@ -9,11 +9,12 @@ import {
   SCENARIOS,
   SITE_PARAMETERS,
   SOILS,
-  adjustmentsFor,
   climateParameterOrigin,
+  explainAdjustments,
   formatParameter,
   type ClimateParameter,
 } from '@/environment'
+import { formatNumber } from '@/services/format'
 import { useProjectStore } from '@/stores/project'
 import { useUiStore } from '@/stores/ui'
 import EnvironmentChanges from './EnvironmentChanges.vue'
@@ -24,11 +25,13 @@ import SoilSection from './SoilSection.vue'
 const project = useProjectStore()
 const ui = useUiStore()
 const heading = useTemplateRef('heading')
+const panel = useTemplateRef('panel')
 
 const environment = computed(() => project.context.environment)
 const soil = computed(() => environment.value.soil)
 const climate = computed(() => environment.value.climate)
-const adjustments = computed(() => adjustmentsFor(environment.value))
+const adjustments = computed(() => explainAdjustments(environment.value, project.params))
+const cm = (metres: number) => `${formatNumber(metres * 100, 0)} см`
 const climateFacts = computed(() =>
   (Object.keys(CLIMATE_PARAMETERS) as ClimateParameter[]).map((parameter) => ({
     parameter,
@@ -55,11 +58,17 @@ onMounted(() => {
   heading.value?.focus()
   document.addEventListener('keydown', onKey)
 })
-onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
+onBeforeUnmount(() => {
+  document.removeEventListener('keydown', onKey)
+  // Whatever closed the panel: the focus must not fall to the start of the page.
+  if (panel.value?.contains(document.activeElement))
+    document.querySelector<HTMLElement>('[data-testid="env-open"]')?.focus()
+})
 </script>
 
 <template>
   <aside
+    ref="panel"
     class="fixed top-12 bottom-0 left-0 z-30 flex w-[min(460px,100vw)] flex-col border-r border-ink-2 bg-panel shadow-[6px_0_18px_rgb(22_29_33/0.14)]"
     aria-label="Условия участка"
     data-testid="env-panel"
@@ -168,13 +177,32 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
         />
       </section>
 
-      <section v-if="adjustments.notes.length" class="mt-6">
+      <section v-if="adjustments.changes.length" class="mt-6" data-testid="env-model-changes">
         <h3 class="section-title">Что условия меняют в учебной модели</h3>
         <ul class="rows mt-1 text-sm">
-          <li v-for="note in adjustments.notes" :key="note.effect" class="py-1.5">
+          <li v-for="note in adjustments.changes" :key="note.effect" class="py-1.5">
             <b>{{ note.effect }}.</b> {{ note.reason }}
           </li>
         </ul>
+      </section>
+
+      <section class="mt-6" data-testid="env-insulation">
+        <h3 class="section-title">Хватает ли утеплителя</h3>
+        <ul class="rows mt-1 text-sm">
+          <li v-for="item in adjustments.insulation" :key="item.part" class="py-1.5">
+            <b>{{ item.part === 'wall' ? 'Стены' : 'Крыша' }}: сейчас {{ cm(item.current) }}.</b>
+            Для этого климата учебный ориентир — от {{ cm(item.recommended) }}:
+            <span :class="item.enough ? 'text-good' : 'text-bad'">{{
+              item.enough ? 'достаточно' : `не хватает ${cm(item.recommended - item.current)}`
+            }}</span>.
+          </li>
+          <li v-for="note in adjustments.insulationReasons" :key="note.effect" class="py-1.5 text-ink-2">
+            {{ note.reason }}
+          </li>
+        </ul>
+        <p class="mt-1 text-xs text-ink-3">
+          Климат сам не меняет толщину утеплителя: её задаёте вы в параметрах дома в «Экспериментах».
+        </p>
       </section>
     </div>
   </aside>

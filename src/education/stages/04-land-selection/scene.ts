@@ -55,8 +55,8 @@ export const overlays: StageOverlays = (context) => {
     { id: 'plot', title: 'Участок и его границы', items: plot(context) },
     { id: 'access', title: 'Подъезд и сети', items: access(context) },
     { id: 'setbacks', title: 'Отступы (учебные 3 м)', items: setbacks(context) },
-    { id: 'coverage', title: 'Покрытие: 100 клеток участка', items: coverage(context) },
-    { id: 'density', title: 'Одинаковая плотность, разное покрытие', items: density(context) },
+    { id: 'coverage', title: 'Процент застройки: 100 клеток участка', items: coverage(context) },
+    { id: 'density', title: 'Одинаковая плотность, разный процент застройки', items: density(context) },
     { id: 'rights', title: 'Чужие права на вашей земле', items: rights(context) },
     { id: 'nature', title: 'Подсказки природы', items: nature(context) },
     { id: 'permits', title: 'Шаги разрешений', items: permits(context) },
@@ -429,8 +429,8 @@ function permits(context: SceneContext): OverlayItem[] {
   const names = [
     'Проверка зоны и прав',
     '1. Предварительное мнение',
-    '2. Градостроительное разрешение',
-    '3. Строительное разрешение',
+    '2. Планировочное разрешение',
+    '3. Разрешение на строительство',
     '4. Стройка и надзор',
     '5. Свидетельство об одобрении',
   ]

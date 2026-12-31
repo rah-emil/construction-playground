@@ -1,6 +1,7 @@
 import type { BuildingElement, BuildingModel, LayerId } from '@/domain/building'
 import type { BoxPrimitive, Primitive, Vec3 } from '@/domain/geometry'
 import { operationIndex } from './operations'
+import { isPreExisting } from './timeline'
 import { PLOT } from './params'
 import { elementsAt } from './timeline'
 
@@ -133,8 +134,8 @@ function elementIssues(e: BuildingElement): ModelIssue[] {
   const removed = e.removedBy ? operationIndex(e.removedBy) : Infinity
   if (added === undefined) report(`Неизвестная операция «${e.addedBy}»`)
   if (removed === undefined) report(`Неизвестная операция «${e.removedBy}»`)
-  // Wild plants exist only before the first operation: added and removed by it.
-  if (removed < added || (removed === added && added !== 0)) report('Удаляется раньше, чем появляется')
+  // Ground and wild plants exist before all operations, so any of them may remove these.
+  if (!isPreExisting(e) && removed <= added) report('Удаляется раньше, чем появляется')
   if (e.geometry.length === 0) report('Нет геометрии')
   for (const p of e.geometry) {
     const problem = shapeProblem(p)

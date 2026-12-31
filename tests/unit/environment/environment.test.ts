@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest'
+import { DEFAULT_PARAMS, generateBuilding } from '@/construction'
+import type { HouseParams } from '@/domain/building'
 import type {
   EnvironmentParameter,
   EnvironmentState,
@@ -21,6 +23,7 @@ import {
   diffEnvironments,
   ENVIRONMENT_PARAMETERS,
   evaluateRules,
+  explainAdjustments,
   LEVELS_ORDER,
   resolveEnvironment,
   RULE_REFERENCES,
@@ -415,5 +418,39 @@ describe('adjustmentsFor', () => {
         }
       }
     }
+  })
+})
+
+describe('explainAdjustments', () => {
+  const cold = resolveEnvironment(withClimate({ frostDepth: 1.2, minTemperature: -25 }))
+  const about = (params: Partial<HouseParams>) => explainAdjustments(cold, { ...DEFAULT_PARAMS, ...params })
+
+  it('names a deeper footing only for foundations that have one', () => {
+    const topics = (foundation: HouseParams['foundation']) =>
+      about({ foundation }).changes.map((note) => note.topic)
+    expect(topics('raft')).not.toContain('footing')
+    expect(topics('pile')).not.toContain('footing')
+    expect(topics('strip')).toContain('footing')
+    expect(topics('pad')).toContain('footing')
+  })
+
+  it('agrees with the generator: deeper frost digs deeper under a strip, not under a raft', () => {
+    const dug = (foundation: HouseParams['foundation'], frostDepth: number) =>
+      generateBuilding({ ...DEFAULT_PARAMS, foundation }, resolveEnvironment(withClimate({ frostDepth })))
+        .metrics.excavationVolume
+    expect(dug('raft', 1.2)).toBeCloseTo(dug('raft', 0.6))
+    expect(dug('strip', 1.2)).toBeGreaterThan(dug('strip', 0.6))
+  })
+
+  it('compares the insulation of this house with the recommendation', () => {
+    // 0.04 + 0.0035 * 30 = 0.145 m, rounded to centimetres; a render facade has no insulation at all.
+    const wall = (params: Partial<HouseParams>) => about(params).insulation[0]!
+    expect(wall({ wallInsulationThickness: 0.08 }).enough).toBe(false)
+    expect(wall({ wallInsulationThickness: 0.2 }).enough).toBe(true)
+    expect(wall({ wallInsulationThickness: 0.2, facade: 'plain-render' })).toMatchObject({
+      current: 0,
+      enough: false,
+    })
+    expect(about({}).changes.some((note) => note.topic === 'insulation')).toBe(false)
   })
 })

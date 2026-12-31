@@ -2,6 +2,7 @@
 import { computed, nextTick, useTemplateRef, watch, type Component } from 'vue'
 import EmptyState from '@/components/ui/EmptyState.vue'
 import { STAGE_STATUS_LABELS, stageNumber } from '@/services/format'
+import { useDraftsStore } from '@/stores/drafts'
 import { useLearningStore } from '@/stores/learning'
 import { useLessonStore } from '@/stores/lesson'
 import { LESSON_TABS, useUiStore, type LessonTab } from '@/stores/ui'
@@ -32,6 +33,7 @@ const TABS: Record<LessonTab, Component> = {
 const ui = useUiStore()
 const lesson = useLessonStore()
 const learning = useLearningStore()
+const drafts = useDraftsStore()
 const body = useTemplateRef('body')
 
 const manifest = computed(() => lesson.manifest)
@@ -46,6 +48,10 @@ const marks = computed<Partial<Record<LessonTab, boolean>>>(() => {
 })
 /** The element card and the estimate come from the model and work without the lesson. */
 const needsLesson = computed(() => !['element', 'estimate'].includes(ui.tab))
+/** Tabs of a lesson start anew for another stage and after a reset: they read their drafts once. */
+const tabKey = computed(() =>
+  needsLesson.value ? `${ui.tab}/${lesson.stage?.manifest.id}/${drafts.epoch}` : ui.tab,
+)
 
 watch(
   [() => ui.tab, () => lesson.stageId, () => lesson.substageId],
@@ -56,11 +62,19 @@ watch(
 )
 
 function onTabKey(event: KeyboardEvent) {
-  const shift = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 5, ArrowUp: -5 }[event.key]
-  if (!shift) return
-  event.preventDefault()
+  const { length } = LESSON_TABS
   const index = LESSON_TABS.findIndex((tab) => tab.id === ui.tab)
-  ui.tab = LESSON_TABS[(index + shift + LESSON_TABS.length) % LESSON_TABS.length]!.id
+  const next = {
+    ArrowRight: index + 1,
+    ArrowLeft: index - 1,
+    ArrowDown: index + 5,
+    ArrowUp: index - 5,
+    Home: 0,
+    End: length - 1,
+  }[event.key]
+  if (next === undefined) return
+  event.preventDefault()
+  ui.tab = LESSON_TABS[(next + length) % length]!.id
   void nextTick(() => document.getElementById(`tab-${ui.tab}`)?.focus())
 }
 </script>
@@ -107,7 +121,7 @@ function onTabKey(event: KeyboardEvent) {
       :aria-labelledby="`tab-${ui.tab}`"
       class="min-h-0 flex-1 overflow-y-auto px-4 pt-3 pb-10 -outline-offset-2"
     >
-      <component :is="TABS[ui.tab]" v-if="lesson.stage || !needsLesson" />
+      <component :is="TABS[ui.tab]" v-if="lesson.stage || !needsLesson" :key="tabKey" />
       <p v-else-if="lesson.status === 'loading'" role="status" class="text-ink-2">Загружается урок…</p>
       <EmptyState v-else-if="lesson.status === 'error'" title="Урок не открылся" data-testid="stage-error">
         <p>Материалы этапа не загрузились. Модель, смета и карточки элементов работают без них.</p>

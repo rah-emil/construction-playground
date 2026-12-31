@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed } from 'vue'
 import EmptyState from '@/components/ui/EmptyState.vue'
+import { useDraft } from '@/composables/useDraft'
 import { scoreQuiz } from '@/services/tasks'
 import { useLearningStore } from '@/stores/learning'
 import { useLessonStore } from '@/stores/lesson'
@@ -8,20 +9,15 @@ import { useLessonStore } from '@/stores/lesson'
 const lesson = useLessonStore()
 const learning = useLearningStore()
 const questions = computed(() => lesson.stage!.quiz)
-const answers = ref<(number | null)[]>([])
+const blank = () => questions.value.map((): number | null => null)
+const { answers } = useDraft('quiz', () => {
+  const saved = learning.recordOf(lesson.stage!.manifest.id).quiz?.answers
+  return { answers: saved?.length === questions.value.length ? [...saved] : blank() }
+})
 
 const answered = computed(() => answers.value.filter((answer) => answer !== null).length)
 const finished = computed(() => questions.value.length > 0 && answered.value === questions.value.length)
 const score = computed(() => scoreQuiz(questions.value, answers.value))
-
-watch(
-  () => lesson.stageId,
-  () => {
-    const saved = learning.recordOf(lesson.stage!.manifest.id).quiz?.answers
-    answers.value = saved?.length === questions.value.length ? [...saved] : questions.value.map(() => null)
-  },
-  { immediate: true },
-)
 
 function answer(question: number, option: number) {
   if (answers.value[question] !== null) return
@@ -30,7 +26,7 @@ function answer(question: number, option: number) {
     learning.recordQuiz(lesson.stage!.manifest.id, { answers: [...answers.value], ...score.value })
 }
 function retry() {
-  answers.value = questions.value.map(() => null)
+  answers.value = blank()
 }
 function optionState(question: number, option: number) {
   const chosen = answers.value[question]

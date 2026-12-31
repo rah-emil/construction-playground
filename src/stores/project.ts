@@ -13,6 +13,7 @@ import {
   type ClimateOverrides,
 } from '@/environment'
 import { cloneJson, isRecord, sameJson } from '@/services/json'
+import { mergeFields, mergeRecords, mergeValue } from '@/services/merge'
 import { getContext, getEstimate } from '@/services/model'
 
 export interface Variant {
@@ -49,16 +50,54 @@ function readVariant(saved: unknown): Variant {
 }
 
 const initialVariant = (): Variant => readVariant(undefined)
+/** The second variant of the comparison starts different, otherwise there is nothing to compare. */
+const initialVariantB = (): Variant => {
+  const { params, environment } = initialVariant()
+  return { params: { ...params, wallBlock: 'aac', wallInsulationThickness: 0.12 }, environment }
+}
+
+export interface ProjectData extends Variant {
+  saved: SavedVariant[]
+  compareA: Variant
+  compareB: Variant
+}
+
+/** Whatever is missing or damaged gets its initial value. */
+function readProject(data: unknown): ProjectData {
+  const source = isRecord(data) ? data : {}
+  return {
+    ...readVariant(source),
+    saved: (Array.isArray(source.saved) ? source.saved : []).filter(isRecord).map((item, index) => ({
+      ...readVariant(item),
+      id: typeof item.id === 'string' ? item.id : `variant-${index}`,
+      name: typeof item.name === 'string' ? item.name : `Вариант ${index + 1}`,
+      createdAt: typeof item.createdAt === 'string' ? item.createdAt : '',
+    })),
+    compareA: isRecord(source.compareA) ? readVariant(source.compareA) : initialVariant(),
+    compareB: isRecord(source.compareB) ? readVariant(source.compareB) : initialVariantB(),
+  }
+}
+
+const byId = (variants: SavedVariant[]) => Object.fromEntries(variants.map((item) => [item.id, item]))
+
+/** The project of two tabs: the last change of each value wins, saved variants of both are kept. */
+export function mergeProject(base: unknown, mine: unknown, theirs: unknown): ProjectData {
+  const [a, b, c] = [readProject(base), readProject(mine), readProject(theirs)]
+  return {
+    params: mergeFields(a.params, b.params, c.params),
+    environment: mergeValue(a.environment, b.environment, c.environment),
+    saved: Object.values(mergeRecords(byId(a.saved), byId(b.saved), byId(c.saved))),
+    compareA: mergeValue(a.compareA, b.compareA, c.compareA),
+    compareB: mergeValue(a.compareB, b.compareB, c.compareB),
+  }
+}
 
 export const useProjectStore = defineStore('project', () => {
   const params = ref<HouseParams>(initialVariant().params)
   const environment = ref<AdjustableEnvironmentState>(initialVariant().environment)
   const saved = ref<SavedVariant[]>([])
   const compareA = ref<Variant>(initialVariant())
-  const compareB = ref<Variant>({
-    ...initialVariant(),
-    params: { ...initialVariant().params, wallBlock: 'aac', wallInsulationThickness: 0.12 },
-  })
+  const compareB = ref<Variant>(initialVariantB())
   /** Conditions before the last series of changes, for "what changed -> what to reconsider". */
   const environmentBefore = shallowRef<EnvironmentState | null>(null)
 
@@ -140,19 +179,13 @@ export const useProjectStore = defineStore('project', () => {
     }
   }
   function restore(data: unknown) {
-    const source = isRecord(data) ? data : {}
-    const current = readVariant(source)
-    params.value = current.params
-    environment.value = current.environment
+    const next = readProject(data)
+    params.value = next.params
+    environment.value = next.environment
     environmentBefore.value = null
-    saved.value = (Array.isArray(source.saved) ? source.saved : []).filter(isRecord).map((item, index) => ({
-      ...readVariant(item),
-      id: typeof item.id === 'string' ? item.id : `variant-${index}`,
-      name: typeof item.name === 'string' ? item.name : `Вариант ${index + 1}`,
-      createdAt: typeof item.createdAt === 'string' ? item.createdAt : '',
-    }))
-    if (source.compareA) compareA.value = readVariant(source.compareA)
-    if (source.compareB) compareB.value = readVariant(source.compareB)
+    saved.value = next.saved
+    compareA.value = next.compareA
+    compareB.value = next.compareB
   }
 
   return {

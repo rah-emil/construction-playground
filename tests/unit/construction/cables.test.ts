@@ -1,0 +1,50 @@
+import { describe, expect, it } from 'vitest'
+import type { HouseParams } from '@/domain/building'
+import { createPlan } from '@/construction/plan'
+import { levelsFor } from '@/construction'
+import { build } from './helpers'
+
+const houses: [string, Partial<HouseParams>][] = [
+  ['default', {}],
+  ['small', { length: 13, width: 8.6, storeyHeight: 3.2 }],
+  ['large', { length: 18, width: 12, storeyHeight: 4 }],
+  ['long and narrow', { length: 18, width: 8.6 }],
+]
+
+describe.each(houses)('cables of the %s house', (_name, params) => {
+  const model = build(params)
+  const routes = model.elements
+    .filter((e) => e.id.startsWith('cable.') || e.id === 'data.cables' || e.id === 'solar.pv-cable')
+    .flatMap((e) =>
+      e.geometry.flatMap((g) =>
+        g.type === 'tube' ? g.points.slice(1).map((b, i) => ({ id: e.id, a: g.points[i]!, b })) : [],
+      ),
+    )
+
+  it('run only along the walls or straight up and down', () => {
+    expect(routes.length).toBeGreaterThan(50)
+    const slanted = routes.filter(
+      ({ a, b }) => [a.x - b.x, a.y - b.y, a.z - b.z].filter((d) => Math.abs(d) > 1e-6).length !== 1,
+    )
+    expect(slanted).toEqual([])
+  })
+
+  it('keep clear of the columns', () => {
+    const { columns } = createPlan(model.params, levelsFor(model.params))
+    const hits = routes.flatMap(({ id, a, b }) =>
+      columns
+        .filter(({ rect: r }) => {
+          const gap = 0.01
+          return (
+            Math.max(a.x, b.x) > r.u0 - gap &&
+            Math.min(a.x, b.x) < r.u1 + gap &&
+            Math.max(a.z, b.z) > r.v0 - gap &&
+            Math.min(a.z, b.z) < r.v1 + gap &&
+            Math.min(a.y, b.y) < 3
+          )
+        })
+        .map((c) => `${id} ${c.id} ${JSON.stringify([a, b])}`),
+    )
+    expect(hits).toEqual([])
+  })
+})

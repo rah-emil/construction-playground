@@ -81,15 +81,57 @@ export function overlaps(a: Rect, b: Rect, gap = 3): boolean {
   )
 }
 
-/** Greedy placement: important labels first, each tries a few positions around its anchor, the rest is hidden. */
-export function placeLabels(
-  labels: { anchor: ScreenPoint; width: number; height: number; centred: boolean }[],
+/** Free space between a label and the edge of the canvas or a toolbar, px. */
+const MARGIN = 6
+/** A label moved further than this from its natural place would not be read as belonging to its anchor. */
+const MAX_NUDGE = 240
+
+/** Moves a label into the canvas and out from under toolbars; null when there is no such place nearby. */
+export function nudge(
+  rect: Rect,
   viewport: { width: number; height: number },
+  obstacles: readonly Rect[],
+): Rect | null {
+  const { width, height } = rect
+  const right = viewport.width - width - MARGIN
+  const bottom = viewport.height - height - MARGIN
+  if (right < MARGIN || bottom < MARGIN) return null
+  const clamp = (x: number, y: number): Rect => ({
+    x: Math.max(MARGIN, Math.min(right, x)),
+    y: Math.max(MARGIN, Math.min(bottom, y)),
+    width,
+    height,
+  })
+  const free = (r: Rect): boolean => !obstacles.some((o) => overlaps(r, o, MARGIN - 1))
+  const start = clamp(rect.x, rect.y)
+  if (free(start)) return start
+  const shift = (r: Rect): number => Math.hypot(r.x - rect.x, r.y - rect.y)
+  return (
+    obstacles
+      .flatMap((o) => [
+        clamp(o.x + o.width + MARGIN, start.y),
+        clamp(o.x - width - MARGIN, start.y),
+        clamp(start.x, o.y + o.height + MARGIN),
+        clamp(start.x, o.y - height - MARGIN),
+      ])
+      .filter((r) => free(r) && shift(r) <= MAX_NUDGE)
+      .sort((a, b) => shift(a) - shift(b))[0] ?? null
+  )
+}
+
+/**
+ * Greedy placement: important labels first, each tries a few positions around its anchor, then the same positions
+ * moved into the free area; the rest is hidden.
+ */
+export function placeLabels(
+  labels: { anchor: ScreenPoint; width: number; height: number; centred: boolean; fixed?: boolean }[],
+  viewport: { width: number; height: number },
+  obstacles: readonly Rect[] = [],
 ): (Rect | null)[] {
   const taken: Rect[] = []
-  return labels.map(({ anchor, width, height, centred }) => {
+  return labels.map(({ anchor, width, height, centred, fixed }) => {
     if (anchor.x < 0 || anchor.y < 0 || anchor.x > viewport.width || anchor.y > viewport.height) return null
-    const candidates = centred
+    const offsets = centred
       ? [[-width / 2, -height / 2]]
       : [
           [-width / 2, -height - 14],
@@ -98,20 +140,14 @@ export function placeLabels(
           [-width / 2, 14],
           [-width / 2, -height * 2 - 20],
         ]
-    for (const [dx, dy] of candidates) {
-      const rect = { x: anchor.x + dx!, y: anchor.y + dy!, width, height }
-      if (
-        rect.x < 2 ||
-        rect.y < 2 ||
-        rect.x + width > viewport.width - 2 ||
-        rect.y + height > viewport.height - 2
-      )
-        continue
-      if (taken.some((other) => overlaps(rect, other))) continue
-      taken.push(rect)
-      return rect
-    }
-    return null
+    const natural = offsets.map(([dx, dy]) => ({ x: anchor.x + dx!, y: anchor.y + dy!, width, height }))
+    const moved = natural.map((rect) => nudge(rect, viewport, obstacles))
+    const inPlace = natural.filter((rect, i) => moved[i]?.x === rect.x && moved[i]?.y === rect.y)
+    const choice = [...inPlace, ...(fixed ? [] : moved)].find(
+      (rect) => rect && !taken.some((other) => overlaps(rect, other)),
+    )
+    if (choice) taken.push(choice)
+    return choice ?? null
   })
 }
 
@@ -191,6 +227,8 @@ export class LabelLayer {
   private readonly root: HTMLElement
   private readonly svg: SVGSVGElement
   private readonly views = new Map<string, LabelView>()
+  /** Toolbars above the canvas. */
+  obstacles: Rect[] = []
   private lines: LineItem[] = []
   private paths = new Map<string, SVGPathElement>()
   private leader: SVGPathElement
@@ -282,8 +320,11 @@ export class LabelLayer {
         width: view.width,
         height: view.height,
         centred: view.item.kind !== 'note',
+        // Metre marks belong to their grid line.
+        fixed: view.item.kind === 'mark',
       })),
       { width, height },
+      this.obstacles,
     )
     for (const view of views) view.rect = null
     visible.forEach((view, i) => (view.rect = rects[i]!))

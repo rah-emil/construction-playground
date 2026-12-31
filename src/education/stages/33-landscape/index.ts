@@ -80,7 +80,7 @@ export default defineStage({
       referenceIds: ['epa-permeable-pavement'],
     },
     {
-      text: 'Дождевую воду на Кипре нельзя отправлять в бытовую канализацию.',
+      text: 'В районе Лимасола дождевую воду нельзя отправлять в бытовую канализацию.',
       kind: 'regulation',
       referenceIds: ['cy-eoa-sewer-faq'],
     },
@@ -90,7 +90,7 @@ export default defineStage({
       referenceIds: ['epa-watering-tips'],
     },
     {
-      text: 'Американское руководство советует окружать бассейн барьером не ниже 48 дюймов, около 1,2 м. Кипрские требования проверяют отдельно.',
+      text: 'Американское руководство советует окружать бассейн барьером не ниже 48 дюймов, около 1,2 м снаружи, с просветами не больше 4 дюймов. Кипрские требования проверяют отдельно.',
       kind: 'regional-practice',
       referenceIds: ['cpsc-pool-barriers'],
     },

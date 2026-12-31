@@ -11,6 +11,8 @@ interface Source {
   camera: () => { preset: NonNullable<StageView['camera']>; at: number }
   selected: () => string | null
   tool?: () => 'orbit' | 'walk' | 'measure'
+  /** Toolbars drawn over the canvas: labels keep clear of them. */
+  chrome?: () => HTMLElement[]
   onSelect?: (id: string | null) => void
   onMeasure?: (measurement: { from: Vec3; to: Vec3; distance: number } | null) => void
 }
@@ -70,9 +72,40 @@ export function useHouseScene(
     if (source.tool) cleanup.push(watch(source.tool, (tool) => target.setMode(tool), { immediate: true }))
     if (source.onSelect) cleanup.push(target.onSelect(source.onSelect))
     if (source.onMeasure) cleanup.push(target.onMeasure(source.onMeasure))
-    const observer = new ResizeObserver(() => target.resize())
+    const observer = new ResizeObserver(() => {
+      target.resize()
+      measureChrome()
+    })
+    const watched = new Set<HTMLElement>()
+    const measureChrome = () => {
+      if (!source.chrome || !canvas.value) return
+      const origin = canvas.value.getBoundingClientRect()
+      const parts = source.chrome()
+      for (const part of parts) if (!watched.has(part)) observer.observe(part)
+      for (const part of watched) if (!parts.includes(part)) observer.unobserve(part)
+      watched.clear()
+      parts.forEach((part) => watched.add(part))
+      target.setLabelObstacles(
+        parts
+          .map((part) => part.getBoundingClientRect())
+          .filter((rect) => rect.width > 0 && rect.height > 0)
+          .map(({ left, top, width, height }) => ({
+            x: left - origin.left,
+            y: top - origin.top,
+            width,
+            height,
+          })),
+      )
+    }
     observer.observe(canvas.value!)
-    cleanup.push(() => observer.disconnect())
+    // Toolbars are siblings of the canvas and come and go with the tools.
+    const siblings = new MutationObserver(measureChrome)
+    if (source.chrome) siblings.observe(canvas.value!.parentElement!, { childList: true })
+    measureChrome()
+    cleanup.push(() => {
+      observer.disconnect()
+      siblings.disconnect()
+    })
   }
 
   onMounted(start)

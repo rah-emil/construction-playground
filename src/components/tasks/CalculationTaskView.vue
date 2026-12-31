@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
+import { useDraft } from '@/composables/useDraft'
 import type { CalculationTask } from '@/domain/education'
 import { formatNumber, unitLabel } from '@/services/format'
 import { checkCalculation } from '@/services/tasks'
@@ -10,10 +11,14 @@ const props = defineProps<{ task: CalculationTask }>()
 const emit = defineEmits<{ solved: [solved: boolean] }>()
 const project = useProjectStore()
 
-const input = ref('')
-const invalid = ref(false)
-const result = ref<ReturnType<typeof checkCalculation> | null>(null)
-const showSolution = ref(false)
+const { input, invalid, result, showSolution } = useDraft(`task/${props.task.id}`, () => ({
+  input: '',
+  invalid: false,
+  result: null as ReturnType<typeof checkCalculation> | null,
+  showSolution: false,
+}))
+// The house may have changed while the tab was closed, the answer with it.
+if (result.value) result.value = checkCalculation(props.task, input.value, project.context)
 const givens = computed(() => props.task.givens(project.context))
 const unit = computed(() => props.task.answer(project.context).unit)
 

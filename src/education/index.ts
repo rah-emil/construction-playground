@@ -1,15 +1,20 @@
-/** Public entry of the educational content. Stages are discovered by directory: no registry to edit. */
+/**
+ * Public entry of the educational content. Stages are discovered by directory: no registry to edit.
+ * Sources, experiments and the glossary are separate modules, so that only the screens that use them load them.
+ */
 import type { Reference } from '@/domain/common'
 import type {
   BlockId,
-  Experiment,
-  GlossaryTerm,
   LoadedStage,
   QuizQuestion,
   StageId,
   StageManifest,
   StageModule,
 } from '@/domain/education'
+
+export { EXPERIMENTS } from './experiments'
+export { GLOSSARY } from './glossary'
+export { REFERENCES } from './references'
 
 export const BLOCKS: { id: BlockId; title: string }[] = [
   { id: 'A', title: 'Основы строительства' },
@@ -33,18 +38,6 @@ const manifests = import.meta.glob<StageManifest>('./stages/*/manifest.json', {
 
 export const STAGES: StageManifest[] = Object.values(manifests).sort((a, b) => a.order - b.order)
 
-const referenceFiles = import.meta.glob<Reference[]>('./references/*.json', {
-  eager: true,
-  import: 'default',
-})
-
-/** Sources shared by several stages, the catalogue and the environment profiles. */
-export const REFERENCES: Map<string, Reference> = new Map(
-  Object.values(referenceFiles)
-    .flat()
-    .map((reference) => [reference.id, reference]),
-)
-
 const modules = import.meta.glob<StageModule>('./stages/*/index.ts', { import: 'default' })
 const theories = import.meta.glob<string>('./stages/*/theory.md', { query: '?raw', import: 'default' })
 const quizzes = import.meta.glob<QuizQuestion[]>('./stages/*/quiz.json', { import: 'default' })
@@ -64,11 +57,12 @@ async function load(id: StageId): Promise<LoadedStage> {
   const references = stageReferences[`${path}/references.json`]
   if (!manifest || !module || !theory || !quiz || !references) throw new Error(`Этап «${id}» не найден`)
 
-  const [loadedModule, theoryText, questions, entries] = await Promise.all([
+  const [loadedModule, theoryText, questions, entries, { REFERENCES }] = await Promise.all([
     module(),
     theory(),
     quiz(),
     references(),
+    import('./references'),
   ])
   return {
     manifest,
@@ -98,14 +92,3 @@ export function loadStage(id: StageId): Promise<LoadedStage> {
 export function getStage(id: string): StageManifest | undefined {
   return STAGES.find((stage) => stage.id === id)
 }
-
-const experimentFiles = import.meta.glob<Experiment>('./experiments/*.ts', { eager: true, import: 'default' })
-export const EXPERIMENTS: Experiment[] = Object.values(experimentFiles)
-
-const glossaryFiles = import.meta.glob<GlossaryTerm[]>('./glossary/*.json', {
-  eager: true,
-  import: 'default',
-})
-export const GLOSSARY: GlossaryTerm[] = Object.values(glossaryFiles)
-  .flat()
-  .sort((a, b) => a.ru.localeCompare(b.ru, 'ru'))

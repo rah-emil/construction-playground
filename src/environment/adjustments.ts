@@ -1,3 +1,4 @@
+import type { HouseParams } from '@/domain/building'
 import type { EnvironmentAdjustments, ResolvedEnvironment } from '@/domain/environment'
 import { annualPrecipitation } from './climates'
 import { atLeast } from './levels'
@@ -11,6 +12,11 @@ export const ADJUSTMENT_LIMITS = {
   wallInsulationMin: { min: 0.04, max: 0.2 },
   roofInsulationMin: { min: 0.06, max: 0.3 },
 } as const
+
+/** What a note is about. Insulation is only advice: the learner sets its thickness, the generator does not touch it. */
+type AdjustmentTopic = 'footing' | 'gravel' | 'drainage' | 'insulation'
+export type AdjustmentNote = EnvironmentAdjustments['notes'][number] & { topic: AdjustmentTopic }
+export type ExplainedAdjustments = Omit<EnvironmentAdjustments, 'notes'> & { notes: AdjustmentNote[] }
 
 const TEACHING = 'Учебное допущение, не расчёт.'
 
@@ -26,9 +32,9 @@ const m = (metres: number) => `${metres.toLocaleString('ru-RU', { maximumFractio
  * Visible consequences for the teaching house. Simple monotonic formulas (docs/environment-model.md),
  * not a foundation or insulation design.
  */
-export function adjustmentsFor(env: ResolvedEnvironment): EnvironmentAdjustments {
+export function adjustmentsFor(env: ResolvedEnvironment): ExplainedAdjustments {
   const { climate, soil, site } = env
-  const notes: EnvironmentAdjustments['notes'] = []
+  const notes: AdjustmentNote[] = []
   const water = highestGroundwater(site)
   const frost = climate.frostDepth
   const isRock = soil.id === 'rock'
@@ -44,6 +50,7 @@ export function adjustmentsFor(env: ResolvedEnvironment): EnvironmentAdjustments
 
   if (forFrost > base) {
     notes.push({
+      topic: 'footing',
       parameter: 'frostDepth',
       effect: `Подошва фундамента не выше ${m(bounded(forFrost, ADJUSTMENT_LIMITS.footingDepth))} от поверхности`,
       reason:
@@ -56,6 +63,7 @@ export function adjustmentsFor(env: ResolvedEnvironment): EnvironmentAdjustments
   }
   if (forWeakSoil > base) {
     notes.push({
+      topic: 'footing',
       parameter: 'soil',
       effect:
         forWeakSoil > ADJUSTMENT_LIMITS.footingDepth.max
@@ -71,11 +79,13 @@ export function adjustmentsFor(env: ResolvedEnvironment): EnvironmentAdjustments
   }
   if (forSwelling > 0) {
     notes.push({
+      topic: 'footing',
       parameter: 'soil',
       effect: `Подошва не выше ${m(forSwelling)} от поверхности`,
       reason:
         'Верх набухающей глины то сохнет, то намокает и двигается сильнее всего. Настоящую глубину этой зоны ' +
-        `показывают только изыскания. ${TEACHING}`,
+        'показывают только изыскания. В этом профиле подвижная зона глубже показанной подошвы, поэтому одного ' +
+        `такого углубления недостаточно: нужны сваи, особая плита или замена грунта по расчёту. ${TEACHING}`,
     })
   }
 
@@ -85,6 +95,7 @@ export function adjustmentsFor(env: ResolvedEnvironment): EnvironmentAdjustments
   if (weak >= 1) {
     bed += 0.2
     notes.push({
+      topic: 'gravel',
       parameter: 'soil',
       effect: 'Щебёночная подготовка толще на 20 см',
       reason: `Подушка распределяет нагрузку и даёт ровное дно на мягком грунте, но не отменяет его осадку. ${TEACHING}`,
@@ -93,6 +104,7 @@ export function adjustmentsFor(env: ResolvedEnvironment): EnvironmentAdjustments
   if (water < 1) {
     bed += 0.1
     notes.push({
+      topic: 'gravel',
       parameter:
         site.groundwaterRise > 0 && site.groundwaterDepth >= 1 ? 'groundwaterRise' : 'groundwaterDepth',
       effect: 'Щебёночная подготовка толще на 10 см из-за воды',
@@ -102,6 +114,7 @@ export function adjustmentsFor(env: ResolvedEnvironment): EnvironmentAdjustments
   if (frost >= 0.5 && isFrostSusceptible(soil)) {
     bed += 0.1
     notes.push({
+      topic: 'gravel',
       parameter: 'frostDepth',
       effect: 'Щебёночная подготовка толще на 10 см из-за мороза',
       reason: `Чистый щебень вместо пучинистого грунта почти не поднимается при морозе. ${TEACHING}`,
@@ -151,6 +164,7 @@ export function adjustmentsFor(env: ResolvedEnvironment): EnvironmentAdjustments
   for (const cause of drainageCauses) {
     if (cause.active) {
       notes.push({
+        topic: 'drainage',
         parameter: cause.parameter,
         effect: `Показан дренаж вокруг дома: ${cause.cause}`,
         reason: `${cause.reason} ${TEACHING}`,
@@ -166,13 +180,15 @@ export function adjustmentsFor(env: ResolvedEnvironment): EnvironmentAdjustments
   const roofInsulationMin = bounded(0.06 + 0.005 * cold + heat + sun, ADJUSTMENT_LIMITS.roofInsulationMin)
   if (cold > 0) {
     notes.push({
+      topic: 'insulation',
       parameter: 'minTemperature',
-      effect: `Утеплитель не тоньше: стены ${cm(wallInsulationMin)}, крыша ${cm(roofInsulationMin)}`,
+      effect: `Учебный ориентир для утеплителя: стены от ${cm(wallInsulationMin)}, крыша от ${cm(roofInsulationMin)}`,
       reason: `Чем больше разница между домом и улицей (до ${climate.minTemperature} °C), тем быстрее уходит тепло. ${TEACHING}`,
     })
   }
   if (heat > 0) {
     notes.push({
+      topic: 'insulation',
       parameter: 'overheatingRisk',
       effect: `В том числе ${cm(heat)} утеплителя из-за летней жары`,
       reason: `Утеплитель замедляет нагрев дома снаружи, но не заменяет тень и проветривание. ${TEACHING}`,
@@ -180,6 +196,7 @@ export function adjustmentsFor(env: ResolvedEnvironment): EnvironmentAdjustments
   }
   if (sun > 0) {
     notes.push({
+      topic: 'insulation',
       parameter: 'solarRadiation',
       effect: 'В том числе 1 см утеплителя крыши из-за солнца',
       reason: `Плоская крыша получает больше всего летнего солнца. ${TEACHING}`,
@@ -193,5 +210,38 @@ export function adjustmentsFor(env: ResolvedEnvironment): EnvironmentAdjustments
     wallInsulationMin,
     roofInsulationMin,
     notes,
+  }
+}
+
+export interface InsulationAdvice {
+  part: 'wall' | 'roof'
+  /** Thickness in the house now, m. A facade of render alone has none. */
+  current: number
+  recommended: number
+  enough: boolean
+}
+
+/** The notes split by what they really do to this house: changes of the model and advice the learner may follow. */
+export function explainAdjustments(env: ResolvedEnvironment, params: HouseParams) {
+  const { notes, wallInsulationMin, roofInsulationMin } = adjustmentsFor(env)
+  // Rafts and piles have a fixed depth in the model.
+  const hasFootings = params.foundation === 'strip' || params.foundation === 'pad'
+  const advice = (
+    part: InsulationAdvice['part'],
+    current: number,
+    recommended: number,
+  ): InsulationAdvice => ({
+    part,
+    current,
+    recommended,
+    enough: current >= recommended - 1e-6,
+  })
+  return {
+    changes: notes.filter((note) => note.topic !== 'insulation' && (note.topic !== 'footing' || hasFootings)),
+    insulation: [
+      advice('wall', params.facade === 'etics' ? params.wallInsulationThickness : 0, wallInsulationMin),
+      advice('roof', params.roofInsulationThickness, roofInsulationMin),
+    ],
+    insulationReasons: notes.filter((note) => note.topic === 'insulation'),
   }
 }

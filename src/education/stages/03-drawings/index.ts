@@ -77,7 +77,7 @@ export default defineStage({
       referenceIds: ['cy-eoa-planning-guide'],
     },
     {
-      text: 'К заявке на градостроительное разрешение прикладывают чертежи, подписанные проектировщиком.',
+      text: 'К заявке на планировочное разрешение прикладывают чертежи, подписанные проектировщиком.',
       kind: 'regulation',
       referenceIds: ['cy-planning-permission'],
     },

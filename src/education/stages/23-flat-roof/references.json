@@ -21,5 +21,18 @@
       "Winter heating penalty of reflective roofs"
     ],
     "access": "full"
+  },
+  {
+    "id": "hse-height-steps",
+    "title": "Work at height: step-by-step guide",
+    "url": "https://www.hse.gov.uk/work-at-height/step-by-step-guide.htm",
+    "publisher": "Health and Safety Executive (HSE)",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Порядок: избежать работы на высоте, предотвратить падение, уменьшить его последствия",
+      "Коллективную защиту рассматривают раньше личной"
+    ],
+    "access": "full"
   }
 ]

@@ -197,7 +197,7 @@ export const substages: Substage[] = [
       layers: ['sewer', 'roof', 'waterproofing', 'slab', 'walls', 'frame', 'openings', 'foundation'],
       ghost: ['walls', 'openings'],
       highlight: ['rain.downpipes'],
-      camera: { target: { x: 8.2, y: 2.3, z: 4.8 }, alpha: -0.85, beta: 1.08, radius: 25 },
+      camera: { target: { x: 11, y: 1.4, z: 4.8 }, alpha: -0.95, beta: 1.02, radius: 32 },
       overlays: ['rain'],
     },
   },

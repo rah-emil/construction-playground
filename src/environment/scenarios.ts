@@ -19,13 +19,13 @@ export const DEFAULT_SCENARIO_ID = 'limassol-surroundings'
 export const SCENARIOS: EnvironmentScenario[] = [
   {
     id: DEFAULT_SCENARIO_ID,
-    name: { ru: 'Окрестности Лимассола', en: 'Limassol surroundings' },
+    name: { ru: 'Окрестности Лимасола', en: 'Limassol surroundings' },
     description:
       'Исходные условия учебного дома: почти ровный участок, плотный слоистый суглинок, вода глубоко. ' +
       'Удобная точка отсчёта — отсюда видно, что меняет каждый параметр.',
     environment: { ...DEFAULT_ENVIRONMENT, site: { ...DEFAULT_SITE } },
     origin: demo(
-      'Помесячный климат — данные NASA POWER. Грунт и параметры участка придуманы: в окрестностях Лимассола ' +
+      'Помесячный климат — данные NASA POWER. Грунт и параметры участка придуманы: в окрестностях Лимасола ' +
         'встречаются очень разные грунты, включая набухающие глины.',
       ['nasa-power-climatology', 'gsd-sedimentary-sequence', 'argyriou-2024-swelling'],
     ),

@@ -62,7 +62,11 @@ Combined conditions follow the physics:
 | Wall insulation | 0.04 + 0.0035 x max(0, 5 - Tmin) + overheating 0.01 / 0.02 | 0.04–0.20 m |
 | Roof insulation | 0.06 + 0.005 x max(0, 5 - Tmin) + overheating 0.01 / 0.02 + 0.01 if >= 1800 kWh/m² | 0.06–0.30 m |
 
-These numbers exist so that a change is visible in 3D and in the estimate. They come from no code. Where the depth
+What reaches the house: the granular bed and the drainage always; the footing depth only for strip and pad foundations
+(the default raft and the piles have a fixed depth). These changes are visible in 3D and in the estimate. The insulation
+thicknesses are advice: the generator never changes the learner's house, the environment panel shows the current
+thickness next to the recommended one, and experiment 09 applies them (`explainAdjustments`).
+All numbers are teaching assumptions and come from no code. Where the depth
 limit is reached (deep soft soil, peat) the note says that going deeper is not enough.
 
 ## Known simplifications

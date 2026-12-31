@@ -7,8 +7,10 @@ const LOAD = look('#c2410c')
 const LIVE = look('#15803d')
 const WIND = look('#2f7fb8')
 const QUAKE = look('#7e22ce')
-const PRESS = look('#b91c1c')
-const PULL = look('#1d4ed8')
+// Same code as in stage 02: blue is compressed, red is stretched.
+const PRESS = look('#1d4ed8')
+const PULL = look('#b91c1c')
+const WEAK = look('#b91c1c')
 const BODY = look('#b9bcc0')
 const DARK = look('#6b7280')
 
@@ -280,7 +282,7 @@ export const overlays: StageOverlays = ({ model, environment }) => {
           tube(0.09, ...spans3.map((s) => p(4 * s, -3.6 - 1.4 * hog(s), 0.3))),
           tube(0.04, p(0, -3.6, 0.3), p(12, -3.6, 0.3)),
         ],
-        look: PRESS,
+        look: PULL,
       },
       { id: 'mid', label: 'В пролёте растянут низ', labelAt: p(10, -4.4, 0) },
     ],
@@ -298,7 +300,7 @@ export const overlays: StageOverlays = ({ model, environment }) => {
           label: ['3 м: прогиб 1', '5 м: прогиб почти 8', '7 м: прогиб почти 30'][i],
           labelAt: p(span / 2, y - sag + 0.35, 0),
           geometry: [bent(0, span, y, 0.35, sag, 0, 0.6)],
-          look: i === 0 ? look('#7aa35a') : i === 1 ? look('#e0a100') : PRESS,
+          look: i === 0 ? look('#7aa35a') : i === 1 ? look('#e0a100') : WEAK,
         },
         {
           id: `support-${span}`,
@@ -318,7 +320,7 @@ export const overlays: StageOverlays = ({ model, environment }) => {
         label: 'Плашмя: гнётся в 16 раз сильнее',
         labelAt: p(4, 3.4, 0),
         geometry: [bent(0, 8, 4, 0.25, 1.28, 0, 1)],
-        look: PRESS,
+        look: WEAK,
       },
       { id: 'flat-s', geometry: [support(0.2, 4), support(7.8, 4)], look: DARK },
       {
@@ -347,7 +349,7 @@ export const overlays: StageOverlays = ({ model, environment }) => {
         label: 'Шарниры: складывается',
         labelAt: p(3.4, 3.2, 0),
         geometry: frame(0, 1.3),
-        look: PRESS,
+        look: WEAK,
       },
       {
         id: 'diagonal',

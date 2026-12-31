@@ -81,7 +81,10 @@ describe('timeline', () => {
   it('starts with ground and ends without temporary parts', () => {
     expect([...ids('empty-plot')]).toContain('nature.vegetation')
     expect(elementsAt(model, 'empty-plot').every((e) => e.addedBy === 'site.clear')).toBe(true)
+    const fenced = ids({ operation: 'site.fence' })
+    for (const id of [...ids('empty-plot'), 'site.fence', 'site.gate']) expect(fenced).toContain(id)
     expect(ids({ operation: 'site.clear' }).has('nature.vegetation')).toBe(false)
+    expect(ids({ operation: 'site.clear' })).toContain('site.fence')
     expect(elementsAt(model, 'complete').some((e) => e.removedBy)).toBe(false)
     expect(ids('complete')).toEqual(ids({ operation: OPERATIONS.at(-1)!.id }))
   })

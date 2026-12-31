@@ -5,7 +5,7 @@ import type { ResolvedEnvironment } from '@/domain/environment'
 import { createAdder, facadeBuild, type BuildContext } from './context'
 import { foundationLayout } from './elements/foundation-layout'
 import { rect, rectArea } from './elements/rects'
-import { createTerrain, pitVolume } from './elements/terrain'
+import { createTerrain, earthVolumes, stripDepth } from './elements/terrain'
 import { levelsFor, normalizeParams, SIZE } from './params'
 import { createPlan, externalOpenings } from './plan'
 import { buildEarthworks } from './systems/earthworks'
@@ -43,19 +43,26 @@ export function generateBuilding(input: HouseParams, env: ResolvedEnvironment): 
     add: createAdder(elements),
   }
   const foundation = foundationLayout(params.foundation, plan, adjustments)
-  const terrain = createTerrain(env.site.slope, plan, levels.platform, params.pool)
+  const terrain = createTerrain(
+    env.site.slope,
+    stripDepth(env.soil.layers),
+    plan,
+    levels.platform,
+    params.pool,
+  )
+  const earth = earthVolumes(terrain, foundation)
   const layout = houseLayout(ctx)
   const roof = roofSurfaces(ctx)
 
   buildSite(ctx, terrain, foundation)
-  buildEarthworks(ctx, terrain, foundation)
+  buildEarthworks(ctx, terrain, foundation, earth)
   buildUnderSlabPipes(ctx, layout)
   buildFoundation(ctx, foundation)
   buildFrame(ctx)
   buildWalls(ctx)
   buildRoof(ctx, roof)
   buildOpenings(ctx)
-  buildPlumbing(ctx, layout, roof)
+  buildPlumbing(ctx, layout, roof, terrain)
   buildConnections(ctx, layout, terrain)
   buildElectrical(ctx, layout)
   buildHvac(ctx, layout, roof)
@@ -66,7 +73,7 @@ export function generateBuilding(input: HouseParams, env: ResolvedEnvironment): 
   buildLandscape(ctx, terrain)
   buildHandover(ctx, layout)
 
-  const metrics = measure(ctx, pitVolume(foundation, levels.platform) + terrain.cut)
+  const metrics = measure(ctx, earth.pit + earth.cut)
   return { params, elements, rooms: plan.rooms, metrics }
 }
 

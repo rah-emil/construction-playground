@@ -4,6 +4,7 @@ import { computed, ref } from 'vue'
 import type { LoadedStage, StageId } from '@/domain/education'
 import { STAGES } from '@/education'
 import { isRecord } from '@/services/json'
+import { mergeRecords, mergeSets, mergeValue } from '@/services/merge'
 
 /** Step id of the lesson overview, the one before the first substage. */
 export const OVERVIEW = 'overview'
@@ -48,9 +49,61 @@ function readRecord(value: unknown): StageRecord {
   return record
 }
 
+export interface LearningData {
+  records: Record<string, StageRecord>
+  lastPlace: { stageId: string; substageId: string | null } | null
+}
+
+function readLearning(data: unknown): LearningData {
+  const source = isRecord(data) ? data : {}
+  const place = source.lastPlace
+  return {
+    records: Object.fromEntries(
+      Object.entries(isRecord(source.records) ? source.records : {}).map(([id, record]) => [
+        id,
+        readRecord(record),
+      ]),
+    ),
+    lastPlace:
+      isRecord(place) && typeof place.stageId === 'string'
+        ? {
+            stageId: place.stageId,
+            substageId: typeof place.substageId === 'string' ? place.substageId : null,
+          }
+        : null,
+  }
+}
+
+type Quiz = StageRecord['quiz']
+const shareOf = (quiz: NonNullable<Quiz>) => quiz.right / Math.max(1, quiz.total)
+/** Both tabs answered: the better result stays, the one of this tab when they are equal. */
+function betterQuiz(mine: Quiz, theirs: Quiz): Quiz {
+  if (!mine || !theirs) return mine ?? theirs
+  return { ...(shareOf(mine) >= shareOf(theirs) ? mine : theirs), passed: mine.passed || theirs.passed }
+}
+
+function mergeStage(base: StageRecord = emptyRecord(), mine: StageRecord, theirs: StageRecord): StageRecord {
+  return {
+    steps: mergeSets(base.steps, mine.steps, theirs.steps),
+    tasks: mergeRecords(base.tasks, mine.tasks, theirs.tasks, (_base, a, b) => a || b),
+    quiz: mergeValue(base.quiz, mine.quiz, theirs.quiz, betterQuiz),
+    parts: mergeValue(base.parts, mine.parts, theirs.parts),
+    skipped: mergeValue(base.skipped, mine.skipped, theirs.skipped),
+  }
+}
+
+/** Progress of two tabs together: nothing learned in one of them is lost, a reset in one of them stays a reset. */
+export function mergeLearning(base: unknown, mine: unknown, theirs: unknown): LearningData {
+  const [a, b, c] = [readLearning(base), readLearning(mine), readLearning(theirs)]
+  return {
+    records: mergeRecords(a.records, b.records, c.records, mergeStage),
+    lastPlace: mergeValue(a.lastPlace, b.lastPlace, c.lastPlace),
+  }
+}
+
 export const useLearningStore = defineStore('learning', () => {
   const records = ref<Record<string, StageRecord>>({})
-  const lastPlace = ref<{ stageId: string; substageId: string | null } | null>(null)
+  const lastPlace = ref<LearningData['lastPlace']>(null)
 
   const recordOf = (stageId: string): StageRecord => records.value[stageId] ?? emptyRecord()
   const editRecord = (stageId: string): StageRecord => {
@@ -118,20 +171,9 @@ export const useLearningStore = defineStore('learning', () => {
     return { records: records.value, lastPlace: lastPlace.value }
   }
   function restore(data: unknown) {
-    reset()
-    if (!isRecord(data)) return
-    if (isRecord(data.records)) {
-      records.value = Object.fromEntries(
-        Object.entries(data.records).map(([id, record]) => [id, readRecord(record)]),
-      )
-    }
-    const place = data.lastPlace
-    if (isRecord(place) && typeof place.stageId === 'string') {
-      lastPlace.value = {
-        stageId: place.stageId,
-        substageId: typeof place.substageId === 'string' ? place.substageId : null,
-      }
-    }
+    const next = readLearning(data)
+    records.value = next.records
+    lastPlace.value = next.lastPlace
   }
 
   return {

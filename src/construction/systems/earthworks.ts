@@ -1,3 +1,4 @@
+import type { SoilLayer, SoilType } from '@/domain/environment'
 import type { Primitive } from '@/domain/geometry'
 import { formatNumber as n } from '@/utils/units'
 import type { BuildContext } from '../context'
@@ -7,21 +8,28 @@ import { box, cyl, slab, tube, v3, volumeOf } from '../elements/shapes'
 import { equipment, material, pair, work } from '../elements/takeoff'
 import {
   blanket,
-  pitVolume,
+  FILL_LOOK,
+  fillBody,
   PLOT_RECT,
   POOL,
   poolRect,
   soilBodies,
   soilLook,
+  type EarthVolumes,
   type Terrain,
 } from '../elements/terrain'
 import { SIZE } from '../params'
 import { soilDepth } from './site'
 
-export function buildEarthworks(ctx: BuildContext, terrain: Terrain, foundation: FoundationLayout): void {
+export function buildEarthworks(
+  ctx: BuildContext,
+  terrain: Terrain,
+  foundation: FoundationLayout,
+  earth: EarthVolumes,
+): void {
   buildTopsoil(ctx, terrain)
   buildSetOut(ctx, terrain)
-  buildPit(ctx, terrain, foundation)
+  buildPit(ctx, terrain, foundation, earth)
   buildPitWater(ctx, foundation)
   buildRingElectrode(ctx, foundation)
   buildBackfill(ctx, foundation)
@@ -29,7 +37,7 @@ export function buildEarthworks(ctx: BuildContext, terrain: Terrain, foundation:
 
 function buildTopsoil(ctx: BuildContext, terrain: Terrain): void {
   const area = rectArea(terrain.zone)
-  const volume = area * SIZE.topsoil
+  const volume = area * terrain.strip
   ctx.add({
     id: 'terrain.topsoil-rest',
     kind: 'terrain',
@@ -37,12 +45,7 @@ function buildTopsoil(ctx: BuildContext, terrain: Terrain): void {
     ru: 'Нетронутый растительный слой',
     en: 'Remaining topsoil',
     description: 'Вне зоны работ верхний слой оставляют: техника не должна уплотнять будущий сад.',
-    geometry: blanket(
-      PLOT_RECT,
-      [terrain.zone],
-      terrain.natural,
-      (x, z) => terrain.natural(x, z) - SIZE.topsoil,
-    ),
+    geometry: blanket(terrain, PLOT_RECT, [terrain.zone], terrain.natural, terrain.bare),
     addedBy: 'earth.topsoil',
   })
   const [x, z, r] = [-4.9, 14.6, 2.2]
@@ -61,14 +64,18 @@ function buildTopsoil(ctx: BuildContext, terrain: Terrain): void {
     takeoff: [
       work('work-topsoil', volume, 'площадь зоны работ × толщина слоя', {
         Площадь: [area, 'м²'],
-        Толщина: [SIZE.topsoil, 'м'],
+        Толщина: [terrain.strip, 'м'],
       }),
       equipment('eq-excavator', volume / 25, 'объём ÷ производительность', {
         Объём: [volume, 'м³'],
         Производительность: [25, 'м³/ч'],
       }),
     ],
-    facts: { 'Снято грунта': `${n(volume, 1)} м³`, Схема: 'отвал показан условно, меньше настоящего' },
+    facts: {
+      'Толщина слоя': `${n(terrain.strip)} м`,
+      'Снято грунта': `${n(volume, 1)} м³`,
+      Схема: 'отвал показан условно, меньше настоящего',
+    },
   })
 }
 
@@ -136,7 +143,12 @@ function buildSetOut(ctx: BuildContext, terrain: Terrain): void {
   })
 }
 
-function buildPit(ctx: BuildContext, terrain: Terrain, foundation: FoundationLayout): void {
+function buildPit(
+  ctx: BuildContext,
+  terrain: Terrain,
+  foundation: FoundationLayout,
+  earth: EarthVolumes,
+): void {
   const { add, env, levels, params } = ctx
   const depth = soilDepth(ctx, terrain, foundation)
   const pit = foundation.soilLevels
@@ -157,8 +169,7 @@ function buildPit(ctx: BuildContext, terrain: Terrain, foundation: FoundationLay
     })
   }
   if (params.pool) {
-    const poolPit = { rect: poolRect(), under: levels.ground - POOL.depth - POOL.wall }
-    for (const body of soilBodies(env.soil.layers, depth, terrain, [...pit, poolPit])) {
+    for (const body of soilBodies(env.soil.layers, depth, terrain, [...pit, poolPit(ctx)])) {
       add({
         id: `earth.soil-pool.${body.index + 1}`,
         kind: 'soil-layer',
@@ -174,10 +185,13 @@ function buildPit(ctx: BuildContext, terrain: Terrain, foundation: FoundationLay
     }
   }
 
-  const dug = pitVolume(foundation, levels.platform)
-  const total = dug + terrain.cut
+  const total = earth.pit + earth.cut
   const back = volumeOf(backfillBoxes(foundation, levels.platform))
-  const removed = Math.max(0, total - back - terrain.fill)
+  // Local mineral soil is used first, the rest is bought. Weak, dirty and swelling soils do not go under a house.
+  const top = soilUnderTopsoil(env.soil.layers, terrain.strip)
+  const own = UNFIT_FILL.has(top) ? 0 : Math.min(earth.fill, Math.max(0, total - back))
+  const removed = Math.max(0, total - back - own)
+  buildFill(ctx, terrain, foundation, earth.fill, own)
   add({
     id: 'earth.pit',
     kind: 'excavation',
@@ -190,14 +204,19 @@ function buildPit(ctx: BuildContext, terrain: Terrain, foundation: FoundationLay
     addedBy: 'earth.excavate',
     takeoff: [
       work('work-excavation', total, 'Σ площадь части котлована × глубина + срезка склона', {
-        'Котлован и траншеи': [dug, 'м³'],
-        'Срезка склона': [terrain.cut, 'м³'],
+        'Котлован и траншеи': [earth.pit, 'м³'],
+        'Срезка склона': [earth.cut, 'м³'],
       }),
-      work('work-soil-removal', removed, 'выемка − обратная засыпка − подсыпка площадки, не меньше 0', {
-        Выемка: [total, 'м³'],
-        'Обратная засыпка': [back, 'м³'],
-        Подсыпка: [terrain.fill, 'м³'],
-      }),
+      work(
+        'work-soil-removal',
+        removed,
+        'выемка − обратная засыпка − местный грунт в подсыпке, не меньше 0',
+        {
+          Выемка: [total, 'м³'],
+          'Обратная засыпка': [back, 'м³'],
+          'Местный грунт в подсыпке': [own, 'м³'],
+        },
+      ),
       equipment('eq-excavator', total / 20, 'объём ÷ производительность', {
         Объём: [total, 'м³'],
         Производительность: [20, 'м³/ч'],
@@ -210,7 +229,7 @@ function buildPit(ctx: BuildContext, terrain: Terrain, foundation: FoundationLay
     facts: {
       'Глубина от площадки': `${n(levels.platform - Math.min(...pit.map((r) => r.under)))} м`,
       Объём: `${n(total, 1)} м³ в плотном теле, без разрыхления`,
-      'Подсыпка площадки': `${n(terrain.fill, 1)} м³`,
+      'Подсыпка площадки': `${n(earth.fill, 1)} м³`,
     },
   })
   const [x, z, r] = [20, -5.4, 2.1]
@@ -334,6 +353,78 @@ function buildRingElectrode(ctx: BuildContext, foundation: FoundationLayout): vo
     facts: { Длина: `${n(ring + lead, 1)} м`, Вывод: 'в техническое помещение, к главной заземляющей шине' },
   })
 }
+
+/** Soils that must not be reused as fill under the house. */
+const UNFIT_FILL: ReadonlySet<SoilType> = new Set(['organic', 'fill', 'soft-saturated', 'expansive-clay'])
+
+function soilUnderTopsoil(layers: SoilLayer[], strip: number): SoilType {
+  let bottom = 0
+  return layers.find((layer) => (bottom += layer.thickness) > strip + 1e-6)!.soil
+}
+
+function buildFill(
+  ctx: BuildContext,
+  terrain: Terrain,
+  foundation: FoundationLayout,
+  volume: number,
+  own: number,
+): void {
+  const pit = foundation.soilLevels
+  const geometry = fillBody(terrain, pit)
+  if (volume < 0.01 || !geometry.length) return
+  const base = {
+    kind: 'soil-layer',
+    layer: 'soil',
+    ru: 'Подсыпка из минерального грунта',
+    en: 'Mineral fill',
+    look: FILL_LOOK,
+  } as const
+  const bought = volume - own
+  ctx.add({
+    ...base,
+    id: 'earth.platform-fill',
+    description:
+      'Заменяет снятую почву и выравнивает площадку. Его кладут слоями и уплотняют: органика под домом сгниёт и осядет.',
+    geometry,
+    addedBy: 'earth.excavate',
+    ...(ctx.params.pool ? { removedBy: 'land.pool' as const } : {}),
+    takeoff: [
+      ...(bought > 0.01
+        ? [
+            material('crushed-stone', bought, 'объём подсыпки − местный грунт', {
+              Подсыпка: [volume, 'м³'],
+              'Местный грунт': [own, 'м³'],
+            }),
+          ]
+        : []),
+      work('work-backfill', volume, 'Σ площадь × высота от снятой почвы до площадки, без котлована', {
+        Объём: [volume, 'м³'],
+      }),
+      equipment('eq-plate-compactor', volume / 12, 'объём ÷ выработка', {
+        Объём: [volume, 'м³'],
+        Выработка: [12, 'м³/день'],
+      }),
+    ],
+    facts: {
+      Объём: `${n(volume, 1)} м³`,
+      'Из местного грунта': `${n(own, 1)} м³`,
+      Привозной: `${n(bought, 1)} м³ щебня`,
+    },
+  })
+  if (!ctx.params.pool) return
+  ctx.add({
+    ...base,
+    id: 'earth.fill-pool',
+    description: 'Та же подсыпка с выемкой под чашу бассейна.',
+    geometry: fillBody(terrain, [...pit, poolPit(ctx)]),
+    addedBy: 'land.pool',
+  })
+}
+
+const poolPit = (ctx: BuildContext) => ({
+  rect: poolRect(),
+  under: ctx.levels.ground - POOL.depth - POOL.wall,
+})
 
 /** Working strip minus the layers on the foundation sides. */
 function backfillBoxes(foundation: FoundationLayout, top: number) {

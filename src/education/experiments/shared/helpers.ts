@@ -72,16 +72,16 @@ export const WALL = 0.25
 export const isInsulated = (params: HouseParams) =>
   params.facade === 'etics' && params.wallInsulationThickness > 0
 
-/** Layers of the outer wall from inside to outside; `core` is the masonry or the concrete of a column. */
+/**
+ * Main layers of the outer wall; `core` is the masonry or the concrete of a column. Thin plaster is left out,
+ * so R is the same number as in the strip under the scene.
+ */
 export function wallLayers(params: HouseParams, core?: { thickness: number; conductivity: number }) {
-  const insulated = isInsulated(params)
   return [
-    { thickness: 0.015, conductivity: conductivityOf('gypsum-plaster') },
     core ?? { thickness: WALL, conductivity: conductivityOf(BLOCK_ID[params.wallBlock]) },
-    ...(insulated
+    ...(isInsulated(params)
       ? [{ thickness: params.wallInsulationThickness, conductivity: conductivityOf(params.wallInsulation) }]
-      : [{ thickness: 0.015, conductivity: conductivityOf('cement-plaster') }]),
-    { thickness: 0.01, conductivity: conductivityOf('facade-render') },
+      : []),
   ]
 }
 

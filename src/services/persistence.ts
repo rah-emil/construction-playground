@@ -1,6 +1,9 @@
 /**
  * Saved state: one versioned plain-JSON document in IndexedDB. Nothing here knows about Vue or Babylon.
  * To change the shape: raise SCHEMA_VERSION and add MIGRATIONS[oldVersion].
+ *
+ * Several tabs share the document. Each write reads it in the same transaction: if its revision is not the one this tab
+ * knows, the two states are merged instead of overwritten. Other tabs are told about every write.
  */
 import { openDB, type IDBPDatabase } from 'idb'
 import { cloneJson, isRecord } from './json'
@@ -16,8 +19,17 @@ const OPEN_TIMEOUT = 3000
 export type Sections = Record<string, unknown>
 export interface SavedDocument {
   version: number
+  /** Grows with every write. Saves made before revisions existed have none and count as 0. */
+  revision: number
   savedAt: string
   sections: Sections
+}
+/** What a tab knows about the stored document: its revision, nothing stored, or unreadable data (already backed up). */
+export type KnownRevision = number | 'empty' | 'unreadable'
+export interface SaveBase {
+  revision: KnownRevision
+  /** Called when another tab has written since: combines its state with the one being saved. Must be synchronous. */
+  merge: (theirs: Sections) => Sections
 }
 
 /** Turns the document of version N into version N + 1. */
@@ -37,6 +49,7 @@ export function migrate(raw: unknown, target = SCHEMA_VERSION, migrations = MIGR
   if (!isRecord(document.sections)) throw new Error('В сохранении нет данных')
   return {
     version: target,
+    revision: Number.isInteger(document.revision) ? (document.revision as number) : 0,
     savedAt: typeof document.savedAt === 'string' ? document.savedAt : '',
     sections: document.sections,
   }
@@ -46,55 +59,153 @@ export type LoadResult =
   | { status: 'empty' }
   | { status: 'loaded'; document: SavedDocument }
   | { status: 'corrupted'; reason: string }
-  | { status: 'unavailable'; reason: string }
+  /** `later` settles when a database that is only slow opens after all. */
+  | { status: 'unavailable'; reason: string; later?: Promise<LoadResult> }
+
+const reasonOf = (error: unknown) => (error instanceof Error ? error.message : String(error))
 
 export class StateStorage {
   private database: Promise<IDBPDatabase> | null = null
+  private readonly channel = typeof BroadcastChannel === 'undefined' ? null : new BroadcastChannel(DATABASE)
 
   async load(): Promise<LoadResult> {
-    let raw: unknown
-    try {
-      // A blocked database may neither open nor fail: the app must start anyway.
-      raw = await Promise.race([
-        this.open().then((database) => database.get(STORE, KEY)),
-        new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), OPEN_TIMEOUT)),
-      ])
-    } catch (error) {
-      return { status: 'unavailable', reason: String(error) }
-    }
-    if (raw === undefined) return { status: 'empty' }
-    try {
-      return { status: 'loaded', document: migrate(raw) }
-    } catch (error) {
-      // Keep the original: the next save would overwrite it.
-      await this.write(BACKUP_KEY, raw).catch(() => undefined)
-      return { status: 'corrupted', reason: error instanceof Error ? error.message : String(error) }
-    }
+    const reading = this.read()
+    let timer: ReturnType<typeof setTimeout> | undefined
+    // A blocked database may neither open nor fail: the app must start anyway.
+    const timeout = new Promise<LoadResult>((resolve) => {
+      timer = setTimeout(
+        () => resolve({ status: 'unavailable', reason: 'timeout', later: reading }),
+        OPEN_TIMEOUT,
+      )
+    })
+    const result = await Promise.race([reading, timeout])
+    clearTimeout(timer)
+    return result
   }
 
-  async save(sections: Sections): Promise<void> {
-    const document: SavedDocument = {
-      version: SCHEMA_VERSION,
-      savedAt: new Date().toISOString(),
-      sections: cloneJson(sections),
+  /** Returns what is stored now: `sections`, or the merged state if another tab has written meanwhile. */
+  async save(sections: Sections, base: SaveBase): Promise<SavedDocument> {
+    const database = await this.open()
+    const transaction = database.transaction(STORE, 'readwrite')
+    const finished = transaction.done
+    // Failures are reported by the awaits below.
+    finished.catch(() => undefined)
+    let document: SavedDocument
+    try {
+      const raw: unknown = await transaction.store.get(KEY)
+      let current: SavedDocument | null = null
+      // Unreadable data is replaced only if this tab has already put a copy aside.
+      if (raw !== undefined && !(base.revision === 'unreadable' && !isReadable(raw))) current = migrate(raw)
+      document = {
+        version: SCHEMA_VERSION,
+        revision: (current?.revision ?? 0) + 1,
+        savedAt: new Date().toISOString(),
+        sections: cloneJson(
+          current && current.revision !== base.revision ? base.merge(current.sections) : sections,
+        ),
+      }
+      await transaction.store.put(document, KEY)
+    } catch (error) {
+      try {
+        transaction.abort()
+      } catch {
+        // It has already ended by itself.
+      }
+      throw error
     }
-    await this.write(KEY, document)
+    await finished
+    this.channel?.postMessage(document.revision)
+    return document
+  }
+
+  /** Another tab has saved. The message carries only the revision: the data is read from the database. */
+  onOtherTab(listener: (revision: number) => void) {
+    this.channel?.addEventListener('message', (event) => listener(Number((event as MessageEvent).data)))
   }
 
   async close(): Promise<void> {
+    this.channel?.close()
     const database = await this.database?.catch(() => null)
     database?.close()
     this.database = null
   }
 
-  private open(): Promise<IDBPDatabase> {
-    this.database ??= openDB(DATABASE, 1, { upgrade: (db) => void db.createObjectStore(STORE) })
-    // A failed attempt must not be remembered: the next save tries again.
-    this.database.catch(() => (this.database = null))
-    return this.database
+  private async read(): Promise<LoadResult> {
+    let raw: unknown
+    try {
+      raw = await (await this.open()).get(STORE, KEY)
+    } catch (error) {
+      return { status: 'unavailable', reason: reasonOf(error) }
+    }
+    if (raw === undefined) return { status: 'empty' }
+    try {
+      return { status: 'loaded', document: migrate(raw) }
+    } catch (error) {
+      try {
+        // Keep the original: the next save overwrites it.
+        await (await this.open()).put(STORE, raw, BACKUP_KEY)
+      } catch (failure) {
+        return { status: 'unavailable', reason: reasonOf(failure) }
+      }
+      return { status: 'corrupted', reason: reasonOf(error) }
+    }
   }
 
-  private async write(key: string, value: unknown): Promise<void> {
-    await (await this.open()).put(STORE, value, key)
+  private open(): Promise<IDBPDatabase> {
+    if (!this.database) {
+      const opening = openDB(DATABASE, 1, {
+        upgrade: (db) => void db.createObjectStore(STORE),
+        terminated: () => (this.database = null),
+      })
+      this.database = opening
+      // A failed attempt must not be remembered: the next save tries again.
+      opening.catch(() => (this.database = null))
+    }
+    return this.database
   }
+}
+
+function isReadable(raw: unknown): boolean {
+  try {
+    migrate(raw)
+    return true
+  } catch {
+    return false
+  }
+}
+
+/**
+ * A page that is being closed cannot wait for IndexedDB, but localStorage is written at once. The last unsaved changes
+ * wait there, with the state they were made on, for the next start.
+ */
+const UNSAVED_KEY = `${DATABASE}:unsaved`
+export interface UnsavedChanges {
+  base: Sections
+  mine: Sections
+}
+export const unsavedChanges = {
+  write(changes: UnsavedChanges) {
+    try {
+      localStorage.setItem(UNSAVED_KEY, JSON.stringify(changes))
+    } catch {
+      // No access or no space: only the last moment before closing is lost.
+    }
+  },
+  read(): UnsavedChanges | null {
+    try {
+      const value: unknown = JSON.parse(localStorage.getItem(UNSAVED_KEY) ?? 'null')
+      return isRecord(value) && isRecord(value.base) && isRecord(value.mine)
+        ? { base: value.base, mine: value.mine }
+        : null
+    } catch {
+      return null
+    }
+  },
+  clear() {
+    try {
+      localStorage.removeItem(UNSAVED_KEY)
+    } catch {
+      // Nothing was written either.
+    }
+  },
 }

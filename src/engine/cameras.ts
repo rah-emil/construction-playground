@@ -16,7 +16,7 @@ export interface OrbitPose {
 
 const FOV = 0.72
 const NEAR_PLANE = 0.1
-const FAR_PLANE = 400
+export const FAR_PLANE = 400
 const SOUTH = -Math.PI / 2
 
 /** Distance at which the whole box fits into the picture from a given direction. */
@@ -84,6 +84,22 @@ export function presetPose(
     beta: angles[1],
     radius: fitRadius(bounds, target, angles[0], angles[1], aspect),
   }
+}
+
+/**
+ * The same view from the open side of a cut, or the pose itself when the cut face is already in sight.
+ * Distance and target stay, so a close-up remains a close-up.
+ */
+export function facingCut(pose: OrbitPose, axis: 'x' | 'y' | 'z'): OrbitPose {
+  const enough = 0.35
+  if (axis === 'y') return pose.beta <= 1.1 ? pose : { ...pose, beta: 0.9 }
+  const beta = Math.max(0.6, pose.beta)
+  const side = axis === 'x' ? Math.cos(pose.alpha) : Math.sin(pose.alpha)
+  if (side * Math.sin(pose.beta) >= enough) return pose
+  const mirrored = axis === 'x' ? Math.PI - pose.alpha : -pose.alpha
+  // Seen along the cut, the mirrored view is no better: take the usual corner of that side.
+  const alpha = -side >= enough ? mirrored : axis === 'x' ? -0.55 : Math.PI / 2 - 0.62
+  return { ...pose, alpha, beta }
 }
 
 /** The equivalent of `angle` closest to `reference`: transitions take the short way round. */

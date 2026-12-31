@@ -110,6 +110,12 @@ router.afterEach((to) => {
   const lesson = useLessonStore()
   if (to.name === 'learn') {
     const stage = STAGES.find((item) => item.id === to.params.stageId)!
-    void lesson.open(stage.id, (to.params.substageId as string) || null)
+    const substageId = (to.params.substageId as string) || null
+    void lesson.open(stage.id, substageId).then(() => {
+      // The lesson has no such step: show the overview under its own address.
+      const unknown = substageId && lesson.stage?.manifest.id === stage.id && !lesson.substageId
+      if (unknown && router.currentRoute.value.fullPath === to.fullPath)
+        void router.replace({ name: 'learn', params: { stageId: stage.id, substageId: '' } })
+    })
   } else lesson.leave()
 })

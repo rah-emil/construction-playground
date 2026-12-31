@@ -4,7 +4,7 @@ import { OPERATIONS } from '@/construction/operations'
 import { STAGES } from '@/education'
 import { SCENARIOS } from '@/environment'
 import { getContext, getEstimate } from '@/services/model'
-import { planScene, type SceneRequest, type UserDisplay } from '@/services/scenePlan'
+import { drawnElements, planScene, type SceneRequest, type UserDisplay } from '@/services/scenePlan'
 import { useLearningStore } from '@/stores/learning'
 import { useProjectStore } from '@/stores/project'
 import { useSceneStore } from '@/stores/scene'
@@ -168,5 +168,50 @@ describe('scene', () => {
     expect(scene.request!.key).toBe('a/task')
     scene.showOverride(null)
     expect(scene.request!.key).toBe('a/1')
+  })
+})
+
+describe('scene plan', () => {
+  const display: UserDisplay = { layers: {}, section: undefined, explode: undefined, dimensions: undefined }
+  const plan = (view: SceneRequest['view']) =>
+    planScene(
+      {
+        key: 'x',
+        view,
+        overlays: null,
+        params: DEFAULT_PARAMS,
+        environment: useProjectStore().environment,
+      },
+      display,
+    )
+  it('keeps the content while only the display changes', () => {
+    const request: SceneRequest = {
+      key: 'x',
+      view: { at: { operation: 'fnd.gravel' }, overlays: ['a'] },
+      overlays: () => [{ id: 'a', title: 'A', items: [] }],
+      params: DEFAULT_PARAMS,
+      environment: useProjectStore().environment,
+    }
+    const first = planScene(request, display)
+    const second = planScene(request, { ...display, section: { axis: 'x', position: 2 } })
+    expect(second.elements).toBe(first.elements)
+    expect(second.overlays).toBe(first.overlays)
+    const later = planScene({ ...request, view: { at: 'complete' } }, display)
+    expect(later.elements).not.toBe(first.elements)
+  })
+  it('ends the walk when a view is chosen', () => {
+    const scene = useSceneStore()
+    scene.tool = 'walk'
+    scene.lookFrom('top')
+    expect(scene.tool).toBe('orbit')
+  })
+  it('knows what is really drawn', () => {
+    expect(drawnElements(plan({ at: 'complete', layers: [] }))).toEqual([])
+    const roofOnly = drawnElements(plan({ at: 'complete', layers: ['roof'] }))
+    expect(new Set(roofOnly.map((element) => element.layer))).toEqual(new Set(['roof']))
+    // A floor plan at 1 m cuts the whole roof away.
+    expect(
+      drawnElements(plan({ at: 'complete', layers: ['roof'], section: { axis: 'y', position: 1 } })),
+    ).toEqual([])
   })
 })

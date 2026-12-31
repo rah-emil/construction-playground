@@ -5,7 +5,7 @@ import type { Primitive, Vec3 } from '@/domain/geometry'
 const flat = (color: string, opacity = 1): MaterialLook => ({ color, pattern: 'plain', opacity })
 const STEEL = flat('#4b5563')
 const HOOP = flat('#1f6fb2')
-const TENSION = flat('#e0662a', 0.55)
+const TENSION = flat('#c2410c', 0.55)
 const LOAD = flat('#c2410c')
 const FAULT = flat('#b91c1c')
 const CONCRETE = flat('#9aa1a8')

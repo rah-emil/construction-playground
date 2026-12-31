@@ -270,5 +270,37 @@
     "definition": "Бактерия, которая размножается в тёплой стоячей воде и опасна при вдыхании брызг.",
     "related": ["hot-water-cylinder"],
     "stageIds": ["28-hot-water-solar", "35-operation"]
+  },
+  {
+    "id": "mixing-valve",
+    "ru": "Смесительный клапан",
+    "en": "Thermostatic mixing valve",
+    "definition": "Подмешивает холодную воду к горячей из бака, чтобы у крана не было ожога.",
+    "related": ["hot-water-cylinder", "mixer-tap", "legionella"],
+    "stageIds": ["28-hot-water-solar", "35-operation"]
+  },
+  {
+    "id": "relief-valve",
+    "ru": "Предохранительный клапан",
+    "en": "Relief valve",
+    "definition": "Выпускает воду из бака, если давление или температура стали опасно высокими. Его нельзя заглушать.",
+    "related": ["hot-water-cylinder", "pressure-reducer"],
+    "stageIds": ["28-hot-water-solar", "35-operation"]
+  },
+  {
+    "id": "carbon-monoxide",
+    "ru": "Угарный газ",
+    "en": "Carbon monoxide (CO)",
+    "definition": "Ядовитый газ без цвета и запаха. Появляется, когда топливо сгорает при нехватке воздуха.",
+    "related": ["carbon-monoxide-alarm", "ventilation"],
+    "stageIds": ["27-hvac-fire"]
+  },
+  {
+    "id": "carbon-monoxide-alarm",
+    "ru": "Датчик угарного газа",
+    "en": "Carbon monoxide alarm",
+    "definition": "Подаёт сигнал при опасном угарном газе. Нужен там, где что-то горит; датчик дыма его не заменяет.",
+    "related": ["carbon-monoxide", "smoke-alarm"],
+    "stageIds": ["27-hvac-fire"]
   }
 ]

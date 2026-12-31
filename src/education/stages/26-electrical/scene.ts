@@ -58,7 +58,13 @@ function faultScheme(earthed: boolean): OverlayItem[] {
     items.push(
       solid('earth-wire', [wire([v(6.6, 0.4, Z - 0.5), v(6.6, -0.6, Z - 0.5), v(6.6, -1, Z)], 0.05)], EARTH),
       flow('earth-current', v(6.3, 0.9, Z - 0.6), v(6.3, -0.9, Z - 0.6), FAULT, 'Ток уходит по проводу'),
-      note('trip', 'Защита видит ток и отключает', v(7.6, 2.7, Z)),
+      solid(
+        'rcd',
+        [box(5.3, 2.9, Z, 0.55, 0.8, 0.4)],
+        look('#2f6fb0'),
+        'УЗО видит утечку и отключает',
+        v(5.5, 3.3, Z),
+      ),
       solid('electrode', [box(6.6, -1.05, Z, 1.6, 0.08, 0.3)], EARTH, 'Заземлитель', v(7.3, -1.05, Z)),
     )
   else

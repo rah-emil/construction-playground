@@ -13,7 +13,7 @@ import type { MaterialLook } from '@/domain/catalog'
 import type { Overlay, OverlayItem } from '@/domain/education'
 import type { Primitive, Vec3 } from '@/domain/geometry'
 import { createTransition, poseAt, REST, type Pose, type Transition } from './animation'
-import { OrbitRig, presetPose, samePose, WalkRig, type OrbitPose } from './cameras'
+import { facingCut, FAR_PLANE, OrbitRig, presetPose, samePose, WalkRig, type OrbitPose } from './cameras'
 import {
   boundsOf,
   buildMeshData,
@@ -23,7 +23,7 @@ import {
   type Bounds,
   type MeshData,
 } from './geometry'
-import { LabelLayer, project, type LabelItem, type LineItem } from './labels'
+import { LabelLayer, project, type LabelItem, type LineItem, type Rect } from './labels'
 import { Lighting } from './lighting'
 import { MaterialLibrary, type MaterialHandle, type SurfaceVariant } from './materials'
 import { createMesh, meshFromData } from './meshes'
@@ -53,6 +53,10 @@ import {
 
 const BACKGROUND = Color4.FromHexString('#eef1f3ff')
 const SELECTION = Color3.FromHexString('#1769e0')
+/** Drawn after everything else with a fresh depth buffer. */
+const ON_TOP_GROUP = 2
+/** An outline is dimmed where something stands at least 8 cm in front of it; a share of the camera range. */
+const HIDDEN_BEHIND = 0.08 / FAR_PLANE
 const HIGHLIGHT_LINE = new Color3(0.93, 0.36, 0)
 const XRAY = '#2f7fd6'
 const GHOST = 0.14
@@ -207,11 +211,13 @@ export class HouseScene {
     this.highlightOutline = new SelectionOutlineLayer('highlight', scene, { mainTextureSamples: 4 })
     this.highlightOutline.outlineColor = HIGHLIGHT_LINE
     this.highlightOutline.outlineThickness = 2
-    this.highlightOutline.occlusionStrength = 0.6
+    this.highlightOutline.occlusionStrength = 0.88
+    this.highlightOutline.occlusionThreshold = HIDDEN_BEHIND
     this.outline = new SelectionOutlineLayer('selection', scene, { mainTextureSamples: 4 })
     this.outline.outlineColor = SELECTION
     this.outline.outlineThickness = 2.5
-    this.outline.occlusionStrength = 0.55
+    this.outline.occlusionStrength = 0.5
+    this.outline.occlusionThreshold = HIDDEN_BEHIND
 
     if (canvas.tabIndex < 0) canvas.tabIndex = 0
     canvas.style.touchAction = 'none'
@@ -227,6 +233,8 @@ export class HouseScene {
     if (this.disposed) return
     const animate = (options.animate ?? true) && this.canAnimate()
     const now = performance.now()
+    // Points measured on another state of the house may hang in the air.
+    if (content.elements !== this.content.elements) this.clearMeasure()
     this.content = content
     this.finishLeaving()
 
@@ -397,12 +405,7 @@ export class HouseScene {
 
   private createOverlay(key: string, item: OverlayItem): OverlayPart {
     const extras: Extra[] = []
-    const put = (
-      name: string,
-      primitives: readonly Primitive[],
-      material: MaterialHandle,
-      front = false,
-    ): Mesh | null => {
+    const put = (name: string, primitives: readonly Primitive[], material: MaterialHandle): Mesh | null => {
       const mesh = createMesh(this.scene, name, primitives)
       if (!mesh) {
         this.materials.release(material)
@@ -410,13 +413,13 @@ export class HouseScene {
       }
       mesh.material = material.material
       mesh.isPickable = false
-      if (front) mesh.renderingGroupId = 1
+      if (item.onTop) mesh.renderingGroupId = ON_TOP_GROUP
       extras.push({ mesh, material })
       return mesh
     }
     if (item.geometry?.length) {
       const look = item.look ?? { color: '#f2a33a', pattern: 'plain', opacity: 0.4 }
-      put(`${key}:zone`, item.geometry, this.materials.surface(look))
+      put(`${key}:zone`, item.geometry, this.materials.surface(look, { whole: item.onTop }))
     }
     if (item.arrow) {
       const color = item.look?.color ?? ARROW_COLOR
@@ -424,7 +427,7 @@ export class HouseScene {
       const primitives = arrowPrimitives(item.arrow)
       const mesh = put(`${key}:arrow`, primitives, this.materials.signal(color, { stripes: flow }))
       // Forces inside a wall stay readable: the hidden part shines through.
-      if (mesh)
+      if (mesh && !item.onTop)
         extras.push(this.createBehind(mesh, this.materials.signal(color, { alpha: 0.38, behind: true })))
     }
     return { signature: overlaySignature(item), extras, flow: Boolean(item.arrow?.flow) }
@@ -728,6 +731,23 @@ export class HouseScene {
     this.invalidate()
   }
 
+  /** Turns the camera to the open side of the current section, if it looks from the other one. */
+  faceSection(options: { animate?: boolean } = {}): void {
+    const axis = this.display.section?.axis
+    if (this.disposed || !axis || this.mode === 'walk') return
+    const pose = this.orbit.pose
+    const next = facingCut(pose, axis)
+    if (next !== pose) this.setCamera(next, options)
+  }
+
+  /** Places taken by toolbars above the canvas, CSS pixels from its top left corner. Labels keep clear of them. */
+  setLabelObstacles(rects: readonly Rect[]): void {
+    if (this.disposed) return
+    this.labels.obstacles = [...rects]
+    this.labelsStale = true
+    this.invalidate()
+  }
+
   /**
    * Orbit pose after every frame in which the user or an animated transition changed it. Stays silent after
    * `setCamera(pose, { animate: false })`, so two scenes can follow each other without a feedback loop.
@@ -840,7 +860,8 @@ export class HouseScene {
       return
     }
     const id = hit ? this.byMesh.get(hit.mesh)!.element.id : null
-    if (id === this.selected) return
+    // A repeated click is reported too: the user may want to see the card again.
+    if (id === null && this.selected === null) return
     this.select(id)
     this.selectListeners.forEach((listener) => listener(id))
   }
@@ -1090,7 +1111,7 @@ export class HouseScene {
 }
 
 function overlaySignature(item: OverlayItem): string {
-  return JSON.stringify([item.geometry, item.look, item.arrow])
+  return JSON.stringify([item.geometry, item.look, item.arrow, item.onTop])
 }
 
 function shift(bounds: Bounds, by: Vec3): Bounds {

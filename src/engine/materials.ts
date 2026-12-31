@@ -11,6 +11,8 @@ import { NEUTRAL, PATTERNS, PATTERN_SIZE, patternPixels } from './patterns'
 import { SurfacePlugin, type SurfaceState } from './surfacePlugin'
 
 export interface SurfaceVariant {
+  /** Ignores the section plane. */
+  whole?: boolean
   /** Strength of the highlight tint, 0 = none. */
   highlight?: number
   ground?: boolean
@@ -69,6 +71,7 @@ export class MaterialLibrary {
       look.scale ?? spec.scale,
       variant.highlight ?? 0,
       variant.ground ? 'g' : '',
+      variant.whole ? 'w' : '',
     ].join('|')
     return this.acquire(key, () => {
       const material = new StandardMaterial(key, this.scene)
@@ -91,8 +94,9 @@ export class MaterialLibrary {
         cap: capColor(look, variant.highlight),
         ground: variant.ground ?? false,
       })
-      this.applySection(material)
-      return { material, plugin, textureKey, clipped: true }
+      const clipped = !variant.whole
+      if (clipped) this.applySection(material)
+      return { material, plugin, textureKey, clipped }
     })
   }
 

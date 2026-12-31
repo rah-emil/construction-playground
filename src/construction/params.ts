@@ -82,6 +82,7 @@ export const SIZE = {
   wall: 0.25,
   partition: 0.1,
   parapet: 0.2,
+  /** Topsoil put back on the finished ground. The stripped depth comes from the soil profile. */
   topsoil: 0.2,
   /** Free strip around the foundation inside the pit. */
   pitMargin: 0.8,
@@ -99,7 +100,7 @@ export const PLOT = { x0: -7.5, z0: -11, x1: 22.5, z1: 19 } as const
 export interface Levels {
   /** Finished ground around the house. */
   ground: number
-  /** Graded building platform, bare soil. */
+  /** Graded building platform, mineral soil. */
   platform: number
   slabTop: 0
   finishedFloor: number

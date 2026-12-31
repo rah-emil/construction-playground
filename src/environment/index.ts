@@ -22,4 +22,10 @@ export {
 } from './resolve'
 export { RULE_REFERENCES, RULES } from './rules'
 export { diffEnvironments, evaluateRules, type EnvironmentDiff } from './diff'
-export { ADJUSTMENT_LIMITS, adjustmentsFor } from './adjustments'
+export {
+  ADJUSTMENT_LIMITS,
+  adjustmentsFor,
+  explainAdjustments,
+  type AdjustmentNote,
+  type InsulationAdvice,
+} from './adjustments'

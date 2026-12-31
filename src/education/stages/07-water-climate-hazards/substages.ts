@@ -110,7 +110,7 @@ export const substages: Substage[] = [
     ],
     view: {
       at: 'complete',
-      layers: ['terrain', 'walls', 'roof', 'facade', 'openings', 'frame', 'slab', 'landscape'],
+      layers: ['terrain', 'soil', 'walls', 'roof', 'facade', 'openings', 'frame', 'slab', 'landscape'],
       ghost: ['landscape'],
       camera: { target: { x: 7.5, y: 0, z: 5.5 }, alpha: 1.2, beta: 0.82, radius: 46 },
       overlays: ['runoff'],

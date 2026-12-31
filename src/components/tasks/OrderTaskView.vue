@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ArrowDown, ArrowUp, GripVertical } from '@lucide/vue'
 import { computed, nextTick, ref, useTemplateRef } from 'vue'
+import { useDraft } from '@/composables/useDraft'
 import type { OrderTask } from '@/domain/education'
 import { checkOrder, moveItem, shuffle } from '@/services/tasks'
 import TaskResult from './TaskResult.vue'
@@ -8,14 +9,16 @@ import TaskResult from './TaskResult.vue'
 const props = defineProps<{ task: OrderTask }>()
 const emit = defineEmits<{ solved: [solved: boolean] }>()
 
-let attempt = 0
-const deal = () =>
+const deal = (number: number) =>
   shuffle(
     props.task.items.map((item) => item.id),
-    `${props.task.id}-${attempt++}`,
+    `${props.task.id}-${number}`,
   )
-const order = ref(deal())
-const result = ref<ReturnType<typeof checkOrder> | null>(null)
+const { attempt, order, result } = useDraft(`task/${props.task.id}`, () => ({
+  attempt: 0,
+  order: deal(0),
+  result: null as ReturnType<typeof checkOrder> | null,
+}))
 const dragged = ref<number | null>(null)
 const list = useTemplateRef('list')
 const items = computed(() => order.value.map((id) => props.task.items.find((item) => item.id === id)!))
@@ -41,7 +44,7 @@ function check() {
   emit('solved', result.value.solved)
 }
 function retry() {
-  order.value = deal()
+  order.value = deal(++attempt.value)
   result.value = null
 }
 </script>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onMounted } from 'vue'
+import { useDraft } from '@/composables/useDraft'
 import type { ChoiceTask } from '@/domain/education'
 import { useLessonStore } from '@/stores/lesson'
 import TaskResult from './TaskResult.vue'
@@ -8,8 +9,10 @@ const props = defineProps<{ task: ChoiceTask }>()
 const emit = defineEmits<{ solved: [solved: boolean] }>()
 const lesson = useLessonStore()
 
-const chosen = ref<string | null>(null)
-const checked = ref(false)
+const { chosen, checked } = useDraft(`task/${props.task.id}`, () => ({
+  chosen: null as string | null,
+  checked: false,
+}))
 const option = computed(() => props.task.options.find((item) => item.id === chosen.value))
 const VERDICTS = {
   good: { tone: 'good', title: 'Хорошее решение' },
@@ -21,10 +24,15 @@ function choose(id: string) {
   if (checked.value) retry()
   chosen.value = id
 }
+function showConsequence() {
+  if (checked.value && option.value)
+    lesson.showTaskView(`${props.task.id}-${option.value.id}`, option.value.view ?? null)
+}
+onMounted(showConsequence)
 function check() {
   if (!option.value) return
   checked.value = true
-  lesson.showTaskView(`${props.task.id}-${option.value.id}`, option.value.view ?? null)
+  showConsequence()
   emit('solved', option.value.verdict !== 'bad')
 }
 function retry() {

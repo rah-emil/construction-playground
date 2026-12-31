@@ -12,8 +12,8 @@ interface OperationDefinition {
 }
 
 export const OPERATIONS = [
-  { id: 'site.clear', stageId: '14-site-setup', title: 'Расчистка участка' },
   { id: 'site.fence', stageId: '14-site-setup', title: 'Временное ограждение и ворота' },
+  { id: 'site.clear', stageId: '14-site-setup', title: 'Расчистка участка' },
   { id: 'site.facilities', stageId: '14-site-setup', title: 'Бытовка, вода, электричество, склад' },
   { id: 'earth.topsoil', stageId: '15-setting-out-earthworks', title: 'Снятие растительного слоя' },
   { id: 'earth.setout', stageId: '15-setting-out-earthworks', title: 'Вынос осей и обноска' },
@@ -78,9 +78,10 @@ export const OPERATIONS = [
   { id: 'fac.insulation', stageId: '32-facade', title: 'Утеплитель фасада' },
   { id: 'fac.basecoat', stageId: '32-facade', title: 'Армирующий слой с сеткой' },
   { id: 'fac.finish', stageId: '32-facade', title: 'Декоративная штукатурка' },
-  { id: 'fac.scaffold-down', stageId: '32-facade', title: 'Демонтаж лесов' },
   { id: 'solar.thermal', stageId: '28-hot-water-solar', title: 'Солнечный водонагреватель' },
   { id: 'solar.pv', stageId: '28-hot-water-solar', title: 'Фотоэлектрические панели и инвертор' },
+  // The scaffold carries the only guard of the roof edge, so it stays until the last work on the roof.
+  { id: 'fac.scaffold-down', stageId: '32-facade', title: 'Демонтаж лесов' },
   { id: 'fin.wall-tiles', stageId: '30-tiles-floors-paint', title: 'Плитка на стенах санузлов' },
   { id: 'fin.ceilings', stageId: '30-tiles-floors-paint', title: 'Потолки' },
   { id: 'fin.paint', stageId: '30-tiles-floors-paint', title: 'Шпаклёвка и покраска' },

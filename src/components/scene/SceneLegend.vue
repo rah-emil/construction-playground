@@ -1,20 +1,20 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { getMaterial } from '@/catalog'
-import { lookOf } from '@/services/scenePlan'
+import { drawnElements, lookOf } from '@/services/scenePlan'
 import { useSceneStore } from '@/stores/scene'
 
 const LIMIT = 6
 const scene = useSceneStore()
 
-/** Explains the highlighted elements; without them, what the shown operation has just added. */
+/** Explains the highlighted elements; without them, what the shown operation has just added. Only visible ones. */
 const entries = computed(() => {
   const { plan, request } = scene
   if (!plan || !request) return []
   const at = request.view.at
   const operation = typeof at === 'object' ? at.operation : null
   const wanted = new Set(plan.highlight)
-  const subject = plan.elements.filter((element) =>
+  const subject = drawnElements(plan).filter((element) =>
     wanted.size > 0 ? wanted.has(element.id) : element.addedBy === operation,
   )
   const byLabel = new Map<string, string>()
@@ -28,7 +28,7 @@ const entries = computed(() => {
 </script>
 
 <template>
-  <div class="pointer-events-none absolute bottom-2 left-2 grid gap-1 text-xs max-desk:hidden">
+  <div data-chrome class="pointer-events-none absolute bottom-2 left-2 grid gap-1 text-xs max-desk:hidden">
     <ul
       v-if="entries.length"
       class="grid gap-0.5 border border-rule-2 bg-white/90 px-2 py-1.5"

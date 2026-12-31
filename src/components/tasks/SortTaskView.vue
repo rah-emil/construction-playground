@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
+import { useDraft } from '@/composables/useDraft'
 import type { SortTask } from '@/domain/education'
 import { checkSort, shuffle } from '@/services/tasks'
 import TaskResult from './TaskResult.vue'
@@ -8,8 +9,10 @@ const props = defineProps<{ task: SortTask }>()
 const emit = defineEmits<{ solved: [solved: boolean] }>()
 
 const items = computed(() => shuffle(props.task.items, props.task.id))
-const placement = ref<Record<string, string>>({})
-const result = ref<ReturnType<typeof checkSort> | null>(null)
+const { placement, result } = useDraft(`task/${props.task.id}`, () => ({
+  placement: {} as Record<string, string>,
+  result: null as ReturnType<typeof checkSort> | null,
+}))
 const complete = computed(() => props.task.items.every((item) => placement.value[item.id]))
 const rightCount = computed(() => Object.values(result.value?.correct ?? {}).filter(Boolean).length)
 

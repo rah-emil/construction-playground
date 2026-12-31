@@ -110,6 +110,9 @@ export const overlays: StageOverlays = ({ model }) => {
   const hall = centre('hall')
   const corridor = centre('corridor')
   const living = centre('living')
+  const frame = model.elements.find((e) => e.id === 'window.dining-terrace')?.geometry ?? []
+  const frameX = frame.flatMap((part) => (part.type === 'box' ? [part.center.x] : []))
+  const southWindow = frameX.length ? (Math.min(...frameX) + Math.max(...frameX)) / 2 : length / 2
   const y = FLOOR + 0.35
   const turn = p(hall.x, y, corridor.z)
   const routes: Overlay = {
@@ -320,7 +323,12 @@ export const overlays: StageOverlays = ({ model }) => {
         id: 'breeze',
         label: 'Сквозное проветривание',
         labelAt: p(-1.2, 1.3, living.z),
-        arrow: { from: p(-1.6, 1.3, living.z), to: p(9, 1.3, living.z - 0.8), flow: true, width: 0.2 },
+        arrow: { from: p(-1.6, 1.3, living.z), to: p(southWindow, 1.3, living.z), flow: true, width: 0.2 },
+        look: WINTER,
+      },
+      {
+        id: 'breeze-out',
+        arrow: { from: p(southWindow, 1.3, living.z), to: p(southWindow, 1.3, -1.8), flow: true, width: 0.2 },
         look: WINTER,
       },
     ],

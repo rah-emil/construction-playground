@@ -3,7 +3,17 @@ import type { StageView, Substage } from '@/domain/education'
 /** A plan: the house is cut 1.3 m above the slab and seen from above. */
 const PLAN: StageView = {
   at: 'complete',
-  layers: ['terrain', 'walls', 'partitions', 'openings', 'finishes', 'furniture', 'facade', 'frame'],
+  layers: [
+    'terrain',
+    'landscape',
+    'walls',
+    'partitions',
+    'openings',
+    'finishes',
+    'furniture',
+    'facade',
+    'frame',
+  ],
   section: { axis: 'y', position: 1.3 },
   camera: { target: { x: 7.5, y: 0.2, z: 4.6 }, alpha: -Math.PI / 2, beta: 0.22, radius: 25 },
 }
@@ -65,7 +75,7 @@ export const substages: Substage[] = [
     ],
     view: {
       ...PLAN,
-      layers: ['terrain', 'walls', 'partitions', 'openings', 'finishes', 'facade', 'frame'],
+      layers: ['walls', 'partitions', 'openings', 'finishes', 'facade', 'frame'],
       overlays: ['zones'],
     },
   },

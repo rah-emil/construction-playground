@@ -3,7 +3,7 @@ import { formatNumber as n } from '@/utils/units'
 import type { BuildContext } from '../context'
 import { cage, mesh, RebarSet, type CageLine } from '../elements/rebar'
 import { grow, rect, rectArea, subtract } from '../elements/rects'
-import { box, cyl, slab, v3, volumeOf } from '../elements/shapes'
+import { box, cyl, railLoop, slab, v3, volumeOf } from '../elements/shapes'
 import { concrete, equipment, formwork, pair } from '../elements/takeoff'
 import { SIZE } from '../params'
 
@@ -270,6 +270,36 @@ function buildBeams(ctx: BuildContext, list: Beam[]): void {
   })
 }
 
+/** Guard of the slab edge from the first step on the deck until the scaffold with its own rail stands. */
+function buildEdgeGuard(ctx: BuildContext): void {
+  const { add, plan, levels } = ctx
+  const { length: L, width: W } = plan
+  const y0 = levels.roofSlabBottom
+  const y1 = levels.roofSlabTop
+  const line = grow(rect(0, 0, L, W), 0.08)
+  const parts: Primitive[] = [0.15, 0.6, 1.1].flatMap((h) => railLoop(line, y1 + h))
+  const post = (x: number, z: number) => parts.push(cyl(v3(x, y0 - 0.05, z), v3(x, y1 + 1.12, z), 0.025))
+  const stops = (a: number, b: number) => {
+    const count = Math.ceil((b - a) / 2)
+    return Array.from({ length: count + 1 }, (_, i) => a + ((b - a) * i) / count)
+  }
+  for (const x of stops(line.u0, line.u1)) for (const z of [line.v0, line.v1]) post(x, z)
+  for (const z of stops(line.v0, line.v1).slice(1, -1)) for (const x of [line.u0, line.u1]) post(x, z)
+  add({
+    id: 'slab.edge-guard',
+    kind: 'site-object',
+    layer: 'formwork',
+    ru: 'Временное ограждение края перекрытия',
+    en: 'Temporary slab edge guard',
+    description:
+      'Перила ставят до того, как люди выйдут на настил. Их снимают, когда рядом уже стоят леса со своими перилами.',
+    geometry: parts,
+    addedBy: 'slab.formwork',
+    removedBy: 'walls.scaffold',
+    facts: { 'Верх перил': '1,10 м над плитой', Стоимость: 'входит в опалубку перекрытия' },
+  })
+}
+
 function buildRoofSlab(ctx: BuildContext, list: Beam[]): void {
   const { add, plan, levels } = ctx
   const { length: L, width: W } = plan
@@ -330,6 +360,7 @@ function buildRoofSlab(ctx: BuildContext, list: Beam[]): void {
       'Высота борта': [edgeHeight, 'м'],
     }),
   })
+  buildEdgeGuard(ctx)
   add({
     id: 'props.roof-slab',
     kind: 'formwork',

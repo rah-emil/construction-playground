@@ -105,17 +105,17 @@
   },
   {
     "id": "building-density",
-    "ru": "Коэффициент застройки",
+    "ru": "Коэффициент плотности застройки",
     "en": "Building density",
-    "definition": "Сколько площади разрешено построить по сравнению с площадью участка.",
+    "definition": "Разрешённая площадь всех этажей, делённая на площадь участка.",
     "related": ["plot-coverage", "planning-permission"],
     "stageIds": ["04-land-selection", "13-permits-budget"]
   },
   {
     "id": "plot-coverage",
-    "ru": "Плотность покрытия участка",
+    "ru": "Коэффициент застройки (процент застройки)",
     "en": "Plot coverage",
-    "definition": "Какую часть земли разрешено закрыть домом, если смотреть сверху.",
+    "definition": "Площадь пятна дома на земле, делённая на площадь участка. Этажи не складывают.",
     "related": ["building-density", "setback"],
     "stageIds": ["04-land-selection", "13-permits-budget"]
   },

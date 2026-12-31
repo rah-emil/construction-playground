@@ -27,6 +27,14 @@ export function tube(points: Vec3[], radius: number): TubePrimitive {
   return { type: 'tube', points: clean, radius }
 }
 
+/** Horizontal rail around a plan rectangle. */
+export const railLoop = (r: Rect, y: number, radius = 0.022): Primitive[] => [
+  cyl(v3(r.u0, y, r.v0), v3(r.u1, y, r.v0), radius),
+  cyl(v3(r.u0, y, r.v1), v3(r.u1, y, r.v1), radius),
+  cyl(v3(r.u0, y, r.v0), v3(r.u0, y, r.v1), radius),
+  cyl(v3(r.u1, y, r.v0), v3(r.u1, y, r.v1), radius),
+]
+
 export const sphere = (x: number, y: number, z: number, radius: number): Primitive => ({
   type: 'sphere',
   center: v3(x, y, z),

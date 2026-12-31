@@ -276,8 +276,6 @@ function buildPergola(ctx: BuildContext): void {
 
 function buildPaths(ctx: BuildContext, terrain: Terrain, path: Rect, parking: Rect): void {
   const make = (id: string, ru: string, en: string, text: string, r: Rect) => {
-    const cells: [number, number] =
-      terrain.slope > 0 ? [2, Math.max(1, Math.ceil((r.v1 - r.v0) / 1.2))] : [1, 1]
     const area = rectArea(r)
     const kerb = 2 * (r.v1 - r.v0)
     ctx.add({
@@ -288,14 +286,13 @@ function buildPaths(ctx: BuildContext, terrain: Terrain, path: Rect, parking: Re
       en,
       material: 'concrete-paver',
       description: text,
-      geometry: [
-        gridSolid(
-          r,
-          ...cells,
-          (x, z) => terrain.finished(x, z) + 0.05,
-          (x, z) => terrain.finished(x, z) - 0.02,
-        ),
-      ],
+      geometry: blanket(
+        terrain,
+        r,
+        [],
+        (x, z) => terrain.finished(x, z) + 0.05,
+        (x, z) => terrain.finished(x, z) - 0.02,
+      ),
       addedBy: 'land.paths',
       takeoff: [
         material('concrete-paver', area, 'длина × ширина', {
@@ -450,7 +447,8 @@ function buildLighting(ctx: BuildContext, terrain: Terrain, path: Rect): void {
 function buildPlanting(ctx: BuildContext, terrain: Terrain, holes: Rect[]): void {
   const { add, plan } = ctx
   const op = 'land.planting' as const
-  const lawn = blanket(terrain.zone, holes, terrain.finished, terrain.graded, terrain.slope > 0)
+  const lawn = blanket(terrain, terrain.zone, holes, terrain.finished, terrain.graded)
+  const lawnVolume = volumeOf(lawn)
   const lawnArea = planArea(lawn)
   add({
     id: 'landscape.lawn',
@@ -463,9 +461,9 @@ function buildPlanting(ctx: BuildContext, terrain: Terrain, holes: Rect[]): void
     geometry: lawn,
     addedBy: op,
     takeoff: [
-      work('work-backfill', lawnArea * SIZE.topsoil, 'площадь × толщина слоя', {
+      work('work-backfill', lawnVolume, 'площадь × средняя толщина слоя', {
         Площадь: [lawnArea, 'м²'],
-        Толщина: [SIZE.topsoil, 'м'],
+        'Средняя толщина': [lawnVolume / lawnArea, 'м'],
       }),
     ],
     facts: { Площадь: `${n(lawnArea, 0)} м²`, 'Под дорожками': 'слой показан целым, в объёме учтён' },

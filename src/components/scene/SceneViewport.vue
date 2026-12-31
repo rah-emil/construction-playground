@@ -17,8 +17,11 @@ const store = useSceneStore()
 const project = useProjectStore()
 const ui = useUiStore()
 const canvas = useTemplateRef<HTMLCanvasElement>('canvas')
+const section = useTemplateRef<HTMLElement>('section')
 const labels = useTemplateRef<HTMLElement>('labels')
 
+/** Of the house on the screen: a step or an experiment may turn it. */
+const orientation = computed(() => store.plan?.context.model.params.orientation ?? project.params.orientation)
 const compare = computed(() => route.meta.workspace === 'compare')
 
 const { scene, error, retry } = useHouseScene(canvas, labels, {
@@ -34,16 +37,24 @@ const { scene, error, retry } = useHouseScene(canvas, labels, {
     labels: store.labels,
     opacity: store.opacity,
     xray: store.xray,
-    sun: store.sun && sunForHouse(store.sun.month, store.sun.hour, project.params.orientation),
+    sun: store.sun && sunForHouse(store.sun.month, store.sun.hour, orientation.value),
   }),
   camera: () => store.camera,
   selected: () => store.selectedId,
   tool: () => store.tool,
+  chrome: () => [...(section.value?.querySelectorAll<HTMLElement>(':scope > [data-chrome]') ?? [])],
   onSelect: (id) => store.pick(id),
   onMeasure: (measurement) => (store.measurement = measurement),
 })
 
 watch(scene, (current) => (sharedScene.value = current))
+
+// A section switched on by the user must be seen from its open side. After the display has got the plane.
+watch(
+  () => store.user.section?.axis,
+  (axis) => axis && scene.value?.faceSection(),
+  { flush: 'post' },
+)
 
 // A picked element opens its card, unless the click is an answer to a task.
 watch(
@@ -65,7 +76,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <section class="relative overflow-hidden bg-sheet" aria-label="Трёхмерная модель">
+  <section ref="section" class="relative overflow-hidden bg-sheet" aria-label="Трёхмерная модель">
     <canvas
       ref="canvas"
       class="block size-full touch-none outline-none"
@@ -82,7 +93,10 @@ onMounted(() => {
         <SceneToolbar v-if="!compare" />
         <SectionControl v-if="!compare && store.plan?.section" />
         <SceneLegend v-if="!compare" />
-        <span v-if="compare" class="bubble pointer-events-none absolute top-2 left-2 size-8! text-base!"
+        <span
+          v-if="compare"
+          data-chrome
+          class="bubble pointer-events-none absolute top-2 left-2 size-8! text-base!"
           >А</span
         >
       </template>

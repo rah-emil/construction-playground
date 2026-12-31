@@ -75,6 +75,11 @@ export interface OverlayItem {
   description?: string
   geometry?: Primitive[]
   look?: MaterialLook
+  /**
+   * Geometry and arrow ignore the section plane and are drawn over solids: zones and curves on a cut face, layers
+   * inside the ground. Items with `onTop` still hide each other by depth. Default false.
+   */
+  onTop?: boolean
   /** Arrow with a head; `flow: true` animates it along its direction (water, heat, load, air). */
   arrow?: { from: Vec3; to: Vec3; flow?: boolean; width?: number }
   /** Dimension line; text defaults to the length. */

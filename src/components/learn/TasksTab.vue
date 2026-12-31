@@ -1,21 +1,18 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, watch } from 'vue'
 import EmptyState from '@/components/ui/EmptyState.vue'
 import StageTaskCard from '@/components/tasks/StageTaskCard.vue'
+import { useDraft } from '@/composables/useDraft'
 import { useLearningStore } from '@/stores/learning'
 import { useLessonStore } from '@/stores/lesson'
 
 const lesson = useLessonStore()
 const learning = useLearningStore()
-const index = ref(0)
+const { index } = useDraft('task-index', () => ({ index: 0 }))
 const tasks = computed(() => lesson.stage!.module.tasks)
 const task = computed(() => tasks.value[index.value] ?? null)
 const record = computed(() => learning.recordOf(lesson.stage!.manifest.id))
 
-watch(
-  () => lesson.stageId,
-  () => (index.value = 0),
-)
 // The picture of a task must not stay on the scene after leaving it.
 watch(index, () => lesson.showTaskView('', null))
 onBeforeUnmount(() => lesson.showTaskView('', null))

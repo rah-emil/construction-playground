@@ -93,7 +93,7 @@
     "en": "Suspended ceiling",
     "definition": "Потолок на каркасе ниже плиты. Прячет кабели и воздуховоды.",
     "related": ["floor-slab"],
-    "stageIds": ["29-wet-finishes"]
+    "stageIds": ["30-tiles-floors-paint"]
   },
   {
     "id": "door-frame",

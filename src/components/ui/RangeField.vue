@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, useId } from 'vue'
+import { computed, onBeforeUnmount, ref, useId, watch } from 'vue'
 import { formatNumber, unitLabel } from '@/services/format'
 
 const props = defineProps<{
@@ -12,8 +12,28 @@ const props = defineProps<{
 }>()
 const model = defineModel<number>({ required: true })
 const id = useId()
+/**
+ * The knob and the number follow the pointer at once. The value itself goes out once per frame: the house is rebuilt
+ * on every change, and a pointer sends more events than frames.
+ */
+const shown = ref(model.value)
+let frame = 0
+function flush() {
+  cancelAnimationFrame(frame)
+  frame = 0
+  if (shown.value !== model.value) model.value = shown.value
+}
+function onInput(event: Event) {
+  shown.value = Number((event.target as HTMLInputElement).value)
+  frame ||= requestAnimationFrame(flush)
+}
+watch(model, (value) => {
+  if (!frame) shown.value = value
+})
+onBeforeUnmount(flush)
+
 const digits = computed(() => (String(props.step).split('.')[1] ?? '').length)
-const text = computed(() => `${formatNumber(model.value, digits.value)} ${unitLabel(props.unit)}`.trim())
+const text = computed(() => `${formatNumber(shown.value, digits.value)} ${unitLabel(props.unit)}`.trim())
 </script>
 
 <template>
@@ -24,13 +44,15 @@ const text = computed(() => `${formatNumber(model.value, digits.value)} ${unitLa
     </div>
     <input
       :id="id"
-      v-model.number="model"
       type="range"
       class="slider mt-1"
       :min="min"
       :max="max"
       :step="step"
+      :value="shown"
       :aria-valuetext="text"
+      @input="onInput"
+      @change="flush"
     />
     <p v-if="hint" class="text-xs text-ink-3">{{ hint }}</p>
   </div>

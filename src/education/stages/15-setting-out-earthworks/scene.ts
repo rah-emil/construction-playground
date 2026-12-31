@@ -170,7 +170,7 @@ export const overlays: StageOverlays = ({ model, environment }) => {
           arrow: { from: p(3.2, 0.6, 8), to: p(-2.8, 1.2, 13.6), flow: true, width: 0.16 },
           look: flat('#5b4632'),
         },
-        { id: 'bare', label: 'Верхние 20 см сняты', labelAt: p(2.6, grass(6) - 0.1, 6) },
+        { id: 'bare', label: 'Растительный слой снят', labelAt: p(2.6, grass(6) - 0.1, 6) },
         { id: 'edge', label: 'Здесь почву не трогают', labelAt: p(-6.3, grass(7) + 0.1, 7) },
       ],
     },

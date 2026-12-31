@@ -6,7 +6,6 @@ import { grow, rectArea, type Rect } from '../elements/rects'
 import { box, cyl, sphere, tube, v3 } from '../elements/shapes'
 import { equipment, material, work } from '../elements/takeoff'
 import { blanket, PLOT_RECT, soilBodies, soilLook, waterBody, type Terrain } from '../elements/terrain'
-import { SIZE } from '../params'
 
 /** Natural plot and temporary site objects. */
 export function buildSite(ctx: BuildContext, terrain: Terrain, foundation: FoundationLayout): void {
@@ -25,7 +24,6 @@ export function soilDepth(ctx: BuildContext, terrain: Terrain, foundation: Found
 
 function buildNature(ctx: BuildContext, terrain: Terrain, foundation: FoundationLayout): void {
   const { add, env } = ctx
-  const bare = (x: number, z: number) => terrain.natural(x, z) - SIZE.topsoil
   const area = rectArea(PLOT_RECT)
 
   const wild: Primitive[] = []
@@ -70,7 +68,7 @@ function buildNature(ctx: BuildContext, terrain: Terrain, foundation: Foundation
     en: 'Topsoil',
     description:
       'Верхний слой с корнями и гумусом. Он сжимается и гниёт, поэтому под домом его снимают, а потом используют для сада.',
-    geometry: blanket(PLOT_RECT, [], terrain.natural, bare),
+    geometry: blanket(terrain, PLOT_RECT, [], terrain.natural, terrain.bare),
     addedBy: 'site.clear',
     removedBy: 'earth.topsoil',
     takeoff: [
@@ -80,7 +78,7 @@ function buildNature(ctx: BuildContext, terrain: Terrain, foundation: Foundation
       }),
     ],
     facts: {
-      Толщина: `${n(SIZE.topsoil)} м`,
+      Толщина: `${n(terrain.strip)} м`,
       Участок: `${n(area, 0)} м²`,
       Уклон: `${n(terrain.slope, 1)}° к югу`,
     },

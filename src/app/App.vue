@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { computed, onErrorCaptured, ref, watch } from 'vue'
+import { computed, defineAsyncComponent, onErrorCaptured, ref, watch } from 'vue'
 import { RouterView, useRoute } from 'vue-router'
-import EnvironmentPanel from '@/components/environment/EnvironmentPanel.vue'
 import TopBar from '@/components/layout/TopBar.vue'
 import SceneViewport from '@/components/scene/SceneViewport.vue'
 import { useUiStore } from '@/stores/ui'
+
+const EnvironmentPanel = defineAsyncComponent(() => import('@/components/environment/EnvironmentPanel.vue'))
 
 const route = useRoute()
 const ui = useUiStore()

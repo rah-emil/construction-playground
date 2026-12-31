@@ -11,5 +11,41 @@
   "cy-eoa-sewer-faq",
   "cy-flood-zones-2026",
   "nrc-cbd-12",
-  "cbd-81-foundation"
+  {
+    "id": "cy-dls-sale-contract",
+    "title": "Contract of sale – consideration – exchange",
+    "url": "https://portal.dls.moi.gov.cy/en/application_forms/symvasis-polisis-antiparochis-antallagis/",
+    "publisher": "Департамент земель и съёмки Кипра (Department of Lands and Surveys)",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Договор продажи сдают в районное земельное управление в течение шести месяцев после подписания; позже — только по решению суда.",
+      "После сдачи договора действует закон 81(I)/2011, который защищает покупателя, если продавец не выполнит обязательства."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-news-foreign-buyers-2025",
+    "title": "Cyprus law allows foreigners to buy property with minimal oversight",
+    "url": "https://cyprus-mail.com/2025/08/20/cyprus-law-allows-foreigners-to-buy-property-with-minimal-oversight",
+    "publisher": "Cyprus Mail (пресса)",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Гражданам третьих стран разрешение районной администрации нужно для перехода права на их имя, но не для подачи договора; министр внутренних дел назвал закон устаревшим."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-news-foreign-buyers-2026",
+    "title": "Government moves to restrict foreign property purchases",
+    "url": "https://cyprus-mail.com/2026/09/03/government-moves-to-restrict-foreign-property-purchases",
+    "publisher": "Cyprus Mail (пресса)",
+    "region": "Кипр",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "В сентябре 2026 года новые ограничения на покупку недвижимости гражданами третьих стран существовали в виде законопроекта."
+    ],
+    "access": "full"
+  }
 ]

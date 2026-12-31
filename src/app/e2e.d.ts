@@ -12,7 +12,7 @@ declare global {
         textures: number
         fps: number
       } | null
-      pickElement: (id: string) => void
+      pickElement: (id: string | null) => void
     }
   }
 }

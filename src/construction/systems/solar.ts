@@ -246,6 +246,7 @@ export function buildSolar(ctx: BuildContext, layout: HouseLayout, roof: RoofSur
   const cable = tube(
     [
       v3(x0 + 0.1, yr + 0.1, zs),
+      v3(x0 + 0.1, yr, zs),
       v3(west, yr, zs),
       v3(west, yr, cz - 0.3),
       v3(end.x, yr, cz - 0.3),

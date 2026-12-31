@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onMounted, watch } from 'vue'
+import { useDraft } from '@/composables/useDraft'
 import type { FindTask } from '@/domain/education'
 import { matchesTarget } from '@/services/tasks'
 import { useLessonStore } from '@/stores/lesson'
@@ -11,9 +12,11 @@ const emit = defineEmits<{ solved: [solved: boolean] }>()
 const lesson = useLessonStore()
 const scene = useSceneStore()
 
-const current = ref(0)
-const found = ref(false)
-const wrong = ref<string | null>(null)
+const { current, found, wrong } = useDraft(`task/${props.task.id}`, () => ({
+  current: 0,
+  found: false,
+  wrong: null as string | null,
+}))
 const target = computed(() => props.task.targets[current.value]!)
 const last = computed(() => current.value === props.task.targets.length - 1)
 

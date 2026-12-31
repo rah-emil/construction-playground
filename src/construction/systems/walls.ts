@@ -5,7 +5,7 @@ import { BLOCK_FORMATS, CONSUMPTION } from '@/catalog/units'
 import { formatNumber as n } from '@/utils/units'
 import type { BuildContext } from '../context'
 import { grow, rect, rectArea, subtract, type Rect } from '../elements/rects'
-import { box, cyl, v3 } from '../elements/shapes'
+import { box, cyl, railLoop, v3 } from '../elements/shapes'
 import { byRate, equipment, material, pair, work, type Inputs } from '../elements/takeoff'
 import { SIZE } from '../params'
 import {
@@ -234,12 +234,7 @@ function buildScaffold(ctx: BuildContext): void {
   for (const y of decks) {
     for (const r of subtract(outer, [inner])) frame.push(box(r.u0, y, r.v0, r.u1, y + 0.05, r.v1))
   }
-  const loop = (y: number) => [
-    cyl(v3(outer.u0, y, outer.v0), v3(outer.u1, y, outer.v0), 0.022),
-    cyl(v3(outer.u0, y, outer.v1), v3(outer.u1, y, outer.v1), 0.022),
-    cyl(v3(outer.u0, y, outer.v0), v3(outer.u0, y, outer.v1), 0.022),
-    cyl(v3(outer.u1, y, outer.v0), v3(outer.u1, y, outer.v1), 0.022),
-  ]
+  const loop = (y: number) => railLoop(outer, y)
   frame.push(...loop(decks[0]! + 1))
   const perimeter = 2 * (L + W)
   const height = levels.parapetTop - levels.ground
@@ -268,7 +263,8 @@ function buildScaffold(ctx: BuildContext): void {
     layer: 'site',
     ru: 'Ограждение края кровли',
     en: 'Roof edge guard rail',
-    description: 'Перила стоят раньше работ на крыше. Падение с края — главный риск на плоской кровле.',
+    description:
+      'Перила стоят раньше работ на крыше и до конца монтажа солнечного оборудования. Падение с края — главный риск на плоской кровле.',
     geometry: [...loop(levels.parapetTop + 0.2), ...loop(levels.parapetTop + 0.6), ...loop(top - 0.02)],
     addedBy: 'walls.scaffold',
     removedBy: 'fac.scaffold-down',

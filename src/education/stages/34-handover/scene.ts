@@ -96,6 +96,16 @@ export function costShares(model: BuildingModel): number[] {
   return result
 }
 
+/** Whole percents that add up to 100: the largest remainders are rounded up. */
+export function wholePercents(parts: number[]): number[] {
+  const result = parts.map((part) => Math.floor(part * 100))
+  const missing = 100 - result.reduce((a, b) => a + b, 0)
+  const byRemainder = parts.map((part, i) => ({ i, rest: part * 100 - result[i]! }))
+  byRemainder.sort((a, b) => b.rest - a.rest)
+  for (const { i } of byRemainder.slice(0, missing)) result[i]! += 1
+  return result
+}
+
 export const overlays: StageOverlays = ({ model }) => {
   const { length: L, width: W, storeyHeight } = model.params
   const insulated = model.params.facade === 'etics' && model.params.wallInsulationThickness > 0
@@ -139,6 +149,7 @@ export const overlays: StageOverlays = ({ model }) => {
   }
 
   const costs = costShares(model)
+  const percents = wholePercents(costs)
   const largest = Math.max(...costs)
   const step = L / COST_GROUPS.length
 
@@ -446,7 +457,7 @@ export const overlays: StageOverlays = ({ model }) => {
           const height = Math.max(0.05, (4.5 * costs[i]!) / largest)
           return {
             id: `cost-${i}`,
-            label: `${label}: ${Math.round(costs[i]! * 100)} %`,
+            label: `${label}: ${percents[i]} %`,
             labelAt: { x: step * (i + 0.5), y: 0.2 + height, z: -4 },
             geometry: [
               {
