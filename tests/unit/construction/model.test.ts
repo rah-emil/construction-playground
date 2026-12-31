@@ -7,6 +7,7 @@ import {
   PARAM_LIMITS,
   validateModel,
 } from '@/construction'
+import { beamStirrups, columnHoops } from '@/construction/systems/frame'
 import type { HouseParams } from '@/domain/building'
 import type { SiteConditions, SoilType } from '@/domain/environment'
 import { MATERIAL_UNITS, unitOf } from '@/catalog/units'
@@ -234,5 +235,47 @@ describe('validity', () => {
     expect(
       validateModel({ ...model, elements: [...model.elements, copy] }).some((i) => i.severity === 'warning'),
     ).toBe(true)
+  })
+})
+
+describe('steel of the frame, checked by hand', () => {
+  const hoops = columnHoops(2.8, 3.3)
+  const gaps = (values: number[]) => values.slice(1).map((v, i) => v - values[i]!)
+
+  it('sets the hoops closer at the ends of a column and inside the joint', () => {
+    // Lap 0.05-0.80: 10 gaps of 75 mm. Middle 0.80-2.30: 8 gaps of 187.5 mm. End 2.30-2.79: 5 gaps of 98 mm.
+    // Joint 2.89-3.19: 3 gaps of 100 mm. The step from the end to the joint is 100 mm.
+    expect(hoops).toHaveLength(11 + 8 + 5 + 4)
+    const list = gaps(hoops)
+    expect(Math.max(...list.slice(0, 10))).toBeCloseTo(0.075, 6)
+    expect(Math.max(...list.slice(10, 18))).toBeCloseTo(0.1875, 6)
+    expect(Math.max(...list.slice(18))).toBeCloseTo(0.1, 6)
+  })
+
+  it('keeps the spacing in a house of any height and span', () => {
+    for (let height = 3.2; height <= 4.001; height += 0.05) {
+      const list = columnHoops(height - 0.5, height)
+      expect(Math.max(...gaps(list))).toBeLessThanOrEqual(0.2 + 1e-6)
+      expect(Math.min(...gaps(list))).toBeGreaterThan(0.05)
+      // The whole critical zone below the beam is confined: above 2.7 m of clear height it is 1/6 of it.
+      const zone = Math.max(0.45, (height - 0.5) / 6)
+      const upper = list.filter((y) => y >= height - 0.5 - zone - 0.1)
+      expect(Math.max(...gaps(upper))).toBeLessThanOrEqual(0.1 + 1e-6)
+    }
+    for (const span of [3.8, 4.6, 5.6]) {
+      const list = beamStirrups(0.3, 0.3 + span)
+      expect(list[0]).toBeCloseTo(0.35, 6)
+      expect(list.at(-1)).toBeCloseTo(0.25 + span, 6)
+      expect(Math.max(...gaps(list))).toBeLessThanOrEqual(0.2 + 1e-6)
+    }
+  })
+
+  it('counts the steel of a column with the hooks', () => {
+    // 8 bars from 0 to 3.24. A hoop: three sides of 0.224, the fourth stays level for 0.164 m and
+    // shifts by its own 8 mm on the next 0.032 m, two hooks of 0.02 + 0.08 m.
+    const bars = 8 * 3.24 * 256 * 0.00617
+    const hoop = 3 * 0.224 + 0.164 + Math.hypot(0.032, 0.008) + 0.028 + 2 * 0.1
+    const ties = 28 * hoop * 64 * 0.00617
+    expect(quantity(model, 'rebar-b500', 'rebar.column.B1')).toBeCloseTo(bars + ties, 4)
   })
 })

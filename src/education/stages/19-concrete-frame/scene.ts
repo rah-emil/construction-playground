@@ -1,6 +1,7 @@
 import type { MaterialLook } from '@/domain/catalog'
 import type { OverlayItem, StageOverlays } from '@/domain/education'
 import type { Primitive, Vec3 } from '@/domain/geometry'
+import { columnEndZone, columnHoops, HOOPS } from '@/construction'
 
 const flat = (color: string, opacity = 1): MaterialLook => ({ color, pattern: 'plain', opacity })
 const STEEL = flat('#4b5563')
@@ -60,6 +61,103 @@ function squeezed(x: number, height: number, gap: number): { bars: Primitive[]; 
   }
 }
 
+/** Drawing of the model column: elevation with the real hoop heights on the left, section on the right. */
+function drawing(beamBottom: number, beamTop: number): OverlayItem[] {
+  const scale = 1.25
+  const [x, half] = [5.6, 0.32]
+  const y = (height: number) => height * scale
+  const ends = { lap: HOOPS.lap.length, top: beamBottom - columnEndZone(beamBottom) }
+  const mm = (metres: number) => Math.round(metres * 1000)
+  const zone = (id: string, from: number, to: number, color: string, label: string): OverlayItem => ({
+    id,
+    label,
+    labelAt: p(x + 0.9, y((from + to) / 2), 0),
+    geometry: [box(x + 0.5, y(from) + 0.02, -0.03, x + 0.58, y(to) - 0.02, 0.03)],
+    look: flat(color),
+  })
+  const [cx, cy, side, r] = [9.8, 2.3, 1.1, 0.09]
+  const corner = side - 0.2
+  const tie = corner + r + 0.035
+  return [
+    {
+      id: 'elevation-bars',
+      geometry: [-half, 0, half].map((dx) => bar(p(x + dx, 0, 0), p(x + dx, y(beamTop), 0), 0.028)),
+      look: STEEL,
+    },
+    {
+      id: 'elevation-hoops',
+      geometry: columnHoops(beamBottom, beamTop).map((h) =>
+        bar(p(x - half - 0.05, y(h), -0.04), p(x + half + 0.05, y(h), -0.04), 0.014),
+      ),
+      look: HOOP,
+    },
+    {
+      id: 'beam',
+      geometry: [box(x - 1.3, y(beamBottom), 0.1, x + 0.42, y(beamTop), 0.14)],
+      look: flat('#9aa1a8', 0.45),
+    },
+    zone('zone-lap', 0, ends.lap, '#c2410c', `Низ, нахлёст: шаг ${mm(HOOPS.lap.spacing)} мм`),
+    zone('zone-middle', ends.lap, ends.top, '#6b7280', `Середина: шаг до ${mm(HOOPS.middle)} мм`),
+    zone('zone-end', ends.top, beamBottom, '#c2410c', `Верх: шаг до ${mm(HOOPS.end.spacing)} мм`),
+    zone('zone-joint', beamBottom, beamTop, '#b91c1c', `Узел: шаг до ${mm(HOOPS.end.spacing)} мм`),
+    {
+      id: 'section-concrete',
+      geometry: [box(cx - side - 0.25, cy - side - 0.25, 0.1, cx + side + 0.25, cy + side + 0.25, 0.16)],
+      look: flat('#cfd3d6'),
+    },
+    {
+      id: 'section-bars',
+      label: '8 Ø16: восемь стержней по 16 мм',
+      labelAt: p(cx, cy - side - 0.45, 0),
+      geometry: [
+        [-1, -1],
+        [0, -1],
+        [1, -1],
+        [1, 0],
+        [1, 1],
+        [0, 1],
+        [-1, 1],
+        [-1, 0],
+      ].map(([sx, sy]) =>
+        bar(p(cx + sx! * corner, cy + sy! * corner, -0.06), p(cx + sx! * corner, cy + sy! * corner, 0.1), r),
+      ),
+      look: STEEL,
+    },
+    {
+      id: 'section-hoop',
+      label: 'Ø8: хомут, крюки 135° внутрь',
+      labelAt: p(cx, cy + side + 0.5, 0),
+      geometry: [
+        {
+          type: 'tube',
+          radius: 0.04,
+          points: [
+            p(cx - tie + 0.5, cy + tie - 0.72, -0.02),
+            p(cx - tie, cy + tie - 0.22, -0.02),
+            p(cx - tie, cy + tie, -0.02),
+            p(cx + tie, cy + tie, -0.02),
+            p(cx + tie, cy - tie, -0.02),
+            p(cx - tie, cy - tie, -0.02),
+            p(cx - tie, cy + tie, -0.02),
+            p(cx - tie + 0.22, cy + tie, -0.02),
+            p(cx - tie + 0.72, cy + tie - 0.5, -0.02),
+          ],
+        },
+      ],
+      look: HOOP,
+    },
+  ]
+}
+
+/** Lines of a delivery ticket, read from top to bottom. */
+const TICKET = [
+  'Класс прочности: как в проекте?',
+  'Класс среды: у моря он строже',
+  'Подвижность: проходит в колонну?',
+  'Время: когда выехал с завода?',
+  'Температура: не выше предела',
+]
+
 /** Two-storey one-bay frame after a push to the right. `lean` gives the shift of each floor. */
 function swayed(x: number, lean: [number, number], column: number, beam: number): Primitive[] {
   const span = 4
@@ -114,7 +212,67 @@ export const overlays: StageOverlays = ({ model }) => {
     }
   })
 
+  const checkX = axes[2]!
+  const checks: [string, number][] = [
+    ['1. Дно чистое, выпуски прямые', 0.05],
+    ['2. Нахлёст: длина и частые хомуты', 0.5],
+    ['3. Число и диаметр стержней', 1.15],
+    ['4. Фиксаторы держат защитный слой', 1.75],
+    ['5. Вверху хомуты снова чаще', beamBottom - 0.25],
+    ['6. Хомуты узла и крюки внутрь', beamBottom + 0.3],
+  ]
+
   return [
+    { id: 'drawing', title: 'Чертёж колонны', items: drawing(beamBottom, beamTop) },
+    {
+      id: 'lap-zone',
+      title: 'Нахлёст',
+      items: [
+        {
+          id: 'length',
+          dimension: {
+            from: p(columnX - 0.32, 0, 0),
+            to: p(columnX - 0.32, HOOPS.lap.length, 0),
+            text: 'нахлёст 0,8 м',
+          },
+        },
+        { id: 'starter', label: 'Выпуск из плиты кончается здесь', labelAt: p(columnX + 0.08, 0.8, 0.07) },
+        { id: 'bar', label: 'Стержень колонны идёт вверх', labelAt: p(columnX + 0.1, 1.15, 0.05) },
+        { id: 'dense', label: 'Хомуты чаще вокруг стыка', labelAt: p(columnX + 0.14, 0.35, 0.04) },
+      ],
+    },
+    {
+      id: 'check-points',
+      title: 'Шесть пунктов приёмки',
+      items: checks.map(([label, y], i): OverlayItem => ({
+        id: `check-${i + 1}`,
+        label,
+        labelAt: p(checkX - 0.2, y, 0),
+        geometry: [ball(checkX - 0.2, y, 0, 0.045)],
+        look: GOOD,
+      })),
+    },
+    {
+      id: 'ticket',
+      title: 'Что читают в накладной',
+      items: [
+        { id: 'sheet', geometry: [box(4.7, 0.2, 0.05, 10.3, 4.3, 0.12)], look: flat('#f4f1e8') },
+        { id: 'head', geometry: [box(4.7, 3.95, 0, 10.3, 4.3, 0.05)], look: HOOP },
+        ...TICKET.map((label, i): OverlayItem => {
+          const y = 3.45 - i * 0.7
+          return {
+            id: `line-${i}`,
+            label,
+            labelAt: p(7.6, y, -0.02),
+            geometry: [
+              box(5, y - 0.12, 0, 5.24, y + 0.12, 0.05),
+              box(5.5, y - 0.3, 0.02, 10, y - 0.28, 0.05),
+            ],
+            look: GOOD,
+          }
+        }),
+      ],
+    },
     {
       id: 'cage-parts',
       title: 'Части каркаса',
@@ -280,7 +438,9 @@ export const overlays: StageOverlays = ({ model }) => {
           id: 'hoops',
           label: 'Хомуты внутри узла',
           labelAt: p(columnX - 0.2, beamBottom + 0.12, -0.1),
-          geometry: [0.08, 0.2, 0.32].map((dy) => hoop(columnX, beamBottom + dy, 0.15, 0.13, 0.011)),
+          geometry: columnHoops(beamBottom, beamTop)
+            .filter((y) => y > beamBottom)
+            .map((y) => hoop(columnX, y, 0.15, 0.117, 0.007)),
           look: FAULT,
         },
         { id: 'south', label: 'Балка вдоль фасада', labelAt: p(columnX + 0.95, beamTop - 0.02, 0.15) },

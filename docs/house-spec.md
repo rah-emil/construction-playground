@@ -83,7 +83,7 @@ Kitchen: north wall of the living room, x 5.25..9.25. Sewer trunk and shaft: x =
 | fnd.cure / fnd.strip | foundation.curing / – | – / formwork.foundation, foundation.curing |
 | ug.waterproof / ug.insulate | plinth.waterproofing / plinth.insulation | |
 | ug.backfill | earth.backfill | earth.sump, earth.spoil-heap |
-| frame.column-rebar | rebar.column.`<col>` | |
+| frame.column-rebar | rebar.column.`<col>` | hoops: 75 mm at the lap, 200 mm in the middle, 100 mm at the top and in the joint; hooks 135° |
 | frame.column-formwork / -strip | formwork.columns / – | – / formwork.columns |
 | frame.column-pour | column.`<col>` | |
 | frame.beam-formwork / -rebar | formwork.beams, props.beams / rebar.beam.1..3, rebar.beam.A..D | |

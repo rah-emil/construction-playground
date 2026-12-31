@@ -36,7 +36,7 @@ export class RebarSet {
       inputs[`Ø${d}, общая длина`] = [length, 'м']
       inputs[`Ø${d}, масса 1 м`] = [rebarKgPerMetre(d), 'кг/м']
     }
-    const formula = 'Σ длина стержней × масса 1 м (d² × 0,00617), без нахлёстов и анкеровки'
+    const formula = 'Σ длина стержней на сцене × масса 1 м (d² × 0,00617), без других нахлёстов и анкеровки'
     return [
       ...pair('rebar-b500', 'work-rebar', this.mass, formula, inputs),
       byRate('tie-wire', this.mass, CONSUMPTION.tieWirePerKgRebar, 'Масса арматуры', 'кг'),
@@ -65,6 +65,48 @@ export interface CageOptions {
   stirrup: number
   spacing: number
   cover: number
+  /** Positions of the stirrups along `u`; by default they are `spacing` apart from end to end. */
+  stirrupsAt?: number[]
+  /** Offsets of the longitudinal bars from the axis, instead of `perFace` bars spread evenly, m. */
+  across?: number[]
+  /** From the top face to the stirrups, when other bars lie above them; `cover` by default, m. */
+  coverTop?: number
+  /** From the bottom face to the stirrups; `cover` by default, m. */
+  coverBottom?: number
+  /** Closed stirrups end with two 135-degree hooks. */
+  hooks?: boolean
+}
+
+/** Straight end of a hook inside the core: 10 diameters of an 8 mm hoop, m. */
+const HOOK = 0.08
+/** The closing side leaves the plane of the hoop this far from the corner, m. */
+const HOOK_STEP = 0.06
+
+/**
+ * Closed hoop `width` x `depth`. The hooks embrace the bar in the corner (0, 0). The two ends lie side by side there,
+ * `aside` apart along the member: the third argument of `at`. Only the last centimetres before the hook step aside, so
+ * the spacing of the hoops is the same along the whole face.
+ */
+export function hoopPoints(
+  at: (a: number, b: number, c: number) => Vec3,
+  width: number,
+  depth: number,
+  aside: number,
+): Vec3[] {
+  const [turn, tail] = [0.02, HOOK * Math.SQRT1_2]
+  return [
+    at(tail, turn + tail, 0),
+    at(0, turn, 0),
+    at(0, 0, 0),
+    at(width, 0, 0),
+    at(width, depth, 0),
+    at(0, depth, 0),
+    at(0, HOOK_STEP, 0),
+    at(0, turn + aside, aside),
+    at(0, 0, aside),
+    at(turn, 0, aside),
+    at(turn + tail, tail, aside),
+  ]
 }
 
 /** Rectangular cage: longitudinal bars and closed stirrups. */
@@ -72,18 +114,20 @@ export function cage(set: RebarSet, line: CageLine, y0: number, y1: number, o: C
   const at = (u: number, y: number, v: number) => (line.axis === 'x' ? v3(u, y, v) : v3(v, y, u))
   const [a0, a1] = [line.u0 + o.cover, line.u1 - o.cover]
   const [b0, b1] = [line.v0 + o.cover, line.v1 - o.cover]
-  const [c0, c1] = [y0 + o.cover, y1 - o.cover]
+  const [c0, c1] = [y0 + (o.coverBottom ?? o.cover), y1 - (o.coverTop ?? o.cover)]
   const inset = (o.stirrup / 2 + o.main / 2) / 1000
-  for (const y of [c0 + inset, c1 - inset]) {
-    for (let i = 0; i < o.perFace; i++) {
-      const v = b0 + inset + ((b1 - b0 - 2 * inset) * i) / (o.perFace - 1)
-      set.bar(o.main, at(a0, y, v), at(a1, y, v))
-    }
-  }
-  const count = barCount(a1 - a0, o.spacing)
-  for (let i = 0; i < count; i++) {
-    const u = a0 + i * o.spacing
-    set.bar(o.stirrup, at(u, c0, b0), at(u, c0, b1), at(u, c1, b1), at(u, c1, b0), at(u, c0, b0))
+  const across =
+    o.across?.map((v) => (line.v0 + line.v1) / 2 + v) ??
+    Array.from({ length: o.perFace }, (_, i) => b0 + inset + ((b1 - b0 - 2 * inset) * i) / (o.perFace - 1))
+  for (const y of [c0 + inset, c1 - inset])
+    for (const v of across) set.bar(o.main, at(a0, y, v), at(a1, y, v))
+  const stirrups =
+    o.stirrupsAt ?? Array.from({ length: barCount(a1 - a0, o.spacing) }, (_, i) => a0 + i * o.spacing)
+  for (const u of stirrups) {
+    if (o.hooks) {
+      const corner = (down: number, v: number, along: number) => at(u + along, c1 - down, b0 + v)
+      set.bar(o.stirrup, ...hoopPoints(corner, c1 - c0, b1 - b0, o.stirrup / 1000))
+    } else set.bar(o.stirrup, at(u, c0, b0), at(u, c0, b1), at(u, c1, b1), at(u, c1, b0), at(u, c0, b0))
   }
 }
 
