@@ -4,7 +4,7 @@ Source of truth: `src/construction` (`generateBuilding`). Numbers below are for 
 parameters, so scenes and tasks should read `model.rooms`, `model.metrics` and elements instead of copying numbers.
 **All structural sizes, bar diameters and spacings are teaching assumptions, not a design.**
 
-Status: ids and plan are stable. Sections marked "planned" may still get small additions.
+Status: matches the code. Checked with `validateModel` for all foundations, extreme sizes and slopes up to 35°.
 
 ## Coordinates and levels (m)
 x = east, y = up, z = north, y = 0 = top of the ground slab. Frame 15.0 x 9.6. Plot x -7.5..22.5, z -11..19.
@@ -94,14 +94,14 @@ Kitchen: north wall of the living room, x 5.25..9.25. Sewer trunk and shaft: x =
 | walls.first-course, .to-sill, .to-lintel, .to-beam | wall.`<side>`.first, .sill, .lintel, .beam | |
 | walls.scaffold | scaffold.frame, scaffold.guard-rail | |
 | walls.lintels | lintel.`<opening>` | |
-| walls.partitions | partition.`<name>` | |
+| walls.partitions | partition.`<name>`, lintel.partition.`<name>`; names: corridor-south, corridor-north, living-bedroom, technical-hall, hall-bathroom, bathrooms, bathroom-bedroom, bedroom-2 | |
 | walls.junctions | joint.top, joint.ties | |
 | roof.parapet, .falls, .vapour, .insulation, .membrane | parapet, roof.falls, roof.drains, roof.vapour, roof.insulation, roof.membrane | |
 | solar.supports | solar.supports | |
 | roof.protection | roof.gravel, roof.coping | |
-| windows.* | window.`<opening>`; door.entrance; window.sealing | |
+| windows.* | window.`<opening>`; door.entrance; window.sealing, window.thresholds | |
 | mep.ventilation | duct.`<room>` (bathroom-1, bathroom-2, kitchen), fan.`<room>` | |
-| mep.sewer / .water / .rain | sewer.branches, sewer.vent / water.meter, water.manifold, water.cold, water.hot, water.insulation / rain.downpipes | |
+| mep.sewer / .water / .rain | sewer.branches, sewer.vent / water.meter, water.manifold, water.cold, water.hot, water.insulation / rain.downpipes, rain.soakaways | |
 | mep.pressure-test | test.gauges | (removed by fin.plaster) |
 | mep.cooling | ac.indoor.`<room>`, ac.outdoor, ac.lines | |
 | mep.cables / .low-current | electrical.panel, cable.trunk, cable.`<room>` / data.router, data.cables | |
@@ -118,7 +118,7 @@ Kitchen: north wall of the living room, x 5.25..9.25. Sewer trunk and shaft: x =
 | land.terrace / .paths | landscape.terrace, landscape.apron, landscape.porch, landscape.pergola / landscape.path, landscape.parking | |
 | land.fence / .lighting | landscape.fence, landscape.gate / landscape.lights | site.fence, site.gate |
 | land.planting | landscape.lawn, landscape.trees, landscape.shrubs, landscape.irrigation | earth.topsoil-heap |
-| handover.cleanup / .tests | furniture.* / handover.documents | site.cabin, .store, .toilet, .power-water |
+| handover.cleanup / .tests | furniture.* (sofa, dining, hall, bedroom-1..3), handover.doormat / handover.documents | site.cabin, .store, .toilet, .power-water |
 
 "Empty plot" = elements with `addedBy: 'site.clear'`: they exist before the first operation.
 
@@ -135,4 +135,8 @@ Kitchen: north wall of the living room, x 5.25..9.25. Sewer trunk and shaft: x =
 - Strip footings fill the whole trench; pads, their fill and the ground slab are one operation.
 - Partitions stop just above the ceiling, under the beams. Services share the space above the ceiling and may touch there.
 - Pipes and cables run through walls without drawn holes; soil is not cut around pipes and piles.
+- Furniture, appliances, pergola and porch canopy have no catalogue item, so they are not in the estimate; their facts say so.
+- With zero roof insulation or zero PV modules the operations `roof.insulation` and `solar.pv` add nothing.
+- The corridor has no heating loop: it carries the feeds of all other rooms. The heat pump and condensate drains are not drawn.
+- Path and parking lie on the lawn soil; their gravel base is in the take-off but not visible.
 - On steep plots banks are squeezed to the plot border; retaining walls are not modelled.

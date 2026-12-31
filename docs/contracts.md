@@ -68,6 +68,7 @@ interface DisplayOptions {
 ```
 
 ## Reading rules
+- Elements with `addedBy: 'site.clear'` exist before the first operation (soil, vegetation): `elementsAt(model, 'empty-plot')`.
 - `StabilityDemo` loads lazily: `const Demo = await loadStabilityDemo()`, then `Demo.create(canvas)`.
 - Call `setDisplay` before `setCamera`: the iso view turns towards an open section.
 - `sun.azimuth` is clockwise from north; the caller applies `params.orientation`. `select(id)` does not fire `onSelect`.
