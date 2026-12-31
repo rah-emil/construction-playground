@@ -1,0 +1,138 @@
+[
+  {
+    "id": "wet-trades",
+    "ru": "Мокрые работы",
+    "en": "Wet trades",
+    "definition": "Штукатурка, стяжка, плитка: всё, что приносит в дом много воды и требует времени на сушку.",
+    "related": ["plaster", "screed"],
+    "stageIds": ["29-wet-finishes"]
+  },
+  {
+    "id": "plaster",
+    "ru": "Штукатурка",
+    "en": "Plaster",
+    "definition": "Слой раствора, который выравнивает стену и закрывает кабели.",
+    "related": ["putty-coat", "wet-trades"],
+    "stageIds": ["29-wet-finishes"]
+  },
+  {
+    "id": "putty-coat",
+    "ru": "Шпаклёвка",
+    "en": "Filler",
+    "definition": "Тонкий последний слой перед покраской, который убирает мелкие неровности.",
+    "related": ["plaster", "primer"],
+    "stageIds": ["29-wet-finishes", "30-tiles-floors-paint"]
+  },
+  {
+    "id": "primer",
+    "ru": "Грунтовка",
+    "en": "Primer",
+    "definition": "Жидкость, которая укрепляет поверхность и выравнивает впитывание перед следующим слоем.",
+    "related": ["putty-coat"],
+    "stageIds": ["29-wet-finishes", "30-tiles-floors-paint"]
+  },
+  {
+    "id": "screed",
+    "ru": "Стяжка",
+    "en": "Screed",
+    "definition": "Ровный слой раствора под полом. Прячет трубы и распределяет вес.",
+    "related": ["underfloor-heating", "wet-trades"],
+    "stageIds": ["29-wet-finishes"]
+  },
+  {
+    "id": "wet-room",
+    "ru": "Мокрая зона",
+    "en": "Wet area",
+    "definition": "Места, где вода попадает на пол и стены каждый день: душ, санузел.",
+    "related": ["waterproofing", "shower-drain"],
+    "stageIds": ["29-wet-finishes", "30-tiles-floors-paint"]
+  },
+  {
+    "id": "shower-drain",
+    "ru": "Душевой трап",
+    "en": "Shower drain",
+    "definition": "Слив в полу. Весь пол вокруг наклонён к нему.",
+    "related": ["wet-room", "water-trap"],
+    "stageIds": ["29-wet-finishes", "31-doors-sanitary-kitchen"]
+  },
+  {
+    "id": "porcelain-tile",
+    "ru": "Керамогранит",
+    "en": "Porcelain tile",
+    "definition": "Плотная плитка, которая почти не впитывает воду.",
+    "related": ["tile-adhesive", "tile-grout"],
+    "stageIds": ["30-tiles-floors-paint"]
+  },
+  {
+    "id": "tile-adhesive",
+    "ru": "Плиточный клей",
+    "en": "Tile adhesive",
+    "definition": "Состав, который держит плитку. Пустоты под ней слышны при простукивании.",
+    "related": ["porcelain-tile"],
+    "stageIds": ["30-tiles-floors-paint"]
+  },
+  {
+    "id": "tile-grout",
+    "ru": "Затирка",
+    "en": "Tile grout",
+    "definition": "Заполнение швов между плитками. Не заменяет гидроизоляцию.",
+    "related": ["porcelain-tile", "movement-joint"],
+    "stageIds": ["30-tiles-floors-paint", "35-operation"]
+  },
+  {
+    "id": "floor-underlay",
+    "ru": "Подложка под пол",
+    "en": "Floor underlay",
+    "definition": "Тонкий слой под ламинатом. Гасит шаги и сглаживает мелкие неровности.",
+    "related": ["acoustic-insulation"],
+    "stageIds": ["30-tiles-floors-paint"]
+  },
+  {
+    "id": "suspended-ceiling",
+    "ru": "Подвесной потолок",
+    "en": "Suspended ceiling",
+    "definition": "Потолок на каркасе ниже плиты. Прячет кабели и воздуховоды.",
+    "related": ["floor-slab"],
+    "stageIds": ["29-wet-finishes"]
+  },
+  {
+    "id": "door-frame",
+    "ru": "Дверная коробка",
+    "en": "Door frame",
+    "definition": "Рама, на которой висит полотно двери. Её ставят по уровню после чистых полов.",
+    "related": ["spirit-level-check"],
+    "stageIds": ["31-doors-sanitary-kitchen"]
+  },
+  {
+    "id": "mixer-tap",
+    "ru": "Смеситель",
+    "en": "Mixer tap",
+    "definition": "Кран, который соединяет горячую и холодную воду. Термостатический ещё и бережёт от ожога.",
+    "related": ["hot-water-cylinder"],
+    "stageIds": ["31-doors-sanitary-kitchen"]
+  },
+  {
+    "id": "kitchen-hood",
+    "ru": "Кухонная вытяжка",
+    "en": "Cooker hood",
+    "definition": "Забирает жир и пар над плитой. С выводом наружу удаляет их, а не только фильтрует.",
+    "related": ["ventilation", "extract-fan"],
+    "stageIds": ["27-hvac-fire", "31-doors-sanitary-kitchen"]
+  },
+  {
+    "id": "perimeter-paving",
+    "ru": "Отмостка",
+    "en": "Perimeter paving",
+    "definition": "Полоса покрытия вокруг дома с наклоном от стены.",
+    "related": ["plinth", "drainage"],
+    "stageIds": ["18-underground-services", "33-landscape", "35-operation"]
+  },
+  {
+    "id": "drip-irrigation",
+    "ru": "Капельный полив",
+    "en": "Drip irrigation",
+    "definition": "Тонкие трубки, которые дают воду прямо к корням маленькими порциями.",
+    "related": ["soakaway"],
+    "stageIds": ["33-landscape"]
+  }
+]

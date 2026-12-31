@@ -1,0 +1,274 @@
+[
+  {
+    "id": "water-main",
+    "ru": "Водопроводный ввод",
+    "en": "Water service pipe",
+    "definition": "Труба от уличной сети до дома с краном и счётчиком.",
+    "related": ["stopcock", "manifold"],
+    "stageIds": ["18-underground-services", "25-water-drainage"]
+  },
+  {
+    "id": "stopcock",
+    "ru": "Главный кран",
+    "en": "Main stopcock",
+    "definition": "Кран, который перекрывает воду всему дому. Его должны знать все жильцы.",
+    "related": ["water-main"],
+    "stageIds": ["25-water-drainage", "34-handover"]
+  },
+  {
+    "id": "manifold",
+    "ru": "Коллектор",
+    "en": "Manifold",
+    "definition": "Распределитель, от которого отдельная труба идёт к каждому прибору или контуру.",
+    "related": ["water-main", "underfloor-heating"],
+    "stageIds": ["25-water-drainage", "27-hvac-fire"]
+  },
+  {
+    "id": "pressure-test",
+    "ru": "Испытание давлением",
+    "en": "Pressure test",
+    "definition": "Трубы наполняют под повышенным давлением и смотрят, держится ли оно.",
+    "related": ["water-main", "commissioning"],
+    "stageIds": ["25-water-drainage", "34-handover"]
+  },
+  {
+    "id": "pressure-reducer",
+    "ru": "Редуктор давления",
+    "en": "Pressure reducing valve",
+    "definition": "Клапан, который снижает высокое давление сети до спокойного для приборов.",
+    "related": ["water-main"],
+    "stageIds": ["25-water-drainage"]
+  },
+  {
+    "id": "soil-stack",
+    "ru": "Канализационный стояк",
+    "en": "Soil stack",
+    "definition": "Вертикальная труба, которая собирает стоки и выходит на крышу для воздуха.",
+    "related": ["water-trap", "inspection-chamber"],
+    "stageIds": ["25-water-drainage"]
+  },
+  {
+    "id": "water-trap",
+    "ru": "Гидрозатвор",
+    "en": "Water trap",
+    "definition": "Изгиб с водой под раковиной. Вода стоит в нём пробкой и не пускает запах.",
+    "related": ["soil-stack"],
+    "stageIds": ["25-water-drainage"]
+  },
+  {
+    "id": "inspection-chamber",
+    "ru": "Смотровой колодец",
+    "en": "Inspection chamber",
+    "definition": "Доступ к подземной трубе для осмотра и прочистки.",
+    "related": ["soil-stack"],
+    "stageIds": ["18-underground-services", "25-water-drainage"]
+  },
+  {
+    "id": "soakaway",
+    "ru": "Дождевой колодец",
+    "en": "Soakaway",
+    "definition": "Яма или блок с пустотами, откуда дождевая вода медленно уходит в грунт.",
+    "related": ["downpipe", "drainage"],
+    "stageIds": ["25-water-drainage", "33-landscape"]
+  },
+  {
+    "id": "drainage",
+    "ru": "Дренаж",
+    "en": "Drainage",
+    "definition": "Трубы с отверстиями и щебень, которые собирают воду в грунте и уводят от дома.",
+    "related": ["groundwater", "soakaway"],
+    "stageIds": ["07-water-climate-hazards", "15-setting-out-earthworks", "18-underground-services"]
+  },
+  {
+    "id": "electric-current",
+    "ru": "Электрический ток",
+    "en": "Electric current",
+    "definition": "Движение зарядов по проводу. Измеряется в амперах; большой ток греет кабель.",
+    "related": ["voltage", "circuit-breaker"],
+    "stageIds": ["26-electrical"]
+  },
+  {
+    "id": "voltage",
+    "ru": "Напряжение",
+    "en": "Voltage",
+    "definition": "«Напор», который заставляет ток двигаться. В домах Европы номинально 230 В.",
+    "related": ["electric-current"],
+    "stageIds": ["26-electrical"]
+  },
+  {
+    "id": "distribution-board",
+    "ru": "Электрический щит",
+    "en": "Distribution board",
+    "definition": "Шкаф, где ввод делится на линии и у каждой есть своя защита.",
+    "related": ["circuit-breaker", "residual-current-device"],
+    "stageIds": ["26-electrical"]
+  },
+  {
+    "id": "circuit-breaker",
+    "ru": "Автоматический выключатель",
+    "en": "Circuit breaker",
+    "definition": "Отключает линию при перегрузке и коротком замыкании. Защищает прежде всего кабель.",
+    "related": ["residual-current-device", "short-circuit"],
+    "stageIds": ["26-electrical"]
+  },
+  {
+    "id": "residual-current-device",
+    "ru": "УЗО",
+    "en": "Residual current device (RCD)",
+    "definition": "Сравнивает ток туда и обратно и отключает линию, если часть ушла мимо, возможно через человека.",
+    "related": ["earthing", "circuit-breaker"],
+    "stageIds": ["26-electrical", "34-handover"]
+  },
+  {
+    "id": "short-circuit",
+    "ru": "Короткое замыкание",
+    "en": "Short circuit",
+    "definition": "Ток нашёл путь почти без сопротивления и резко вырос.",
+    "related": ["circuit-breaker"],
+    "stageIds": ["26-electrical"]
+  },
+  {
+    "id": "earthing",
+    "ru": "Заземление",
+    "en": "Earthing",
+    "definition": "Соединение металлических корпусов с землёй, чтобы при поломке они не оставались под опасным напряжением.",
+    "related": ["residual-current-device", "equipotential-bonding"],
+    "stageIds": ["17-foundation", "26-electrical"]
+  },
+  {
+    "id": "equipotential-bonding",
+    "ru": "Уравнивание потенциалов",
+    "en": "Equipotential bonding",
+    "definition": "Соединение металлических частей между собой, чтобы между ними не было разницы напряжений.",
+    "related": ["earthing"],
+    "stageIds": ["26-electrical"]
+  },
+  {
+    "id": "ventilation",
+    "ru": "Вентиляция",
+    "en": "Ventilation",
+    "definition": "Устроенная замена воздуха в доме: свежий приходит в комнаты, влажный уходит из санузлов и кухни.",
+    "related": ["airtightness", "extract-fan"],
+    "stageIds": ["12-systems-energy-design", "27-hvac-fire"]
+  },
+  {
+    "id": "extract-fan",
+    "ru": "Вытяжной вентилятор",
+    "en": "Extract fan",
+    "definition": "Удаляет влажный воздух. Работает, только если свежему есть откуда прийти.",
+    "related": ["ventilation", "airflow-rate"],
+    "stageIds": ["27-hvac-fire", "34-handover"]
+  },
+  {
+    "id": "airflow-rate",
+    "ru": "Расход воздуха",
+    "en": "Airflow rate",
+    "definition": "Сколько кубометров воздуха проходит за час. Скорость умножают на площадь канала.",
+    "related": ["extract-fan", "commissioning"],
+    "stageIds": ["27-hvac-fire", "34-handover"]
+  },
+  {
+    "id": "heat-recovery",
+    "ru": "Рекуперация",
+    "en": "Heat recovery",
+    "definition": "Передача тепла от уходящего воздуха входящему без их смешивания.",
+    "related": ["ventilation"],
+    "stageIds": ["27-hvac-fire"]
+  },
+  {
+    "id": "heat-pump",
+    "ru": "Тепловой насос",
+    "en": "Heat pump",
+    "definition": "Не создаёт тепло, а переносит его с улицы в дом или обратно. Кондиционер — тоже тепловой насос.",
+    "related": ["split-system", "refrigerant"],
+    "stageIds": ["12-systems-energy-design", "27-hvac-fire"]
+  },
+  {
+    "id": "split-system",
+    "ru": "Сплит-система",
+    "en": "Split air conditioner",
+    "definition": "Кондиционер из внутреннего и наружного блоков, соединённых трубками.",
+    "related": ["heat-pump", "refrigerant"],
+    "stageIds": ["27-hvac-fire"]
+  },
+  {
+    "id": "refrigerant",
+    "ru": "Хладагент",
+    "en": "Refrigerant",
+    "definition": "Вещество, которое кипит и сжижается в трубках кондиционера и так переносит тепло.",
+    "related": ["heat-pump", "split-system"],
+    "stageIds": ["27-hvac-fire"]
+  },
+  {
+    "id": "underfloor-heating",
+    "ru": "Тёплый пол",
+    "en": "Underfloor heating",
+    "definition": "Трубы с тёплой водой или кабель под покрытием. Греет большой площадью при невысокой температуре.",
+    "related": ["manifold", "screed"],
+    "stageIds": ["27-hvac-fire", "29-wet-finishes"]
+  },
+  {
+    "id": "smoke-alarm",
+    "ru": "Датчик дыма",
+    "en": "Smoke alarm",
+    "definition": "Прибор, который громко предупреждает о дыме, пока ещё можно выйти.",
+    "related": ["fire-resistance"],
+    "stageIds": ["27-hvac-fire", "34-handover", "35-operation"]
+  },
+  {
+    "id": "fire-resistance",
+    "ru": "Огнестойкость",
+    "en": "Fire resistance",
+    "definition": "Сколько времени конструкция держит нагрузку и не пропускает огонь.",
+    "related": ["smoke-alarm", "concrete-cover"],
+    "stageIds": ["27-hvac-fire"]
+  },
+  {
+    "id": "solar-collector",
+    "ru": "Солнечный коллектор",
+    "en": "Solar thermal collector",
+    "definition": "Панель на крыше, которая греет воду. Электричество она не делает.",
+    "related": ["hot-water-cylinder", "photovoltaic-panel"],
+    "stageIds": ["28-hot-water-solar"]
+  },
+  {
+    "id": "hot-water-cylinder",
+    "ru": "Накопительный бак",
+    "en": "Hot water cylinder",
+    "definition": "Утеплённая ёмкость с горячей водой. Хранят её достаточно горячей, чтобы не росли бактерии.",
+    "related": ["legionella", "solar-collector"],
+    "stageIds": ["28-hot-water-solar", "35-operation"]
+  },
+  {
+    "id": "photovoltaic-panel",
+    "ru": "Солнечная панель",
+    "en": "Photovoltaic panel",
+    "definition": "Превращает свет в постоянный ток.",
+    "related": ["inverter", "net-billing"],
+    "stageIds": ["28-hot-water-solar"]
+  },
+  {
+    "id": "inverter",
+    "ru": "Инвертор",
+    "en": "Inverter",
+    "definition": "Превращает постоянный ток панелей в переменный для дома и сети.",
+    "related": ["photovoltaic-panel"],
+    "stageIds": ["28-hot-water-solar"]
+  },
+  {
+    "id": "net-billing",
+    "ru": "Net Billing",
+    "en": "Net billing",
+    "definition": "Расчёт за солнечную энергию, где отданный в сеть киловатт-час стоит дешевле купленного.",
+    "related": ["photovoltaic-panel"],
+    "stageIds": ["28-hot-water-solar", "35-operation"]
+  },
+  {
+    "id": "legionella",
+    "ru": "Легионелла",
+    "en": "Legionella",
+    "definition": "Бактерия, которая размножается в тёплой стоячей воде и опасна при вдыхании брызг.",
+    "related": ["hot-water-cylinder"],
+    "stageIds": ["28-hot-water-solar", "35-operation"]
+  }
+]

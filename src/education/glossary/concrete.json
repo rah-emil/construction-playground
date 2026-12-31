@@ -1,0 +1,234 @@
+[
+  {
+    "id": "foundation",
+    "ru": "Фундамент",
+    "en": "Foundation",
+    "definition": "Нижняя часть дома, которая передаёт его вес грунту и не даёт неравномерно осесть.",
+    "related": ["raft-foundation", "strip-foundation", "pile-foundation"],
+    "stageIds": ["16-foundation-concepts", "17-foundation"]
+  },
+  {
+    "id": "footing",
+    "ru": "Подошва фундамента",
+    "en": "Footing base",
+    "definition": "Нижняя поверхность, которой фундамент опирается на грунт.",
+    "related": ["soil-pressure", "foundation"],
+    "stageIds": ["16-foundation-concepts", "17-foundation"]
+  },
+  {
+    "id": "raft-foundation",
+    "ru": "Плитный фундамент",
+    "en": "Raft foundation",
+    "definition": "Сплошная железобетонная плита под всем домом. Распределяет вес на большую площадь.",
+    "related": ["foundation", "ground-beam"],
+    "stageIds": ["16-foundation-concepts", "17-foundation"]
+  },
+  {
+    "id": "strip-foundation",
+    "ru": "Ленточный фундамент",
+    "en": "Strip foundation",
+    "definition": "Железобетонная полоса под стенами.",
+    "related": ["foundation", "footing"],
+    "stageIds": ["16-foundation-concepts"]
+  },
+  {
+    "id": "pad-foundation",
+    "ru": "Столбчатый фундамент",
+    "en": "Pad foundation",
+    "definition": "Отдельная широкая подушка под каждой колонной, обычно связанная балками.",
+    "related": ["foundation", "column"],
+    "stageIds": ["16-foundation-concepts"]
+  },
+  {
+    "id": "pile-foundation",
+    "ru": "Свайный фундамент",
+    "en": "Pile foundation",
+    "definition": "Длинные стержни из бетона или стали, которые достают до прочного слоя либо держатся трением о грунт.",
+    "related": ["foundation", "bearing-capacity"],
+    "stageIds": ["16-foundation-concepts"]
+  },
+  {
+    "id": "ground-beam",
+    "ru": "Фундаментная балка",
+    "en": "Ground beam",
+    "definition": "Балка на уровне земли. Связывает опоры фундамента и несёт стены.",
+    "related": ["raft-foundation", "beam"],
+    "stageIds": ["16-foundation-concepts", "17-foundation"]
+  },
+  {
+    "id": "gravel-bed",
+    "ru": "Щебёночная подготовка",
+    "en": "Gravel bed",
+    "definition": "Уплотнённый слой щебня под фундаментом. Выравнивает дно и прерывает подъём воды.",
+    "related": ["compaction", "blinding", "capillary-rise"],
+    "stageIds": ["15-setting-out-earthworks", "17-foundation"]
+  },
+  {
+    "id": "blinding",
+    "ru": "Бетонная подготовка",
+    "en": "Blinding concrete",
+    "definition": "Тонкий слой слабого бетона под фундаментом: чистый ровный стол для арматуры.",
+    "related": ["gravel-bed", "rebar"],
+    "stageIds": ["17-foundation"]
+  },
+  {
+    "id": "concrete",
+    "ru": "Бетон",
+    "en": "Concrete",
+    "definition": "Искусственный камень из цемента, воды, песка и щебня. Отлично держит сжатие, плохо растяжение.",
+    "related": ["cement", "reinforced-concrete", "concrete-strength"],
+    "stageIds": ["17-foundation", "19-concrete-frame"]
+  },
+  {
+    "id": "cement",
+    "ru": "Цемент",
+    "en": "Cement",
+    "definition": "Порошок, который твердеет в реакции с водой и склеивает песок и щебень.",
+    "related": ["concrete", "hydration"],
+    "stageIds": ["17-foundation"]
+  },
+  {
+    "id": "hydration",
+    "ru": "Гидратация цемента",
+    "en": "Hydration",
+    "definition": "Химическая реакция цемента с водой. Бетон от неё твердеет и греется, а не просто сохнет.",
+    "related": ["curing", "cement"],
+    "stageIds": ["17-foundation", "20-slabs-stairs-quality"]
+  },
+  {
+    "id": "reinforced-concrete",
+    "ru": "Железобетон",
+    "en": "Reinforced concrete",
+    "definition": "Бетон со стальными стержнями внутри: бетон держит сжатие, сталь — растяжение.",
+    "related": ["concrete", "rebar"],
+    "stageIds": ["10-structural-loads", "17-foundation", "19-concrete-frame"]
+  },
+  {
+    "id": "concrete-strength",
+    "ru": "Класс бетона",
+    "en": "Concrete strength class",
+    "definition": "Обозначение прочности на сжатие. Например, C25/30: 25 МПа на цилиндре и 30 МПа на кубе.",
+    "related": ["concrete", "cube-test"],
+    "stageIds": ["17-foundation", "20-slabs-stairs-quality"]
+  },
+  {
+    "id": "rebar",
+    "ru": "Арматура",
+    "en": "Rebar",
+    "definition": "Стальные ребристые стержни в бетоне. Рёбра не дают им выскользнуть.",
+    "related": ["reinforced-concrete", "concrete-cover", "stirrup"],
+    "stageIds": ["17-foundation", "19-concrete-frame"]
+  },
+  {
+    "id": "stirrup",
+    "ru": "Хомут",
+    "en": "Stirrup",
+    "definition": "Замкнутая скоба вокруг стержней колонны или балки. Держит их на месте и не даёт бетону расползтись.",
+    "related": ["rebar", "column", "beam"],
+    "stageIds": ["11-seismic-design", "19-concrete-frame"]
+  },
+  {
+    "id": "lap-length",
+    "ru": "Нахлёст арматуры",
+    "en": "Lap length",
+    "definition": "Участок, где два стержня лежат рядом, чтобы усилие перешло через бетон с одного на другой.",
+    "related": ["rebar"],
+    "stageIds": ["17-foundation", "19-concrete-frame"]
+  },
+  {
+    "id": "concrete-cover",
+    "ru": "Защитный слой бетона",
+    "en": "Concrete cover",
+    "definition": "Расстояние от поверхности бетона до стали. Бережёт её от ржавчины и огня.",
+    "related": ["rebar", "carbonation", "rebar-spacer"],
+    "stageIds": ["17-foundation", "19-concrete-frame", "35-operation"]
+  },
+  {
+    "id": "rebar-spacer",
+    "ru": "Фиксатор арматуры",
+    "en": "Rebar spacer",
+    "definition": "Подставка, которая держит стержни на нужном расстоянии от опалубки.",
+    "related": ["concrete-cover", "formwork"],
+    "stageIds": ["17-foundation"]
+  },
+  {
+    "id": "formwork",
+    "ru": "Опалубка",
+    "en": "Formwork",
+    "definition": "Временная форма, в которую льют бетон. Должна выдержать его вес и давление.",
+    "related": ["falsework", "concrete-pour"],
+    "stageIds": ["17-foundation", "19-concrete-frame"]
+  },
+  {
+    "id": "falsework",
+    "ru": "Опалубочные стойки",
+    "en": "Falsework props",
+    "definition": "Временные опоры, на которых лежит опалубка плиты, пока бетон не набрал прочность.",
+    "related": ["formwork", "concrete-strength"],
+    "stageIds": ["19-concrete-frame", "20-slabs-stairs-quality"]
+  },
+  {
+    "id": "concrete-pour",
+    "ru": "Бетонирование",
+    "en": "Concrete pour",
+    "definition": "Укладка бетонной смеси в опалубку, лучше без долгих перерывов.",
+    "related": ["vibration-compaction", "cold-joint"],
+    "stageIds": ["17-foundation", "19-concrete-frame"]
+  },
+  {
+    "id": "vibration-compaction",
+    "ru": "Вибрирование бетона",
+    "en": "Vibration",
+    "definition": "Удаление пузырей воздуха вибратором, чтобы смесь плотно обняла арматуру.",
+    "related": ["concrete-pour", "honeycombing"],
+    "stageIds": ["17-foundation", "19-concrete-frame"]
+  },
+  {
+    "id": "honeycombing",
+    "ru": "Раковины в бетоне",
+    "en": "Honeycombing",
+    "definition": "Пустоты между камнями, куда не дошёл раствор. Часто след плохого вибрирования.",
+    "related": ["vibration-compaction", "concrete-cover"],
+    "stageIds": ["20-slabs-stairs-quality"]
+  },
+  {
+    "id": "cold-joint",
+    "ru": "Холодный шов",
+    "en": "Cold joint",
+    "definition": "Слабая граница: новый бетон лёг на уже схватившийся.",
+    "related": ["concrete-pour"],
+    "stageIds": ["17-foundation", "20-slabs-stairs-quality"]
+  },
+  {
+    "id": "curing",
+    "ru": "Уход за бетоном",
+    "en": "Curing",
+    "definition": "Сохранение влаги и нужной температуры в первые дни, чтобы бетон набрал прочность и не растрескался.",
+    "related": ["hydration", "shrinkage"],
+    "stageIds": ["17-foundation", "20-slabs-stairs-quality"]
+  },
+  {
+    "id": "shrinkage",
+    "ru": "Усадка",
+    "en": "Shrinkage",
+    "definition": "Уменьшение размеров при высыхании бетона, раствора и штукатурки. Частая причина тонких трещин.",
+    "related": ["curing", "movement-joint"],
+    "stageIds": ["17-foundation", "29-wet-finishes", "35-operation"]
+  },
+  {
+    "id": "slump-test",
+    "ru": "Осадка конуса",
+    "en": "Slump test",
+    "definition": "Проверка подвижности смеси: насколько осядет конус свежего бетона.",
+    "related": ["concrete", "concrete-pour"],
+    "stageIds": ["17-foundation", "20-slabs-stairs-quality"]
+  },
+  {
+    "id": "cube-test",
+    "ru": "Испытание кубиков",
+    "en": "Cube test",
+    "definition": "Образцы из той же смеси раздавливают в лаборатории, чтобы узнать прочность бетона.",
+    "related": ["concrete-strength"],
+    "stageIds": ["17-foundation", "20-slabs-stairs-quality"]
+  }
+]

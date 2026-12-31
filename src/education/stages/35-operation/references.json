@@ -1,0 +1,71 @@
+[
+  "epa-mold-guide",
+  "usfa-smoke-alarms",
+  "hse-hot-cold-water",
+  "maine-legionella-heater",
+  "basc-mini-split",
+  "nrmca-cip-25",
+  "cbd-148-movements",
+  "cbd-99-roof",
+  "cy-carbonation-corrosion",
+  "cy-eoa-water-faq",
+  "cy-news-net-billing",
+  "cy-dli-owner-duties",
+  "iitk-eq-tip-22",
+  {
+    "id": "nahb-life-expectancy-2007",
+    "title": "Study of Life Expectancy of Home Components (2007), в приложении C к отчёту порта Сиэтла",
+    "url": "https://www.portseattle.org/sites/default/files/2025-02/SEA-SIPP%20Technical%20Report%20Appendix%20C%20Life%20Expectancy%20of%20Building%20Materials.pdf",
+    "publisher": "National Association of Home Builders / Bank of America Home Equity",
+    "region": "США",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Срок службы частей дома зависит от качества монтажа, ухода, климата и интенсивности использования",
+      "Кондиционеры служат 10–15 лет, электрический или газовый водонагреватель — около 10 лет",
+      "Алюминиевые окна служат 15–20 лет, датчики дыма и тепла — 5–10 лет",
+      "Монолитные бетонные конструкции рассчитаны на весь срок жизни дома"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "toh-flat-roof-care",
+    "title": "Maintaining a Flat Roof: Essential Tips for Longevity and Performance",
+    "url": "https://www.thisoldhouse.com/roofing/21015316/some-commonsense-rules-for-maintaining-a-flat-roof",
+    "publisher": "This Old House",
+    "region": "США",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Плоскую крышу осматривают не реже двух раз в год, лучше весной и осенью",
+      "Чистые воронки — самая важная часть ухода за плоской крышей",
+      "Стоячая вода ведёт к протечкам и ускоряет старение покрытия"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "esf-questions-answered",
+    "title": "Your questions answered",
+    "url": "https://www.electricalsafetyfirst.org.uk/guidance/frequently-asked-questions",
+    "publisher": "Electrical Safety First",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "УЗО регулярно проверяют кнопкой «Тест»; если она не работает, зовут электрика",
+      "В доме, где живёт владелец, электроустановку проверяют не реже раза в 10 лет"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "designing-buildings-cracking",
+    "title": "Cracking and building movement",
+    "url": "https://www.designingbuildings.co.uk/wiki/Cracking_and_building_movement",
+    "publisher": "Designing Buildings Wiki",
+    "region": "Великобритания",
+    "checkedAt": "2026-12-31",
+    "supports": [
+      "Пересказ категорий BRE Digest 251: до 0,1 мм — волосяные, до 1 мм — тонкие, до 5 мм — легко заделать, 5–15 и 15–25 мм — вскрытие и замена участков, более 25 мм — повреждение конструкции",
+      "Сначала выясняют, растёт ли трещина; большие и растущие трещины показывают специалисту",
+      "Закрывать трещину, не поняв причину, не следует"
+    ],
+    "access": "full"
+  }
+]

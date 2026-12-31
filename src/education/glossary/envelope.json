@@ -1,0 +1,178 @@
+[
+  {
+    "id": "insulation",
+    "ru": "Утеплитель",
+    "en": "Thermal insulation",
+    "definition": "Лёгкий материал с воздухом внутри, который замедляет уход тепла и летний нагрев.",
+    "related": ["thermal-conductivity", "etics"],
+    "stageIds": ["02-building-physics", "23-flat-roof", "32-facade"]
+  },
+  {
+    "id": "waterproofing",
+    "ru": "Гидроизоляция",
+    "en": "Waterproofing",
+    "definition": "Сплошной слой, который не пропускает жидкую воду. Одна дыра отменяет всю работу.",
+    "related": ["damp-proof-course", "roof-membrane", "capillary-rise"],
+    "stageIds": ["18-underground-services", "23-flat-roof", "29-wet-finishes"]
+  },
+  {
+    "id": "damp-proof-course",
+    "ru": "Отсечная гидроизоляция",
+    "en": "Damp-proof course",
+    "definition": "Полоса под первым рядом кладки. Не даёт воде подниматься из фундамента в стену.",
+    "related": ["capillary-rise", "waterproofing"],
+    "stageIds": ["18-underground-services", "21-masonry-walls"]
+  },
+  {
+    "id": "vapour-barrier",
+    "ru": "Пароизоляция",
+    "en": "Vapour barrier",
+    "definition": "Плёнка, которая не пускает пар из комнаты в утеплитель, где он мог бы стать водой.",
+    "related": ["water-vapour", "condensation"],
+    "stageIds": ["23-flat-roof"]
+  },
+  {
+    "id": "flat-roof",
+    "ru": "Плоская кровля",
+    "en": "Flat roof",
+    "definition": "Крыша с небольшим уклоном к воронкам. Совсем горизонтальной её не делают.",
+    "related": ["roof-falls", "parapet", "roof-drain"],
+    "stageIds": ["23-flat-roof"]
+  },
+  {
+    "id": "roof-falls",
+    "ru": "Разуклонка",
+    "en": "Roof falls",
+    "definition": "Слой, который создаёт наклон к воронкам, чтобы вода не стояла.",
+    "related": ["flat-roof", "roof-drain"],
+    "stageIds": ["23-flat-roof"]
+  },
+  {
+    "id": "roof-membrane",
+    "ru": "Кровельный ковёр",
+    "en": "Roof membrane",
+    "definition": "Водонепроницаемое покрытие крыши из битумных рулонов или полимерной плёнки.",
+    "related": ["waterproofing", "flat-roof"],
+    "stageIds": ["23-flat-roof", "35-operation"]
+  },
+  {
+    "id": "parapet",
+    "ru": "Парапет",
+    "en": "Parapet",
+    "definition": "Низкая стенка по краю плоской крыши. На неё заводят гидроизоляцию.",
+    "related": ["coping", "flat-roof"],
+    "stageIds": ["23-flat-roof"]
+  },
+  {
+    "id": "coping",
+    "ru": "Парапетная крышка",
+    "en": "Coping",
+    "definition": "Накладка сверху парапета. Уводит дождь от верхней кромки стены.",
+    "related": ["parapet", "drip-edge"],
+    "stageIds": ["23-flat-roof"]
+  },
+  {
+    "id": "drip-edge",
+    "ru": "Капельник",
+    "en": "Drip edge",
+    "definition": "Край или канавка, с которой капля падает вниз, а не бежит по стене.",
+    "related": ["coping", "facade"],
+    "stageIds": ["22-openings-junctions", "23-flat-roof", "32-facade"]
+  },
+  {
+    "id": "roof-drain",
+    "ru": "Водосточная воронка",
+    "en": "Roof drain",
+    "definition": "Приёмник дождевой воды на крыше. Самое важное место для осенней чистки.",
+    "related": ["flat-roof", "downpipe"],
+    "stageIds": ["23-flat-roof", "35-operation"]
+  },
+  {
+    "id": "downpipe",
+    "ru": "Водосточная труба",
+    "en": "Downpipe",
+    "definition": "Вертикальная труба, которая опускает воду с крыши.",
+    "related": ["roof-drain", "soakaway"],
+    "stageIds": ["23-flat-roof", "25-water-drainage"]
+  },
+  {
+    "id": "glazing-unit",
+    "ru": "Стеклопакет",
+    "en": "Insulating glass unit",
+    "definition": "Два или три стекла с сухим газом между ними. Утепляет неподвижный газ.",
+    "related": ["low-e-coating", "u-value"],
+    "stageIds": ["24-windows-airtightness"]
+  },
+  {
+    "id": "low-e-coating",
+    "ru": "Низкоэмиссионное покрытие",
+    "en": "Low-E coating",
+    "definition": "Невидимый слой на стекле, который отражает тепловое излучение.",
+    "related": ["glazing-unit", "g-value"],
+    "stageIds": ["24-windows-airtightness"]
+  },
+  {
+    "id": "g-value",
+    "ru": "Солнечный фактор стекла",
+    "en": "g-value",
+    "definition": "Какая доля солнечной энергии проходит через окно. В жарком климате важен не меньше тепловых потерь.",
+    "related": ["solar-gain", "glazing-unit"],
+    "stageIds": ["24-windows-airtightness"]
+  },
+  {
+    "id": "window-reveal",
+    "ru": "Откос окна",
+    "en": "Window reveal",
+    "definition": "Боковая поверхность стены внутри проёма. Частое место тепловых мостов.",
+    "related": ["thermal-bridge", "sealant"],
+    "stageIds": ["22-openings-junctions", "24-windows-airtightness"]
+  },
+  {
+    "id": "sealant",
+    "ru": "Герметик",
+    "en": "Sealant",
+    "definition": "Эластичная масса для шва. Тянется вместе с частями дома, но стареет от солнца.",
+    "related": ["window-reveal", "movement-joint"],
+    "stageIds": ["24-windows-airtightness", "35-operation"]
+  },
+  {
+    "id": "facade",
+    "ru": "Фасад",
+    "en": "Facade",
+    "definition": "Наружная сторона дома вместе с отделкой.",
+    "related": ["etics", "render"],
+    "stageIds": ["32-facade"]
+  },
+  {
+    "id": "etics",
+    "ru": "Штукатурный фасад с утеплителем",
+    "en": "External thermal insulation composite system (ETICS)",
+    "definition": "Плиты утеплителя, приклеенные к стене, сетка и тонкая штукатурка сверху.",
+    "related": ["insulation", "facade", "fibreglass-mesh"],
+    "stageIds": ["32-facade"]
+  },
+  {
+    "id": "fibreglass-mesh",
+    "ru": "Стеклосетка",
+    "en": "Fibreglass mesh",
+    "definition": "Сетка в тонком слое штукатурки. Распределяет растяжение и сдерживает трещины.",
+    "related": ["etics", "render"],
+    "stageIds": ["29-wet-finishes", "32-facade"]
+  },
+  {
+    "id": "render",
+    "ru": "Наружная штукатурка",
+    "en": "Render",
+    "definition": "Защитный слой на фасаде. Должен задержать дождь и выпустить пар.",
+    "related": ["facade", "plaster"],
+    "stageIds": ["32-facade"]
+  },
+  {
+    "id": "plinth",
+    "ru": "Цоколь",
+    "en": "Plinth",
+    "definition": "Нижняя часть стены у земли. Ей достаются брызги, соль и удары.",
+    "related": ["waterproofing", "perimeter-paving"],
+    "stageIds": ["18-underground-services", "32-facade"]
+  }
+]

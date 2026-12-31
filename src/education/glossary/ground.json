@@ -1,0 +1,226 @@
+[
+  {
+    "id": "topographic-survey",
+    "ru": "Топографическая съёмка",
+    "en": "Topographic survey",
+    "definition": "Измерение высот, границ, деревьев и построек участка. Её результат — точный план земли.",
+    "related": ["contour-line", "benchmark"],
+    "stageIds": ["05-survey-relief"]
+  },
+  {
+    "id": "contour-line",
+    "ru": "Горизонталь",
+    "en": "Contour line",
+    "definition": "Линия на плане, все точки которой лежат на одной высоте. Чем гуще линии, тем круче склон.",
+    "related": ["topographic-survey", "slope-gradient"],
+    "stageIds": ["05-survey-relief"]
+  },
+  {
+    "id": "slope-gradient",
+    "ru": "Уклон участка",
+    "en": "Slope",
+    "definition": "Насколько быстро меняется высота. Уклон 5 % — это 5 см на каждый метр.",
+    "related": ["contour-line", "retaining-wall"],
+    "stageIds": ["04-land-selection", "05-survey-relief"]
+  },
+  {
+    "id": "benchmark",
+    "ru": "Репер",
+    "en": "Benchmark",
+    "definition": "Неподвижная точка с известной высотой. От неё отмеряют все уровни стройки.",
+    "related": ["level-mark", "setting-out"],
+    "stageIds": ["05-survey-relief", "15-setting-out-earthworks"]
+  },
+  {
+    "id": "plot-boundary",
+    "ru": "Граница участка",
+    "en": "Plot boundary",
+    "definition": "Юридическая линия, где заканчивается ваша земля. Её выносит на местность землемер.",
+    "related": ["setback", "topographic-survey"],
+    "stageIds": ["04-land-selection", "05-survey-relief"]
+  },
+  {
+    "id": "site-investigation",
+    "ru": "Инженерные изыскания",
+    "en": "Site investigation",
+    "definition": "Изучение грунта и воды до проекта: скважины, пробы, испытания в лаборатории.",
+    "related": ["borehole", "geotechnical-engineer"],
+    "stageIds": ["06-geology-geotechnics"]
+  },
+  {
+    "id": "borehole",
+    "ru": "Разведочная скважина",
+    "en": "Borehole",
+    "definition": "Узкое глубокое отверстие, из которого достают образцы грунта и где наблюдают уровень воды.",
+    "related": ["site-investigation", "groundwater"],
+    "stageIds": ["06-geology-geotechnics"]
+  },
+  {
+    "id": "test-pit",
+    "ru": "Шурф",
+    "en": "Trial pit",
+    "definition": "Небольшая яма, которую копают, чтобы увидеть слои грунта своими глазами.",
+    "related": ["borehole", "site-investigation"],
+    "stageIds": ["06-geology-geotechnics"]
+  },
+  {
+    "id": "bearing-capacity",
+    "ru": "Несущая способность грунта",
+    "en": "Bearing capacity",
+    "definition": "Давление, которое грунт выдерживает, не выдавливаясь из-под фундамента.",
+    "related": ["soil-pressure", "settlement"],
+    "stageIds": ["06-geology-geotechnics", "16-foundation-concepts"]
+  },
+  {
+    "id": "soil-pressure",
+    "ru": "Давление на грунт",
+    "en": "Soil pressure",
+    "definition": "Вес, делённый на площадь опоры. Лыжи не проваливаются в снег, потому что площадь больше.",
+    "related": ["bearing-capacity", "footing"],
+    "stageIds": ["06-geology-geotechnics", "16-foundation-concepts", "17-foundation"]
+  },
+  {
+    "id": "settlement",
+    "ru": "Осадка фундамента",
+    "en": "Settlement",
+    "definition": "Опускание дома, когда грунт под ним сжимается. Небольшая и равномерная обычно не опасна.",
+    "related": ["differential-settlement", "bearing-capacity"],
+    "stageIds": ["06-geology-geotechnics", "16-foundation-concepts"]
+  },
+  {
+    "id": "differential-settlement",
+    "ru": "Неравномерная осадка",
+    "en": "Differential settlement",
+    "definition": "Одна часть дома опустилась сильнее другой. Именно разница рвёт стены.",
+    "related": ["settlement", "crack-width"],
+    "stageIds": ["06-geology-geotechnics", "16-foundation-concepts", "35-operation"]
+  },
+  {
+    "id": "expansive-clay",
+    "ru": "Набухающая глина",
+    "en": "Expansive clay",
+    "definition": "Глина, которая расширяется от воды и сжимается, высыхая. Двигает фундамент вверх и вниз.",
+    "related": ["settlement", "site-investigation"],
+    "stageIds": ["06-geology-geotechnics", "16-foundation-concepts"]
+  },
+  {
+    "id": "groundwater",
+    "ru": "Грунтовые воды",
+    "en": "Groundwater",
+    "definition": "Вода, которая заполняет поры грунта. Её верхний уровень меняется по сезонам.",
+    "related": ["borehole", "drainage", "hydrostatic-pressure"],
+    "stageIds": ["06-geology-geotechnics", "07-water-climate-hazards"]
+  },
+  {
+    "id": "hydrostatic-pressure",
+    "ru": "Напор воды",
+    "en": "Hydrostatic pressure",
+    "definition": "Давление стоячей воды. Растёт с глубиной: примерно 10 кПа на каждый метр.",
+    "related": ["groundwater", "waterproofing"],
+    "stageIds": ["07-water-climate-hazards", "18-underground-services"]
+  },
+  {
+    "id": "frost-depth",
+    "ru": "Глубина промерзания",
+    "en": "Frost depth",
+    "definition": "Насколько глубоко земля замерзает зимой. На побережье Кипра она близка к нулю.",
+    "related": ["frost-heave", "footing"],
+    "stageIds": ["07-water-climate-hazards", "16-foundation-concepts"]
+  },
+  {
+    "id": "frost-heave",
+    "ru": "Морозное пучение",
+    "en": "Frost heave",
+    "definition": "Подъём влажного мелкого грунта, когда вода в нём превращается в ледяные линзы.",
+    "related": ["frost-depth"],
+    "stageIds": ["07-water-climate-hazards", "16-foundation-concepts"]
+  },
+  {
+    "id": "liquefaction",
+    "ru": "Разжижение грунта",
+    "en": "Liquefaction",
+    "definition": "При тряске рыхлый мокрый песок на время ведёт себя как жидкость и теряет прочность.",
+    "related": ["earthquake-load", "groundwater"],
+    "stageIds": ["06-geology-geotechnics", "07-water-climate-hazards", "11-seismic-design"]
+  },
+  {
+    "id": "landslide",
+    "ru": "Оползень",
+    "en": "Landslide",
+    "definition": "Сползание грунта по склону, часто после дождей или подрезки склона.",
+    "related": ["slope-gradient", "retaining-wall"],
+    "stageIds": ["07-water-climate-hazards", "08-site-suitability"]
+  },
+  {
+    "id": "topsoil",
+    "ru": "Растительный слой",
+    "en": "Topsoil",
+    "definition": "Верхняя плодородная земля с корнями. Под домом её снимают: она сжимается и гниёт.",
+    "related": ["excavation", "backfill"],
+    "stageIds": ["14-site-setup", "15-setting-out-earthworks"]
+  },
+  {
+    "id": "excavation",
+    "ru": "Котлован",
+    "en": "Excavation",
+    "definition": "Выемка в земле под фундамент. Её стенки могут обрушиться, поэтому их делают наклонными или крепят.",
+    "related": ["trench", "backfill", "topsoil"],
+    "stageIds": ["15-setting-out-earthworks"]
+  },
+  {
+    "id": "trench",
+    "ru": "Траншея",
+    "en": "Trench",
+    "definition": "Длинная узкая выемка для ленты фундамента, трубы или кабеля.",
+    "related": ["excavation"],
+    "stageIds": ["15-setting-out-earthworks", "18-underground-services"]
+  },
+  {
+    "id": "backfill",
+    "ru": "Обратная засыпка",
+    "en": "Backfill",
+    "definition": "Грунт, который возвращают вокруг готового фундамента слоями и уплотняют.",
+    "related": ["compaction", "excavation"],
+    "stageIds": ["18-underground-services"]
+  },
+  {
+    "id": "compaction",
+    "ru": "Уплотнение грунта",
+    "en": "Compaction",
+    "definition": "Удаление воздуха из грунта катком или виброплитой, чтобы он потом не осел.",
+    "related": ["backfill", "gravel-bed"],
+    "stageIds": ["15-setting-out-earthworks", "18-underground-services"]
+  },
+  {
+    "id": "retaining-wall",
+    "ru": "Подпорная стена",
+    "en": "Retaining wall",
+    "definition": "Стена, которая удерживает землю на разной высоте. За ней обязательно отводят воду.",
+    "related": ["slope-gradient", "drainage"],
+    "stageIds": ["15-setting-out-earthworks", "33-landscape"]
+  },
+  {
+    "id": "setting-out",
+    "ru": "Разбивка осей",
+    "en": "Setting out",
+    "definition": "Перенос линий чертежа на землю колышками, шнурами и тахеометром.",
+    "related": ["grid-lines", "batter-boards"],
+    "stageIds": ["15-setting-out-earthworks"]
+  },
+  {
+    "id": "batter-boards",
+    "ru": "Обноска",
+    "en": "Batter boards",
+    "definition": "Рамки из досок вокруг будущего дома. На них натягивают шнуры осей.",
+    "related": ["setting-out"],
+    "stageIds": ["15-setting-out-earthworks"]
+  },
+  {
+    "id": "site-diary",
+    "ru": "Журнал работ",
+    "en": "Site diary",
+    "definition": "Ежедневная запись: погода, люди, поставки, что сделано и что проверено.",
+    "related": ["site-manager"],
+    "stageIds": ["14-site-setup"]
+  }
+]

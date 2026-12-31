@@ -1,0 +1,122 @@
+[
+  {
+    "id": "commissioning",
+    "ru": "Наладка систем",
+    "en": "Commissioning",
+    "definition": "Регулировка и измерение, после которых система даёт то, что задумал проект.",
+    "related": ["pressure-test", "airflow-rate"],
+    "stageIds": ["34-handover"]
+  },
+  {
+    "id": "snag-list",
+    "ru": "Ведомость дефектов",
+    "en": "Snag list",
+    "definition": "Список недоделок с местом, фото и сроком исправления.",
+    "related": ["tolerance", "retention"],
+    "stageIds": ["34-handover"]
+  },
+  {
+    "id": "as-built-drawings",
+    "ru": "Исполнительные чертежи",
+    "en": "As-built drawings",
+    "definition": "Чертежи того, что построено на самом деле, вместе с размерами скрытых труб.",
+    "related": ["floor-plan", "safety-file"],
+    "stageIds": ["34-handover"]
+  },
+  {
+    "id": "certificate-of-approval",
+    "ru": "Финальное свидетельство",
+    "en": "Certificate of approval",
+    "definition": "На Кипре — документ о том, что дом построен по разрешению.",
+    "related": ["building-permit"],
+    "stageIds": ["13-permits-budget", "34-handover"]
+  },
+  {
+    "id": "safety-file",
+    "ru": "Досье безопасности",
+    "en": "Health and safety file",
+    "definition": "Сведения для тех, кто будет ремонтировать дом: опасные места, материалы, доступ.",
+    "related": ["as-built-drawings"],
+    "stageIds": ["34-handover", "35-operation"]
+  },
+  {
+    "id": "retention",
+    "ru": "Гарантийное удержание",
+    "en": "Retention",
+    "definition": "Часть оплаты, которую отдают подрядчику после исправления дефектов.",
+    "related": ["snag-list", "contractor"],
+    "stageIds": ["13-permits-budget", "34-handover"]
+  },
+  {
+    "id": "final-account",
+    "ru": "Итоговый расчёт",
+    "en": "Final account",
+    "definition": "Последняя сверка договора, изменений и выполненных объёмов.",
+    "related": ["variation-order", "estimate"],
+    "stageIds": ["34-handover"]
+  },
+  {
+    "id": "spirit-level-check",
+    "ru": "Проверка уровнем",
+    "en": "Level check",
+    "definition": "Измерение, насколько поверхность ровная, горизонтальная или вертикальная.",
+    "related": ["tolerance"],
+    "stageIds": ["21-masonry-walls", "34-handover"]
+  },
+  {
+    "id": "crack-width",
+    "ru": "Ширина трещины",
+    "en": "Crack width",
+    "definition": "Расстояние между краями трещины. Вместе с ростом во времени говорит о её опасности.",
+    "related": ["differential-settlement", "shrinkage"],
+    "stageIds": ["20-slabs-stairs-quality", "35-operation"]
+  },
+  {
+    "id": "carbonation",
+    "ru": "Карбонизация бетона",
+    "en": "Carbonation",
+    "definition": "Углекислый газ постепенно снижает щёлочность бетона, и сталь теряет защиту от ржавчины.",
+    "related": ["concrete-cover", "rebar-corrosion"],
+    "stageIds": ["35-operation"]
+  },
+  {
+    "id": "rebar-corrosion",
+    "ru": "Коррозия арматуры",
+    "en": "Rebar corrosion",
+    "definition": "Ржавление стали внутри бетона. Ржавчине нужно больше места, и бетон откалывается.",
+    "related": ["carbonation", "concrete-cover"],
+    "stageIds": ["17-foundation", "35-operation"]
+  },
+  {
+    "id": "sinking-fund",
+    "ru": "Фонд ремонта",
+    "en": "Sinking fund",
+    "definition": "Деньги, которые откладывают понемногу на будущие замены.",
+    "related": ["service-life", "estimate"],
+    "stageIds": ["35-operation"]
+  },
+  {
+    "id": "service-life",
+    "ru": "Срок службы",
+    "en": "Service life",
+    "definition": "Время, пока часть дома выполняет свою работу при обычном уходе.",
+    "related": ["sinking-fund"],
+    "stageIds": ["35-operation"]
+  },
+  {
+    "id": "mould",
+    "ru": "Плесень",
+    "en": "Mould",
+    "definition": "Грибок, который растёт на влажных поверхностях. Сначала убирают воду, потом пятно.",
+    "related": ["condensation", "ventilation"],
+    "stageIds": ["02-building-physics", "27-hvac-fire", "35-operation"]
+  },
+  {
+    "id": "efflorescence",
+    "ru": "Высолы",
+    "en": "Efflorescence",
+    "definition": "Белый налёт соли там, где вода испаряется из стены. Признак движения влаги.",
+    "related": ["capillary-rise"],
+    "stageIds": ["18-underground-services", "35-operation"]
+  }
+]
