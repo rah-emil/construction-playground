@@ -20,7 +20,8 @@ export default defineConfig({
   webServer: {
     command: `npm run preview -- --port ${PORT} --strictPort`,
     url: `http://localhost:${PORT}`,
-    reuseExistingServer: true,
+    // A server that already listens may be another project: fail instead of testing it.
+    reuseExistingServer: false,
     timeout: 60_000,
   },
 })

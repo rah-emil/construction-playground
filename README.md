@@ -13,13 +13,16 @@
 
 ```bash
 npm ci
-npm run dev        # http://localhost:5173
+npm run dev        # http://localhost:5180
 ```
 
 ```bash
 npm run build      # проверка типов и сборка в dist/
-npm run preview    # просмотр сборки
+npm run preview    # просмотр сборки: http://localhost:4188
 ```
+
+Порты закреплены в `vite.config.ts`. Если порт занят, запуск остановится с ошибкой: другой можно передать так —
+`npm run dev -- --port 5190`.
 
 Сервер и ключи не нужны: `dist/` — статические файлы. Адреса на хешах (`#/learn/17-foundation`) и относительные пути
 позволяют открыть сборку из любой папки, в том числе на GitHub Pages. Публикация в репозитории не настроена.

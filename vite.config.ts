@@ -8,6 +8,9 @@ export default defineConfig({
   base: './',
   plugins: [vue(), tailwindcss()],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
+  // Fixed ports: Vite's defaults often belong to other local projects. Fail instead of taking a random one.
+  server: { port: 5180, strictPort: true },
+  preview: { port: 4188, strictPort: true },
   optimizeDeps: { exclude: ['@babylonjs/havok'] },
   build: { target: 'es2022', chunkSizeWarningLimit: 1600 },
   test: { environment: 'happy-dom', include: ['tests/{unit,integration}/**/*.test.ts'] },
