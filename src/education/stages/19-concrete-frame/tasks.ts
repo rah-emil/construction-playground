@@ -1,3 +1,4 @@
+import { criticalLength, hoopCount } from '@/construction'
 import type { StageTask, StageView } from '@/domain/education'
 
 const text = (value: number, digits = 1) => value.toFixed(digits).replace('.', ',')
@@ -148,7 +149,7 @@ export const tasks: StageTask[] = [
     id: 'check-hoops',
     title: 'Сверьте чертёж с правилом',
     intro:
-      'Вам прислали лист: колонна 300 × 300 мм, у концов хомуты через 200 мм на длине 0,3 м. Правило Еврокода 8 для среднего класса пластичности строже. Подвиньте шаг и длину зоны, чтобы она прошла проверку, но хомутов было не больше 7 на конец: лишние мешают бетону.',
+      'Вам прислали лист: колонна 300 × 300 мм, у концов хомуты через 200 мм на длине 0,3 м. Правило Еврокода 8 для среднего класса пластичности строже. Подвиньте шаг и длину зоны, чтобы она прошла проверку, но хомутов было не больше 9 на конец: лишние мешают бетону.',
     controls: [
       { id: 'spacing', label: 'Шаг хомутов у конца', unit: 'мм', min: 50, max: 250, step: 25, initial: 200 },
       { id: 'zone', label: 'Длина частой зоны', unit: 'м', min: 0.2, max: 0.9, step: 0.05, initial: 0.3 },
@@ -158,10 +159,10 @@ export const tasks: StageTask[] = [
       const clear = model.params.storeyHeight - 0.5
       const core = 300 - 2 * 38
       const limit = Math.min(core / 2, 175, 8 * bar)
-      const needed = Math.max(0.3, 0.45, clear / 6)
-      const count = Math.floor((zone * 1000) / spacing + 1e-6) + 1
+      const needed = criticalLength(clear)
+      const count = hoopCount(zone, spacing / 1000)
       const [close, long] = [spacing <= limit, zone >= needed - 1e-6]
-      const solved = close && long && count <= 7
+      const solved = close && long && count <= 9
       return {
         outputs: [
           {
@@ -183,7 +184,7 @@ export const tasks: StageTask[] = [
             value: count,
             unit: 'шт',
             digits: 0,
-            formula: 'длина зоны / шаг + 1, предел 7 учебный',
+            formula: 'длина зоны / шаг, округлить вверх, + 1; предел 9 учебный',
           },
         ],
         solved,
@@ -203,7 +204,7 @@ export const tasks: StageTask[] = [
       overlays: ['drawing'],
     },
     limits:
-      'Это одна проверка из многих: не посчитаны сдвиг, обжатие бетона и нагрузка. Вокруг нахлёста шаг ещё меньше. На картинке колонна из модели, ползунки её не меняют. Настоящий шаг назначает конструктор.',
+      'Это одна проверка из многих: не посчитаны сдвиг, обжатие бетона и нагрузка. Если кладка стоит вплотную к колонне, частые хомуты могут понадобиться по всей высоте. Вокруг нахлёста шаг ещё меньше. На картинке колонна из модели, ползунки её не меняют. Настоящий шаг назначает конструктор.',
   },
   {
     type: 'order',

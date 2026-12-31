@@ -244,8 +244,8 @@ describe('steel of the frame, checked by hand', () => {
 
   it('sets the hoops closer at the ends of a column and inside the joint', () => {
     // Lap 0.05-0.80: 10 gaps of 75 mm. Middle 0.80-2.30: 8 gaps of 187.5 mm. End 2.30-2.79: 5 gaps of 98 mm.
-    // Joint 2.89-3.20: 4 gaps of 77.5 mm. The step from the end to the joint is 100 mm.
-    expect(hoops).toHaveLength(11 + 8 + 5 + 5)
+    // Joint 2.89-3.19: 3 gaps of 100 mm. The step from the end to the joint is 100 mm.
+    expect(hoops).toHaveLength(11 + 8 + 5 + 4)
     const list = gaps(hoops)
     expect(Math.max(...list.slice(0, 10))).toBeCloseTo(0.075, 6)
     expect(Math.max(...list.slice(10, 18))).toBeCloseTo(0.1875, 6)
@@ -257,6 +257,10 @@ describe('steel of the frame, checked by hand', () => {
       const list = columnHoops(height - 0.5, height)
       expect(Math.max(...gaps(list))).toBeLessThanOrEqual(0.2 + 1e-6)
       expect(Math.min(...gaps(list))).toBeGreaterThan(0.05)
+      // The whole critical zone below the beam is confined: above 2.7 m of clear height it is 1/6 of it.
+      const zone = Math.max(0.45, (height - 0.5) / 6)
+      const upper = list.filter((y) => y >= height - 0.5 - zone - 0.1)
+      expect(Math.max(...gaps(upper))).toBeLessThanOrEqual(0.1 + 1e-6)
     }
     for (const span of [3.8, 4.6, 5.6]) {
       const list = beamStirrups(0.3, 0.3 + span)
@@ -267,9 +271,11 @@ describe('steel of the frame, checked by hand', () => {
   })
 
   it('counts the steel of a column with the hooks', () => {
-    // 8 bars from 0.02 to 3.25. A hoop: 4 x 0.224 + 2 x (0.02 + 0.08) = 1.096 m.
-    const bars = 8 * 3.23 * 256 * 0.00617
-    const ties = 29 * 1.096 * 64 * 0.00617
+    // 8 bars from 0 to 3.24. A hoop: three sides of 0.224, the fourth shifts by its own 8 mm on 0.196 m,
+    // two hooks of 0.02 + 0.08 m.
+    const bars = 8 * 3.24 * 256 * 0.00617
+    const hoop = 3 * 0.224 + Math.hypot(0.196, 0.008) + 0.028 + 2 * 0.1
+    const ties = 28 * hoop * 64 * 0.00617
     expect(quantity(model, 'rebar-b500', 'rebar.column.B1')).toBeCloseTo(bars + ties, 4)
   })
 })

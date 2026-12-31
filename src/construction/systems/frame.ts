@@ -11,22 +11,33 @@ const TEACHING = 'учебное допущение, не расчёт'
 
 /**
  * Hoops of a column, m. The order of magnitude follows the detailing rules of EN 1998-1 for medium ductility
- * (5.4.3.2.2, 5.6.3) for this section; the column itself is not designed.
+ * (5.4.3.2.2, 5.6.3) for this section; the column itself is not designed. The frame is shown on its own: masonry
+ * that touches a column asks for close hoops along its whole height (5.9).
  */
 export const HOOPS = {
   /** Along the lap with the starter bars. */
   lap: { length: 0.8, spacing: 0.075 },
   middle: 0.2,
-  /** Below the beam and inside the joint. */
+  /** Below the beam and inside the joint. The length is a minimum: see `columnEndZone`. */
   end: { length: 0.5, spacing: 0.1 },
 } as const
 
 /** Stirrups of a beam near its supports and in the middle, m. */
 export const STIRRUPS = { first: 0.05, end: { length: 0.5, spacing: 0.1 }, middle: 0.2 } as const
 
+/** Shortest zone of close hoops at the end of a column of this clear height, m: EN 1998-1, 5.4.3.2.2(4). */
+export const criticalLength = (clearHeight: number) => Math.max(SIZE.column, 0.45, clearHeight / 6)
+
+/** Zone of close hoops below the beam in the model, m. */
+export const columnEndZone = (clearHeight: number) => Math.max(HOOPS.end.length, criticalLength(clearHeight))
+
+/** Hoops on a zone with one at each boundary, not further apart than `spacing`. */
+export const hoopCount = (length: number, spacing: number) =>
+  Math.max(1, Math.ceil(length / spacing - 1e-6)) + 1
+
 /** Points from `from` to `to`, both included, not further apart than `spacing`. */
 function spread(from: number, to: number, spacing: number): number[] {
-  const steps = Math.max(1, Math.ceil((to - from) / spacing - 1e-6))
+  const steps = hoopCount(to - from, spacing) - 1
   return Array.from({ length: steps + 1 }, (_, i) => from + ((to - from) * i) / steps)
 }
 
@@ -36,13 +47,13 @@ const distinct = (values: number[]) => values.filter((v, i) => i === 0 || v - va
 
 /** Heights of the column hoops: the lap, the middle, the upper end and the joint. */
 export function columnHoops(beamBottom: number, beamTop: number): number[] {
-  const zone = beamBottom - HOOPS.end.length
+  const zone = beamBottom - columnEndZone(beamBottom)
   return distinct([
     ...spread(0.05, HOOPS.lap.length, HOOPS.lap.spacing),
     ...spread(HOOPS.lap.length, zone, HOOPS.middle),
     ...spread(zone, beamBottom - 0.01, HOOPS.end.spacing),
     // Between the lower and the upper bars of the beams.
-    ...spread(beamBottom + 0.09, beamTop - 0.1, HOOPS.end.spacing),
+    ...spread(beamBottom + 0.09, beamTop - 0.11, HOOPS.end.spacing),
   ])
 }
 
@@ -124,15 +135,16 @@ function buildColumns(ctx: BuildContext): void {
     ] as const) {
       set.bar(
         16,
-        v3(c.x + dx * 0.1, 0.02, c.z + dz * 0.1),
-        v3(c.x + dx * 0.1, levels.roofSlabTop - 0.05, c.z + dz * 0.1),
+        v3(c.x + dx * 0.1, 0, c.z + dz * 0.1),
+        v3(c.x + dx * 0.1, levels.roofSlabTop - 0.06, c.z + dz * 0.1),
       )
     }
     const r = grow(c.rect, -0.038)
     columnHoops(top, levels.roofSlabTop).forEach((y, i) => {
       // The hooks go round the corners from hoop to hoop.
-      const at = (a: number, b: number) => v3(i % 2 ? r.u1 - a : r.u0 + a, y, i % 4 > 1 ? r.v1 - b : r.v0 + b)
-      set.bar(8, ...hoopPoints(at, r.u1 - r.u0, r.v1 - r.v0))
+      const at = (a: number, b: number, up: number) =>
+        v3(i % 2 ? r.u1 - a : r.u0 + a, y + up, i % 4 > 1 ? r.v1 - b : r.v0 + b)
+      set.bar(8, ...hoopPoints(at, r.u1 - r.u0, r.v1 - r.v0, 0.008))
     })
     add({
       id: `rebar.column.${c.id}`,
@@ -226,12 +238,13 @@ function buildBeams(ctx: BuildContext, list: Beam[]): void {
     const length = b.parts.reduce((s, p) => s + p.u1 - p.u0, 0)
     const long = b.line.axis === 'x'
     const set = new RebarSet()
-    // Bars run inside the corner bars of the columns, and the rows of beams A-D between the rows of beams 1-3.
+    // Bars run inside the corner bars of the columns. From the top down: the slab mesh, beams 1-3, beams A-D.
     cage(set, { ...line, v0: line.v0 + 0.02, v1: line.v1 - 0.02 }, y0, levels.roofSlabTop, {
       main: 16,
       perFace: 3,
       across: [-0.083, 0.027, 0.083],
-      rowInset: long ? 0 : 0.018,
+      coverTop: long ? 0.055 : 0.073,
+      coverBottom: long ? 0.035 : 0.053,
       stirrup: 8,
       spacing: STIRRUPS.middle,
       stirrupsAt: b.spans.flatMap(([u0, u1]) => beamStirrups(u0, u1)),
@@ -438,7 +451,7 @@ function buildRoofSlab(ctx: BuildContext, list: Beam[]): void {
   })
   const set = new RebarSet()
   mesh(set, whole, y0 + 0.03, 12, 0.2, 0.05)
-  mesh(set, whole, y1 - 0.055, 10, 0.2, 0.05)
+  mesh(set, whole, y1 - 0.045, 10, 0.2, 0.05)
   add({
     id: 'rebar.roof-slab',
     kind: 'rebar',

@@ -1,7 +1,7 @@
 import type { MaterialLook } from '@/domain/catalog'
 import type { OverlayItem, StageOverlays } from '@/domain/education'
 import type { Primitive, Vec3 } from '@/domain/geometry'
-import { columnHoops, HOOPS } from '@/construction'
+import { columnEndZone, columnHoops, HOOPS } from '@/construction'
 
 const flat = (color: string, opacity = 1): MaterialLook => ({ color, pattern: 'plain', opacity })
 const STEEL = flat('#4b5563')
@@ -66,7 +66,7 @@ function drawing(beamBottom: number, beamTop: number): OverlayItem[] {
   const scale = 1.25
   const [x, half] = [5.6, 0.32]
   const y = (height: number) => height * scale
-  const ends = { lap: HOOPS.lap.length, top: beamBottom - HOOPS.end.length }
+  const ends = { lap: HOOPS.lap.length, top: beamBottom - columnEndZone(beamBottom) }
   const mm = (metres: number) => Math.round(metres * 1000)
   const zone = (id: string, from: number, to: number, color: string, label: string): OverlayItem => ({
     id,

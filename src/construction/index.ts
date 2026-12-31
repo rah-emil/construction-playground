@@ -44,4 +44,12 @@ export {
   type Operation,
   type OperationId,
 } from './operations'
-export { beamStirrups, columnHoops, HOOPS, STIRRUPS } from './systems/frame'
+export {
+  beamStirrups,
+  columnHoops,
+  columnEndZone,
+  criticalLength,
+  hoopCount,
+  HOOPS,
+  STIRRUPS,
+} from './systems/frame'

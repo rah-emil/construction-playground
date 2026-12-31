@@ -1,6 +1,7 @@
 import type { Overlay, OverlayItem, StageOverlays } from '@/domain/education'
 import type { MaterialLook } from '@/domain/catalog'
 import type { Primitive, Vec3 } from '@/domain/geometry'
+import { columnEndZone, HOOPS, SIZE } from '@/construction'
 
 const look = (color: string, opacity?: number): MaterialLook => ({ color, pattern: 'plain', opacity })
 const GROUND = look('#7e22ce')
@@ -286,6 +287,8 @@ export const overlays: StageOverlays = ({ model }) => {
   }
 
   const column = { x: axisX(1), z: axisZ(0) }
+  const { storeyHeight } = model.params
+  const highZone = storeyHeight - SIZE.beamHeight - columnEndZone(storeyHeight - SIZE.beamHeight)
   const hoops: Overlay = {
     id: 'hoop-zones',
     title: 'Концы колонны — самое важное место',
@@ -294,14 +297,18 @@ export const overlays: StageOverlays = ({ model }) => {
         id: 'low',
         label: 'Низ: частые замкнутые хомуты',
         labelAt: p(column.x + 0.25, 0.4, column.z),
-        geometry: [box(column.x - 0.24, 0.02, column.z - 0.24, column.x + 0.24, 0.8, column.z + 0.24)],
+        geometry: [
+          box(column.x - 0.24, 0.02, column.z - 0.24, column.x + 0.24, HOOPS.lap.length, column.z + 0.24),
+        ],
         look: look('#f2b134', 0.45),
       },
       {
         id: 'high',
         label: 'Верх и узел с балкой',
-        labelAt: p(column.x + 0.25, 2.5, column.z),
-        geometry: [box(column.x - 0.24, 2.3, column.z - 0.24, column.x + 0.24, 3.3, column.z + 0.24)],
+        labelAt: p(column.x + 0.25, highZone + 0.2, column.z),
+        geometry: [
+          box(column.x - 0.24, highZone, column.z - 0.24, column.x + 0.24, storeyHeight, column.z + 0.24),
+        ],
         look: look('#f2b134', 0.45),
       },
       { id: 'middle', label: 'Середине легче', labelAt: p(column.x - 0.2, 1.4, column.z) },
