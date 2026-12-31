@@ -4,7 +4,7 @@ import type { BoxPrimitive, GridSolidPrimitive, Primitive, Vec3 } from '@/domain
 import { PLOT } from '@/construction'
 import { LEVEL_LABELS } from '@/environment'
 import { formatNumber } from '@/utils/units'
-import { FREE_VERANDA, PLOT_AREA, SETBACK } from './limits'
+import { FREE_VERANDA, GREEN_SHARE, PLOT_AREA, SETBACK } from './limits'
 
 const look = (color: string, opacity = 1, pattern: MaterialLook['pattern'] = 'plain'): MaterialLook => ({
   color,
@@ -347,15 +347,9 @@ function whatCounts(context: SceneContext): OverlayItem[] {
     {
       id: 'parking',
       look: look('#8fa9bd'),
-      label: 'Навес для машины: только в проценте',
+      label: 'Стоянка под плитой дома: только в проценте',
       labelAt: v(L + 2.2, top + 0.2, 6),
-      geometry: [
-        roof(L + 0.05, 1.5, L + 4.4, 7.5),
-        post(L + 4.2, 1.7),
-        post(L + 4.2, 7.3),
-        post(L + 0.3, 1.7),
-        post(L + 0.3, 7.3),
-      ],
+      geometry: [roof(L, 1.5, L + 4.4, 7.5), post(L + 4.2, 1.7), post(L + 4.2, 7.3)],
     },
     {
       id: 'pergola',
@@ -382,13 +376,13 @@ function whatCounts(context: SceneContext): OverlayItem[] {
   return items
 }
 
-/** Strips that leave the plot before the house is counted. Their widths are invented. */
+/** Strips that leave the plot before the house is counted. The road is invented, the green follows the ETEK table. */
 function netArea(context: SceneContext): OverlayItem[] {
   const s = site(context)
   const roadZ = PLOT.z1 - 3
-  const greenX = PLOT.x1 - 2
+  const greenX = PLOT.x1 - (GREEN_SHARE * (PLOT_AREA - (PLOT.x1 - PLOT.x0) * 3)) / (roadZ - PLOT.z0)
   const road = (PLOT.x1 - PLOT.x0) * 3
-  const green = (roadZ - PLOT.z0) * 2
+  const green = GREEN_SHARE * (PLOT_AREA - road)
   const net = PLOT_AREA - road - green
   return [
     { id: 'road', look: ROAD, geometry: roadOf(s) },
@@ -402,14 +396,14 @@ function netArea(context: SceneContext): OverlayItem[] {
     {
       id: 'green',
       look: look('#e0a100', 0.75),
-      label: `Под общую зелень: ${formatNumber(green, 0)} м²`,
+      label: `Общая зелень, 5 %: ${formatNumber(green, 1)} м²`,
       labelAt: v(greenX + 1, s.ground(3), 3),
       geometry: [s.sheet(greenX, PLOT.z0, PLOT.x1, roadZ, 0.1)],
     },
     {
       id: 'net',
       look: ALLOWED,
-      label: `Чистая площадь: ${formatNumber(net, 0)} м²`,
+      label: `Чистая площадь: ${formatNumber(net, 1)} м²`,
       labelAt: v(6, s.ground(6), 6),
       geometry: [s.sheet(PLOT.x0, PLOT.z0, greenX, roadZ, 0.08)],
     },

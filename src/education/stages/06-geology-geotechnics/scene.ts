@@ -4,7 +4,7 @@ import type { GridSolidPrimitive, Primitive } from '@/domain/geometry'
 import { highestGroundwater, LEVEL_LABELS, LEVELS_ORDER, SOILS } from '@/environment'
 import { formatNumber } from '@/utils/units'
 import { CUT_X } from './cuts'
-import { blows, howDeep, lab, time } from './investigation'
+import { blows, howDeep, lab, time, weakLog } from './investigation'
 
 import { look, LOAD, WATER, CONCRETE, INK, soilLook, v, box, rod, groundOf, depthsOf } from './helpers'
 
@@ -14,6 +14,7 @@ export const overlays: StageOverlays = (context) => {
     { id: 'how-deep', title: 'Три проверки под одной плитой', items: howDeep(context) },
     { id: 'boreholes', title: 'Скважины', items: boreholes(context) },
     { id: 'blows', title: 'Удары на 30 см (числа учебные)', items: blows(context) },
+    { id: 'weak-log', title: 'Журнал из задания (числа учебные)', items: weakLog(context) },
     { id: 'layers', title: 'Слои этого участка', items: layers(context) },
     { id: 'between', title: 'Отчёт и действительность', items: between(context) },
     { id: 'particles', title: 'Частицы (увеличено, не в масштабе)', items: particles(context) },

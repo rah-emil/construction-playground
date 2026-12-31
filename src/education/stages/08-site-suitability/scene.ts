@@ -136,7 +136,7 @@ export const overlays: StageOverlays = ({ model, environment }) => {
       },
       {
         id: 'house',
-        label: 'Пол дома ниже улицы',
+        label: 'Дом ниже улицы: нужен насос',
         labelAt: p(12, 3, 1.4),
         geometry: [box(9.5, floorLevel - 0.3, 0.8, 14.5, floorLevel + 3, 2.4)],
         look: look('#d8cdb8'),

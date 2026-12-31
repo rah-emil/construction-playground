@@ -1,8 +1,7 @@
 import type { SoilLayer, SoilType } from '@/domain/environment'
 
 /** Invented blow counts of the standard penetration test for the layers of the lesson, blows per 0.3 m. */
-const BY_SOIL: Record<SoilType, number> = {
-  rock: 60,
+const BY_SOIL: Record<Exclude<SoilType, 'rock'>, number> = {
   gravel: 40,
   sand: 22,
   clay: 12,
@@ -22,13 +21,22 @@ const BY_NAME: Record<string, number> = {
   Marl: 40,
   'Stiff marl': 40,
 }
-/** The test stops here: the tube does not go further. */
-export const REFUSAL = 50
-/** Below this count EN 1998-1 speaks of loose or soft ground (type D). */
+/** Blows after which the test in rock is stopped, and how far the tube went by then, m. */
+export const REFUSAL = { blows: 50, reached: 0.05 }
+/** Below this count EN 1998-1 speaks of ground type D. It classifies the whole profile, not one layer. */
 export const LOOSE = 15
 
-export const blowsOf = (layer: SoilLayer): number =>
-  Math.min(REFUSAL, BY_NAME[layer.name.en] ?? BY_SOIL[layer.soil])
+/** Blows for 0.3 m, or null where the tube is refused. */
+export const blowsOf = (layer: SoilLayer): number | null =>
+  layer.soil === 'rock' ? null : (BY_NAME[layer.name.en] ?? BY_SOIL[layer.soil])
+
+/** The log of the task about the average: one weak answer between strong ones. */
+export const WEAK_LOG = [
+  { depth: 1, blows: 32 },
+  { depth: 2.5, blows: 35 },
+  { depth: 4, blows: 4 },
+  { depth: 5.5, blows: 38 },
+]
 
 /** Depth of the ground investigation under a raft, m: guidance of EN 1997-2, annex B.3. */
 export const raftDepth = (width: number) => 1.5 * width

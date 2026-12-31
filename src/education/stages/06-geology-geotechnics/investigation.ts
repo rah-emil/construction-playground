@@ -3,7 +3,7 @@ import type { MaterialLook } from '@/domain/catalog'
 import type { OverlayItem, SceneContext } from '@/domain/education'
 import type { Primitive } from '@/domain/geometry'
 import { formatNumber } from '@/utils/units'
-import { blowsOf, LOOSE, raftDepth, REFUSAL, settledShare } from './ground'
+import { blowsOf, LOOSE, WEAK_LOG, raftDepth, REFUSAL, settledShare } from './ground'
 import { box, CONCRETE, depthsOf, groundOf, INK, LOAD, look, rod, soilLook, v } from './helpers'
 
 /** A spade, a trial pit and a borehole under the raft, seen from its short side. */
@@ -45,42 +45,36 @@ export function howDeep(context: SceneContext): OverlayItem[] {
   ]
 }
 
-/** Column of the current profile and the penetration test beside it, on one depth scale. */
-export function blows(context: SceneContext): OverlayItem[] {
-  const ground = groundOf(context)
-  const profile = depthsOf(context.environment.soil)
-  const total = profile.at(-1)!.to
-  const base = ground(3) + 0.4
+/** Bars of the penetration test on a depth scale. */
+function blowChart(
+  base: number,
+  total: number,
+  tests: readonly { depth: number; blows: number | null }[],
+  named = false,
+): OverlayItem[] {
   const k = 7.6 / total
   const at = (depth: number) => base + (total - depth) * k
   const [x0, z0, z1] = [5, 1.6, 2.4]
-  const unit = 8 / REFUSAL
-  const tests = Array.from({ length: Math.floor((total - 0.85) / 1.5) + 1 }, (_, i) => 0.75 + i * 1.5)
-  const colorOf = (n: number) => (n < LOOSE ? '#c0262d' : n < REFUSAL ? '#e0a100' : '#4d7c0f')
+  const unit = 8 / 60
+  const colorOf = (n: number | null) =>
+    n === null || n > REFUSAL.blows ? '#4d7c0f' : n < LOOSE ? '#c0262d' : '#e0a100'
   return [
-    ...profile.map((layer, i): OverlayItem => ({
-      id: `column-${i}`,
-      look: soilLook(layer.soil, layer.color),
-      ...(layer.thickness > 0.6
-        ? { label: layer.name.ru, labelAt: v(1.6, at((layer.from + layer.to) / 2), z0) }
-        : {}),
-      geometry: [box(2.6, at(layer.to), z0, 4.4, at(layer.from), z1)],
-    })),
-    ...tests.map((depth, i): OverlayItem => {
-      const n = blowsOf(profile.find((layer) => depth < layer.to)!)
+    ...tests.map(({ depth, blows: n }, i): OverlayItem => {
+      const end = x0 + (n ?? 60) * unit
+      const text = n === null ? `${REFUSAL.blows} / ${REFUSAL.reached * 100} см: стоп` : String(n)
       return {
         id: `test-${i}`,
         look: look(colorOf(n)),
-        label: n >= REFUSAL ? 'дальше не идёт' : String(n),
-        labelAt: v(x0 + n * unit + 0.6, at(depth), z0),
-        geometry: [box(x0, at(depth) - 0.18, z0, x0 + n * unit, at(depth) + 0.18, z1)],
+        label: named ? `${formatNumber(depth, 1)} м: ${text}` : text,
+        labelAt: v(end + 0.6, at(depth), z0),
+        geometry: [box(x0, at(depth) - 0.18, z0, end, at(depth) + 0.18, z1)],
       }
     }),
     { id: 'axis', look: INK, geometry: [box(x0 - 0.06, base, z0 - 0.02, x0, base + total * k, z1)] },
     {
       id: 'loose',
       look: look('#c0262d', 0.5),
-      label: `Левее ${LOOSE} ударов: рыхлый или мягкий`,
+      label: `Левее ${LOOSE} ударов: проверить`,
       labelAt: v(x0 + LOOSE * unit, base + total * k + 0.7, z0),
       geometry: [
         box(x0 + LOOSE * unit - 0.03, base, z0 - 0.04, x0 + LOOSE * unit + 0.03, base + total * k + 0.4, z0),
@@ -88,6 +82,33 @@ export function blows(context: SceneContext): OverlayItem[] {
     },
   ]
 }
+
+/** Column of the current profile and the penetration test beside it, on one depth scale. */
+export function blows(context: SceneContext): OverlayItem[] {
+  const profile = depthsOf(context.environment.soil)
+  const total = profile.at(-1)!.to
+  const base = groundOf(context)(3) + 0.4
+  const at = (depth: number) => base + ((total - depth) * 7.6) / total
+  const tests = Array.from({ length: Math.floor((total - 0.85) / 1.5) + 1 }, (_, i) => {
+    const depth = 0.75 + i * 1.5
+    return { depth, blows: blowsOf(profile.find((layer) => depth < layer.to)!) }
+  })
+  return [
+    ...profile.map((layer, i): OverlayItem => ({
+      id: `column-${i}`,
+      look: soilLook(layer.soil, layer.color),
+      ...(layer.thickness > 0.6
+        ? { label: layer.name.ru, labelAt: v(1.6, at((layer.from + layer.to) / 2), 1.6) }
+        : {}),
+      geometry: [box(2.6, at(layer.to), 1.6, 4.4, at(layer.from), 2.4)],
+    })),
+    ...blowChart(base, total, tests),
+  ]
+}
+
+/** The invented log of the task, whatever ground is chosen. */
+export const weakLog = (context: SceneContext): OverlayItem[] =>
+  blowChart(groundOf(context)(3) + 0.4, 6.5, WEAK_LOG, true)
 
 /** Three tables: compression, swelling and the rolled thread. */
 export function lab(context: SceneContext): OverlayItem[] {
