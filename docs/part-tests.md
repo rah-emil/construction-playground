@@ -12,6 +12,29 @@ answered wrong last time, then those seen longest ago. The order of the options 
 A part of two stages has 48 questions: four attempts without a single repeat. `quiz.json` is something else: the fixed
 questions on the summary page of a stage. The bank does not repeat them.
 
+## How a test works
+Address: `/test/<block>`, then `/questions` or `/result`. It opens from the list of stages and from the last page of the
+last stage of a part, and leads on to the next part. It is never locked and does not change the progress of the programme.
+
+- **Size**: 12 questions, 10 right answers to pass (80 % rounded up if the bank is smaller).
+- **Choice** (`drawTest` in `src/services/partTest.ts`): every stage gets an equal share, the odd questions go to the
+  stages in turn. Inside a stage: not seen, then wrong last time, then seen longest ago, random among equals. A stage
+  without new questions gives up to half of its share to stages that still have some. The previous attempt is never
+  repeated while the bank has 24 questions, so a mistake comes back after one attempt at the earliest.
+- **Order** of questions and options is shuffled without exceptions. `shuffle` of the tasks refuses the original order,
+  which would make one place of the right answer less likely, so it is not used here.
+- **During an attempt** an answer can be changed and nothing says whether it is right. Every answer is saved: a reload
+  or another tab goes on from the same place.
+- **The result** shows mistakes first, each with a link to the page of the lesson in `step`. It stays until the next
+  attempt starts.
+
+### When the bank changes
+An attempt keeps the key of a question and a fingerprint of its options and right answer. A question that is gone or has
+other options is left out: an open attempt goes on with the rest and is scored by their number, or has to be started
+again when more than half are gone. A checked attempt keeps its score and says how many questions cannot be shown.
+Rewording a question or an explanation changes nothing. Do not reuse an `id` for another question: the saved history
+would belong to the old one.
+
 ## Rules for a question
 ```json
 {

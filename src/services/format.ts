@@ -42,6 +42,15 @@ export function formatDelta(value: number, digits = 1, suffix = ''): string {
   return `${value > 0 ? '+' : '−'}${text}${suffix}`
 }
 
+/** "5 января, 14:30"; the year only when it is not the current one. */
+export function formatMoment(time: number, now = Date.now()): string {
+  const date = new Date(time)
+  const year = date.getFullYear() === new Date(now).getFullYear() ? undefined : 'numeric'
+  const day = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', year }).format(date)
+  const clock = new Intl.DateTimeFormat('ru-RU', { hour: '2-digit', minute: '2-digit' }).format(date)
+  return `${day}, ${clock}`
+}
+
 /** Accepts "12,5", "12.5" and "1 250"; null when it is not a number. */
 export function parseNumber(text: string): number | null {
   const normal = text.replace(/\s/g, '').replace(',', '.').replace('−', '-')

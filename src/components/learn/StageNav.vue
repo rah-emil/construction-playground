@@ -1,15 +1,18 @@
 <script setup lang="ts">
-import { ChevronDown } from '@lucide/vue'
+import { ChevronDown, ClipboardCheck } from '@lucide/vue'
 import { computed, nextTick, onMounted, ref, useTemplateRef, watch } from 'vue'
 import { RouterLink } from 'vue-router'
 import type { BlockId } from '@/domain/education'
 import { BLOCKS, STAGES } from '@/education'
-import { formatNumber, stageNumber } from '@/services/format'
+import { formatNumber, plural, stageNumber } from '@/services/format'
 import { OVERVIEW, SUMMARY } from '@/services/lessonText'
-import { useLearningStore, type StageState } from '@/stores/learning'
+import { useLearningStore, type StageState, type TestState } from '@/stores/learning'
 import { useLessonStore } from '@/stores/lesson'
 import { useProjectStore } from '@/stores/project'
 import { useUiStore } from '@/stores/ui'
+
+/** The part whose test is open instead of a lesson. */
+const props = defineProps<{ test?: BlockId }>()
 
 const lesson = useLessonStore()
 const learning = useLearningStore()
@@ -23,6 +26,19 @@ const STATE_LABELS: Record<StageState, string> = {
   done: 'пройден',
   skipped: 'пропущен',
 }
+const TEST_BUBBLES: Record<TestState, StageState> = {
+  new: 'new',
+  open: 'started',
+  failed: 'started',
+  passed: 'done',
+}
+function testLabel(block: BlockId): string {
+  const { passed } = learning.testOf(block)
+  const times = `пройден ${passed} ${plural(passed, 'раз', 'раза', 'раз')}`
+  return { new: 'не пройден', open: 'не закончен', failed: 'пока не сдан', passed: times }[
+    learning.testStateOf(block)
+  ]
+}
 const closed = ref(new Set<BlockId>())
 const blocks = computed(() =>
   BLOCKS.map((block) => {
@@ -31,6 +47,8 @@ const blocks = computed(() =>
     return { ...block, stages, done }
   }).filter((block) => block.stages.length > 0),
 )
+/** The store remembers the last lesson while a test is open. */
+const openStage = computed(() => (props.test ? null : lesson.stageId))
 const percent = computed(() => learning.overall * 100)
 const ticked = computed(() => new Set(lesson.stageId ? learning.recordOf(lesson.stageId).steps : []))
 
@@ -47,9 +65,9 @@ async function revealCurrent() {
 }
 watch(() => lesson.stepKey, revealCurrent)
 watch(
-  () => [lesson.stageId, lesson.status],
+  () => [props.test, lesson.stageId, lesson.status],
   () => {
-    const block = lesson.manifest?.block
+    const block = props.test ?? lesson.manifest?.block
     if (block && closed.value.has(block)) toggle(block)
     void revealCurrent()
   },
@@ -82,7 +100,7 @@ onMounted(revealCurrent)
       </div>
     </header>
 
-    <nav ref="list" class="min-h-0 flex-1 overflow-y-auto pb-6" aria-label="Этапы">
+    <nav ref="list" class="relative min-h-0 flex-1 overflow-y-auto pb-6" aria-label="Этапы">
       <section v-for="block in blocks" :key="block.id">
         <button
           type="button"
@@ -100,27 +118,27 @@ onMounted(revealCurrent)
             v-for="stage in block.stages"
             :key="stage.id"
             class="scroll-mt-8"
-            :data-current-stage="stage.id === lesson.stageId || undefined"
+            :data-current-stage="stage.id === openStage || undefined"
           >
             <RouterLink
               :to="`/learn/${stage.id}`"
               class="flex items-center gap-2 py-1 pr-2 pl-2.5 text-sm leading-[17px] hover:bg-well"
-              :class="{ 'bg-white font-bold': stage.id === lesson.stageId }"
+              :class="{ 'bg-white font-bold': stage.id === openStage }"
               :data-testid="`stage-link-${stage.id}`"
-              :aria-current="stage.id === lesson.stageId ? 'page' : undefined"
+              :aria-current="stage.id === openStage ? 'page' : undefined"
               @click="ui.navigationOpen = false"
             >
               <span
                 class="bubble"
                 :data-state="learning.stateOf(stage.id)"
-                :data-current="stage.id === lesson.stageId"
+                :data-current="stage.id === openStage"
                 >{{ stageNumber(stage.id) }}</span
               >
               <span class="min-w-0 flex-1">{{ stage.title }}</span>
               <span class="sr-only">, {{ STATE_LABELS[learning.stateOf(stage.id)] }}</span>
             </RouterLink>
             <ol
-              v-if="stage.id === lesson.stageId && lesson.steps.length > 1"
+              v-if="stage.id === openStage && lesson.steps.length > 1"
               class="ml-[21px] border-l border-rule-2 bg-white pb-1"
             >
               <li
@@ -155,6 +173,27 @@ onMounted(revealCurrent)
                 </label>
               </li>
             </ol>
+          </li>
+          <li class="scroll-mt-8" :data-current-stage="block.id === test || undefined">
+            <RouterLink
+              :to="`/test/${block.id}`"
+              class="flex items-center gap-2 border-t border-rule py-1 pr-3 pl-2.5 text-sm leading-[17px] hover:bg-well"
+              :class="{ 'bg-white font-bold': block.id === test }"
+              :data-testid="`test-link-${block.id}`"
+              :aria-current="block.id === test ? 'page' : undefined"
+              @click="ui.navigationOpen = false"
+            >
+              <span
+                class="bubble"
+                :data-state="TEST_BUBBLES[learning.testStateOf(block.id)]"
+                :data-current="block.id === test"
+              >
+                <ClipboardCheck :size="14" />
+              </span>
+              <span class="min-w-0 flex-1">Тест части {{ block.id }}</span>
+              <span class="sr-only">, </span>
+              <span class="label font-normal">{{ testLabel(block.id) }}</span>
+            </RouterLink>
           </li>
         </ol>
       </section>

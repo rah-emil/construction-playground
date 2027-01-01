@@ -203,6 +203,17 @@ describe('pages of a lesson', () => {
     await show('summary')
     expect(next()).toMatch(/\/learn\/18-[a-z-]+$/)
   })
+
+  it('lead from the last stage of a part to its test', async () => {
+    const lesson = useLessonStore()
+    lesson.stage = { ...lesson.stage!, ...lessonStub('18-underground-services') }
+    lesson.stageId = '18-underground-services'
+    await show('two')
+    expect(get('page-next').getAttribute('href')).toContain('/learn/18-underground-services/summary')
+    await show('summary')
+    expect(get('page-next').getAttribute('href')).toMatch(/\/test\/E$/)
+    expect(get('page-next').textContent).toContain('тест части E')
+  })
 })
 
 describe('explanations', () => {

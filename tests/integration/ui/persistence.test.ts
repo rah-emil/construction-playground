@@ -20,7 +20,7 @@ import { useLearningStore } from '@/stores/learning'
 import { usePersistenceStore } from '@/stores/persistence'
 import { useProjectStore } from '@/stores/project'
 import { useUiStore } from '@/stores/ui'
-import { freshPinia, lessonStub } from './helpers'
+import { freshPinia, lessonStub, partBank } from './helpers'
 
 async function putRaw(value: unknown) {
   const database = await openDB(DATABASE, 1, { upgrade: (db) => void db.createObjectStore(STORE) })
@@ -521,6 +521,120 @@ describe('a stage reset in one tab', () => {
     await vi.waitFor(() => expect(b.learning.records['17-foundation']!.quiz).toBeNull())
     expect(drafts.open('17-foundation/quiz', () => ({ answers: [] as number[] })).answers).toEqual([])
     expect(drafts.open('19-concrete-frame/quiz', () => ({ answers: [] as number[] })).answers).toEqual([1])
+    await a.persistence.close()
+    await b.persistence.close()
+  })
+})
+
+describe('part tests', () => {
+  const bank = partBank({ '01-house-overview': 24, '02-building-physics': 24 })
+  type Learning = ReturnType<typeof useLearningStore>
+  function answerAll(learning: Learning) {
+    for (const { key } of learning.testOf('A').attempt!.questions)
+      learning.answerTest('A', key, bank.find((question) => question.key === key)!.correct)
+  }
+  function pass(learning: Learning) {
+    learning.startTest('A', bank)
+    answerAll(learning)
+    learning.finishTest('A', bank)
+  }
+
+  it('leave the progress saved before them as it was', async () => {
+    const record = {
+      steps: ['overview', 'gravel'],
+      tasks: { order: true },
+      quiz: { answers: [1, null], right: 1, total: 2, passed: false },
+      parts: 9,
+      skipped: false,
+      resets: 2,
+    }
+    const learning = {
+      records: { '17-foundation': record },
+      lastPlace: { stageId: '17-foundation', substageId: 'gravel' },
+    }
+    await putRaw({ version: 2, revision: 7, savedAt: '', sections: { project: {}, learning, ui: {} } })
+    const tab = await openTab()
+    expect(tab.learning.serialize()).toEqual({ ...learning, tests: {} })
+    pass(tab.learning)
+    await tab.persistence.flush()
+    const saved = await getRaw()
+    expect(saved).toMatchObject({ version: 2, sections: { learning } })
+    expect(saved.sections.learning!.tests).toMatchObject({ A: { passed: 1 } })
+    await tab.persistence.close()
+  })
+
+  it('go on after a reload in the middle', async () => {
+    const tab = await openTab()
+    tab.learning.startTest('A', bank)
+    const { key } = tab.learning.testOf('A').attempt!.questions[3]!
+    tab.learning.answerTest('A', key, 2)
+    const before = cloneJson(tab.learning.testOf('A'))
+    await tab.persistence.flush()
+    await tab.persistence.close()
+    const next = await openTab()
+    expect(next.learning.testOf('A')).toEqual(before)
+    await next.persistence.close()
+  })
+
+  it('add up the answers and results of two tabs', async () => {
+    const a = await openTab()
+    a.learning.startTest('A', bank)
+    await a.persistence.flush()
+    const b = await openTab()
+    const [first, second] = a.learning.testOf('A').attempt!.questions
+    a.learning.answerTest('A', first!.key, 1)
+    b.learning.answerTest('A', second!.key, 3)
+    await a.persistence.flush()
+    await b.persistence.flush()
+    await vi.waitFor(() =>
+      expect(
+        a.learning
+          .testOf('A')
+          .attempt!.questions.slice(0, 2)
+          .map(({ answer }) => answer),
+      ).toEqual([1, 3]),
+    )
+    await a.persistence.close()
+    await b.persistence.close()
+  })
+
+  it('outlive a save of a tab with an app that does not know them', async () => {
+    const tab = await openTab()
+    pass(tab.learning)
+    await tab.persistence.flush()
+    const old = new StateStorage()
+    const loaded = await old.load()
+    if (loaded.status !== 'loaded') throw new Error(loaded.status)
+    const { sections, revision } = loaded.document
+    const { records, lastPlace } = sections.learning as { records: object; lastPlace: unknown }
+    await old.save(
+      {
+        ...sections,
+        learning: { records: { ...records, '05-survey-relief': { skipped: true } }, lastPlace },
+      },
+      { revision, merge: (theirs) => theirs },
+    )
+    await vi.waitFor(() => expect(tab.learning.stateOf('05-survey-relief')).toBe('skipped'))
+    expect(tab.learning.testOf('A').passed).toBe(1)
+    await vi.waitFor(
+      async () => expect((await getRaw()).sections.learning!.tests).toMatchObject({ A: { passed: 1 } }),
+      { timeout: 2000 },
+    )
+    await old.close()
+    await tab.persistence.close()
+  })
+
+  it('are cleared by a full reset in both tabs', async () => {
+    const a = await openTab()
+    pass(a.learning)
+    a.learning.startTest('A', bank)
+    await a.persistence.flush()
+    const b = await openTab()
+    await a.persistence.resetEverything()
+    await vi.waitFor(() => expect(b.learning.testStateOf('A')).toBe('new'))
+    expect((await getRaw()).sections.learning!.tests).toEqual({
+      A: { attempt: null, history: [], taken: 0, passed: 0, best: null, seen: {}, resets: 1 },
+    })
     await a.persistence.close()
     await b.persistence.close()
   })

@@ -13,6 +13,7 @@ to add or deepen a stage.
 | `scene.ts` | `StageOverlays`: arrows, labels, schemes, zones. Depends on the current model and environment |
 | `mistakes.json` | `Record<substage id, MistakeNote[]>`: an explanation for every entry of `commonMistakes`, same text, same order |
 | `quiz.json` | `QuizQuestion[]`, at least 3, one explanation per option |
+| `bank.json` | `BankQuestion[]`, at least 24, other ones than in `quiz.json`: questions for the test at the end of the part. Rules: `docs/part-tests.md` |
 | `references.json` | Ids of shared sources from `src/education/references/*.json`, or full `Reference` objects used only here |
 | `README.md` | For the next developer: what is here, decisions, gaps |
 
@@ -96,6 +97,7 @@ Costs come from the takeoff of the elements of the stage. `economics` only expla
 ## Checks
 ```bash
 STAGE=17-foundation npx vitest run tests/integration/stages.test.ts
+STAGE=17-foundation npx vitest run tests/integration/bank.test.ts
 npm run typecheck && npm run lint && npm run docs:progress
 ```
 Then open `/#/learn/<stage-id>` and walk through every substage, task and quiz question in a browser.

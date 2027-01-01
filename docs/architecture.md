@@ -48,9 +48,15 @@ between them. `LessonPanel.vue` shows one page as a single text made of `FeedSec
 page was scrolled. Terms, sources and picked elements open over the page and never replace it; links to the catalogue
 and the glossary open a new browser tab. Whole-stage material (checks, tasks, quiz, estimate, sources) is on the summary.
 
+## Part tests
+Every part ends with a test (`docs/part-tests.md`). `services/partTest.ts` draws and scores an attempt from a seed,
+`services/partTestRecord.ts` reads, extends and merges the saved results, `components/part-test/` is the screen. The route
+`test` keeps the list of stages and the scene, which shows the finished house, and has no bottom strip.
+
 ## State
 - `project`: parameters, environment, variants for comparison. `learning`: steps ticked by the learner (opening a
-  step never ticks it; progress counts only ticks), task and quiz results, last place.
+  step never ticks it; progress counts only ticks), task and quiz results, part tests (open attempt, results, seen
+  questions), last place.
   `ui` / `scene`: panels, layers, section.
 - IndexedDB through `src/services/persistence.ts`: one versioned snapshot, debounced; a chain of migrations upgrades old
   versions; damaged data falls back to defaults. Nothing is written before a load has succeeded: if IndexedDB is
@@ -68,7 +74,7 @@ only when the stability demo is opened, in its own canvas.
 
 ## Loading
 Manifests, catalogue data and the engine load at start or with the first scene; lesson text, scenes, tasks and quizzes are
-separate chunks loaded by `loadStage`. `base: './'` and hash routes make the build work from any static folder.
+separate chunks loaded by `loadStage`, question banks by `loadPartQuestions`. `base: './'` and hash routes make the build work from any static folder.
 
 ## Extension points
 New stage: a folder (guide: `stage-development-guide.md`). New element: a function in `src/construction` plus an

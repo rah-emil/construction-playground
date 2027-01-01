@@ -132,6 +132,40 @@ test('solves a task and a quiz, keeps the progress after a reload', async ({ pag
   await expect(id(page, 'progress-value')).toHaveText(progress!)
 })
 
+test('takes the test of a part twice, with a reload in the middle', async ({ page }) => {
+  await open(page, '/learn/17-foundation')
+  await id(page, 'test-link-E').click()
+  await expect(page.locator('[aria-current="page"][data-testid^="stage-link-"]')).toHaveCount(0)
+  await id(page, 'test-begin').click()
+  const questions = page.locator('fieldset')
+  await expect(questions).toHaveCount(12)
+  const first = await questions.locator('legend').allTextContents()
+  const answer = (index: number) => questions.nth(index).getByRole('radio').first().check()
+  for (let index = 0; index < 5; index++) await answer(index)
+  await page.waitForTimeout(1500) // debounced save
+  await page.reload()
+  await expect(id(page, 'test-answered')).toContainText('5 из 12')
+  expect(await questions.locator('legend').allTextContents()).toEqual(first)
+  for (let index = 5; index < 12; index++) await answer(index)
+  await id(page, 'test-check').click()
+
+  const score = id(page, 'test-result').getByRole('heading', { level: 2 })
+  await expect(score).toContainText(/ из 12/)
+  await expect(score).toBeFocused()
+  const text = await score.textContent()
+  await id(page, 'test-lesson').first().click()
+  await expect(page).toHaveURL(/\/learn\/1[678]-/)
+  await expect(id(page, 'theory')).toBeVisible()
+  await page.goBack()
+  await expect(score).toHaveText(text!)
+
+  await id(page, 'test-restart').click()
+  await expect(questions).toHaveCount(12)
+  const second = await questions.locator('legend').allTextContents()
+  const plain = (legend: string) => legend.replace(/^\d+\. /, '')
+  expect(second.map(plain).filter((legend) => first.map(plain).includes(legend))).toEqual([])
+})
+
 test('two tabs keep the progress of both', async ({ page, context }) => {
   const other = await context.newPage()
   await open(page, '/learn/17-foundation')

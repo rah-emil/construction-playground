@@ -41,11 +41,13 @@ async function resetEverything() {
   await persistence.resetEverything()
   await router.push('/learn')
 }
+/** The test of a part belongs to the lessons and has no mode of its own. */
+const openMode = computed(() => (route.name === 'test' ? 'learn' : String(route.name ?? 'learn')))
 const mobileMode = ref('')
 watch(
   () => route.name,
-  (name) => {
-    mobileMode.value = String(name ?? 'learn')
+  () => {
+    mobileMode.value = openMode.value
     ui.navigationOpen = false
   },
   { immediate: true },
@@ -82,7 +84,7 @@ watch(
         :to="mode.path"
         :data-testid="`mode-${mode.name}`"
         class="mode-link"
-        :aria-current="route.name === mode.name ? 'page' : undefined"
+        :aria-current="openMode === mode.name ? 'page' : undefined"
       >
         {{ mode.label }}
       </RouterLink>

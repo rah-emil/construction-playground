@@ -56,9 +56,11 @@ onErrorCaptured((error) => {
       <RouterView v-slot="{ Component }" name="second">
         <component :is="Component" v-if="Component" class="area-second" />
       </RouterView>
-      <section class="area-bottom" aria-label="Последовательность и показатели">
-        <RouterView name="bottom" />
-      </section>
+      <RouterView v-slot="{ Component }" name="bottom">
+        <section v-if="Component" class="area-bottom" aria-label="Последовательность и показатели">
+          <component :is="Component" />
+        </section>
+      </RouterView>
       <aside v-if="!compare" v-show="showRight" class="area-right" aria-label="Содержание">
         <RouterView name="right" />
       </aside>

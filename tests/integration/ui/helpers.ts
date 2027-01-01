@@ -1,5 +1,5 @@
 import { createPinia, setActivePinia } from 'pinia'
-import type { LoadedStage, OrderTask, StageId } from '@/domain/education'
+import type { LoadedStage, OrderTask, PartQuestion, StageId } from '@/domain/education'
 import { STAGES } from '@/education'
 
 export function freshPinia() {
@@ -48,4 +48,26 @@ export function lessonStub(id: StageId = '17-foundation'): LoadedStage {
       keyClaims: [],
     },
   }
+}
+
+/** A bank of made-up questions: `counts` = questions per stage. The right option is always the one called "right". */
+export function partBank(counts: { [stage in StageId]?: number }): PartQuestion[] {
+  return Object.entries(counts).flatMap(([stageId, count]) =>
+    Array.from({ length: count ?? 0 }, (_, index) => {
+      const options = ['wrong 1', 'wrong 2', 'wrong 3', 'wrong 4']
+      const correct = index % 4
+      options[correct] = 'right'
+      return {
+        key: `${stageId}/q${index}`,
+        stageId: stageId as StageId,
+        id: `q${index}`,
+        step: 'overview',
+        basis: '',
+        question: `${stageId} question ${index}`,
+        options,
+        correct,
+        explanations: options.map((option) => `why ${option}`),
+      }
+    }),
+  )
 }
