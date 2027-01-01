@@ -25,6 +25,7 @@ import { Lighting } from './lighting'
 import { MaterialLibrary, type MaterialHandle } from './materials'
 import { createMesh } from './meshes'
 import { arrowPrimitives } from './overlays'
+import { listenPinch } from './pinch'
 
 export type StabilityVariant = 'loose' | 'tied' | 'low-wide'
 
@@ -158,6 +159,7 @@ export class StabilityDemo {
     for (const type of ['pointerdown', 'pointermove', 'wheel', 'keydown'] as const) {
       canvas.addEventListener(type, () => this.invalidate(30), { signal, passive: true })
     }
+    listenPinch(canvas.parentElement ?? canvas, (factor) => this.zoom(factor), signal)
     document.addEventListener('visibilitychange', () => this.updateLoop(), { signal })
     this.observer = new ResizeObserver(() => {
       engine.resize()
@@ -174,6 +176,18 @@ export class StabilityDemo {
   setVariant(variant: StabilityVariant): void {
     this.variant = variant
     this.reset()
+  }
+
+  /** Brings the camera `factor` times closer; below 1 moves it away. */
+  zoom(factor: number): void {
+    if (this.disposed) return
+    const { camera } = this
+    camera.inertialRadiusOffset = 0
+    camera.radius = Math.max(
+      camera.lowerRadiusLimit!,
+      Math.min(camera.upperRadiusLimit!, camera.radius / factor),
+    )
+    this.invalidate()
   }
 
   /** Horizontal push near the top. `strength` 0..100. */

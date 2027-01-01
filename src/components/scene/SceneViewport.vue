@@ -12,6 +12,7 @@ import { useUiStore } from '@/stores/ui'
 import SceneLegend from './SceneLegend.vue'
 import SceneToolbar from './SceneToolbar.vue'
 import SectionControl from './SectionControl.vue'
+import ZoomControl from './ZoomControl.vue'
 
 const route = useRoute()
 const store = useSceneStore()
@@ -74,6 +75,7 @@ onMounted(() => {
       return scene.value !== null && store.plan !== null
     },
     stats: () => scene.value?.getStats() ?? null,
+    cameraDistance: () => scene.value?.cameraDistance ?? null,
     pickElement: (id) => store.pick(id),
   }
 })
@@ -86,7 +88,7 @@ onMounted(() => {
       class="block size-full touch-none outline-none"
       data-testid="scene-canvas"
       tabindex="0"
-      aria-label="Модель дома. Перетаскивание вращает, колесо приближает, щелчок выбирает элемент"
+      aria-label="Модель дома. Перетаскивание вращает, колесо или щипок приближает, щелчок выбирает элемент"
     />
     <div ref="labels" class="pointer-events-none absolute inset-0 overflow-hidden" />
     <template v-if="!error">
@@ -95,6 +97,7 @@ onMounted(() => {
       </p>
       <template v-else>
         <SceneToolbar v-if="!compare" />
+        <ZoomControl :disabled="store.tool === 'walk'" @zoom="scene.zoom($event)" />
         <SectionControl v-if="!compare && store.plan?.section" />
         <SceneLegend v-if="!compare" />
         <span

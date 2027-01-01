@@ -149,7 +149,7 @@ export class OrbitRig {
     return { target: { x: target.x, y: target.y, z: target.z }, alpha, beta, radius }
   }
 
-  go(pose: OrbitPose, now: number, animate: boolean): void {
+  go(pose: OrbitPose, now: number, animate: boolean, duration = 750): void {
     const camera = this.camera
     camera.inertialAlphaOffset = camera.inertialBetaOffset = camera.inertialRadiusOffset = 0
     camera.inertialPanningX = camera.inertialPanningY = 0
@@ -159,7 +159,15 @@ export class OrbitRig {
       this.apply(to)
       return
     }
-    this.flight = { from: this.pose, to, start: now, duration: 750 }
+    this.flight = { from: this.pose, to, start: now, duration }
+  }
+
+  /** Brings the camera `factor` times closer to its target. Quick clicks add up: each continues from the last goal. */
+  zoom(factor: number, now: number, animate: boolean): void {
+    const pose = (animate && this.flight?.to) || this.pose
+    const { lowerRadiusLimit, upperRadiusLimit } = this.camera
+    const radius = Math.max(lowerRadiusLimit!, Math.min(upperRadiusLimit!, pose.radius / factor))
+    this.go({ ...pose, radius }, now, animate, 220)
   }
 
   interrupt(): void {

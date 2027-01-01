@@ -29,6 +29,7 @@ import { MaterialLibrary, type MaterialHandle, type SurfaceVariant } from './mat
 import { createMesh, meshFromData } from './meshes'
 import { ARROW_COLOR, arrowPrimitives, distance, formatMetres, overlayAnnotations } from './overlays'
 import { pickVisible, type Hit } from './picking'
+import { listenPinch } from './pinch'
 import {
   appearStyle,
   capPriority,
@@ -740,6 +741,18 @@ export class HouseScene {
     if (next !== pose) this.setCamera(next, options)
   }
 
+  /** Brings the camera `factor` times closer; below 1 moves it away. A walk has no distance to change. */
+  zoom(factor: number, options: { animate?: boolean } = {}): void {
+    if (this.disposed || this.mode === 'walk') return
+    this.orbit.zoom(factor, performance.now(), (options.animate ?? true) && this.canAnimate())
+    this.invalidate()
+  }
+
+  /** Metres from the camera to the point it turns around. */
+  get cameraDistance(): number {
+    return this.orbit.pose.radius
+  }
+
   /** Places taken by toolbars above the canvas, CSS pixels from its top left corner. Labels keep clear of them. */
   setLabelObstacles(rects: readonly Rect[]): void {
     if (this.disposed) return
@@ -1023,6 +1036,8 @@ export class HouseScene {
       },
       { signal, passive: true },
     )
+    // The parent holds the toolbars too: a pinch over a button must not zoom the page either.
+    listenPinch(canvas.parentElement ?? canvas, (factor) => this.zoom(factor, { animate: false }), signal)
     canvas.addEventListener('keydown', wake, { signal })
     canvas.addEventListener('blur', () => canvas.style.removeProperty('outline'), { signal })
     canvas.addEventListener('contextmenu', (event) => event.preventDefault(), { signal })

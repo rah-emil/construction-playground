@@ -12,6 +12,8 @@ declare global {
         textures: number
         fps: number
       } | null
+      /** Metres from the camera to the point it turns around. */
+      cameraDistance: () => number | null
       pickElement: (id: string | null) => void
     }
   }
