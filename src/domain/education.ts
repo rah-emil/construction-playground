@@ -222,6 +222,21 @@ export interface QuizQuestion {
   explanations: string[]
 }
 
+/** bank.json: a question for the test at the end of a part. See docs/part-tests.md. */
+export interface BankQuestion extends QuizQuestion {
+  /** Page of the lesson that answers it: a substage id, OVERVIEW or SUMMARY. */
+  step: string
+  /** The exact words of that page the right answer rests on. A test checks that the lesson still says so. */
+  basis: string
+}
+
+/** A question together with the stage it comes from. */
+export interface PartQuestion extends BankQuestion {
+  /** "stage-id/question-id": unique in the whole programme, kept in the saved progress. */
+  key: string
+  stageId: StageId
+}
+
 export interface QualityCheck {
   what: string
   why: string
