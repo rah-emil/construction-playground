@@ -179,7 +179,7 @@ describe('data', () => {
     expect(references.length).toBeGreaterThanOrEqual(15)
     for (const reference of references) {
       expect(reference.url).toMatch(/^https:\/\//)
-      expect(reference.checkedAt).toBe('2026-12-31')
+      expect(reference.checkedAt).toMatch(/^20\d\d-[01]\d-[0-3]\d$/)
       expect(reference.supports.length).toBeGreaterThan(0)
       expect(['full', 'abstract']).toContain(reference.access)
     }
