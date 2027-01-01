@@ -6,5 +6,20 @@
   "mat-hse-cement",
   "mat-hse-silica",
   "fc-hse-cutting",
-  "bca-ceramic-tiling"
+  "bca-ceramic-tiling",
+  {
+    "id": "marshalls-screeds",
+    "title": "Mortars and Screeds: Screeds Data Sheet",
+    "url": "https://media.marshalls.co.uk/image/upload/Mortars_and_Screeds_Screeds_Data_Sheet.pdf",
+    "publisher": "Marshalls",
+    "region": "Великобритания (лист производителя)",
+    "checkedAt": "2027-01-01",
+    "supports": [
+      "Стяжку держат под плёнкой не меньше 7 дней, чтобы сохранить влагу для твердения",
+      "В начале нельзя сушить её тепловыми пушками и тёплым полом",
+      "Время сушки считают после этого срока",
+      "Ходить по обычной стяжке можно через 4 дня"
+    ],
+    "access": "full"
+  }
 ]

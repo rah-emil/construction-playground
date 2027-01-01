@@ -80,7 +80,7 @@ export default defineStage({
       referenceIds: ['cy-order-4-2026'],
     },
     {
-      text: 'Раздел общей земли требует письменного согласия всех совладельцев.',
+      text: 'Добровольный раздел общей земли требует письменного согласия всех совладельцев.',
       kind: 'regional-practice',
       referenceIds: ['cy-news-coowned-2024'],
     },

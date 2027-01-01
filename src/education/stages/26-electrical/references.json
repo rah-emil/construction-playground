@@ -141,5 +141,19 @@
       "К обычным розеткам, предназначенным для зарядки машины, есть особые требования"
     ],
     "access": "full"
+  },
+  {
+    "id": "iet-evse-rcds",
+    "title": "RCDs for electric vehicle supply equipment (EVSE)",
+    "url": "https://electrical.theiet.org/wiring-matters/years/2024/100-may-2024/rcds-for-electric-vehicle-supply-equipment-evse/",
+    "publisher": "IET, Wiring Matters",
+    "region": "Великобритания",
+    "checkedAt": "2027-01-01",
+    "supports": [
+      "УЗО типа A или F достаточно, если в зарядном устройстве есть защита от постоянного тока утечки (RDC-DD)",
+      "Если такой защиты нет, нужно УЗО типа B",
+      "Учитывают указания производителя зарядного устройства"
+    ],
+    "access": "full"
   }
 ]
