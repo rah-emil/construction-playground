@@ -107,6 +107,9 @@ const routes: RouteRecordRaw[] = [
 
 export const router = createRouter({ history: createWebHashHistory(), routes })
 
+const NOT_LOADED =
+  'Экран не загрузился. Проверьте связь и попробуйте ещё раз или обновите страницу, прогресс сохранён.'
+
 router.beforeEach((to) => {
   if (to.name === 'test')
     return BLOCKS.some((block) => block.id === to.params.block) || { name: 'learn', replace: true }
@@ -128,6 +131,7 @@ router.afterEach((to) => {
   const ui = useUiStore()
   // Also for a link to the page that is already open: it lies under the card.
   ui.elementOpen = false
+  if (ui.notice === NOT_LOADED) ui.notice = null
   // The test is only in this panel: a hidden one would leave nothing to answer.
   if (to.name === 'test') {
     ui.rightOpen = true
@@ -148,6 +152,5 @@ router.afterEach((to) => {
 /** Screens are separate chunks: without this a click on a link does nothing when one of them cannot be loaded. */
 router.onError((error) => {
   console.error(error)
-  useUiStore().notice =
-    'Экран не загрузился. Проверьте связь и попробуйте ещё раз или обновите страницу, прогресс сохранён.'
+  useUiStore().notice ??= NOT_LOADED
 })

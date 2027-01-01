@@ -59,8 +59,11 @@ async function load() {
   }
   await nextTick()
   // The title, or the button that tries again. A focus that is somewhere else stays there.
-  if (focusLost && document.activeElement === document.body)
-    body.value?.querySelector<HTMLElement>('h2, button')?.focus({ preventScroll: true })
+  // Back at a place in the middle of the page, the title is far above: then the page itself.
+  if (focusLost && document.activeElement === document.body) {
+    const target = body.value?.scrollTop ? body.value : body.value?.querySelector<HTMLElement>('h2, button')
+    target?.focus({ preventScroll: true })
+  }
   focusLost = false
 }
 function reload() {
