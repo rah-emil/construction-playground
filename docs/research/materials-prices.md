@@ -32,7 +32,8 @@ A manufacturer's number describes one product. The cards name that product. HSE 
 - Waste factors, pack sizes and consumption rates are teaching values; only some rates match a data sheet (gypsum plaster,
   tile adhesive).
 - CYSTAT and Eurostat pages could not be read. Their figures come from press reports and are secondary.
-- Prices of works: only an old list (about 2021) and an automatic price generator were found, so none is used.
+- Prices of works: only an old undated list (about 2021, `cy-unit-prices`) and an automatic price generator were found. The
+  estimate uses neither. Stage 21 uses the list once, for the ratio of a brick and a concrete wall, and says it is old.
 - Trade prices, ready-mixed concrete, steel, blocks and membranes: no public Cyprus offer was opened.
 - National rules of Cyprus for these materials were not researched here.
 
