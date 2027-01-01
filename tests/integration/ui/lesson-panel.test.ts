@@ -1,6 +1,6 @@
 import { createApp, nextTick, type App } from 'vue'
 import { getActivePinia } from 'pinia'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 import { router } from '@/app/router'
 import LessonPanel from '@/components/learn/LessonPanel.vue'
 import type { Reference } from '@/domain/common'
@@ -86,6 +86,11 @@ const THEORY = `Введение про арматуру.
 let app: App
 let host: HTMLElement
 
+// The first app that uses the router starts at its address. Done here, or it opens a real lesson in the middle of a test.
+beforeAll(async () => {
+  freshPinia()
+  await router.push('/learn/17-foundation')
+})
 beforeEach(async () => {
   freshPinia()
   readingPlaces.clear()
