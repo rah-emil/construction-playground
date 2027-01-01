@@ -79,6 +79,70 @@ test('selects an element with a real click on the canvas', async ({ page }) => {
   await expect(id(page, 'element-panel')).toContainText(/м²|м³|шт|кг| м/)
 })
 
+const cameraDistance = (page: Page) => page.evaluate(() => window.__cp!.cameraDistance()!)
+
+/** The camera has to stand still first: a new scene may still fly to its view. */
+async function restingDistance(page: Page): Promise<number> {
+  let last = -1
+  await expect
+    .poll(async () => {
+      const before = last
+      last = await cameraDistance(page)
+      return Math.abs(last - before) < 1e-6
+    })
+    .toBe(true)
+  return last
+}
+
+test('zooms the model with the buttons', async ({ page }) => {
+  await open(page, '/learn/17-foundation')
+  const start = await restingDistance(page)
+  await page.getByRole('button', { name: 'Приблизить модель' }).click()
+  await expect.poll(() => cameraDistance(page)).toBeCloseTo(start / 1.3, 3)
+  const back = page.getByRole('button', { name: 'Отдалить модель' })
+  await back.click()
+  await back.click()
+  await expect.poll(() => cameraDistance(page)).toBeCloseTo(start * 1.3, 3)
+})
+
+test('a trackpad pinch zooms the model and not the page', async ({ page }) => {
+  await open(page, '/learn/17-foundation')
+  const start = await restingDistance(page)
+  await page.evaluate(() => {
+    const seen: boolean[] = []
+    Object.assign(window, { seen })
+    // Whether the browser is still allowed to zoom the page; read after every other listener.
+    for (const type of ['wheel', 'gesturestart', 'gesturechange', 'gestureend'])
+      window.addEventListener(type, (event) => setTimeout(() => seen.push(event.defaultPrevented)), true)
+  })
+  const prevented = () => page.evaluate(() => (window as unknown as { seen: boolean[] }).seen)
+
+  // Chrome, Edge, Firefox: a wheel with Ctrl. Over the model, then over a button above it.
+  await id(page, 'scene-canvas').hover()
+  await page.keyboard.down('Control')
+  await page.mouse.wheel(0, -10)
+  await expect.poll(() => cameraDistance(page)).toBeCloseTo(start / Math.exp(0.1), 3)
+  await page.getByRole('button', { name: 'Приблизить модель' }).hover()
+  await page.mouse.wheel(0, 10)
+  await expect.poll(() => cameraDistance(page)).toBeCloseTo(start, 3)
+  await page.keyboard.up('Control')
+  await expect.poll(prevented).toEqual([true, true])
+
+  // Safari: gesture events.
+  await id(page, 'scene-canvas').evaluate((canvas) => {
+    for (const [type, scale] of [
+      ['gesturestart', 1],
+      ['gesturechange', 1.2],
+      ['gesturechange', 1.5],
+      ['gestureend', 1.5],
+    ] as const)
+      canvas.dispatchEvent(Object.assign(new Event(type, { bubbles: true, cancelable: true }), { scale }))
+  })
+  await expect.poll(() => cameraDistance(page)).toBeCloseTo(start / 1.5, 3)
+  await expect.poll(prevented).toEqual([true, true, true, true, true, true])
+  expect(await page.evaluate(() => visualViewport!.scale)).toBe(1)
+})
+
 test('hides and shows a layer', async ({ page }) => {
   await open(page, '/explore')
   await id(page, 'layers-toggle').click()

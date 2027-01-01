@@ -1,6 +1,7 @@
 <script setup lang="ts">
 /** Second scene of Compare. It lives only while the page is open; the first half is the shared scene. */
 import { computed, onBeforeUnmount, useTemplateRef, watch } from 'vue'
+import ZoomControl from '@/components/scene/ZoomControl.vue'
 import { linkCameras } from '@/composables/linkCameras'
 import { sharedScene } from '@/composables/sharedScene'
 import { useHouseScene } from '@/composables/useHouseScene'
@@ -67,6 +68,7 @@ onBeforeUnmount(() => unlink())
     <p v-if="error" class="absolute inset-0 grid place-content-center gap-2 p-4 text-center">
       {{ error }} <button type="button" class="btn" @click="retry">Повторить</button>
     </p>
+    <ZoomControl v-if="scene" @zoom="scene.zoom($event)" />
     <span data-chrome class="bubble pointer-events-none absolute top-2 left-2 size-8! text-base!">Б</span>
   </section>
 </template>

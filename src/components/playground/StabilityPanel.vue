@@ -2,6 +2,7 @@
 /** Rigid-body demonstration with its own small scene. Physics is downloaded only when this panel opens. */
 import { onBeforeUnmount, onMounted, ref, shallowRef, useTemplateRef } from 'vue'
 import RangeField from '@/components/ui/RangeField.vue'
+import ZoomControl from '@/components/scene/ZoomControl.vue'
 import { loadStabilityDemo, type StabilityDemo, type StabilityVariant } from '@/engine'
 import { formatNumber } from '@/services/format'
 
@@ -95,6 +96,7 @@ onBeforeUnmount(() => {
       <p v-else-if="!demo" class="absolute inset-0 grid place-items-center text-ink-2" role="status">
         Загружается физика…
       </p>
+      <ZoomControl v-else @zoom="demo.zoom($event)" />
     </div>
     <RangeField v-model="strength" label="Сила толчка" unit="%" :min="5" :max="100" :step="5" />
     <div class="flex gap-2">

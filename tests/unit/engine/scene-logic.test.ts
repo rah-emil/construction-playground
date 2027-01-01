@@ -7,6 +7,7 @@ import { sunVector } from '@/engine/lighting'
 import { arrowPrimitives, overlayAnnotations } from '@/engine/overlays'
 import { NEUTRAL, PATTERN_SIZE, patternPixels, PATTERNS } from '@/engine/patterns'
 import { visibleSpan } from '@/engine/picking'
+import { pinchFactor } from '@/engine/pinch'
 import { explodeOffset, matchesAny } from '@/engine/rules'
 
 const house = { min: { x: 0, y: 0, z: 0 }, max: { x: 15, y: 3, z: 9.6 } }
@@ -20,6 +21,18 @@ describe('section ray', () => {
   it('ends at the plane when the eye is in the kept half', () => {
     expect(visibleSpan(-5, 0.5, 100)).toEqual({ start: 0, end: 10 })
     expect(visibleSpan(-5, -0.5, 100)).toEqual({ start: 0, end: 100 })
+  })
+})
+
+describe('trackpad pinch', () => {
+  it('follows the fingers and undoes itself', () => {
+    expect(pinchFactor(-10)).toBeCloseTo(1.105, 3)
+    expect(pinchFactor(-10) * pinchFactor(10)).toBeCloseTo(1)
+    expect(pinchFactor(0)).toBe(1)
+  })
+  it('limits one notch of a wheel with Ctrl held', () => {
+    expect(pinchFactor(-120)).toBeCloseTo(1.284, 3)
+    expect(pinchFactor(3, 1)).toBeCloseTo(0.779, 3)
   })
 })
 
