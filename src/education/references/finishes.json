@@ -181,6 +181,18 @@
     "access": "full"
   },
   {
+    "id": "bsc-vapor-open",
+    "title": "Information Sheet 311: Vapor Open Assemblies",
+    "url": "https://www1.eere.energy.gov/buildings/publications/pdfs/building_america/vapor_open_assemblies.pdf",
+    "publisher": "Building Science Corporation / US DOE Building America",
+    "region": "США (принципы универсальны)",
+    "checkedAt": "2027-01-01",
+    "supports": [
+      "Вместо «стены должны дышать» правильнее говорить, что конструкция должна уметь высохнуть, если намокла"
+    ],
+    "access": "full"
+  },
+  {
     "id": "bsc-rain-control",
     "title": "BSD-013: Rain Control in Buildings",
     "url": "https://buildingscience.com/documents/digests/bsd-013-rain-control-in-buildings",
