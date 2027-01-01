@@ -74,7 +74,8 @@ only when the stability demo is opened, in its own canvas.
 
 ## Loading
 Manifests, catalogue data and the engine load at start or with the first scene; lesson text, scenes, tasks and quizzes are
-separate chunks loaded by `loadStage`, question banks by `loadPartQuestions`. `base: './'` and hash routes make the build work from any static folder.
+separate chunks loaded by `loadStage`, question banks by `loadPartQuestions`. `base: './'` and hash routes
+make the build work from any static folder. A screen that cannot be loaded is reported by `router.onError`.
 
 ## Extension points
 New stage: a folder (guide: `stage-development-guide.md`). New element: a function in `src/construction` plus an

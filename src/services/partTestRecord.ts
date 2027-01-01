@@ -60,8 +60,11 @@ function readAttempt(value: unknown): TestAttempt | null {
       },
     ]
   })
-  if (!questions.length) return null
-  return { id: value.id, startedAt: countOf(value.startedAt), questions, result: readScore(value.result) }
+  const result = readScore(value.result)
+  // Checked, but the score is damaged: as an open attempt it would be counted twice.
+  const damaged = !result && value.result !== null && value.result !== undefined
+  if (!questions.length || damaged) return null
+  return { id: value.id, startedAt: countOf(value.startedAt), questions, result }
 }
 export function readTest(value: unknown): TestRecord {
   if (!isRecord(value)) return emptyTest()
@@ -152,13 +155,28 @@ export function mergeTest(
       (total, side) => total + side[field] - (isReset(side) ? 0 : base[field]),
       (reset ? 0 : base[field]) - counted,
     )
+  /**
+   * The base is lost and both sides come from one record. Common results may have left the histories, so the counters
+   * cannot be added: the longer side counts, with what only the other one has.
+   */
+  const longer = theirs.taken > mine.taken ? theirs : mine
+  const known = new Set(longer.history.map(({ id }) => id))
+  const oldest = longer.taken > longer.history.length ? (longer.history[0]?.at ?? 0) : 0
+  const single = history.filter(({ id, at }) => !known.has(id) && at > oldest)
+  const counts =
+    !base.taken && twice.length
+      ? {
+          taken: longer.taken + single.length,
+          passed: longer.passed + single.filter(isTestPassed).length,
+        }
+      : { taken: sum('taken', twice.length), passed: sum('passed', twice.filter(isTestPassed).length) }
   return {
     attempt: mergeValue(base.attempt, mine.attempt, theirs.attempt, (a, b) =>
       mergeAttempt(base.attempt, a, b),
     ),
     history: history.slice(-HISTORY_SIZE),
-    taken: Math.max(sum('taken', twice.length), history.length),
-    passed: Math.max(sum('passed', twice.filter(isTestPassed).length), history.filter(isTestPassed).length),
+    taken: Math.max(counts.taken, history.length),
+    passed: Math.max(counts.passed, history.filter(isTestPassed).length),
     best: bestOf([...sides.filter((side) => !reset || isReset(side)).map(({ best }) => best), ...history]),
     seen: mergeRecords(base.seen, mine.seen, theirs.seen, (_, a, b) =>
       a && b ? (b.at > a.at ? b : a) : (a ?? b),

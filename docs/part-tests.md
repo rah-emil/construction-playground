@@ -1,6 +1,6 @@
 # Tests of the parts
 
-Every part of the programme (А, Б, В … in the list of stages) ends with a test. It is meant to be taken several times:
+Every part of the programme (A, B, C … L in the list of stages and in the address) ends with a test. It is meant to be taken several times:
 each attempt brings other questions, so passing it again shows understanding, not a remembered list of answers.
 
 ## Where the questions come from

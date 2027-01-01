@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { cloneJson } from '@/services/json'
 import { emptyTest, HISTORY_SIZE, mergeTest, readTest, type TestRecord } from '@/services/partTestRecord'
 import { mergeLearning, useLearningStore } from '@/stores/learning'
@@ -119,6 +119,13 @@ describe('reading a save', () => {
   })
 })
 
+it('drops a checked attempt whose score is damaged instead of opening it again', () => {
+  take(12)
+  const good = snapshot()
+  for (const result of [{ right: 'x', total: 12 }, 'text', { right: 13, total: 12 }])
+    expect(readTest({ ...good, attempt: { ...good.attempt, result } })).toEqual({ ...good, attempt: null })
+})
+
 describe('two tabs', () => {
   it('add up their results', () => {
     take(9)
@@ -140,6 +147,21 @@ describe('two tabs', () => {
     const mine = continueFrom(base, () => finish(12))
     const theirs = continueFrom(base, () => finish(10))
     expect(mergeTest(base, mine, theirs)).toMatchObject({ taken: 1, passed: 1, history: [{ right: 12 }] })
+  })
+
+  it('do not double the counters when the common base is lost', () => {
+    // Clock in the store: results of one millisecond would have no order.
+    let now = Date.now()
+    vi.spyOn(Date, 'now').mockImplementation(() => (now += 1000))
+    for (let i = 0; i < 25; i++) take(i % 5 ? 12 : 3)
+    const base = snapshot()
+    const mine = continueFrom(base, () => take(12))
+    const theirs = continueFrom(base, () => take(11))
+    vi.restoreAllMocks()
+    expect(mergeTest(undefined, base, mine)).toMatchObject({ taken: 26, passed: 21 })
+    expect(mergeTest(undefined, mine, base)).toMatchObject({ taken: 26, passed: 21 })
+    expect(mergeTest(undefined, mine, theirs)).toMatchObject({ taken: 27, passed: 22 })
+    expect(mergeTest(undefined, mine, theirs).history).toHaveLength(HISTORY_SIZE)
   })
 
   it('join the answers of an open attempt; a checked one wins', () => {

@@ -121,7 +121,7 @@ router.beforeEach((to) => {
   return { name: 'learn', params, replace: true }
 })
 
-router.afterEach((to, from) => {
+router.afterEach((to) => {
   const title = to.name === 'test' ? `${to.meta.title} ${String(to.params.block)}` : to.meta.title
   document.title = `${title} — Construction Playground`
   const lesson = useLessonStore()
@@ -129,7 +129,7 @@ router.afterEach((to, from) => {
   // Also for a link to the page that is already open: it lies under the card.
   ui.elementOpen = false
   // The test is only in this panel: a hidden one would leave nothing to answer.
-  if (to.name === 'test' && from.name !== 'test') {
+  if (to.name === 'test') {
     ui.rightOpen = true
     ui.maximised = false
   }
@@ -143,4 +143,11 @@ router.afterEach((to, from) => {
         void router.replace({ name: 'learn', params: { stageId: stage.id, substageId: '' } })
     })
   } else lesson.leave()
+})
+
+/** Screens are separate chunks: without this a click on a link does nothing when one of them cannot be loaded. */
+router.onError((error) => {
+  console.error(error)
+  useUiStore().notice =
+    'Экран не загрузился. Проверьте связь и попробуйте ещё раз или обновите страницу, прогресс сохранён.'
 })

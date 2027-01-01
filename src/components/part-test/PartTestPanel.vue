@@ -14,6 +14,7 @@ import { BLOCKS, loadPartQuestions, STAGES } from '@/education'
 import { stageNumber } from '@/services/format'
 import { askedQuestions, canContinue, isTestPassed } from '@/services/partTest'
 import { useLearningStore } from '@/stores/learning'
+import { useLessonStore } from '@/stores/lesson'
 import { useProjectStore } from '@/stores/project'
 import TestQuestions from './TestQuestions.vue'
 import TestResult from './TestResult.vue'
@@ -41,6 +42,8 @@ const nextStage = computed(() => STAGES[STAGES.indexOf(stages.value.at(-1)!) + 1
 
 const bank = shallowRef<PartQuestion[]>([])
 const status = ref<'loading' | 'ready' | 'error'>('loading')
+/** The button that led here is gone with its page. Not after a reload: then nothing was focused. */
+let focusLost = useLessonStore().stageId !== null
 async function load() {
   const { block } = props
   status.value = 'loading'
@@ -54,8 +57,16 @@ async function load() {
     console.warn(`Questions of part ${block} are not available`, error)
     status.value = 'error'
   }
+  await nextTick()
+  // The title, or the button that tries again. A focus that is somewhere else stays there.
+  if (focusLost && document.activeElement === document.body)
+    body.value?.querySelector<HTMLElement>('h2, button')?.focus({ preventScroll: true })
+  focusLost = false
 }
-watch(() => props.block, load, { immediate: true })
+function reload() {
+  focusLost = true
+  void load()
+}
 
 const attempt = computed(() => learning.testOf(props.block).attempt)
 const asked = computed(() => askedQuestions(attempt.value?.questions ?? [], bank.value))
@@ -71,6 +82,14 @@ useReadingPlace(body, place)
 
 /** Read out when the answers are checked. */
 const announcement = ref('')
+watch(
+  () => props.block,
+  () => {
+    announcement.value = ''
+    void load()
+  },
+  { immediate: true },
+)
 /** Opens another page of the test from its top. The button that did it is gone, so the focus goes to the title. */
 async function show(page: 'questions' | 'result', replace = false) {
   const to = { name: 'test', params: { block: props.block, page } }
@@ -80,6 +99,32 @@ async function show(page: 'questions' | 'result', replace = false) {
   body.value?.scrollTo({ top: 0 })
   body.value?.querySelector('h2')?.focus({ preventScroll: true })
 }
+
+/**
+ * The second half of a double click lands on the page that the first one has opened: it must not answer a question.
+ * A new click counts at once; clicks by keyboard and screen readers have no series (`detail` 0 or 1).
+ */
+const DOUBLE_TAP = { time: 500, distance: 8 }
+const screen = () => `${props.block}/${view.value}/${attempt.value?.id}`
+let series: { screen: string; time: number; x: number; y: number } | null = null
+function isStray(event: MouseEvent): boolean {
+  const { detail, timeStamp, clientX, clientY } = event
+  // A touch screen does not always count the taps.
+  const near =
+    (event as PointerEvent).pointerType === 'touch' &&
+    !!series &&
+    timeStamp - series.time < DOUBLE_TAP.time &&
+    Math.hypot(clientX - series.x, clientY - series.y) < DOUBLE_TAP.distance
+  return (detail > 1 || near) && series?.screen !== screen()
+}
+function onClick(event: MouseEvent) {
+  if (isStray(event)) {
+    event.preventDefault()
+    event.stopPropagation()
+  } else if (event.detail > 0)
+    series = { screen: screen(), time: event.timeStamp, x: event.clientX, y: event.clientY }
+}
+
 function start() {
   const repeated = view.value === 'result'
   announcement.value = ''
@@ -116,11 +161,13 @@ function finish() {
       role="region"
       aria-label="Тест"
       class="relative min-h-0 flex-1 scroll-pb-16 overflow-y-auto px-4 pt-3 -outline-offset-2"
+      @mousedown.capture="isStray($event) && $event.preventDefault()"
+      @click.capture="onClick"
     >
       <p v-if="status === 'loading'" role="status" class="text-ink-2">Загружаются вопросы…</p>
       <EmptyState v-else-if="status === 'error'" title="Вопросы не загрузились" data-testid="test-error">
         <p>Ваши ответы и прошлые результаты сохранены.</p>
-        <button type="button" class="btn mt-3" data-testid="test-reload" @click="load">Повторить</button>
+        <button type="button" class="btn mt-3" data-testid="test-reload" @click="reload">Повторить</button>
       </EmptyState>
       <TestQuestions
         v-else-if="view === 'questions'"

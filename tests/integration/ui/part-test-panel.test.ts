@@ -45,7 +45,8 @@ afterEach(unmount)
 const get = <T extends HTMLElement>(testId: string) => host.querySelector<T>(`[data-testid="${testId}"]`)!
 const path = () => router.currentRoute.value.path
 const settle = async () => {
-  await new Promise((resolve) => setTimeout(resolve))
+  // Vue ignores an event of the same millisecond in which its listener was attached.
+  await new Promise((resolve) => setTimeout(resolve, 3))
   await nextTick()
 }
 async function click(testId: string) {
@@ -159,8 +160,13 @@ describe('the test of a part', () => {
     load.mockRejectedValueOnce(new Error('offline'))
     await router.push('/test/B')
     await vi.waitFor(() => expect(get('test-error')).not.toBeNull())
+    load.mockRejectedValueOnce(new Error('offline'))
+    vi.spyOn(console, 'warn').mockImplementationOnce(() => {})
+    get('test-reload').focus()
     await click('test-reload')
-    expect(get('test-start')).not.toBeNull()
+    expect(document.activeElement).toBe(get('test-reload'))
+    await click('test-reload')
+    expect(document.activeElement).toBe(get('test-start').querySelector('h2'))
   })
 
   it('says so when there are no questions yet', async () => {
@@ -169,6 +175,57 @@ describe('the test of a part', () => {
     await vi.waitFor(() => expect(get('test-start').textContent).toContain('пока нет'))
     expect(get('test-begin')).toBeNull()
     expect(get('test-next')).toBeNull()
+  })
+
+  it('ignores the second half of a double click that has opened another page', async () => {
+    /** One click of a series at the same point, on what is there now. */
+    const press = async (target: HTMLElement, detail: number, x = 50, pointerType = 'mouse') => {
+      const event = new MouseEvent('click', {
+        detail,
+        clientX: x,
+        clientY: 50,
+        bubbles: true,
+        cancelable: true,
+      })
+      target.dispatchEvent(Object.defineProperty(event, 'pointerType', { value: pointerType }))
+      await settle()
+    }
+    const option = (index: number) =>
+      host.querySelectorAll<HTMLInputElement>('[data-testid="test-option-0"] input')[index]!
+    const given = () => asked().filter(({ answer }) => answer !== null).length
+
+    await press(get('test-begin'), 1)
+    const { id } = useLearningStore().testOf('A').attempt!
+    await press(option(0), 2)
+    await press(option(0), 1, 50, 'touch') // not every touch screen counts the taps
+    expect(given()).toBe(0)
+    // Another place is a real answer, however soon; so is a double click on the options themselves.
+    await press(option(1), 1, 200)
+    expect(given()).toBe(1)
+    await press(option(2), 2, 200)
+    expect(asked()[0]!.answer).toBe(Number(option(2).value))
+    // The keyboard and screen readers.
+    await press(option(3), 0)
+    expect(asked()[0]!.answer).toBe(Number(option(3).value))
+
+    for (let index = 0; index < 12; index++) await answer(index, false)
+    await press(get('test-check'), 1)
+    await press(get('test-restart'), 2)
+    expect(path()).toBe('/test/A/result')
+    await press(get('test-restart'), 1, 200)
+    await press(option(0), 2, 200)
+    expect(useLearningStore().testOf('A').attempt!.id).not.toBe(id)
+    expect(given()).toBe(0)
+  })
+
+  it('does not read out the result of another part', async () => {
+    await click('test-begin')
+    await take(12)
+    const spoken = () => host.querySelector('.sr-only[role="status"]')!.textContent
+    expect(spoken()).toContain('Верно 12')
+    await router.push('/test/B')
+    await settle()
+    expect(spoken()).toBe('')
   })
 
   it('disappears with a reset while it is open', async () => {
@@ -202,6 +259,38 @@ describe('the way to the test', () => {
     Object.assign(ui, { rightOpen: false, maximised: true })
     await router.push('/test/A')
     expect(ui).toMatchObject({ rightOpen: true, maximised: false })
+    ui.rightOpen = false
+    await router.push('/test/B')
+    expect(ui.rightOpen).toBe(true)
+  })
+
+  it('takes the focus that was lost with the lesson, but not one that is elsewhere', async () => {
+    const enter = async () => {
+      unmount()
+      mount()
+      await vi.waitFor(() => expect(get('test-start')).not.toBeNull())
+      await settle()
+    }
+    await enter()
+    expect(document.activeElement).toBe(document.body) // a reload
+    useLessonStore().stageId = '03-drawings'
+    await enter()
+    expect(document.activeElement).toBe(get('test-start').querySelector('h2'))
+    get('test-link-B').focus()
+    await click('test-link-B')
+    expect(document.activeElement).toBe(get('test-link-B'))
+  })
+
+  it('says so when a screen cannot be loaded', async () => {
+    vi.spyOn(console, 'error').mockImplementationOnce(() => {})
+    const remove = router.addRoute({
+      path: '/broken',
+      meta: { title: '' },
+      component: () => Promise.reject(new Error('offline')),
+    })
+    await router.push('/broken').catch(() => undefined)
+    remove()
+    expect(useUiStore().notice).toContain('не загрузился')
   })
 
   it('leads from an unknown part to the lessons', async () => {

@@ -93,6 +93,8 @@ interface DisplayOptions {
   version it reads everything it knows and only drops `tests`.
 - A tab of the current app that is open at that moment puts `tests` back (`mergeLearning`: a missing field is not a
   deletion). If only the older app is running, the test results are lost, the progress of the lessons is not.
+- For the same reason «Сбросить всё» in a tab with an older app does not clear the tests while a tab with the current
+  app is open: reset there.
 
 Raise the version when existing fields change their shape or meaning.
 
