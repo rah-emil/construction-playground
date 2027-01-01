@@ -7,7 +7,7 @@ to add or deepen a stage.
 | File | Content |
 |---|---|
 | `manifest.json` | `StageManifest`: titles, goal, outcomes, topics, dependencies, status, honest `progress`. Loaded at start, keep it small |
-| `theory.md` | Main lesson, Russian Markdown, 5–12 thousand characters, `##` sections. Glossary terms are linked automatically |
+| `theory.md` | Main lesson, Russian Markdown, 5–12 thousand characters, `##` sections, split between the steps by markers (see below). Glossary terms are linked automatically |
 | `index.ts` | `export default defineStage({...})`: default view, tasks, quality, economics, key claims |
 | `substages.ts` | `Substage[]` in teaching order, each with its own `StageView` |
 | `scene.ts` | `StageOverlays`: arrows, labels, schemes, zones. Depends on the current model and environment |
@@ -25,6 +25,26 @@ Types: `src/domain/education.ts`. Example of a deep stage: `17-foundation`. Empt
 4. Links with earlier and later stages.
 5. What happens when it is skipped or done badly.
 6. What a professional must calculate or check, and what the owner can ask them.
+
+The lesson is read page by page: overview, steps, summary. A step page goes in one order: its theory, the work with
+materials and tools, mistakes, cost. So the text about a step must be marked as its own:
+```
+Introduction to the stage.
+
+<!-- step: gravel -->
+
+Theory of the step `gravel`.
+
+<!-- step: summary -->
+
+What closes the stage: who checks it, what to ask, what comes next.
+```
+- A marker stands on its own line between blank lines. Its id is a substage id, `overview` or `summary`; a test checks it.
+  Pieces of one step are joined in their order, so the text may come back to a step.
+- Give every substage some theory. A piece starts with a sentence that is clear without the previous page.
+- Never tell the reader to switch a step, a view or a tab: the text is already next to its picture.
+- General checks, tasks, questions, the estimate and sources are shown on the summary page by themselves.
+
 Mark non-obvious statements at the end of a sentence with a source: `[[ref:source-id]]`. Mark kind of statement with
 `{{physics}}`, `{{common-practice}}`, `{{regional-practice}}`, `{{regulation}}`, `{{manufacturer}}`, `{{demo-assumption}}`
 at the start of a paragraph where it matters. The UI turns both into small badges.

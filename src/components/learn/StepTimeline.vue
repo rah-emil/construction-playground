@@ -6,21 +6,26 @@ import { computed } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
 import { usePlayback } from '@/composables/usePlayback'
 import { stageNumber } from '@/services/format'
-import { OVERVIEW, useLearningStore } from '@/stores/learning'
+import { OVERVIEW, SUMMARY } from '@/services/lessonText'
+import { useLearningStore } from '@/stores/learning'
 import { useLessonStore } from '@/stores/lesson'
-import { useUiStore } from '@/stores/ui'
 
 const STEP_TIME = 4000
 
 const router = useRouter()
 const lesson = useLessonStore()
 const learning = useLearningStore()
-const ui = useUiStore()
 const { playing } = storeToRefs(lesson)
 
 const last = computed(() => lesson.steps.length - 1)
-const viewed = computed(() => new Set(lesson.stageId ? learning.recordOf(lesson.stageId).steps : []))
-const caption = computed(() => lesson.substage?.visualChange ?? lesson.manifest?.summary ?? '')
+const ticked = computed(() => new Set(lesson.stageId ? learning.recordOf(lesson.stageId).steps : []))
+const caption = computed(
+  () =>
+    lesson.substage?.visualChange ??
+    (lesson.stepKey === SUMMARY
+      ? 'Контроль, задания, вопросы, смета и источники.'
+      : (lesson.manifest?.summary ?? '')),
+)
 
 function go(index: number) {
   const step = lesson.steps[index]
@@ -29,7 +34,6 @@ function go(index: number) {
 function goByHand(index: number) {
   playing.value = false
   go(index)
-  if (ui.tab === 'theory' && index > 0) ui.tab = 'step'
 }
 usePlayback(
   playing,
@@ -120,7 +124,7 @@ function repeat() {
         <button
           type="button"
           class="link-step"
-          :data-viewed="viewed.has(step.id ?? OVERVIEW)"
+          :data-done="ticked.has(step.id ?? OVERVIEW)"
           :aria-current="index === lesson.stepIndex ? 'step' : undefined"
           :title="step.title"
           @click="goByHand(index)"
@@ -171,8 +175,8 @@ function repeat() {
   border-left: 2px solid var(--color-rule-2);
   transform: rotate(40deg);
 }
-[data-viewed='true'] .tick {
-  border-color: var(--color-ink);
+[data-done='true'] .tick {
+  border-color: var(--color-good);
 }
 [aria-current] .tick {
   top: 0;

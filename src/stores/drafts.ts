@@ -1,5 +1,5 @@
 /**
- * Unfinished answers of quizzes and tasks. A lesson tab is destroyed when another one opens, its draft lives here
+ * Unfinished answers of quizzes and tasks. A page of the lesson is destroyed when another one opens, its draft lives here
  * until the page is closed or the progress is reset. Finished results are kept by the learning store.
  */
 import { defineStore } from 'pinia'

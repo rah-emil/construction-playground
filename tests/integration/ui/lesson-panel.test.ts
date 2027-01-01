@@ -3,6 +3,7 @@ import { getActivePinia } from 'pinia'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { router } from '@/app/router'
 import LessonPanel from '@/components/learn/LessonPanel.vue'
+import type { Reference } from '@/domain/common'
 import type {
   CalculationTask,
   ChoiceTask,
@@ -13,7 +14,9 @@ import type {
 } from '@/domain/education'
 import { useLessonStore } from '@/stores/lesson'
 import { usePersistenceStore } from '@/stores/persistence'
-import { LESSON_TABS, useUiStore, type LessonTab } from '@/stores/ui'
+import { useLearningStore } from '@/stores/learning'
+import { useUiStore } from '@/stores/ui'
+import { readingPlaces } from '@/components/learn/readingPlaces'
 import { freshPinia, lessonStub, ORDER_TASK } from './helpers'
 
 const question = (id: string) => ({
@@ -60,14 +63,41 @@ const TASKS: StageTask[] = [
   } as SortTask,
 ]
 
+const SOURCE = {
+  id: 'src-1',
+  title: 'Название источника',
+  publisher: 'Издатель',
+  url: 'https://example.com',
+  region: 'CY',
+  access: 'open',
+  checkedAt: '2026-01-01',
+  supports: [],
+} as unknown as Reference
+const THEORY = `Введение про арматуру.
+
+<!-- step: one -->
+
+Теория первого шага. [[ref:src-1]]
+
+<!-- step: summary -->
+
+Итог этапа.`
+
 let app: App
 let host: HTMLElement
 
 beforeEach(async () => {
   freshPinia()
+  readingPlaces.clear()
   const stub = lessonStub()
   const lesson = useLessonStore()
-  lesson.stage = { ...stub, quiz: [question('p'), question('q')], module: { ...stub.module, tasks: TASKS } }
+  lesson.stage = {
+    ...stub,
+    theory: THEORY,
+    references: [SOURCE],
+    quiz: [question('p'), question('q')],
+    module: { ...stub.module, tasks: TASKS },
+  }
   lesson.stageId = '17-foundation'
   host = document.body.appendChild(document.createElement('div'))
   app = createApp(LessonPanel).use(getActivePinia()!).use(router)
@@ -79,70 +109,152 @@ afterEach(() => {
 })
 
 const get = <T extends HTMLElement>(testId: string) => host.querySelector<T>(`[data-testid="${testId}"]`)!
-async function show(tab: LessonTab) {
-  useUiStore().tab = tab
+const click = async (testId: string) => {
+  get(testId).click()
+  await nextTick()
   await nextTick()
 }
-async function showTask(position: number) {
-  await show('task')
-  host.querySelectorAll<HTMLElement>('[aria-label="Задания этапа"] button')[position]!.click()
+/** Opens a page of the lesson; null is the overview. */
+async function show(step: string | null) {
+  useLessonStore().substageId = step
+  await nextTick()
   await nextTick()
 }
+const titles = () => [...host.querySelectorAll('[data-feed-section] > h2')].map((title) => title.textContent)
+const contents = () =>
+  [...host.querySelectorAll('.contents-line button')].map((part) => part.textContent!.trim())
+
+describe('pages of a lesson', () => {
+  it('show only the theory of their step, in the order of reading', async () => {
+    expect(get('theory').textContent).toContain('Введение')
+    expect(get('theory').textContent).not.toContain('Теория первого')
+    await show('one')
+    expect(get('theory').textContent).toContain('Теория первого шага')
+    expect(titles()).toEqual(['Теория', 'Как это делают'])
+    await show('two')
+    expect(get('theory')).toBeNull()
+    expect(titles()).toEqual(['Как это делают'])
+    await show('summary')
+    expect(get('theory').textContent).toContain('Итог этапа')
+    expect(titles()).toEqual([
+      'Главное',
+      'Контроль качества',
+      'Задания',
+      'Вопросы',
+      'Смета этапа',
+      'Справка по всем шагам',
+      'Источники',
+    ])
+    expect(contents()).toHaveLength(titles().length)
+  })
+
+  it('keep their reading places', async () => {
+    const body = host.querySelector('#lesson-body')!
+    await show('one')
+    body.scrollTop = 120
+    await show('two')
+    expect(body.scrollTop).toBe(0)
+    body.scrollTop = 40
+    await show('one')
+    expect(body.scrollTop).toBe(120)
+  })
+
+  it('are ticked only by hand', async () => {
+    const steps = () => useLearningStore().recordOf('17-foundation').steps
+    await show('one')
+    expect(steps()).toEqual([])
+    await click('step-done')
+    expect(steps()).toEqual(['one'])
+    await show('two')
+    expect(get<HTMLInputElement>('step-done').checked).toBe(false)
+    await show('one')
+    await click('step-done')
+    expect(steps()).toEqual([])
+  })
+
+  it('lead to the next page and from the last one to the next stage', async () => {
+    const next = () => get('page-next').getAttribute('href')
+    expect(next()).toContain('/learn/17-foundation/one')
+    await show('two')
+    expect(next()).toContain('/learn/17-foundation/summary')
+    await show('summary')
+    expect(next()).toMatch(/\/learn\/18-[a-z-]+$/)
+  })
+})
+
+describe('explanations', () => {
+  it('of a term stand under the text, the glossary opens in a new tab', async () => {
+    host.querySelector<HTMLElement>('[data-term="rebar"]')!.click()
+    await nextTick()
+    expect(get('lesson-note').textContent).toContain('рматура')
+    expect(get('theory')).not.toBeNull()
+    expect(get('term-open').getAttribute('target')).toBe('_blank')
+    expect(get('term-open').getAttribute('href')).toContain('/glossary/rebar')
+    await show('one')
+    expect(get('lesson-note')).toBeNull()
+  })
+
+  it('of a source and of an element do not replace the page', async () => {
+    const ui = useUiStore()
+    await show('one')
+    host.querySelector<HTMLElement>('[data-ref="src-1"]')!.click()
+    await nextTick()
+    expect(get('lesson-note').textContent).toContain('Название источника')
+    ui.openElement()
+    await nextTick()
+    expect(get('element-card')).not.toBeNull()
+    expect(get('step-panel')).not.toBeNull()
+    await click('element-close')
+    expect(get('element-card')).toBeNull()
+    expect(ui.note).not.toBeNull()
+  })
+})
 
 describe('unfinished answers', () => {
-  it('of a quiz survive a change of the tab', async () => {
-    await show('quiz')
-    get('quiz-option-0-0').click()
-    await show('theory')
-    await show('quiz')
+  it('of a quiz survive a change of the page', async () => {
+    await show('summary')
+    await click('quiz-option-0-0')
+    await show(null)
+    await show('summary')
     expect(get('quiz-option-0-0').dataset.state).toBe('wrong')
     expect(get('quiz-option-1-0').dataset.state).toBe('open')
   })
 
-  it('of tasks survive a change of the tab and of the task', async () => {
-    await showTask(0)
-    const order = () => host.querySelector('ol, ul')!.textContent
+  it('of tasks survive a change of the page and of the task', async () => {
+    await show('summary')
+    expect(get('task')).toBeNull()
+    await click('task-open-0')
+    const order = () => get('task').querySelector('ol, ul')!.textContent
     host.querySelector<HTMLElement>('[data-move="down"]:not(:disabled)')!.click()
     await nextTick()
     const moved = order()
-    await showTask(1)
-    const input = () => host.querySelector<HTMLInputElement>('#lesson-body input')!
+    await click('task-open-1')
+    const input = () => get('task').querySelector('input')!
     input().value = '4,2'
     input().dispatchEvent(new Event('input'))
-    await showTask(2)
-    get('task-option-a').click()
-    await nextTick()
-    get('task-check').click()
+    await click('task-open-2')
+    await click('task-option-a')
+    await click('task-check')
 
-    await show('theory')
-    await show('task')
+    await show(null)
+    await show('summary')
+    await click('task-open-2')
     expect(get('task-result')).not.toBeNull()
-    await showTask(1)
+    await click('task-open-1')
     expect(input().value).toBe('4,2')
-    await showTask(0)
+    await click('task-open-0')
     expect(order()).toBe(moved)
+    await click('task-open-0')
+    expect(get('task')).toBeNull()
   })
 
-  it('disappear with a reset, also from an open tab', async () => {
-    await show('quiz')
-    get('quiz-option-0-0').click()
-    await nextTick()
+  it('disappear with a reset, also from an open page', async () => {
+    await show('summary')
+    await click('quiz-option-0-0')
     await usePersistenceStore().resetEverything()
-    await show('quiz')
+    await nextTick()
     expect(get('quiz-option-0-0').dataset.state).toBe('open')
   })
-})
-
-it('moves between the tabs with Home and End', async () => {
-  const ui = useUiStore()
-  const press = async (key: string) => {
-    get(`tab-${ui.tab}`).dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }))
-    await nextTick()
-  }
-  await press('End')
-  expect(ui.tab).toBe('sources')
-  await press('Home')
-  expect(ui.tab).toBe('theory')
 })
 
 describe('mistakes', () => {
@@ -159,7 +271,6 @@ describe('mistakes', () => {
   beforeEach(() => {
     const lesson = useLessonStore()
     const stage = lesson.stage!
-    lesson.substageId = 'one'
     const notes = [note('concrete', 'Исключение из правила'), note('owner')]
     lesson.stage = {
       ...stage,
@@ -176,7 +287,7 @@ describe('mistakes', () => {
   const cards = () => [...host.querySelectorAll('[data-testid="mistake"]')].map((card) => card.textContent)
 
   it('show the argument, the answer and the exception', async () => {
-    await show('mistakes')
+    await show('summary')
     expect(cards()).toHaveLength(2)
     for (const text of [
       'Бетон',
@@ -191,7 +302,7 @@ describe('mistakes', () => {
   })
 
   it('are filtered by the role', async () => {
-    await show('mistakes')
+    await show('summary')
     const role = get<HTMLSelectElement>('mistakes-role')
     role.value = 'owner'
     role.dispatchEvent(new Event('change'))
@@ -200,22 +311,9 @@ describe('mistakes', () => {
     expect(cards()[0]).toContain('Ошибка owner')
   })
 
-  it('of the current step stand in its tab', async () => {
-    await show('step')
+  it('of a step stand on its page', async () => {
+    await show('one')
     expect(cards()).toHaveLength(1)
     expect(cards()[0]).toContain('Ошибка concrete')
   })
-})
-
-it('moves between the two rows of tabs with the vertical arrows', async () => {
-  const ui = useUiStore()
-  await show('theory')
-  const press = async (key: string) => {
-    get(`tab-${ui.tab}`).dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }))
-    await nextTick()
-  }
-  await press('ArrowDown')
-  expect(ui.tab).toBe(LESSON_TABS[6]!.id)
-  await press('ArrowUp')
-  expect(ui.tab).toBe('theory')
 })

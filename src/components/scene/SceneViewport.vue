@@ -5,6 +5,7 @@ import { useRoute } from 'vue-router'
 import { sharedScene } from '@/composables/sharedScene'
 import { useHouseScene } from '@/composables/useHouseScene'
 import { sunForHouse } from '@/services/sun'
+import { useLessonStore } from '@/stores/lesson'
 import { useProjectStore } from '@/stores/project'
 import { useSceneStore } from '@/stores/scene'
 import { useUiStore } from '@/stores/ui'
@@ -16,6 +17,7 @@ const route = useRoute()
 const store = useSceneStore()
 const project = useProjectStore()
 const ui = useUiStore()
+const lesson = useLessonStore()
 const canvas = useTemplateRef<HTMLCanvasElement>('canvas')
 const section = useTemplateRef<HTMLElement>('section')
 const labels = useTemplateRef<HTMLElement>('labels')
@@ -60,7 +62,9 @@ watch(
 watch(
   () => store.lastPick,
   ({ id }) => {
-    if (id && route.name === 'learn' && ui.tab !== 'task') ui.openTab('element')
+    if (route.name !== 'learn' || lesson.taskView) return
+    if (id) ui.openElement()
+    else ui.elementOpen = false
   },
 )
 

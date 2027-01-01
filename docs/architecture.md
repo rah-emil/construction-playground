@@ -42,8 +42,15 @@ Signatures: `docs/contracts.md`. House geometry and ids: `docs/house-spec.md`.
 `OPERATIONS` is the order of work on site. Stage `order` is the order of learning. They differ on purpose: buried pipes
 are taught in stage 18 but laid before the slab of stage 17. Stage dependencies form an acyclic graph, checked by tests.
 
+## Lesson pages
+A stage is a row of pages (`lesson.steps`): overview, substages, summary. `services/lessonText.ts` splits `theory.md`
+between them. `LessonPanel.vue` shows one page as a single text made of `FeedSection` parts and remembers how far every
+page was scrolled. Terms, sources and picked elements open over the page and never replace it; links to the catalogue
+and the glossary open a new browser tab. Whole-stage material (checks, tasks, quiz, estimate, sources) is on the summary.
+
 ## State
-- `project`: parameters, environment, variants for comparison. `learning`: progress, task and quiz results, last place.
+- `project`: parameters, environment, variants for comparison. `learning`: steps ticked by the learner (opening a
+  step never ticks it; progress counts only ticks), task and quiz results, last place.
   `ui` / `scene`: panels, layers, section.
 - IndexedDB through `src/services/persistence.ts`: one versioned snapshot, debounced; a chain of migrations upgrades old
   versions; damaged data falls back to defaults. Nothing is written before a load has succeeded: if IndexedDB is

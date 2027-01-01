@@ -34,6 +34,7 @@ describe('theory renderer', () => {
     expect(html).toContain('data-term="slab"')
     expect(html).not.toContain('data-term="plate"')
     expect(html).toContain('<h2>Арматура</h2>')
+    expect(html).toMatch(/<a class="term" href="#\/glossary\/rebar"[^>]*target="_blank"/)
   })
 
   it('numbers sources and survives unknown ones', () => {

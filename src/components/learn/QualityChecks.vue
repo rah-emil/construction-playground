@@ -8,9 +8,9 @@ const checks = computed(() => lesson.stage!.module.quality)
 </script>
 
 <template>
-  <ol v-if="checks.length" class="rows -mt-2">
-    <li v-for="(check, index) in checks" :key="check.what" class="py-3">
-      <h2 class="font-bold">{{ index + 1 }}. {{ check.what }}</h2>
+  <ol v-if="checks.length" class="rows">
+    <li v-for="check in checks" :key="check.what" class="py-3">
+      <h3 class="font-bold">{{ check.what }}</h3>
       <p class="mt-0.5">{{ check.why }}</p>
       <dl class="mt-1.5 grid grid-cols-[92px_1fr] gap-x-2 gap-y-1 text-sm">
         <dt class="text-ink-3">Дефекты</dt>

@@ -2,12 +2,10 @@
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import { TOOL_BUDGET, type ToolId } from '@/catalog'
-import { useUiStore } from '@/stores/ui'
 import BudgetText from './BudgetText.vue'
 
 const props = defineProps<{ toolId: string }>()
 
-const ui = useUiStore()
 const budget = computed(() => TOOL_BUDGET[props.toolId as ToolId])
 </script>
 
@@ -41,9 +39,7 @@ const budget = computed(() => TOOL_BUDGET[props.toolId as ToolId])
         <dd>
           <ul class="bullets">
             <li v-for="item in budget.mistakes" :key="item.step + item.mistake">
-              <RouterLink :to="`/learn/${item.step}`" class="link" @click="ui.openTab('step')">{{
-                item.mistake
-              }}</RouterLink>
+              <RouterLink :to="`/learn/${item.step}`" class="link">{{ item.mistake }}</RouterLink>
             </li>
           </ul>
         </dd>
