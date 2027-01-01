@@ -171,6 +171,8 @@ export const usePersistenceStore = defineStore('persistence', () => {
       revision = result.document.revision
       savedAt.value = result.document.savedAt || null
       take(synced, result.document.sections)
+      // A tab with an older app has dropped what it does not know: it is still here, put it back.
+      if (!sameJson(collect().learning, synced.learning)) schedule()
     })
   }
 

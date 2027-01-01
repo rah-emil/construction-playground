@@ -1,5 +1,5 @@
 import { createRouter, createWebHashHistory, type RouteRecordRaw } from 'vue-router'
-import { STAGES } from '@/education'
+import { BLOCKS, STAGES } from '@/education'
 import { useLearningStore } from '@/stores/learning'
 import { useLessonStore } from '@/stores/lesson'
 import { useUiStore } from '@/stores/ui'
@@ -34,6 +34,19 @@ const routes: RouteRecordRaw[] = [
       left: () => import('@/components/learn/StageNav.vue'),
       right: () => import('@/components/learn/LessonPanel.vue'),
       bottom: () => import('@/components/learn/StepTimeline.vue'),
+    },
+  },
+  {
+    path: '/test/:block/:page(questions|result)?',
+    name: 'test',
+    meta: { workspace: 'learn', title: 'Тест части' },
+    components: {
+      left: () => import('@/components/learn/StageNav.vue'),
+      right: () => import('@/components/part-test/PartTestPanel.vue'),
+    },
+    props: {
+      left: (route) => ({ test: route.params.block }),
+      right: (route) => ({ block: route.params.block, page: route.params.page || null }),
     },
   },
   {
@@ -94,7 +107,12 @@ const routes: RouteRecordRaw[] = [
 
 export const router = createRouter({ history: createWebHashHistory(), routes })
 
+const NOT_LOADED =
+  'Экран не загрузился. Проверьте связь и попробуйте ещё раз или обновите страницу, прогресс сохранён.'
+
 router.beforeEach((to) => {
+  if (to.name === 'test')
+    return BLOCKS.some((block) => block.id === to.params.block) || { name: 'learn', replace: true }
   if (to.name !== 'learn') return true
   if (STAGES.some((stage) => stage.id === to.params.stageId)) return true
   // No stage or an unknown one: continue where the learner stopped.
@@ -107,10 +125,18 @@ router.beforeEach((to) => {
 })
 
 router.afterEach((to) => {
-  document.title = `${to.meta.title} — Construction Playground`
+  const title = to.name === 'test' ? `${to.meta.title} ${String(to.params.block)}` : to.meta.title
+  document.title = `${title} — Construction Playground`
   const lesson = useLessonStore()
+  const ui = useUiStore()
   // Also for a link to the page that is already open: it lies under the card.
-  useUiStore().elementOpen = false
+  ui.elementOpen = false
+  if (ui.notice === NOT_LOADED) ui.notice = null
+  // The test is only in this panel: a hidden one would leave nothing to answer.
+  if (to.name === 'test') {
+    ui.rightOpen = true
+    ui.maximised = false
+  }
   if (to.name === 'learn') {
     const stage = STAGES.find((item) => item.id === to.params.stageId)!
     const substageId = (to.params.substageId as string) || null
@@ -121,4 +147,10 @@ router.afterEach((to) => {
         void router.replace({ name: 'learn', params: { stageId: stage.id, substageId: '' } })
     })
   } else lesson.leave()
+})
+
+/** Screens are separate chunks: without this a click on a link does nothing when one of them cannot be loaded. */
+router.onError((error) => {
+  console.error(error)
+  useUiStore().notice ??= NOT_LOADED
 })

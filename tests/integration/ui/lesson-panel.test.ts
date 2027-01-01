@@ -1,6 +1,6 @@
 import { createApp, nextTick, type App } from 'vue'
 import { getActivePinia } from 'pinia'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 import { router } from '@/app/router'
 import LessonPanel from '@/components/learn/LessonPanel.vue'
 import type { Reference } from '@/domain/common'
@@ -86,6 +86,11 @@ const THEORY = `Введение про арматуру.
 let app: App
 let host: HTMLElement
 
+// The first app that uses the router starts at its address. Done here, or it opens a real lesson in the middle of a test.
+beforeAll(async () => {
+  freshPinia()
+  await router.push('/learn/17-foundation')
+})
 beforeEach(async () => {
   freshPinia()
   readingPlaces.clear()
@@ -202,6 +207,17 @@ describe('pages of a lesson', () => {
     expect(next()).toContain('/learn/17-foundation/summary')
     await show('summary')
     expect(next()).toMatch(/\/learn\/18-[a-z-]+$/)
+  })
+
+  it('lead from the last stage of a part to its test', async () => {
+    const lesson = useLessonStore()
+    lesson.stage = { ...lesson.stage!, ...lessonStub('18-underground-services') }
+    lesson.stageId = '18-underground-services'
+    await show('two')
+    expect(get('page-next').getAttribute('href')).toContain('/learn/18-underground-services/summary')
+    await show('summary')
+    expect(get('page-next').getAttribute('href')).toMatch(/\/test\/E$/)
+    expect(get('page-next').textContent).toContain('тест части E')
   })
 })
 

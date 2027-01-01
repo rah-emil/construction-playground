@@ -43,6 +43,7 @@ export const TOOL_BUDGET: Record<ToolId, ToolBudget>; budgetMoments('stage/subst
 // src/education/index.ts
 export const STAGES: StageManifest[] (sorted by order); BLOCKS: { id, title }[]
 export function loadStage(id: StageId): Promise<LoadedStage>
+export function loadPartQuestions(block: BlockId): Promise<PartQuestion[]> // all banks of a part, lazy
 export const ROLES: Record<RoleId, string> // who usually makes a mistake; LoadedStage carries `mistakes` and `cases`
 export const EXPERIMENTS: Experiment[]; GLOSSARY: GlossaryTerm[]; REFERENCES: Map<string, Reference>
 
@@ -83,6 +84,19 @@ interface DisplayOptions {
 - `OverlayItem.onTop: true` = its geometry and arrow ignore the section plane and are drawn over solids (a zone or a curve
   on a cut face, a layer in the ground). Without it the plane cuts the geometry and solids hide it; an arrow then shines
   through faintly. Such an item is visible from every side, so use it only in views with a fixed purpose.
+
+## Saved state: part tests
+`sections.learning.tests: Record<BlockId, TestRecord>` (`src/services/partTestRecord.ts`) was added without raising
+`SCHEMA_VERSION` (still 2), on purpose:
+- It is a new optional field; no old data changes its meaning, so there is nothing to migrate. Missing = no tests yet.
+- An older app treats a newer version as unreadable: it would set the whole progress aside and start empty. With the same
+  version it reads everything it knows and only drops `tests`.
+- A tab of the current app that is open at that moment puts `tests` back (`mergeLearning`: a missing field is not a
+  deletion). If only the older app is running, the test results are lost, the progress of the lessons is not.
+- For the same reason «Сбросить всё» in a tab with an older app does not clear the tests while a tab with the current
+  app is open: reset there.
+
+Raise the version when existing fields change their shape or meaning.
 
 ## Ownership while agents work in parallel
 One directory, one writer. Need a change in a shared contract (`src/domain`, `operations.ts`, `ids.ts`, `package.json`, configs)?

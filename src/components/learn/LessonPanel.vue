@@ -28,7 +28,7 @@ import ElementPanel from './ElementPanel.vue'
 import { FEED, type FeedPart } from './FeedSection.vue'
 import LessonNote from './LessonNote.vue'
 import OverviewFeed from './OverviewFeed.vue'
-import { readingPlaces } from './readingPlaces'
+import { readingPlaces, testPlace, useReadingPlace } from './readingPlaces'
 import StepFeed from './StepFeed.vue'
 import SummaryFeed from './SummaryFeed.vue'
 
@@ -46,30 +46,16 @@ const page = computed(() =>
 )
 const place = computed(() => (lesson.stage ? `${lesson.stage.manifest.id}/${lesson.stepKey}` : null))
 
-/** App.vue hides the panel then: a hidden page has no scroll to read or to set. */
-const shown = computed(() => ui.rightOpen && !ui.maximised)
-// The place in every page is remembered: the old page is measured before it goes, the new one is scrolled when drawn.
-function savePlace(key: string | null) {
-  if (key && body.value) readingPlaces.set(key, body.value.scrollTop)
-}
-watch([place, shown], ([key], [oldKey, wasShown]) => {
-  if (wasShown) savePlace(oldKey)
-  if (key === oldKey) return
+useReadingPlace(body, place)
+function closeExtras() {
   ui.note = null
   ui.elementOpen = false
-})
-function restorePlace() {
-  if (!shown.value) return
-  if (place.value) body.value?.scrollTo({ top: readingPlaces.get(place.value) ?? 0 })
-  markCurrent()
 }
-watch([place, shown], restorePlace, { flush: 'post' })
-onMounted(restorePlace)
-onBeforeUnmount(() => {
-  if (shown.value) savePlace(place.value)
-  ui.note = null
-  ui.elementOpen = false
-})
+watch(place, closeExtras)
+onBeforeUnmount(closeExtras)
+// The parts of a new page are known, and its place is set, only once it is drawn.
+watch([place, () => ui.rightOpen, () => ui.maximised], markCurrent, { flush: 'post' })
+onMounted(markCurrent)
 
 const parts = shallowRef<FeedPart[]>([])
 const currentPart = ref(0)
@@ -98,12 +84,18 @@ const ticked = computed(
   () => !!lesson.stageId && learning.recordOf(lesson.stageId).steps.includes(lesson.stepKey),
 )
 const next = computed(() => {
-  const { nextStep, nextStage, stageId } = lesson
+  const { nextStep, nextStage, closingPart, stageId } = lesson
   if (nextStep)
     return {
       place: `${stageId}/${nextStep.id}`,
       to: `/learn/${stageId}/${nextStep.id}`,
       title: nextStep.title,
+    }
+  if (closingPart)
+    return {
+      place: testPlace(closingPart),
+      to: `/test/${closingPart}`,
+      title: `тест части ${closingPart}`,
     }
   if (!nextStage) return null
   const title = `этап ${stageNumber(nextStage.id)}, ${nextStage.title}`

@@ -107,7 +107,17 @@ function repeat() {
         {{ caption }}
       </p>
       <RouterLink
-        v-if="lesson.nextStage"
+        v-if="lesson.closingPart"
+        :to="`/test/${lesson.closingPart}`"
+        class="btn flex-none"
+        :class="{ 'btn-main': lesson.stepIndex >= last }"
+        data-testid="stage-next"
+      >
+        <span class="max-sm:sr-only">Тест части {{ lesson.closingPart }}</span>
+        <ArrowRight :size="15" />
+      </RouterLink>
+      <RouterLink
+        v-else-if="lesson.nextStage"
         :to="`/learn/${lesson.nextStage.id}`"
         class="btn flex-none"
         :class="{ 'btn-main': lesson.stepIndex >= last }"

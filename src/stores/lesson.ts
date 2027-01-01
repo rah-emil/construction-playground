@@ -51,6 +51,11 @@ export const useLessonStore = defineStore('lesson', () => {
   const theory = computed(() => splitTheory(stage.value?.theory ?? ''))
   const stagePosition = computed(() => STAGES.findIndex((item) => item.id === stageId.value))
   const nextStage = computed(() => STAGES[stagePosition.value + 1] ?? null)
+  /** The part that ends with this stage: its test comes next. */
+  const closingPart = computed(() => {
+    const block = manifest.value?.block
+    return block && nextStage.value?.block !== block ? block : null
+  })
   const previousStage = computed(() => STAGES[stagePosition.value - 1] ?? null)
   const rules = computed(() =>
     evaluateRules(project.context.environment).filter(
@@ -142,6 +147,7 @@ export const useLessonStore = defineStore('lesson', () => {
     nextStep,
     theory,
     nextStage,
+    closingPart,
     previousStage,
     rules,
     taskView,

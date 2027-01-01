@@ -4,10 +4,12 @@
  */
 import type { Reference } from '@/domain/common'
 import type {
+  BankQuestion,
   BlockId,
   LoadedCase,
   LoadedStage,
   MistakeNote,
+  PartQuestion,
   QuizQuestion,
   StageId,
   StageManifest,
@@ -106,4 +108,18 @@ export function loadStage(id: StageId): Promise<LoadedStage> {
 
 export function getStage(id: string): StageManifest | undefined {
   return STAGES.find((stage) => stage.id === id)
+}
+
+const banks = import.meta.glob<BankQuestion[]>('./stages/*/bank.json', { import: 'default' })
+
+/** All questions a test of this part can choose from, in the order of the stages. */
+export async function loadPartQuestions(block: BlockId): Promise<PartQuestion[]> {
+  const stages = STAGES.filter((stage) => stage.block === block)
+  const loaded = await Promise.all(
+    stages.map(async ({ id }) => {
+      const questions = (await banks[`./stages/${id}/bank.json`]?.()) ?? []
+      return questions.map((question) => ({ ...question, key: `${id}/${question.id}`, stageId: id }))
+    }),
+  )
+  return loaded.flat()
 }
