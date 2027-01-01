@@ -55,6 +55,7 @@ export const substages: Substage[] = [
         consequence: 'Рабочий идёт за сдающим назад грузовиком, водитель его не видит.',
       },
     ],
+    operations: ['site.fence'],
     view: {
       at: { operation: 'site.fence' },
       layers: ['terrain', 'site'],
@@ -84,6 +85,7 @@ export const substages: Substage[] = [
         consequence: 'Почва уплотняется, вода перестаёт впитываться, саду потом нужен завоз новой земли.',
       },
     ],
+    operations: ['site.clear'],
     view: {
       at: { operation: 'site.clear' },
       layers: ['terrain', 'site'],
@@ -141,6 +143,7 @@ export const substages: Substage[] = [
         consequence: 'Влага идёт снизу, цемент схватывается комками, мешки выбрасывают.',
       },
     ],
+    operations: ['site.facilities'],
     view: {
       at: { operation: 'site.facilities' },
       layers: ['terrain', 'site'],

@@ -1,23 +1,23 @@
 <script setup lang="ts">
 /** What the step adds to the house; a click shows the element on the model with its size and cost. */
 import { computed } from 'vue'
+import { elementsAt } from '@/construction'
 import type { Substage } from '@/domain/education'
-import { useLessonStore } from '@/stores/lesson'
 import { useSceneStore } from '@/stores/scene'
-import { stageOperation } from '@/services/stepOperation'
 
 const props = defineProps<{ step: Substage }>()
 const SHOWN = 8
 
-const lesson = useLessonStore()
 const scene = useSceneStore()
 /** Equal elements stand in the list once: the first of them is selected. */
 const elements = computed(() => {
-  const operation = stageOperation(props.step, lesson.stageId)
-  const { layers } = props.step.view
+  const { operations, view } = props.step
+  const model = scene.plan?.context.model
+  if (!operations || !model) return []
   const names = new Map<string, { id: string; count: number }>()
-  for (const element of scene.plan?.context.model.elements ?? []) {
-    if (element.addedBy !== operation || (layers && !layers.includes(element.layer))) continue
+  for (const element of elementsAt(model, view.at)) {
+    if (!operations.includes(element.addedBy)) continue
+    if (view.layers && !view.layers.includes(element.layer)) continue
     const same = names.get(element.name.ru)
     if (same) same.count++
     else names.set(element.name.ru, { id: element.id, count: 1 })

@@ -102,6 +102,7 @@ export const substages: Substage[] = [
         consequence: 'Пена не крепёж. От ветра и открывания рама смещается, шов рвётся.',
       },
     ],
+    operations: ['windows.frames'],
     view: {
       at: { operation: 'windows.frames' },
       layers: ['foundation', 'frame', 'walls', 'openings'],
@@ -160,6 +161,7 @@ export const substages: Substage[] = [
         consequence: 'По краям появляется тонкая трещина. Через неё идут воздух, влага и пыль.',
       },
     ],
+    operations: ['windows.sealing'],
     view: {
       at: { operation: 'windows.sealing' },
       layers: ['walls', 'openings'],
@@ -189,6 +191,7 @@ export const substages: Substage[] = [
         consequence: 'Ливень с ветром зайдёт в гостиную под паркет.',
       },
     ],
+    operations: ['windows.doors'],
     view: {
       at: { operation: 'windows.sealing' },
       layers: ['foundation', 'walls', 'openings', 'waterproofing'],

@@ -42,6 +42,8 @@ What closes the stage: who checks it, what to ask, what comes next.
 - A marker stands on its own line between blank lines. Its id is a substage id, `overview` or `summary`; a test checks it.
   Pieces of one step are joined in their order, so the text may come back to a step.
 - Give every substage some theory. A piece starts with a sentence that is clear without the previous page.
+- `operations` of a substage names the work it is about: the page shows its cost and new elements. Leave it out of steps
+  that only explain or check. An operation belongs to one step; a test checks it.
 - Never tell the reader to switch a step, a view or a tab: the text is already next to its picture.
 - General checks, tasks, questions, the estimate and sources are shown on the summary page by themselves.
 

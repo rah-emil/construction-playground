@@ -56,6 +56,7 @@ export const substages: Substage[] = [
         consequence: 'Кабель может лежать ближе к поверхности, чем ждут, и ковш заденет его первым.',
       },
     ],
+    operations: ['earth.topsoil'],
     view: {
       at: { operation: 'earth.topsoil' },
       layers: ['terrain', 'soil', 'earthworks'],
@@ -85,6 +86,7 @@ export const substages: Substage[] = [
         consequence: 'Край осыпается вместе с доской, и оси теряются.',
       },
     ],
+    operations: ['earth.setout'],
     view: {
       at: { operation: 'earth.setout' },
       layers: ['soil', 'site'],
@@ -116,6 +118,7 @@ export const substages: Substage[] = [
         consequence: 'Рыхлая подсыпка осядет сильнее нетронутого грунта рядом.',
       },
     ],
+    operations: ['earth.excavate'],
     view: {
       at: { operation: 'earth.excavate' },
       layers: ['terrain', 'soil', 'earthworks'],
@@ -197,6 +200,7 @@ export const substages: Substage[] = [
         consequence: 'Глина размокла за ночь, слой приходится снимать и заменять.',
       },
     ],
+    operations: ['earth.drainage'],
     view: {
       at: { operation: 'earth.drainage' },
       layers: ['terrain', 'soil', 'earthworks', 'water'],

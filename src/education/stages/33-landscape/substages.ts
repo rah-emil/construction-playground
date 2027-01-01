@@ -60,6 +60,7 @@ export const substages: Substage[] = [
         consequence: 'Засыпка осядет, у дома появится яма, и вода потечёт к фундаменту.',
       },
     ],
+    operations: ['land.terrace'],
     view: {
       at: { operation: 'land.terrace' },
       layers: [
@@ -122,6 +123,7 @@ export const substages: Substage[] = [
         consequence: 'Колёса продавят две колеи. Плитку придётся снимать, а основание делать заново.',
       },
     ],
+    operations: ['land.paths'],
     view: {
       at: { operation: 'land.paths' },
       layers: ['soil', 'earthworks', 'terrain', 'foundation', 'facade', 'landscape'],
@@ -173,6 +175,7 @@ export const substages: Substage[] = [
         consequence: 'Ограда может оказаться на чужой земле, и её придётся переносить.',
       },
     ],
+    operations: ['land.fence'],
     view: {
       at: { operation: 'land.fence' },
       layers: [...HOUSE],
@@ -201,6 +204,7 @@ export const substages: Substage[] = [
         consequence: 'Его перерубит лопата, а искать место повреждения придётся по всему саду.',
       },
     ],
+    operations: ['land.lighting'],
     view: {
       at: { operation: 'land.lighting' },
       layers: [...HOUSE],
@@ -230,6 +234,7 @@ export const substages: Substage[] = [
         consequence: 'Через годы корни и крона мешают фундаменту, трубам и крыше.',
       },
     ],
+    operations: ['land.planting'],
     view: {
       at: { operation: 'land.planting' },
       layers: [...HOUSE],
@@ -263,6 +268,7 @@ export const substages: Substage[] = [
         consequence: 'Пустая чаша легче, и вода снизу может её поднять.',
       },
     ],
+    operations: ['land.pool'],
     view: {
       at: { operation: 'land.planting' },
       params: { pool: true },

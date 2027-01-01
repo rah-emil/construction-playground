@@ -206,6 +206,29 @@ test('shows an element over the lesson and returns to it', async ({ page }) => {
   await expect(id(page, 'step-panel')).toBeVisible()
 })
 
+test('keeps a find task open when its page is clicked again', async ({ page }) => {
+  await open(page, '/learn/01-house-overview/summary')
+  const summary = page.locator('a[href$="/learn/01-house-overview/summary"]').first()
+  const tasks = page.locator('[data-testid^="task-open-"]')
+  for (let i = 0; i < (await tasks.count()); i++) {
+    await tasks.nth(i).click()
+    if ((await id(page, 'task').getAttribute('data-task-type')) === 'find') break
+  }
+  await expect(id(page, 'task')).toHaveAttribute('data-task-type', 'find')
+  await summary.click()
+  await page.evaluate(() => window.__cp!.pickElement('column.B2'))
+  await expect(id(page, 'element-card')).toHaveCount(0)
+  await expect(id(page, 'task')).toBeVisible()
+})
+
+test('closes the element card by a link to the page under it', async ({ page }) => {
+  await open(page, '/learn/17-foundation')
+  await page.evaluate(() => window.__cp!.pickElement('column.B2'))
+  await expect(id(page, 'element-card')).toBeVisible()
+  await page.locator('a[aria-current="step"]').click()
+  await expect(id(page, 'element-card')).toHaveCount(0)
+})
+
 test('returns the focus when the conditions are closed with Escape', async ({ page }) => {
   await open(page, '/learn/17-foundation')
   await id(page, 'env-open').click()

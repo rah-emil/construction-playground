@@ -108,6 +108,7 @@ export const substages: Substage[] = [
         consequence: 'Получаются холодные линии. Щели закрывают утеплителем или подходящей пеной.',
       },
     ],
+    operations: ['fac.insulation'],
     view: {
       at: { operation: 'fac.insulation' },
       layers: [
@@ -176,6 +177,7 @@ export const substages: Substage[] = [
         consequence: 'Она лежит у нижней поверхности и не удерживает верх. Трещины придут в первый же сезон.',
       },
     ],
+    operations: ['fac.basecoat'],
     view: {
       at: { operation: 'fac.basecoat' },
       layers: ['foundation', 'walls', 'facade', 'insulation', 'openings', 'frame', 'slab'],
@@ -209,6 +211,7 @@ export const substages: Substage[] = [
         consequence: 'Сетка ловит ветер, как парус. Леса, не рассчитанные на это, может оторвать от стены.',
       },
     ],
+    operations: ['fac.finish'],
     view: {
       at: { operation: 'fac.finish' },
       layers: ['soil', 'earthworks', 'foundation', 'facade', 'openings', 'roof', 'terrain', 'walls'],
@@ -266,6 +269,7 @@ export const substages: Substage[] = [
         consequence: 'Пожар бака переходит на фасад и поднимается вверх.',
       },
     ],
+    operations: ['fac.scaffold-down'],
     view: {
       at: { operation: 'fac.scaffold-down' },
       layers: ['soil', 'earthworks', 'terrain', 'foundation', 'facade', 'openings', 'roof', 'walls'],

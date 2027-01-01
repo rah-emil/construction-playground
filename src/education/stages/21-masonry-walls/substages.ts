@@ -93,6 +93,7 @@ export const substages: Substage[] = [
         consequence: 'Через него влага поднимется в кладку, внизу появятся соль и отстающая штукатурка.',
       },
     ],
+    operations: ['walls.dpc', 'walls.first-course'],
     view: {
       at: { operation: 'walls.first-course' },
       layers: ['foundation', 'waterproofing', 'walls', 'soil'],
@@ -127,6 +128,7 @@ export const substages: Substage[] = [
         consequence: 'Мелкая кварцевая пыль попадает глубоко в лёгкие и вредит им необратимо.',
       },
     ],
+    operations: ['walls.to-sill'],
     view: {
       at: { operation: 'walls.to-sill' },
       layers: ['soil', 'earthworks', 'terrain', 'foundation', 'frame', 'slab', 'walls'],
@@ -156,6 +158,7 @@ export const substages: Substage[] = [
         consequence: 'Обе руки заняты блоком, держаться нечем. Падение с небольшой высоты тоже калечит.',
       },
     ],
+    operations: ['walls.scaffold', 'walls.to-lintel'],
     view: {
       at: { operation: 'walls.to-lintel' },
       layers: ['soil', 'earthworks', 'terrain', 'foundation', 'frame', 'slab', 'walls', 'site'],
@@ -186,6 +189,7 @@ export const substages: Substage[] = [
         consequence: 'Когда стойки уберут, балка прогнётся и нажмёт на свежую кладку.',
       },
     ],
+    operations: ['walls.to-beam'],
     view: {
       at: { operation: 'walls.to-beam' },
       layers: ['soil', 'earthworks', 'terrain', 'foundation', 'frame', 'slab', 'walls'],
@@ -251,6 +255,7 @@ export const substages: Substage[] = [
         consequence: 'Крепёж попадёт в пустоту блока и вырвется.',
       },
     ],
+    operations: ['walls.partitions'],
     view: {
       at: { operation: 'walls.partitions' },
       layers: ['foundation', 'frame', 'walls', 'partitions'],

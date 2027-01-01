@@ -74,7 +74,8 @@ export const useLessonStore = defineStore('lesson', () => {
 
   async function open(id: StageId, substage: string | null) {
     active.value = true
-    taskView.value = null
+    // A click on the link of the open page keeps its open task.
+    if (id !== stageId.value || substage !== substageId.value) taskView.value = null
     const sameStage = stage.value?.manifest.id === id
     stageId.value = id
     substageId.value = substage
@@ -109,6 +110,13 @@ export const useLessonStore = defineStore('lesson', () => {
     playing.value = false
     taskView.value = null
   }
+  /** Ticks the step on or off. */
+  function tickStep(step: string, done: boolean) {
+    if (!stage.value) return
+    // Another tab may have reset everything: the record with the number of steps must be there.
+    learning.visit(stage.value, substageId.value)
+    learning.tickStep(stage.value.manifest.id, step, done)
+  }
   function resetStage() {
     if (!stage.value) return
     learning.resetStage(stage.value.manifest.id)
@@ -140,6 +148,7 @@ export const useLessonStore = defineStore('lesson', () => {
     open,
     retry,
     leave,
+    tickStep,
     resetStage,
     showTaskView,
   }

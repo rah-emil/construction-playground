@@ -18,10 +18,19 @@ export interface StageRecord {
   parts: number
   /** The learner knows it already and skips the stage. */
   skipped: boolean
+  /** How many times the stage was reset: tells a reset from a tick taken off when two tabs are merged. */
+  resets: number
 }
 export type StageState = 'new' | 'started' | 'done' | 'skipped'
 
-const emptyRecord = (): StageRecord => ({ steps: [], tasks: {}, quiz: null, parts: 0, skipped: false })
+const emptyRecord = (): StageRecord => ({
+  steps: [],
+  tasks: {},
+  quiz: null,
+  parts: 0,
+  skipped: false,
+  resets: 0,
+})
 
 function readRecord(value: unknown): StageRecord {
   const record = emptyRecord()
@@ -45,6 +54,7 @@ function readRecord(value: unknown): StageRecord {
   }
   record.parts = Number(value.parts) || 0
   record.skipped = value.skipped === true
+  record.resets = Number(value.resets) || 0
   return record
 }
 
@@ -96,21 +106,19 @@ function mergeStage(
     tasks: mergeRecords(base.tasks, a.tasks, b.tasks, (_, x, y) => x || y),
     quiz: mergeValue(base.quiz, a.quiz, b.quiz, betterQuiz),
     // The size of the lesson, not something learned.
-    parts: mine && theirs ? mergeValue(base.parts, a.parts, b.parts) : a.parts || b.parts,
+    parts: mergeValue(base.parts, a.parts || b.parts, b.parts || a.parts),
     skipped: mergeValue(base.skipped, a.skipped, b.skipped),
+    resets: Math.max(a.resets, b.resets),
   }
   const empty = !merged.steps.length && !Object.keys(merged.tasks).length && !merged.quiz && !merged.skipped
   return empty && !(mine && theirs) ? undefined : merged
 }
 
-/** Stages whose answers in `before` are gone in `after`: they were reset. A tick taken off is not a reset. */
+/** Stages that were reset between `before` and `after`. */
 export function resetStages(before: unknown, after: unknown): string[] {
   const next = readLearning(after).records
   return Object.entries(readLearning(before).records).flatMap(([id, record]) => {
-    const now = next[id]
-    const kept =
-      now && Object.keys(record.tasks).every((task) => task in now.tasks) && (!record.quiz || now.quiz)
-    return kept ? [] : [id]
+    return next[id]?.resets === record.resets ? [] : [id]
   })
 }
 
@@ -184,7 +192,7 @@ export const useLearningStore = defineStore('learning', () => {
     record.skipped = !record.skipped
   }
   function resetStage(stageId: StageId) {
-    delete records.value[stageId]
+    records.value[stageId] = { ...emptyRecord(), resets: recordOf(stageId).resets + 1 }
   }
   function reset() {
     records.value = {}

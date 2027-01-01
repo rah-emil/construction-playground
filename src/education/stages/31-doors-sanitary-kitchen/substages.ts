@@ -36,6 +36,7 @@ export const substages: Substage[] = [
         consequence: 'Полотно набирает влагу, разбухает и трётся о коробку.',
       },
     ],
+    operations: ['fit.doors'],
     view: {
       at: { operation: 'fit.doors' },
       layers: ['finishes', 'walls', 'partitions', 'frame', 'openings', 'foundation'],
@@ -119,6 +120,7 @@ export const substages: Substage[] = [
         consequence: 'Чтобы достать кольцо, приходится ломать плитку.',
       },
     ],
+    operations: ['fit.sanitary'],
     view: {
       at: { operation: 'fit.sanitary' },
       layers: HOUSE,
@@ -169,6 +171,7 @@ export const substages: Substage[] = [
         consequence: 'Розетка оказывается за духовкой, и та не задвигается до конца.',
       },
     ],
+    operations: ['fit.kitchen'],
     view: {
       at: { operation: 'fit.kitchen' },
       layers: ['furniture', 'plumbing', 'sewer', 'electrical', 'ventilation', 'partitions', 'foundation'],

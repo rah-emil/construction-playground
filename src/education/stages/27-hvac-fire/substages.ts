@@ -58,6 +58,7 @@ export const substages: Substage[] = [
         consequence: 'Жир оседает в общем канале, а запах еды выходит в санузле.',
       },
     ],
+    operations: ['mep.ventilation'],
     view: {
       at: { operation: 'mep.ventilation' },
       layers: [
@@ -121,6 +122,7 @@ export const substages: Substage[] = [
         consequence: 'Вода возвращается в блок и течёт по обоям.',
       },
     ],
+    operations: ['mep.cooling'],
     view: {
       at: { operation: 'mep.cooling' },
       layers: ['hvac', 'partitions', 'walls', 'foundation'],
@@ -151,6 +153,7 @@ export const substages: Substage[] = [
         consequence: 'Поиск одной утечки превращается в отбойный молоток посреди гостиной.',
       },
     ],
+    operations: ['fin.heating'],
     view: {
       at: { operation: 'fin.heating' },
       layers: ['hvac', 'insulation', 'partitions', 'walls', 'foundation'],
@@ -220,6 +223,7 @@ export const substages: Substage[] = [
         consequence: 'Кухня рядом, и именно она остаётся без сторожа. Датчик переносят, а не выбрасывают.',
       },
     ],
+    operations: ['fit.detectors'],
     view: {
       at: 'complete',
       layers: ['walls', 'partitions', 'frame', 'openings', 'finishes', 'furniture', 'foundation'],

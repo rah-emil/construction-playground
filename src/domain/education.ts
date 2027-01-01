@@ -118,6 +118,11 @@ export interface Substage {
   visualChange: string
   doneWhen: string[]
   commonMistakes: { mistake: string; consequence: string }[]
+  /**
+   * Work of this very step: gives it a cost and new elements. Left out when the step only explains or checks.
+   * `view.at` says nothing about that: it is just the moment the scene shows.
+   */
+  operations?: OperationId[]
   view: StageView
 }
 

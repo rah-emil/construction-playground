@@ -51,6 +51,7 @@ export const substages: Substage[] = [
         consequence: 'Сталь идёт с изломом и работает не так, как в расчёте. Смещение решает конструктор.',
       },
     ],
+    operations: ['frame.column-rebar'],
     view: {
       at: { operation: 'frame.column-rebar' },
       layers: ['foundation', 'rebar'],
@@ -159,6 +160,7 @@ export const substages: Substage[] = [
           'Давление внизу может превысить прочность щитов и стяжек. Форма выгнется или раскроется, бетон вытечет на плиту.',
       },
     ],
+    operations: ['frame.column-formwork'],
     view: {
       at: { operation: 'frame.column-formwork' },
       layers: ['foundation', 'formwork'],
@@ -215,6 +217,7 @@ export const substages: Substage[] = [
         consequence: 'Воздух снизу не выходит, у основания остаются раковины.',
       },
     ],
+    operations: ['frame.column-pour', 'frame.column-strip'],
     view: {
       at: { operation: 'frame.column-pour' },
       layers: ['foundation', 'frame', 'formwork', 'rebar'],
@@ -244,6 +247,7 @@ export const substages: Substage[] = [
         consequence: 'Опора смещается под весом бетона, и соседние стойки получают лишнюю нагрузку.',
       },
     ],
+    operations: ['frame.beam-formwork'],
     view: {
       at: { operation: 'frame.beam-formwork' },
       layers: ['foundation', 'frame', 'formwork'],
@@ -274,6 +278,7 @@ export const substages: Substage[] = [
         consequence: 'Над колонной сталь оказывается в сжатой зоне, а верх балки трескается.',
       },
     ],
+    operations: ['frame.beam-rebar'],
     view: {
       at: { operation: 'frame.beam-rebar' },
       layers: ['frame', 'rebar'],

@@ -61,6 +61,7 @@ export const substages: Substage[] = [
         consequence: 'Уплотнится только верх, низ осядет уже под домом.',
       },
     ],
+    operations: ['fnd.gravel'],
     view: {
       at: { operation: 'fnd.gravel' },
       layers: ['terrain', 'soil', 'earthworks', 'foundation'],
@@ -86,6 +87,7 @@ export const substages: Substage[] = [
         consequence: 'Ошибку в положении унитаза исправляют перфоратором, а не лопатой.',
       },
     ],
+    operations: ['fnd.blinding'],
     view: {
       at: { operation: 'fnd.blinding' },
       layers: ['terrain', 'soil', 'earthworks', 'foundation', 'sewer', 'plumbing'],
@@ -114,6 +116,7 @@ export const substages: Substage[] = [
         consequence: 'Влага идёт через прокол, и паркет над ним вздувается спустя месяцы.',
       },
     ],
+    operations: ['fnd.membrane'],
     view: {
       at: { operation: 'fnd.membrane' },
       layers: ['soil', 'earthworks', 'foundation', 'sewer', 'waterproofing'],
@@ -145,6 +148,7 @@ export const substages: Substage[] = [
         consequence: 'Щит выдавит во время заливки. Остановить бетон и исправить форму уже почти нельзя.',
       },
     ],
+    operations: ['fnd.formwork'],
     view: {
       at: { operation: 'fnd.formwork' },
       layers: ['terrain', 'soil', 'earthworks', 'foundation', 'formwork'],
@@ -179,6 +183,7 @@ export const substages: Substage[] = [
         consequence: 'Сетка опускается к середине плиты, где почти не помогает при изгибе.',
       },
     ],
+    operations: ['fnd.rebar'],
     view: {
       at: { operation: 'fnd.rebar' },
       layers: ['rebar', 'foundation', 'soil'],
@@ -240,6 +245,7 @@ export const substages: Substage[] = [
         consequence: 'Слои не срастаются, появляется холодный шов — слабое и водопроницаемое место.',
       },
     ],
+    operations: ['fnd.pour'],
     view: {
       at: { operation: 'fnd.pour' },
       layers: ['terrain', 'soil', 'earthworks', 'foundation', 'formwork', 'rebar'],
@@ -266,6 +272,7 @@ export const substages: Substage[] = [
         consequence: 'Чередование «мокро — сухо» само вызывает трещины и не заменяет постоянной влажности.',
       },
     ],
+    operations: ['fnd.cure'],
     view: {
       at: { operation: 'fnd.cure' },
       layers: ['terrain', 'soil', 'earthworks', 'foundation', 'formwork', 'rebar'],
@@ -295,6 +302,7 @@ export const substages: Substage[] = [
         consequence: 'Дефект скрыт, а арматура под ним может быть без защиты.',
       },
     ],
+    operations: ['fnd.strip'],
     view: {
       at: { operation: 'fnd.strip' },
       layers: ['soil', 'water', 'earthworks', 'foundation', 'rebar'],

@@ -49,6 +49,7 @@ export const substages: Substage[] = [
           'Их нагрузка уходит на соседние стойки и балки настила. Часть может не выдержать, и опалубка сложится во время заливки.',
       },
     ],
+    operations: ['slab.formwork'],
     view: {
       at: { operation: 'slab.formwork' },
       layers: ['foundation', 'frame', 'formwork'],
@@ -79,6 +80,7 @@ export const substages: Substage[] = [
           'До сверления конструктор проверяет готовую плиту, а арматуру ищут прибором. Место приходится менять или плиту усиливать.',
       },
     ],
+    operations: ['slab.rebar'],
     view: {
       at: { operation: 'slab.rebar' },
       layers: ['frame', 'formwork', 'rebar'],
@@ -107,6 +109,7 @@ export const substages: Substage[] = [
         consequence: 'Несколько стоек перегружены, настил проседает, и потолок остаётся кривым.',
       },
     ],
+    operations: ['slab.pour'],
     view: {
       at: { operation: 'slab.pour' },
       layers: ['foundation', 'frame', 'slab', 'formwork', 'rebar'],
@@ -132,6 +135,7 @@ export const substages: Substage[] = [
         consequence: 'Верх пересыхает и трескается, прочность не дорастает до расчётной.',
       },
     ],
+    operations: ['slab.cure'],
     view: {
       at: { operation: 'slab.cure' },
       layers: ['frame', 'slab', 'formwork'],
@@ -157,6 +161,7 @@ export const substages: Substage[] = [
         consequence: 'Молодой бетон получает больше, чем рассчитан нести готовый дом.',
       },
     ],
+    operations: ['slab.strip'],
     view: {
       at: { operation: 'slab.strip' },
       layers: ['foundation', 'frame', 'slab', 'formwork'],

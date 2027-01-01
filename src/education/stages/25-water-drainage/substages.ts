@@ -83,6 +83,7 @@ export const substages: Substage[] = [
         consequence: 'Вода бьёт в стенку, твёрдое застревает. Поворачивают плавно, двумя отводами.',
       },
     ],
+    operations: ['mep.sewer'],
     view: {
       at: { operation: 'mep.sewer' },
       layers: ['sewer'],
@@ -137,6 +138,7 @@ export const substages: Substage[] = [
         consequence: 'При протечке в душе перекроют весь дом, потому что никто не знает нужный кран.',
       },
     ],
+    operations: ['mep.water'],
     view: {
       at: { operation: 'mep.water' },
       layers: ['plumbing', 'partitions', 'foundation'],
@@ -192,6 +194,7 @@ export const substages: Substage[] = [
         consequence: 'Весь дождь с крыши мочит одну точку у фундамента: засыпка проседает, цоколь сыреет.',
       },
     ],
+    operations: ['mep.rain'],
     view: {
       at: { operation: 'mep.rain' },
       layers: ['sewer', 'roof', 'waterproofing', 'slab', 'walls', 'frame', 'openings', 'foundation'],
@@ -222,6 +225,7 @@ export const substages: Substage[] = [
         consequence: 'Медленная капля проявится пятном через месяц, уже под плиткой.',
       },
     ],
+    operations: ['mep.pressure-test'],
     view: {
       at: { operation: 'mep.pressure-test' },
       layers: ['plumbing', 'partitions'],

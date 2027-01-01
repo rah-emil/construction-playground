@@ -63,6 +63,19 @@ describe('programme', () => {
     for (const operation of OPERATIONS) expect(ids).toContain(operation.stageId)
   })
 
+  it('gives the work of an operation to one step at most', async () => {
+    const owner = new Map<string, string>()
+    for (const { id } of STAGES)
+      for (const step of (await loadStage(id)).module.substages)
+        for (const operation of step.operations ?? []) {
+          expect(owner.get(operation), operation).toBeUndefined()
+          owner.set(operation, step.id)
+          expect(OPERATIONS.find((item) => item.id === operation)?.stageId, operation).toBe(id)
+        }
+    // The stage of the handover has no step about the cleaning itself.
+    expect(OPERATIONS.filter(({ id }) => !owner.has(id)).map(({ id }) => id)).toEqual(['handover.cleanup'])
+  })
+
   it('has a consistent glossary', () => {
     const ids = GLOSSARY.map((term) => term.id)
     expect(new Set(ids).size).toBe(ids.length)

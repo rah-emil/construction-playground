@@ -149,11 +149,7 @@ onMounted(revealCurrent)
                     :aria-label="`Пройдено: ${step.title}`"
                     :data-testid="`tick-${step.id ?? OVERVIEW}`"
                     @change="
-                      learning.tickStep(
-                        stage.id,
-                        step.id ?? OVERVIEW,
-                        ($event.target as HTMLInputElement).checked,
-                      )
+                      lesson.tickStep(step.id ?? OVERVIEW, ($event.target as HTMLInputElement).checked)
                     "
                   />
                 </label>

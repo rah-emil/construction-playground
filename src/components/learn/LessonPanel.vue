@@ -46,20 +46,30 @@ const page = computed(() =>
 )
 const place = computed(() => (lesson.stage ? `${lesson.stage.manifest.id}/${lesson.stepKey}` : null))
 
+/** App.vue hides the panel then: a hidden page has no scroll to read or to set. */
+const shown = computed(() => ui.rightOpen && !ui.maximised)
 // The place in every page is remembered: the old page is measured before it goes, the new one is scrolled when drawn.
-const savePlace = (key: string | null) => key && body.value && readingPlaces.set(key, body.value.scrollTop)
-watch(place, (_, old) => {
-  savePlace(old)
+function savePlace(key: string | null) {
+  if (key && body.value) readingPlaces.set(key, body.value.scrollTop)
+}
+watch([place, shown], ([key], [oldKey, wasShown]) => {
+  if (wasShown) savePlace(oldKey)
+  if (key === oldKey) return
   ui.note = null
   ui.elementOpen = false
 })
 function restorePlace() {
+  if (!shown.value) return
   if (place.value) body.value?.scrollTo({ top: readingPlaces.get(place.value) ?? 0 })
   markCurrent()
 }
-watch(place, restorePlace, { flush: 'post' })
+watch([place, shown], restorePlace, { flush: 'post' })
 onMounted(restorePlace)
-onBeforeUnmount(() => savePlace(place.value))
+onBeforeUnmount(() => {
+  if (shown.value) savePlace(place.value)
+  ui.note = null
+  ui.elementOpen = false
+})
 
 const parts = shallowRef<FeedPart[]>([])
 const currentPart = ref(0)
@@ -187,13 +197,7 @@ function onEscape() {
                   class="size-4 accent-good"
                   :checked="ticked"
                   data-testid="step-done"
-                  @change="
-                    learning.tickStep(
-                      lesson.stage.manifest.id,
-                      lesson.stepKey,
-                      ($event.target as HTMLInputElement).checked,
-                    )
-                  "
+                  @change="lesson.tickStep(lesson.stepKey, ($event.target as HTMLInputElement).checked)"
                 />
                 Отметить пройденным
               </label>

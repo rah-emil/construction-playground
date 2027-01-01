@@ -159,6 +159,29 @@ describe('pages of a lesson', () => {
     expect(body.scrollTop).toBe(120)
   })
 
+  it('keep their places while the panel is hidden', async () => {
+    const ui = useUiStore()
+    const body = host.querySelector('#lesson-body')!
+    await show('one')
+    body.scrollTop = 120
+    ui.maximised = true
+    await nextTick()
+    body.scrollTop = 0 // what a hidden element says
+    await show('two')
+    await show('one')
+    ui.maximised = false
+    await nextTick()
+    expect(body.scrollTop).toBe(120)
+  })
+
+  it('can be ticked after a reset in another tab', async () => {
+    const learning = useLearningStore()
+    await show('one')
+    learning.reset()
+    await click('step-done')
+    expect(learning.fraction('17-foundation')).toBeCloseTo(1 / 4)
+  })
+
   it('are ticked only by hand', async () => {
     const steps = () => useLearningStore().recordOf('17-foundation').steps
     await show('one')
@@ -208,6 +231,14 @@ describe('explanations', () => {
     expect(get('element-card')).toBeNull()
     expect(ui.note).not.toBeNull()
   })
+})
+
+it('does not come back under an element card', async () => {
+  useUiStore().openElement()
+  app.unmount()
+  expect(useUiStore().elementOpen).toBe(false)
+  app = createApp(LessonPanel).use(getActivePinia()!).use(router)
+  app.mount(host)
 })
 
 describe('unfinished answers', () => {

@@ -2,6 +2,7 @@ import { createRouter, createWebHashHistory, type RouteRecordRaw } from 'vue-rou
 import { STAGES } from '@/education'
 import { useLearningStore } from '@/stores/learning'
 import { useLessonStore } from '@/stores/lesson'
+import { useUiStore } from '@/stores/ui'
 
 export type WorkspaceMode = 'learn' | 'explore' | 'playground' | 'compare'
 declare module 'vue-router' {
@@ -108,6 +109,8 @@ router.beforeEach((to) => {
 router.afterEach((to) => {
   document.title = `${to.meta.title} — Construction Playground`
   const lesson = useLessonStore()
+  // Also for a link to the page that is already open: it lies under the card.
+  useUiStore().elementOpen = false
   if (to.name === 'learn') {
     const stage = STAGES.find((item) => item.id === to.params.stageId)!
     const substageId = (to.params.substageId as string) || null

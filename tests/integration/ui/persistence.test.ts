@@ -476,12 +476,35 @@ describe('a stage reset in one tab', () => {
       b.learning.recordQuiz('17-foundation', quiz(1, false))
       for (const tab of order === 'reset first' ? [a, b] : [b, a]) await tab.persistence.flush()
       expect((await getRaw()).sections.learning!.records).toEqual({
-        '17-foundation': { steps: ['two'], tasks: {}, quiz: quiz(1, false), parts: 4, skipped: false },
+        '17-foundation': {
+          steps: ['two'],
+          tasks: {},
+          quiz: quiz(1, false),
+          parts: 4,
+          skipped: false,
+          resets: 1,
+        },
       })
       await a.persistence.close()
       await b.persistence.close()
     },
   )
+
+  it('clears unfinished answers even if the stage had only ticks', async () => {
+    const a = await openTab()
+    tick(a.learning, lessonStub(), 'one')
+    await a.persistence.flush()
+    const b = await openTab()
+    const drafts = useDraftsStore()
+    drafts.open('17-foundation/quiz', () => ({ answers: [1] }))
+    a.learning.resetStage('17-foundation')
+    a.learning.visit(lessonStub(), 'one')
+    await a.persistence.flush()
+    await vi.waitFor(() => expect(b.learning.records['17-foundation']!.steps).toEqual([]))
+    expect(drafts.open('17-foundation/quiz', () => ({ answers: [] as number[] })).answers).toEqual([])
+    await a.persistence.close()
+    await b.persistence.close()
+  })
 
   it('clears the unfinished answers of that stage in the other one', async () => {
     const [a, b] = await twoTabs()
