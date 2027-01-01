@@ -77,7 +77,7 @@ export default defineStage({
       referenceIds: ['hmg-approved-document-k'],
     },
     {
-      text: 'Толщина плиты 0,2 м и масса 2,5 т/м³ взяты для оценки.',
+      text: 'Толщина плиты 0,2 м и масса бетона с арматурой 2,5 т/м³ взяты для оценки.',
       kind: 'demo-assumption',
       referenceIds: [],
     },

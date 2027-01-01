@@ -23,5 +23,18 @@
     "checkedAt": "2026-12-31",
     "supports": ["Three layers of a window joint", "Inner layer tighter than the outer one"],
     "access": "full"
+  },
+  {
+    "id": "siga-airtightness-test",
+    "title": "How to pass an airtightness test, Part 2: testing for airtightness",
+    "url": "https://blog.siga.swiss/en/how-to-pass-an-airtightness-test-part-2-testing-for-airtightness/",
+    "publisher": "SIGA (производитель лент)",
+    "region": "Европа",
+    "checkedAt": "2027-01-01",
+    "supports": [
+      "Первый тест — когда воздушный барьер готов, но ещё не закрыт; второй — после прокладки сетей; последний — при сдаче",
+      "При дальнейших работах барьер могут повредить"
+    ],
+    "access": "full"
   }
 ]

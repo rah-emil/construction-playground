@@ -28,5 +28,18 @@
       "Это нормально, петли регулируют"
     ],
     "access": "full"
+  },
+  {
+    "id": "nsi-sealing-stone",
+    "title": "Natural Stone Institute Statement of Position On Sealing Natural Stone Countertops",
+    "url": "https://naturalstoneinstitute.org/consumers/sealing-stone",
+    "publisher": "Natural Stone Institute",
+    "region": "США",
+    "checkedAt": "2027-01-01",
+    "supports": [
+      "Пропитка уменьшает проникание влаги и делает камень устойчивее к пятнам",
+      "Большинству гранитных столешниц пропитка не нужна"
+    ],
+    "access": "full"
   }
 ]
