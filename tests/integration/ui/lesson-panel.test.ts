@@ -269,7 +269,7 @@ describe('unfinished answers', () => {
 
     await show(null)
     await show('summary')
-    await click('task-open-2')
+    // The open task is still open, the page keeps its length.
     expect(get('task-result')).not.toBeNull()
     await click('task-open-1')
     expect(input().value).toBe('4,2')

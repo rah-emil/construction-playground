@@ -117,9 +117,9 @@ function mergeStage(
 /** Stages that were reset between `before` and `after`. */
 export function resetStages(before: unknown, after: unknown): string[] {
   const next = readLearning(after).records
-  return Object.entries(readLearning(before).records).flatMap(([id, record]) => {
-    return next[id]?.resets === record.resets ? [] : [id]
-  })
+  return Object.entries(readLearning(before).records).flatMap(([id, record]) =>
+    next[id]?.resets === record.resets ? [] : [id],
+  )
 }
 
 /** Progress of two tabs together: nothing learned in one of them is lost, a reset in one of them stays a reset. */
@@ -195,7 +195,8 @@ export const useLearningStore = defineStore('learning', () => {
     records.value[stageId] = { ...emptyRecord(), resets: recordOf(stageId).resets + 1 }
   }
   function reset() {
-    records.value = {}
+    // Empty records stay: their counters tell the other tabs that it was a reset.
+    for (const id of Object.keys(records.value)) resetStage(id as StageId)
     lastPlace.value = null
   }
 

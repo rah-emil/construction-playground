@@ -349,7 +349,9 @@ describe('two tabs', () => {
     b.project.setParams({ width: 11 })
     await b.persistence.flush()
     const { project, learning } = (await getRaw()).sections
-    expect(learning!.records).toEqual({})
+    expect(learning!.records).toMatchObject({
+      '17-foundation': { steps: [], tasks: {}, quiz: null, skipped: false, resets: 1 },
+    })
     expect(project!.params).toMatchObject({ length: 15, width: 11 })
     await a.persistence.close()
     await b.persistence.close()
@@ -490,14 +492,15 @@ describe('a stage reset in one tab', () => {
     },
   )
 
-  it('clears unfinished answers even if the stage had only ticks', async () => {
+  it.each(['the stage', 'everything'])('clears unfinished answers after only ticks: %s', async (what) => {
     const a = await openTab()
     tick(a.learning, lessonStub(), 'one')
     await a.persistence.flush()
     const b = await openTab()
     const drafts = useDraftsStore()
     drafts.open('17-foundation/quiz', () => ({ answers: [1] }))
-    a.learning.resetStage('17-foundation')
+    if (what === 'everything') a.learning.reset()
+    else a.learning.resetStage('17-foundation')
     a.learning.visit(lessonStub(), 'one')
     await a.persistence.flush()
     await vi.waitFor(() => expect(b.learning.records['17-foundation']!.steps).toEqual([]))

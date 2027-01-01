@@ -1,9 +1,10 @@
 <script setup lang="ts">
 /** Tasks of the stage, one open at a time: an open task may change the picture on the scene. */
 import { ChevronDown } from '@lucide/vue'
-import { computed, onBeforeUnmount, ref } from 'vue'
+import { computed, onBeforeUnmount } from 'vue'
 import EmptyState from '@/components/ui/EmptyState.vue'
 import StageTaskCard from '@/components/tasks/StageTaskCard.vue'
+import { useDraft } from '@/composables/useDraft'
 import { useLearningStore } from '@/stores/learning'
 import { useLessonStore } from '@/stores/lesson'
 
@@ -11,7 +12,8 @@ const lesson = useLessonStore()
 const learning = useLearningStore()
 const tasks = computed(() => lesson.stage!.module.tasks)
 const solved = computed(() => learning.recordOf(lesson.stage!.manifest.id).tasks)
-const openId = ref<string | null>(null)
+/** Kept with the answers: the page must be as long as it was for its reading place to be right. */
+const { openId } = useDraft('task-open', () => ({ openId: null as string | null }))
 
 // The picture of a task must not stay on the scene after leaving it.
 function toggle(id: string) {
