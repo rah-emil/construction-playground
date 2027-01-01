@@ -56,7 +56,12 @@ const sources = computed(() =>
       <div v-if="sources.length" class="text-ink-2">
         <dt class="inline">Источники:</dt>
         <dd v-for="source in sources" :key="source.id" class="ml-1 inline">
-          <button type="button" class="link" :title="source.title" @click="ui.openReference(source.id)">
+          <button
+            type="button"
+            class="link"
+            :title="source.title"
+            @click="ui.note = { kind: 'source', id: source.id }"
+          >
             [{{ source.number }}]
           </button>
         </dd>

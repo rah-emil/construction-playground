@@ -77,22 +77,41 @@ describe('model cache', () => {
 })
 
 describe('learning', () => {
-  it('counts steps, tasks and the quiz', () => {
+  it('counts only the steps ticked by hand', () => {
     const learning = useLearningStore()
     const stage = lessonStub()
     const { id } = stage.manifest
+    for (const step of [null, 'one', 'two', 'summary']) learning.visit(stage, step)
+    expect(learning.recordOf(id).steps).toEqual([])
     expect(learning.stateOf(id)).toBe('new')
-    learning.visit(stage, null)
-    learning.visit(stage, null)
-    expect(learning.fraction(id)).toBeCloseTo(1 / 5)
-    learning.visit(stage, 'one')
-    learning.visit(stage, 'two')
-    learning.recordTask(id, 'order', false)
-    expect(learning.fraction(id)).toBeCloseTo(3 / 5)
-    learning.recordTask(id, 'order', true)
-    learning.recordQuiz(id, { answers: [1], right: 1, total: 1, passed: true })
+
+    learning.tickStep(id, 'one', true)
+    learning.tickStep(id, 'one', true)
+    expect(learning.fraction(id)).toBeCloseTo(1 / 4)
+    expect(learning.stateOf(id)).toBe('started')
+    learning.tickStep(id, 'one', false)
+    expect(learning.stateOf(id)).toBe('new')
+
+    for (const step of ['overview', 'one', 'two', 'summary']) learning.tickStep(id, step, true)
     expect(learning.stateOf(id)).toBe('done')
     expect(learning.overall).toBeCloseTo(1 / STAGES.length)
+  })
+
+  it('shows a stage with answers as started, but does not count them', () => {
+    const learning = useLearningStore()
+    const { id } = lessonStub().manifest
+    learning.recordTask(id, 'order', true)
+    expect(learning.stateOf(id)).toBe('started')
+    expect(learning.fraction(id)).toBe(0)
+  })
+
+  it('forgets ticks of steps that the lesson does not have any more', () => {
+    const learning = useLearningStore()
+    const stage = lessonStub()
+    learning.tickStep(stage.manifest.id, 'removed', true)
+    learning.tickStep(stage.manifest.id, 'two', true)
+    learning.visit(stage, null)
+    expect(learning.recordOf(stage.manifest.id).steps).toEqual(['two'])
   })
 
   it('does not take credit away after a worse repeat, but a reset does', () => {

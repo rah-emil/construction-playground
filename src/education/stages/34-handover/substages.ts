@@ -205,6 +205,7 @@ export const substages: Substage[] = [
         consequence: 'Трубу на стройке сдвинули на 40 см, и саморез попадёт именно в неё.',
       },
     ],
+    operations: ['handover.tests'],
     view: {
       at: { operation: 'handover.tests' },
       layers: ['plumbing', 'sewer', 'electrical', 'low-current', 'hvac', 'walls', 'foundation'],

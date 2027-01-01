@@ -4,26 +4,33 @@ import { computed, ref } from 'vue'
 import type { LoadedStage, StageId } from '@/domain/education'
 import { STAGES } from '@/education'
 import { isRecord } from '@/services/json'
+import { OVERVIEW, SUMMARY } from '@/services/lessonText'
 import { mergeRecords, mergeSets, mergeValue } from '@/services/merge'
 import { isPassed } from '@/services/tasks'
 
-/** Step id of the lesson overview, the one before the first substage. */
-export const OVERVIEW = 'overview'
-
 export interface StageRecord {
-  /** Viewed steps: OVERVIEW and substage ids. */
+  /** Steps the learner has ticked: OVERVIEW, substage ids and SUMMARY. Opening a step never ticks it. */
   steps: string[]
   /** Task id -> solved at least once. Tried but not solved = false. */
   tasks: Record<string, boolean>
   quiz: { answers: (number | null)[]; right: number; total: number; passed: boolean } | null
-  /** Steps + tasks + quiz; 0 until the lesson has been opened once. */
+  /** Number of steps that can be ticked; 0 until the lesson has been opened once. */
   parts: number
-  /** The learner knows it already and skips the checks. */
+  /** The learner knows it already and skips the stage. */
   skipped: boolean
+  /** How many times the stage was reset: tells a reset from a tick taken off when two tabs are merged. */
+  resets: number
 }
 export type StageState = 'new' | 'started' | 'done' | 'skipped'
 
-const emptyRecord = (): StageRecord => ({ steps: [], tasks: {}, quiz: null, parts: 0, skipped: false })
+const emptyRecord = (): StageRecord => ({
+  steps: [],
+  tasks: {},
+  quiz: null,
+  parts: 0,
+  skipped: false,
+  resets: 0,
+})
 
 function readRecord(value: unknown): StageRecord {
   const record = emptyRecord()
@@ -47,6 +54,7 @@ function readRecord(value: unknown): StageRecord {
   }
   record.parts = Number(value.parts) || 0
   record.skipped = value.skipped === true
+  record.resets = Number(value.resets) || 0
   return record
 }
 
@@ -98,25 +106,20 @@ function mergeStage(
     tasks: mergeRecords(base.tasks, a.tasks, b.tasks, (_, x, y) => x || y),
     quiz: mergeValue(base.quiz, a.quiz, b.quiz, betterQuiz),
     // The size of the lesson, not something learned.
-    parts: mine && theirs ? mergeValue(base.parts, a.parts, b.parts) : a.parts || b.parts,
+    parts: mergeValue(base.parts, a.parts || b.parts, b.parts || a.parts),
     skipped: mergeValue(base.skipped, a.skipped, b.skipped),
+    resets: Math.max(a.resets, b.resets),
   }
   const empty = !merged.steps.length && !Object.keys(merged.tasks).length && !merged.quiz && !merged.skipped
   return empty && !(mine && theirs) ? undefined : merged
 }
 
-/** Stages whose progress in `before` is gone in `after`: they were reset. */
+/** Stages that were reset between `before` and `after`. */
 export function resetStages(before: unknown, after: unknown): string[] {
   const next = readLearning(after).records
-  return Object.entries(readLearning(before).records).flatMap(([id, record]) => {
-    const now = next[id]
-    const kept =
-      now &&
-      record.steps.every((step) => now.steps.includes(step)) &&
-      Object.keys(record.tasks).every((task) => task in now.tasks) &&
-      (!record.quiz || now.quiz)
-    return kept ? [] : [id]
-  })
+  return Object.entries(readLearning(before).records).flatMap(([id, record]) =>
+    next[id]?.resets === record.resets ? [] : [id],
+  )
 }
 
 /** Progress of two tabs together: nothing learned in one of them is lost, a reset in one of them stays a reset. */
@@ -142,16 +145,15 @@ export const useLearningStore = defineStore('learning', () => {
     const record = recordOf(stageId)
     if (record.skipped) return 1
     if (!record.parts) return 0
-    const done =
-      record.steps.length + Object.values(record.tasks).filter(Boolean).length + (record.quiz?.passed ? 1 : 0)
-    return Math.min(1, done / record.parts)
+    return Math.min(1, record.steps.length / record.parts)
   }
   function stateOf(stageId: string): StageState {
     const record = records.value[stageId]
     if (!record) return 'new'
     if (record.skipped) return 'skipped'
     const share = fraction(stageId)
-    return share >= 1 ? 'done' : share > 0 ? 'started' : 'new'
+    if (share >= 1) return 'done'
+    return share > 0 || record.quiz || Object.keys(record.tasks).length ? 'started' : 'new'
   }
   const overall = computed(
     () => STAGES.reduce((sum, stage) => sum + fraction(stage.id), 0) / Math.max(1, STAGES.length),
@@ -163,15 +165,18 @@ export const useLearningStore = defineStore('learning', () => {
   function visit(stage: LoadedStage, substageId: string | null) {
     const { id } = stage.manifest
     const record = editRecord(id)
-    const steps = [OVERVIEW, ...stage.module.substages.map((substage) => substage.id)]
+    const steps = [OVERVIEW, ...stage.module.substages.map((substage) => substage.id), SUMMARY]
     // The lesson may have changed since the last visit: forget steps and tasks that no longer exist.
     record.steps = record.steps.filter((step) => steps.includes(step))
     const taskIds = new Set(stage.module.tasks.map((task) => task.id))
     record.tasks = Object.fromEntries(Object.entries(record.tasks).filter(([task]) => taskIds.has(task)))
-    record.parts = steps.length + taskIds.size + (stage.quiz.length > 0 ? 1 : 0)
-    const step = substageId ?? OVERVIEW
-    if (steps.includes(step) && !record.steps.includes(step)) record.steps.push(step)
+    record.parts = steps.length
     lastPlace.value = { stageId: id, substageId }
+  }
+  function tickStep(stageId: string, step: string, done: boolean) {
+    const record = editRecord(stageId)
+    record.steps = record.steps.filter((item) => item !== step)
+    if (done) record.steps.push(step)
   }
   function recordTask(stageId: StageId, taskId: string, solved: boolean) {
     const record = editRecord(stageId)
@@ -187,10 +192,11 @@ export const useLearningStore = defineStore('learning', () => {
     record.skipped = !record.skipped
   }
   function resetStage(stageId: StageId) {
-    delete records.value[stageId]
+    records.value[stageId] = { ...emptyRecord(), resets: recordOf(stageId).resets + 1 }
   }
   function reset() {
-    records.value = {}
+    // Empty records stay: their counters tell the other tabs that it was a reset.
+    for (const id of Object.keys(records.value)) resetStage(id as StageId)
     lastPlace.value = null
   }
 
@@ -212,6 +218,7 @@ export const useLearningStore = defineStore('learning', () => {
     fraction,
     stateOf,
     visit,
+    tickStep,
     recordTask,
     recordQuiz,
     toggleSkipped,

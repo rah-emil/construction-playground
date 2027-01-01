@@ -126,7 +126,7 @@ export class TheoryRenderer {
     used.add(best.id)
     const id = encodeURIComponent(best.id)
     const word = this.escape(text.slice(best.start, best.end))
-    const html = `<a class="term" href="#/glossary/${id}" data-term="${id}">${word}</a>`
+    const html = `<a class="term" href="#/glossary/${id}" data-term="${id}" target="_blank" rel="noopener">${word}</a>`
     const before: Part[] = best.start > 0 ? [{ text: text.slice(0, best.start) }] : []
     return [...before, { html }, ...this.splitTerms(text.slice(best.end), used)]
   }

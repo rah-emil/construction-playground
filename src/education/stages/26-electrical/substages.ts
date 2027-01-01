@@ -40,6 +40,7 @@ export const substages: Substage[] = [
         consequence: 'Плёнка отделяет бетон от грунта, и ожидаемого контакта нет.',
       },
     ],
+    operations: ['earth.ring-electrode', 'fnd.earthing'],
     view: {
       at: { operation: 'fnd.earthing' },
       layers: ['electrical', 'foundation', 'waterproofing', 'rebar'],
@@ -207,6 +208,7 @@ export const substages: Substage[] = [
         consequence: 'Перегородка ослабнет, а в колонне можно задеть арматуру.',
       },
     ],
+    operations: ['mep.cables'],
     view: {
       at: { operation: 'mep.cables' },
       layers: ['electrical', 'partitions', 'walls'],
@@ -257,6 +259,7 @@ export const substages: Substage[] = [
         consequence: 'Комната яркая и плоская, глаза слепит, а на столешнице всё равно тень.',
       },
     ],
+    operations: ['fit.electrical'],
     view: {
       at: { operation: 'fit.electrical' },
       layers: ['partitions', 'furniture', 'finishes', 'foundation', 'walls', 'frame'],
@@ -284,6 +287,7 @@ export const substages: Substage[] = [
           'В сигнале появляются помехи, а повреждение одного кабеля становится опасным для другого.',
       },
     ],
+    operations: ['mep.low-current'],
     view: {
       at: { operation: 'mep.low-current' },
       layers: ['low-current', 'partitions', 'walls', 'foundation'],

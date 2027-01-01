@@ -13,7 +13,7 @@ for (const stage of stages)
     await page.waitForFunction(() => window.__cp?.ready === true)
     await expect(page.getByTestId('theory')).toContainText(/\S{4,}/)
     const next = page.getByTestId('substage-next')
-    for (let step = 0; step < 15 && (await next.isEnabled()); step++) {
+    for (let step = 0; step < 20 && (await next.isEnabled()); step++) {
       await next.click()
       await expect.poll(() => page.evaluate(() => window.__cp!.stats()!.meshes)).toBeGreaterThan(0)
     }

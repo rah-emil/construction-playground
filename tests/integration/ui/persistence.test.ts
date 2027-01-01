@@ -1,3 +1,4 @@
+import type { LoadedStage } from '@/domain/education'
 import 'fake-indexeddb/auto'
 import { IDBFactory } from 'fake-indexeddb'
 import { openDB } from 'idb'
@@ -34,6 +35,12 @@ beforeEach(() => {
 })
 afterEach(() => vi.unstubAllGlobals())
 
+/** Opens a step and ticks it, as the learner does. */
+function tick(learning: ReturnType<typeof useLearningStore>, stage: LoadedStage, step: string) {
+  learning.visit(stage, step)
+  learning.tickStep(stage.manifest.id, step, true)
+}
+
 describe('migrate', () => {
   it('runs the chain step by step', () => {
     const migrations = {
@@ -55,8 +62,24 @@ describe('migrate', () => {
     expect(() => migrate('text')).toThrow()
     expect(() => migrate({ sections: {} })).toThrow()
     expect(() => migrate({ version: SCHEMA_VERSION + 1, sections: {} })).toThrow(/новой версией/)
-    expect(() => migrate({ version: SCHEMA_VERSION - 1, sections: {} })).toThrow(/Нет перехода/)
+    expect(() => migrate({ version: 0, sections: {} })).toThrow(/Нет перехода/)
     expect(() => migrate({ version: SCHEMA_VERSION })).toThrow(/нет данных/)
+  })
+
+  it('forgets the steps that version 1 marked by itself and keeps the answers', () => {
+    const quiz = { answers: [1], right: 1, total: 1, passed: true }
+    const record = { steps: ['overview', 'one'], tasks: { order: true }, quiz, parts: 5, skipped: false }
+    const sections = {
+      project: { params: { length: 17 } },
+      learning: { records: { '17-foundation': record, broken: 5 }, lastPlace: null },
+      ui: { leftOpen: false, tab: 'quiz' },
+    }
+    expect(migrate({ version: 1, sections }).sections).toEqual({
+      project: { params: { length: 17 } },
+      learning: { records: { '17-foundation': { ...record, steps: [] }, broken: 5 }, lastPlace: null },
+      ui: { leftOpen: false },
+    })
+    expect(() => migrate({ version: 1, sections: { learning: null, ui: 'x' } })).not.toThrow()
   })
 })
 
@@ -97,7 +120,7 @@ describe('stores and storage together', () => {
     useProjectStore().setParams({ length: 16 })
     useProjectStore().setSoil('sand')
     useProjectStore().saveVariant('Большой дом')
-    useLearningStore().visit(lessonStub(), 'one')
+    tick(useLearningStore(), lessonStub(), 'one')
     await nextTick()
     await persistence.flush()
     await persistence.close()
@@ -109,7 +132,7 @@ describe('stores and storage together', () => {
     expect(useProjectStore().environment.soilId).toBe('sand')
     expect(useProjectStore().saved.map((variant) => variant.name)).toEqual(['Большой дом'])
     expect(useLearningStore().lastPlace).toEqual({ stageId: '17-foundation', substageId: 'one' })
-    expect(useLearningStore().fraction('17-foundation')).toBeCloseTo(1 / 5)
+    expect(useLearningStore().fraction('17-foundation')).toBeCloseTo(1 / 4)
     await next.close()
   })
 
@@ -143,7 +166,7 @@ describe('stores and storage together', () => {
           environment: { climateId: 'mars', soilId: 'sand', site: null },
         },
         learning: { records: { '17-foundation': { steps: 'x', skipped: true }, broken: 5 }, lastPlace: 4 },
-        ui: { tab: 'unknown' },
+        ui: { leftOpen: 'yes', rightOpen: false },
       },
     })
     const persistence = usePersistenceStore()
@@ -153,7 +176,7 @@ describe('stores and storage together', () => {
     expect(project.environment.soilId).toBe('sand')
     expect(project.context.environment.climate.id).toBe(project.environment.climateId)
     expect(useLearningStore().stateOf('17-foundation')).toBe('skipped')
-    expect(useUiStore().tab).toBe('theory')
+    expect(useUiStore()).toMatchObject({ leftOpen: true, rightOpen: false })
     await persistence.close()
   })
 })
@@ -205,7 +228,7 @@ describe('a database that opens late', () => {
       sections: {
         project: { params: { length: 17 } },
         learning: { records: { '19-concrete-frame': { steps: ['overview'], tasks: { t: true }, parts: 4 } } },
-        ui: { tab: 'quiz' },
+        ui: { leftOpen: false },
       },
     })
     const release = slowIndexedDB(factory)
@@ -214,7 +237,7 @@ describe('a database that opens late', () => {
     expect(ui.notice).toMatch(/только в этой вкладке/)
 
     project.setParams({ width: 11 })
-    learning.visit(lessonStub(), 'one')
+    tick(learning, lessonStub(), 'one')
     await nextTick()
     void persistence.flush()
     release()
@@ -223,7 +246,7 @@ describe('a database that opens late', () => {
     expect(project.params).toMatchObject({ length: 17, width: 11 })
     expect(learning.records['19-concrete-frame']!.tasks).toEqual({ t: true })
     expect(learning.records['17-foundation']!.steps).toEqual(['one'])
-    expect(ui.tab).toBe('quiz')
+    expect(ui.leftOpen).toBe(false)
     expect(ui.notice).toBeNull()
     await vi.waitFor(async () => {
       vi.stubGlobal('indexedDB', factory)
@@ -255,12 +278,12 @@ describe('two tabs', () => {
 
   it('keep the progress of both, whoever saves last', async () => {
     const [a, b] = [await openTab(), await openTab()]
-    a.learning.visit(lessonStub(), 'one')
+    tick(a.learning, lessonStub(), 'one')
     a.learning.recordTask('17-foundation', 'order', true)
     a.learning.recordQuiz('17-foundation', quiz(3))
     a.project.setParams({ length: 16 })
     a.project.saveVariant('А')
-    b.learning.visit(lessonStub(), 'two')
+    tick(b.learning, lessonStub(), 'two')
     b.learning.recordTask('17-foundation', 'order', false)
     b.learning.recordQuiz('17-foundation', quiz(1))
     b.learning.toggleSkipped('05-survey-relief')
@@ -284,23 +307,40 @@ describe('two tabs', () => {
     await b.persistence.close()
   })
 
-  it('show the changes of each other, but keep their own open tab', async () => {
+  it('show the changes of each other, but keep their own panels', async () => {
     const [a, b] = [await openTab(), await openTab()]
-    b.ui.tab = 'estimate'
-    a.ui.tab = 'quiz'
+    b.ui.leftOpen = false
+    a.ui.rightOpen = false
     a.project.setParams({ length: 16 })
-    a.learning.visit(lessonStub(), 'one')
+    tick(a.learning, lessonStub(), 'one')
     await a.persistence.flush()
     await vi.waitFor(() => expect(b.project.params.length).toBe(16))
     expect(b.learning.records['17-foundation']!.steps).toEqual(['one'])
-    expect(b.ui.tab).toBe('estimate')
+    expect(b.ui).toMatchObject({ leftOpen: false, rightOpen: true })
+    await a.persistence.close()
+    await b.persistence.close()
+  })
+
+  it('take a tick off in both', async () => {
+    const a = await openTab()
+    tick(a.learning, lessonStub(), 'one')
+    tick(a.learning, lessonStub(), 'two')
+    await a.persistence.flush()
+    const b = await openTab()
+    const drafts = useDraftsStore() // the active pinia is the one of tab B
+    drafts.open('17-foundation/quiz', () => ({ answers: [1] }))
+    a.learning.tickStep('17-foundation', 'one', false)
+    await a.persistence.flush()
+    await vi.waitFor(() => expect(b.learning.records['17-foundation']!.steps).toEqual(['two']))
+    // It is not a reset: unfinished answers stay.
+    expect(drafts.open('17-foundation/quiz', () => ({ answers: [] as number[] })).answers).toEqual([1])
     await a.persistence.close()
     await b.persistence.close()
   })
 
   it('do not undo a reset', async () => {
     const first = await openTab()
-    first.learning.visit(lessonStub(), 'one')
+    tick(first.learning, lessonStub(), 'one')
     first.project.setParams({ length: 16 })
     await first.persistence.flush()
     const [a, b] = [first, await openTab()]
@@ -309,7 +349,9 @@ describe('two tabs', () => {
     b.project.setParams({ width: 11 })
     await b.persistence.flush()
     const { project, learning } = (await getRaw()).sections
-    expect(learning!.records).toEqual({})
+    expect(learning!.records).toMatchObject({
+      '17-foundation': { steps: [], tasks: {}, quiz: null, skipped: false, resets: 1 },
+    })
     expect(project!.params).toMatchObject({ length: 15, width: 11 })
     await a.persistence.close()
     await b.persistence.close()
@@ -333,7 +375,7 @@ describe('changes of a page that was closed before the write', () => {
   }
   it('are picked up and removed only after they are saved', async () => {
     const closed = await openTab()
-    closed.learning.visit(lessonStub(), 'one')
+    tick(closed.learning, lessonStub(), 'one')
     await closeUnsaved(closed)
     expect(copies()).toHaveLength(1)
     const next = await openTab()
@@ -347,7 +389,7 @@ describe('changes of a page that was closed before the write', () => {
 
   it('outlive a save of another tab', async () => {
     const [a, b] = [await openTab(), await openTab()]
-    a.learning.visit(lessonStub('21-masonry-walls'), 'one')
+    tick(a.learning, lessonStub('21-masonry-walls'), 'one')
     await closeUnsaved(a)
     b.project.setParams({ width: 11 })
     await b.persistence.flush()
@@ -360,8 +402,8 @@ describe('changes of a page that was closed before the write', () => {
 
   it('are kept for every one of several tabs', async () => {
     const [a, b] = [await openTab(), await openTab()]
-    a.learning.visit(lessonStub('21-masonry-walls'), 'one')
-    b.learning.visit(lessonStub('19-concrete-frame'), 'two')
+    tick(a.learning, lessonStub('21-masonry-walls'), 'one')
+    tick(b.learning, lessonStub('19-concrete-frame'), 'two')
     await closeUnsaved(a, b)
     expect(copies()).toHaveLength(2)
     const next = await openTab()
@@ -383,9 +425,9 @@ describe('changes of a page that was closed before the write', () => {
 
   it('are complete even if the database they were based on is lost', async () => {
     const tab = await openTab()
-    tab.learning.visit(lessonStub(), 'one')
+    tick(tab.learning, lessonStub(), 'one')
     await tab.persistence.flush()
-    tab.learning.visit(lessonStub(), 'two')
+    tick(tab.learning, lessonStub(), 'two')
     await closeUnsaved(tab)
     vi.stubGlobal('indexedDB', new IDBFactory())
     const next = await openTab()
@@ -420,7 +462,7 @@ describe('a stage reset in one tab', () => {
   const quiz = (right: number, passed: boolean) => ({ answers: [right], right, total: 3, passed })
   async function twoTabs() {
     const a = await openTab()
-    a.learning.visit(lessonStub(), 'one')
+    tick(a.learning, lessonStub(), 'one')
     a.learning.recordTask('17-foundation', 'order', true)
     a.learning.recordQuiz('17-foundation', quiz(3, true))
     await a.persistence.flush()
@@ -432,16 +474,40 @@ describe('a stage reset in one tab', () => {
     async (order) => {
       const [a, b] = await twoTabs()
       a.learning.resetStage('17-foundation')
-      b.learning.visit(lessonStub(), 'two')
+      tick(b.learning, lessonStub(), 'two')
       b.learning.recordQuiz('17-foundation', quiz(1, false))
       for (const tab of order === 'reset first' ? [a, b] : [b, a]) await tab.persistence.flush()
       expect((await getRaw()).sections.learning!.records).toEqual({
-        '17-foundation': { steps: ['two'], tasks: {}, quiz: quiz(1, false), parts: 5, skipped: false },
+        '17-foundation': {
+          steps: ['two'],
+          tasks: {},
+          quiz: quiz(1, false),
+          parts: 4,
+          skipped: false,
+          resets: 1,
+        },
       })
       await a.persistence.close()
       await b.persistence.close()
     },
   )
+
+  it.each(['the stage', 'everything'])('clears unfinished answers after only ticks: %s', async (what) => {
+    const a = await openTab()
+    tick(a.learning, lessonStub(), 'one')
+    await a.persistence.flush()
+    const b = await openTab()
+    const drafts = useDraftsStore()
+    drafts.open('17-foundation/quiz', () => ({ answers: [1] }))
+    if (what === 'everything') a.learning.reset()
+    else a.learning.resetStage('17-foundation')
+    a.learning.visit(lessonStub(), 'one')
+    await a.persistence.flush()
+    await vi.waitFor(() => expect(b.learning.records['17-foundation']!.steps).toEqual([]))
+    expect(drafts.open('17-foundation/quiz', () => ({ answers: [] as number[] })).answers).toEqual([])
+    await a.persistence.close()
+    await b.persistence.close()
+  })
 
   it('clears the unfinished answers of that stage in the other one', async () => {
     const [a, b] = await twoTabs()

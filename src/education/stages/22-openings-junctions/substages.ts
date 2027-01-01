@@ -58,6 +58,7 @@ export const substages: Substage[] = [
         consequence: 'Маленький кусок раскрошится: сила в этом месте больше, чем в обычном ряду.',
       },
     ],
+    operations: ['walls.lintels'],
     view: {
       at: { operation: 'walls.lintels' },
       layers: [...SHELL],
@@ -115,6 +116,7 @@ export const substages: Substage[] = [
         consequence: 'Балка обопрётся на стену. Блоки выкрошатся, штукатурка треснет полосой под потолком.',
       },
     ],
+    operations: ['walls.junctions'],
     view: {
       at: { operation: 'walls.junctions' },
       layers: [...SHELL],

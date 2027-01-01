@@ -18,6 +18,7 @@ export const substages: Substage[] = [
         consequence: 'Унитаз не встаёт на своё место, и новый пол приходится долбить.',
       },
     ],
+    operations: ['ug.sleeves'],
     view: {
       at: { operation: 'ug.sleeves' },
       layers: ['foundation', 'sewer', 'plumbing'],
@@ -159,6 +160,7 @@ export const substages: Substage[] = [
         consequence: 'Слой отходит пузырями, вода гуляет за ним.',
       },
     ],
+    operations: ['ug.waterproof'],
     view: {
       at: { operation: 'ug.waterproof' },
       layers: ['soil', 'earthworks', 'foundation', 'waterproofing', 'rebar'],
@@ -247,6 +249,7 @@ export const substages: Substage[] = [
         consequence: 'Он намокает, сминается грунтом и перестаёт утеплять.',
       },
     ],
+    operations: ['ug.insulate'],
     view: {
       at: { operation: 'ug.insulate' },
       layers: ['soil', 'earthworks', 'foundation', 'waterproofing', 'insulation'],
@@ -273,6 +276,7 @@ export const substages: Substage[] = [
         consequence: 'Через год отмостка и крыльцо проседают, вода стоит у стены.',
       },
     ],
+    operations: ['ug.backfill'],
     view: {
       at: { operation: 'ug.backfill' },
       layers: ['soil', 'earthworks', 'foundation', 'waterproofing', 'insulation'],
@@ -304,6 +308,7 @@ export const substages: Substage[] = [
         consequence: 'Новую плитку снимают полосой, и след от траншеи виден годами.',
       },
     ],
+    operations: ['ug.connections'],
     view: {
       at: { operation: 'ug.connections' },
       layers: ['foundation', 'sewer', 'plumbing', 'electrical', 'walls', 'soil'],

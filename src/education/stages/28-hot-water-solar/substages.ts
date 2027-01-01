@@ -81,6 +81,7 @@ export const substages: Substage[] = [
         consequence: 'Панель работает как крыло, и незакреплённый ряд срывает.',
       },
     ],
+    operations: ['solar.supports'],
     view: {
       at: { operation: 'solar.supports' },
       layers: ['solar', 'slab', 'frame', 'roof', 'foundation', 'walls'],
@@ -139,6 +140,7 @@ export const substages: Substage[] = [
         consequence: 'Расширению воды некуда деться, и давление рвёт бак.',
       },
     ],
+    operations: ['solar.thermal'],
     view: {
       at: { operation: 'solar.thermal' },
       layers: ROOF,
@@ -189,6 +191,7 @@ export const substages: Substage[] = [
         consequence: 'Ряды затеняют друг друга, а до треснувшей панели или протечки не добраться.',
       },
     ],
+    operations: ['solar.pv'],
     view: {
       at: { operation: 'solar.pv' },
       layers: ROOF,

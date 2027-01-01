@@ -4,6 +4,7 @@ import { computed, ref, shallowRef, watch } from 'vue'
 import type { LoadedStage, StageId, StageView } from '@/domain/education'
 import { STAGES, getStage, loadStage } from '@/education'
 import { evaluateRules } from '@/environment'
+import { OVERVIEW, SUMMARY, splitTheory } from '@/services/lessonText'
 import type { SceneRequest } from '@/services/scenePlan'
 import { useDraftsStore } from './drafts'
 import { useLearningStore } from './learning'
@@ -22,13 +23,18 @@ export const useLessonStore = defineStore('lesson', () => {
   const stage = shallowRef<LoadedStage | null>(null)
   const status = ref<'idle' | 'loading' | 'ready' | 'error'>('idle')
   const playing = ref(false)
-  /** Picture requested by an open task; dropped when the step or the tab changes. */
+  /** Picture requested by an open task; dropped when the step changes or the task is closed. */
   const taskView = shallowRef<{ key: string; view: StageView } | null>(null)
 
   const manifest = computed(() => (stageId.value ? (getStage(stageId.value) ?? null) : null))
   const steps = computed(() => [
     { id: null, title: 'Обзор этапа' },
-    ...(stage.value?.module.substages.map(({ id, title }) => ({ id, title })) ?? []),
+    ...(stage.value
+      ? [
+          ...stage.value.module.substages.map(({ id, title }) => ({ id, title })),
+          { id: SUMMARY, title: 'Итоги этапа' },
+        ]
+      : []),
   ])
   const stepIndex = computed(() =>
     Math.max(
@@ -39,6 +45,10 @@ export const useLessonStore = defineStore('lesson', () => {
   const substage = computed(
     () => stage.value?.module.substages.find((item) => item.id === substageId.value) ?? null,
   )
+  /** The open step under the name its tick and its theory are kept by. */
+  const stepKey = computed(() => steps.value[stepIndex.value]?.id ?? OVERVIEW)
+  const nextStep = computed(() => steps.value[stepIndex.value + 1] ?? null)
+  const theory = computed(() => splitTheory(stage.value?.theory ?? ''))
   const stagePosition = computed(() => STAGES.findIndex((item) => item.id === stageId.value))
   const nextStage = computed(() => STAGES[stagePosition.value + 1] ?? null)
   const previousStage = computed(() => STAGES[stagePosition.value - 1] ?? null)
@@ -57,14 +67,15 @@ export const useLessonStore = defineStore('lesson', () => {
     }
     const { module } = stage.value
     const view = taskView.value?.view ?? substage.value?.view ?? module.view
-    const key = taskView.value?.key ?? substage.value?.id ?? ''
+    const key = taskView.value?.key ?? substageId.value ?? ''
     return { key: `${stageId.value}/${key}`, view, overlays: module.overlays, ...common }
   })
   watch(request, (next) => next && scene.show(next), { immediate: true })
 
   async function open(id: StageId, substage: string | null) {
     active.value = true
-    taskView.value = null
+    // A click on the link of the open page keeps its open task.
+    if (id !== stageId.value || substage !== substageId.value) taskView.value = null
     const sameStage = stage.value?.manifest.id === id
     stageId.value = id
     substageId.value = substage
@@ -73,8 +84,7 @@ export const useLessonStore = defineStore('lesson', () => {
       await load()
     }
     if (stage.value?.manifest.id !== id) return
-    if (substage && !stage.value.module.substages.some((item) => item.id === substage))
-      substageId.value = null
+    if (!steps.value.some((step) => step.id === substage)) substageId.value = null
     learning.visit(stage.value, substageId.value)
   }
   async function load() {
@@ -100,6 +110,13 @@ export const useLessonStore = defineStore('lesson', () => {
     playing.value = false
     taskView.value = null
   }
+  /** Ticks the step on or off. */
+  function tickStep(step: string, done: boolean) {
+    if (!stage.value) return
+    // Another tab may have reset everything: the record with the number of steps must be there.
+    learning.visit(stage.value, substageId.value)
+    learning.tickStep(stage.value.manifest.id, step, done)
+  }
   function resetStage() {
     if (!stage.value) return
     learning.resetStage(stage.value.manifest.id)
@@ -121,12 +138,17 @@ export const useLessonStore = defineStore('lesson', () => {
     steps,
     stepIndex,
     substage,
+    stepKey,
+    nextStep,
+    theory,
     nextStage,
     previousStage,
     rules,
+    taskView,
     open,
     retry,
     leave,
+    tickStep,
     resetStage,
     showTaskView,
   }

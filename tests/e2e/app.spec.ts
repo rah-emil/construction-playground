@@ -107,8 +107,8 @@ test('changes climate and soil independently', async ({ page }) => {
 })
 
 test('solves a task and a quiz, keeps the progress after a reload', async ({ page }) => {
-  await open(page, '/learn/17-foundation')
-  await id(page, 'tab-task').click()
+  await open(page, '/learn/17-foundation/summary')
+  await id(page, 'task-open-0').click()
   await id(page, 'task-option-more-gravel').click()
   await id(page, 'task-check').click()
   await expect(id(page, 'task-result')).toContainText('просядет')
@@ -117,7 +117,7 @@ test('solves a task and a quiz, keeps the progress after a reload', async ({ pag
   await id(page, 'task-check').click()
   await expect(id(page, 'task-result')).toContainText('Проект рассчитан на другой грунт')
 
-  await id(page, 'tab-quiz').click()
+  await id(page, 'step-done').check()
   const correct = [1, 2, 1, 0, 2, 0]
   for (const [question, option] of correct.entries())
     await id(page, `quiz-option-${question}-${option}`).click()
@@ -138,10 +138,10 @@ test('two tabs keep the progress of both', async ({ page, context }) => {
   await open(other, '/learn/19-concrete-frame')
   const stateOf = (tab: Page, stage: string) => id(tab, `stage-link-${stage}`).locator('.bubble')
 
-  await id(page, 'substage-next').click()
+  await id(page, 'tick-gravel').check()
   // The other tab shows it without a reload, then saves its own progress on top.
   await expect(stateOf(other, '17-foundation')).toHaveAttribute('data-state', 'started')
-  await id(other, 'substage-next').click()
+  await id(other, 'tick-overview').check()
   await expect(stateOf(page, '19-concrete-frame')).toHaveAttribute('data-state', 'started')
   await other.close()
 
@@ -155,9 +155,7 @@ test('two tabs keep the progress of both', async ({ page, context }) => {
 test('saves a change made right before the page is closed', async ({ page }) => {
   await open(page, '/learn/17-foundation')
   await page.waitForTimeout(1000)
-  await id(page, 'tab-task').click()
-  await id(page, 'task-option-stop').click()
-  await id(page, 'task-check').click()
+  await id(page, 'tick-gravel').check()
   const progress = await id(page, 'progress-value').textContent()
   await page.reload()
   await page.waitForFunction(() => window.__cp?.ready === true)
@@ -169,10 +167,66 @@ test('replaces an unknown step in the address', async ({ page }) => {
   await expect(page).toHaveURL(/\/learn\/17-foundation\/?$/)
 })
 
-test('opens a step from the list with its description', async ({ page }) => {
+test('opens a step from the list with its theory and does not tick it', async ({ page }) => {
   await open(page, '/learn/17-foundation')
-  await page.locator('a[href$="/learn/17-foundation/gravel"]').click()
-  await expect(id(page, 'tab-step')).toHaveAttribute('aria-selected', 'true')
+  await page.locator('a[href$="/learn/17-foundation/gravel"]').first().click()
+  await expect(id(page, 'step-title')).toContainText('2. Щебёночная')
+  await expect(id(page, 'theory')).toContainText(/\S{4,}/)
+  await expect(id(page, 'tick-gravel')).not.toBeChecked()
+  await id(page, 'step-done').check()
+  await expect(id(page, 'tick-gravel')).toBeChecked()
+})
+
+test('returns to the same place of a step', async ({ page }) => {
+  await open(page, '/learn/17-foundation/gravel')
+  const body = page.locator('#lesson-body')
+  const place = () => body.evaluate((element) => element.scrollTop)
+  await body.evaluate((element) => (element.scrollTop = 300))
+  await id(page, 'substage-next').click()
+  await expect.poll(place).toBe(0)
+  await id(page, 'substage-prev').click()
+  await expect.poll(place).toBe(300)
+})
+
+test('explains a term in place and opens the glossary in a new tab', async ({ page, context }) => {
+  await open(page, '/learn/17-foundation')
+  await id(page, 'theory').locator('.term').first().click()
+  const [glossary] = await Promise.all([context.waitForEvent('page'), id(page, 'term-open').click()])
+  await expect(glossary).toHaveURL(/\/glossary\//)
+  await expect(page).toHaveURL(/17-foundation/)
+  await expect(id(page, 'lesson-note')).toBeVisible()
+})
+
+test('shows an element over the lesson and returns to it', async ({ page }) => {
+  await open(page, '/learn/17-foundation/gravel')
+  await id(page, 'step-elements').getByRole('button').first().click()
+  await expect(id(page, 'element-card')).toContainText('м³')
+  await id(page, 'element-close').click()
+  await expect(id(page, 'element-card')).toHaveCount(0)
+  await expect(id(page, 'step-panel')).toBeVisible()
+})
+
+test('keeps a find task open when its page is clicked again', async ({ page }) => {
+  await open(page, '/learn/01-house-overview/summary')
+  const summary = page.locator('a[href$="/learn/01-house-overview/summary"]').first()
+  const tasks = page.locator('[data-testid^="task-open-"]')
+  for (let i = 0; i < (await tasks.count()); i++) {
+    await tasks.nth(i).click()
+    if ((await id(page, 'task').getAttribute('data-task-type')) === 'find') break
+  }
+  await expect(id(page, 'task')).toHaveAttribute('data-task-type', 'find')
+  await summary.click()
+  await page.evaluate(() => window.__cp!.pickElement('column.B2'))
+  await expect(id(page, 'element-card')).toHaveCount(0)
+  await expect(id(page, 'task')).toBeVisible()
+})
+
+test('closes the element card by a link to the page under it', async ({ page }) => {
+  await open(page, '/learn/17-foundation')
+  await page.evaluate(() => window.__cp!.pickElement('column.B2'))
+  await expect(id(page, 'element-card')).toBeVisible()
+  await page.locator('a[aria-current="step"]').click()
+  await expect(id(page, 'element-card')).toHaveCount(0)
 })
 
 test('returns the focus when the conditions are closed with Escape', async ({ page }) => {

@@ -1,93 +1,156 @@
 <script setup lang="ts">
-import { computed, nextTick, useTemplateRef, watch, type Component } from 'vue'
+/**
+ * A stage is read page by page: overview, steps, summary. A page is one text from top to bottom, its parts go in the
+ * order of reading. Terms, sources and elements open over the page, so the reader never loses the place.
+ */
+import { ArrowLeft, ArrowRight } from '@lucide/vue'
+import {
+  computed,
+  nextTick,
+  onBeforeUnmount,
+  onMounted,
+  provide,
+  ref,
+  shallowRef,
+  useTemplateRef,
+  watch,
+} from 'vue'
+import { RouterLink } from 'vue-router'
 import EmptyState from '@/components/ui/EmptyState.vue'
 import { STAGE_STATUS_LABELS, stageNumber } from '@/services/format'
+import { OVERVIEW, SUMMARY } from '@/services/lessonText'
 import { useDraftsStore } from '@/stores/drafts'
 import { useLearningStore } from '@/stores/learning'
 import { useLessonStore } from '@/stores/lesson'
-import { LESSON_TABS, useUiStore, type LessonTab } from '@/stores/ui'
+import { useSceneStore } from '@/stores/scene'
+import { useUiStore } from '@/stores/ui'
 import ElementPanel from './ElementPanel.vue'
-import EstimateTab from './EstimateTab.vue'
-import MaterialsTab from './MaterialsTab.vue'
-import MistakesTab from './MistakesTab.vue'
-import QualityTab from './QualityTab.vue'
-import QuizTab from './QuizTab.vue'
-import SourcesTab from './SourcesTab.vue'
-import StepTab from './StepTab.vue'
-import TasksTab from './TasksTab.vue'
-import TheoryTab from './TheoryTab.vue'
-import ToolsTab from './ToolsTab.vue'
-
-const TABS: Record<LessonTab, Component> = {
-  theory: TheoryTab,
-  step: StepTab,
-  mistakes: MistakesTab,
-  task: TasksTab,
-  quiz: QuizTab,
-  quality: QualityTab,
-  element: ElementPanel,
-  materials: MaterialsTab,
-  tools: ToolsTab,
-  estimate: EstimateTab,
-  sources: SourcesTab,
-}
-
-/** Tabs in the first of the two rows; the styles below use the same number. */
-const FIRST_ROW = 6
+import { FEED, type FeedPart } from './FeedSection.vue'
+import LessonNote from './LessonNote.vue'
+import OverviewFeed from './OverviewFeed.vue'
+import { readingPlaces } from './readingPlaces'
+import StepFeed from './StepFeed.vue'
+import SummaryFeed from './SummaryFeed.vue'
 
 const ui = useUiStore()
 const lesson = useLessonStore()
 const learning = useLearningStore()
 const drafts = useDraftsStore()
+const scene = useSceneStore()
 const body = useTemplateRef('body')
+const back = useTemplateRef('back')
 
 const manifest = computed(() => lesson.manifest)
-const marks = computed<Partial<Record<LessonTab, boolean>>>(() => {
-  const { stage } = lesson
-  if (!stage) return {}
-  const record = learning.recordOf(stage.manifest.id)
-  return {
-    task: stage.module.tasks.length > 0 && stage.module.tasks.every((task) => record.tasks[task.id]),
-    quiz: record.quiz?.passed === true,
-  }
-})
-/** The element card and the estimate come from the model and work without the lesson. */
-const needsLesson = computed(() => !['element', 'estimate'].includes(ui.tab))
-/** Tabs of a lesson start anew for another stage and after a reset: they read their drafts once. */
-const tabKey = computed(() =>
-  needsLesson.value ? `${ui.tab}/${lesson.stage?.manifest.id}/${drafts.epoch}` : ui.tab,
+const page = computed(() =>
+  lesson.stepKey === OVERVIEW ? OverviewFeed : lesson.stepKey === SUMMARY ? SummaryFeed : StepFeed,
 )
+const place = computed(() => (lesson.stage ? `${lesson.stage.manifest.id}/${lesson.stepKey}` : null))
 
+/** App.vue hides the panel then: a hidden page has no scroll to read or to set. */
+const shown = computed(() => ui.rightOpen && !ui.maximised)
+// The place in every page is remembered: the old page is measured before it goes, the new one is scrolled when drawn.
+function savePlace(key: string | null) {
+  if (key && body.value) readingPlaces.set(key, body.value.scrollTop)
+}
+watch([place, shown], ([key], [oldKey, wasShown]) => {
+  if (wasShown) savePlace(oldKey)
+  if (key === oldKey) return
+  ui.note = null
+  ui.elementOpen = false
+})
+function restorePlace() {
+  if (!shown.value) return
+  if (place.value) body.value?.scrollTo({ top: readingPlaces.get(place.value) ?? 0 })
+  markCurrent()
+}
+watch([place, shown], restorePlace, { flush: 'post' })
+onMounted(restorePlace)
+onBeforeUnmount(() => {
+  if (shown.value) savePlace(place.value)
+  ui.note = null
+  ui.elementOpen = false
+})
+
+const parts = shallowRef<FeedPart[]>([])
+const currentPart = ref(0)
+provide(FEED, {
+  add(part) {
+    const after = (a: FeedPart, b: FeedPart) =>
+      a.element.compareDocumentPosition(b.element) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1
+    parts.value = [...parts.value, part].sort(after)
+  },
+  remove: (part) => (parts.value = parts.value.filter((item) => item !== part)),
+})
+/** A part is current once its title has come near the top; the last one may be too short to get there. */
+function markCurrent() {
+  const { scrollTop = 0, clientHeight = 0, scrollHeight = 0 } = body.value ?? {}
+  const atEnd = scrollTop > 0 && scrollTop + clientHeight >= scrollHeight - 2
+  currentPart.value = atEnd
+    ? parts.value.length - 1
+    : Math.max(0, parts.value.filter(({ element }) => element.offsetTop <= scrollTop + 60).length - 1)
+}
+function goTo({ element }: FeedPart) {
+  body.value?.scrollTo({ top: element.offsetTop, behavior: 'smooth' })
+  element.querySelector('h2')?.focus({ preventScroll: true })
+}
+
+const ticked = computed(
+  () => !!lesson.stageId && learning.recordOf(lesson.stageId).steps.includes(lesson.stepKey),
+)
+const next = computed(() => {
+  const { nextStep, nextStage, stageId } = lesson
+  if (nextStep)
+    return {
+      place: `${stageId}/${nextStep.id}`,
+      to: `/learn/${stageId}/${nextStep.id}`,
+      title: nextStep.title,
+    }
+  if (!nextStage) return null
+  const title = `этап ${stageNumber(nextStage.id)}, ${nextStage.title}`
+  return { place: `${nextStage.id}/${OVERVIEW}`, to: `/learn/${nextStage.id}`, title }
+})
+
+/** The note takes the bottom of the panel: what was clicked there must stay in sight. */
+let noteOpener: HTMLElement | null = null
 watch(
-  [() => ui.tab, () => lesson.stageId, () => lesson.substageId],
-  async ([tab, stage], [oldTab, oldStage]) => {
+  () => ui.note,
+  async (note, old) => {
+    if (!note) return
+    if (!old || document.activeElement !== document.body) noteOpener = document.activeElement as HTMLElement
     await nextTick()
-    if (tab !== oldTab || stage !== oldStage || tab === 'step') body.value?.scrollTo({ top: 0 })
+    if (body.value?.contains(noteOpener)) noteOpener?.scrollIntoView({ block: 'nearest' })
   },
 )
-
-function onTabKey(event: KeyboardEvent) {
-  const { length } = LESSON_TABS
-  const index = LESSON_TABS.findIndex((tab) => tab.id === ui.tab)
-  // Two rows: the first has one tab more.
-  const otherRow = index < FIRST_ROW ? Math.min(index + FIRST_ROW, length - 1) : index - FIRST_ROW
-  const next = {
-    ArrowRight: index + 1,
-    ArrowLeft: index - 1,
-    ArrowDown: otherRow,
-    ArrowUp: otherRow,
-    Home: 0,
-    End: length - 1,
-  }[event.key]
-  if (next === undefined) return
-  event.preventDefault()
-  ui.tab = LESSON_TABS[(next + length) % length]!.id
-  void nextTick(() => document.getElementById(`tab-${ui.tab}`)?.focus())
+function closeNote() {
+  ui.note = null
+  if (body.value?.contains(noteOpener)) noteOpener?.focus({ preventScroll: true })
+}
+/** Opened from the text, the card takes the focus and gives it back; a click on the model leaves it on the model. */
+let elementOpener: HTMLElement | null = null
+watch(
+  () => ui.elementOpen,
+  async (open) => {
+    if (!open) return
+    const active = document.activeElement as HTMLElement
+    elementOpener = body.value?.contains(active) ? active : null
+    await nextTick()
+    if (elementOpener) back.value?.focus()
+  },
+)
+async function closeElement() {
+  ui.elementOpen = false
+  scene.pick(null)
+  await nextTick()
+  elementOpener?.focus({ preventScroll: true })
+}
+function onEscape() {
+  if (ui.elementOpen) void closeElement()
+  else if (ui.note) closeNote()
 }
 </script>
 
 <template>
-  <div class="flex h-full flex-col">
+  <div class="lesson flex h-full flex-col" @keydown.esc="onEscape">
     <header v-if="manifest" class="flex flex-none items-start gap-2.5 px-4 pt-2.5 pb-2">
       <span class="bubble mt-0.5 size-7!" :data-state="learning.stateOf(manifest.id)">{{
         stageNumber(manifest.id)
@@ -96,90 +159,129 @@ function onTabKey(event: KeyboardEvent) {
         <h1 class="text-lg leading-[21px] font-bold" data-testid="stage-title">{{ manifest.title }}</h1>
         <p class="label mt-0.5">
           {{ manifest.titleEn }} · {{ manifest.durationMin }} мин ·
-          <button type="button" class="link" @click="ui.openTab('sources')">
-            {{ STAGE_STATUS_LABELS[manifest.status].toLowerCase() }}
-          </button>
+          {{ STAGE_STATUS_LABELS[manifest.status].toLowerCase() }}
         </p>
       </div>
     </header>
 
-    <div class="tabs flex-none" role="tablist" aria-label="Содержание этапа" @keydown="onTabKey">
-      <button
-        v-for="tab in LESSON_TABS"
-        :id="`tab-${tab.id}`"
-        :key="tab.id"
-        type="button"
-        role="tab"
-        aria-controls="lesson-body"
-        :aria-selected="ui.tab === tab.id"
-        :tabindex="ui.tab === tab.id ? 0 : -1"
-        :data-testid="`tab-${tab.id}`"
-        @click="ui.tab = tab.id"
-      >
-        {{ tab.label }}<span v-if="marks[tab.id]" class="text-good" title="Выполнено"> ✓</span>
-      </button>
-    </div>
+    <div class="relative flex min-h-0 flex-1 flex-col border-t border-rule-2">
+      <div class="flex min-h-0 flex-1 flex-col" :inert="ui.elementOpen">
+        <nav v-if="parts.length > 1" class="contents-line flex-none" aria-label="Содержание страницы">
+          <button
+            v-for="(part, index) in parts"
+            :key="part.title"
+            type="button"
+            :aria-current="index === currentPart || undefined"
+            @click="goTo(part)"
+          >
+            {{ part.title }}
+          </button>
+        </nav>
 
-    <div
-      id="lesson-body"
-      ref="body"
-      role="tabpanel"
-      tabindex="0"
-      :aria-labelledby="`tab-${ui.tab}`"
-      class="min-h-0 flex-1 overflow-y-auto px-4 pt-3 pb-10 -outline-offset-2"
-    >
-      <component :is="TABS[ui.tab]" v-if="lesson.stage || !needsLesson" :key="tabKey" />
-      <p v-else-if="lesson.status === 'loading'" role="status" class="text-ink-2">Загружается урок…</p>
-      <EmptyState v-else-if="lesson.status === 'error'" title="Урок не открылся" data-testid="stage-error">
-        <p>Материалы этапа не загрузились. Модель, смета и карточки элементов работают без них.</p>
-        <button type="button" class="btn mt-3" data-testid="stage-retry" @click="lesson.retry()">
-          Повторить
+        <div
+          id="lesson-body"
+          ref="body"
+          tabindex="0"
+          role="region"
+          aria-label="Урок"
+          class="relative min-h-0 flex-1 overflow-y-auto px-4 pt-3 pb-8 -outline-offset-2"
+          @scroll.passive="markCurrent"
+        >
+          <template v-if="lesson.stage">
+            <!-- A page starts anew after a reset: it reads its drafts once. -->
+            <component :is="page" :key="`${place}/${drafts.epoch}`" class="feed" />
+            <footer class="mt-6 flex flex-wrap items-center gap-3 border-t-2 border-ink pt-3">
+              <label class="flex cursor-pointer items-center gap-2 py-1">
+                <input
+                  type="checkbox"
+                  class="size-4 accent-good"
+                  :checked="ticked"
+                  data-testid="step-done"
+                  @change="lesson.tickStep(lesson.stepKey, ($event.target as HTMLInputElement).checked)"
+                />
+                Отметить пройденным
+              </label>
+              <RouterLink
+                v-if="next"
+                :to="next.to"
+                class="btn btn-main ml-auto"
+                data-testid="page-next"
+                @click="readingPlaces.delete(next.place)"
+              >
+                Дальше: {{ next.title }} <ArrowRight :size="15" class="flex-none" />
+              </RouterLink>
+            </footer>
+          </template>
+          <p v-else-if="lesson.status === 'loading'" role="status" class="text-ink-2">Загружается урок…</p>
+          <EmptyState
+            v-else-if="lesson.status === 'error'"
+            title="Урок не открылся"
+            data-testid="stage-error"
+          >
+            <p>Материалы этапа не загрузились. Модель, смета и карточки элементов работают без них.</p>
+            <button type="button" class="btn mt-3" data-testid="stage-retry" @click="lesson.retry()">
+              Повторить
+            </button>
+          </EmptyState>
+        </div>
+        <LessonNote @close="closeNote" />
+      </div>
+
+      <div
+        v-if="ui.elementOpen"
+        class="absolute inset-0 z-10 overflow-y-auto bg-panel px-4 pt-3 pb-10"
+        data-testid="element-card"
+      >
+        <button ref="back" type="button" class="btn mb-3" data-testid="element-close" @click="closeElement">
+          <ArrowLeft :size="15" /> Вернуться к уроку
         </button>
-      </EmptyState>
+        <ElementPanel />
+      </div>
     </div>
   </div>
 </template>
 
 <style scoped>
-.tabs {
-  display: grid;
-  grid-template-columns: repeat(30, 1fr);
-  border-block: 1px solid var(--color-rule-2);
-  background: var(--color-well);
+.feed {
+  counter-reset: feed;
 }
-.tabs button {
-  grid-column: span 5;
-  min-width: 0;
+.contents-line {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--color-rule-2);
+  background: var(--color-well);
+  counter-reset: contents;
+}
+.contents-line button {
   min-height: 28px;
-  padding: 2px;
-  border-right: 1px solid var(--color-rule);
-  border-bottom: 1px solid var(--color-rule);
+  padding: 2px 6px;
+  border-bottom: 3px solid transparent;
   font-size: 13px;
   line-height: 16px;
   color: var(--color-ink-2);
-  white-space: nowrap;
+  counter-increment: contents;
 }
-.tabs button:nth-child(n + 7) {
-  grid-column: span 6;
-  border-bottom: 0;
+.contents-line button::before {
+  content: counter(contents) ' ';
+  font-family: var(--font-narrow);
+  color: var(--color-ink-3);
 }
-.tabs button:nth-child(6),
-.tabs button:last-child {
-  border-right: 0;
-}
-.tabs button:hover {
+.contents-line button:hover {
   color: var(--color-accent);
 }
-.tabs button[aria-selected='true'] {
-  background: var(--color-panel);
-  box-shadow: inset 0 3px 0 var(--color-accent);
-  font-weight: 700;
+.contents-line button[aria-current] {
+  border-color: var(--color-accent);
   color: var(--color-ink);
 }
+/* Leaves the lesson for another browser tab. */
+.lesson :deep(.link[target='_blank'])::after {
+  content: ' ↗';
+  font-size: 0.85em;
+}
 @media (max-width: 420px) {
-  .tabs button {
+  .contents-line button {
     min-height: 34px;
-    font-family: var(--font-narrow);
   }
 }
 </style>

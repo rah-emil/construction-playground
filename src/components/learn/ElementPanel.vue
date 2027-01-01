@@ -59,7 +59,11 @@ const alternatives = computed(() => material.value?.alternatives.flatMap((id) =>
     </dl>
     <section v-if="material">
       <h3 class="section-title">Материал</h3>
-      <RouterLink :to="`/materials/${material.id}`" class="mt-1.5 flex gap-3 hover:text-accent">
+      <RouterLink
+        :to="`/materials/${material.id}`"
+        target="_blank"
+        class="mt-1.5 flex gap-3 hover:text-accent"
+      >
         <MaterialSwatch :look="material.look" class="h-14 w-20 flex-none" />
         <span class="text-sm">
           <b>{{ material.name.ru }}</b>
@@ -68,9 +72,14 @@ const alternatives = computed(() => material.value?.alternatives.flatMap((id) =>
       </RouterLink>
       <p v-if="alternatives.length" class="mt-2 flex flex-wrap gap-x-3 text-sm">
         <span class="text-ink-3">Чем заменяют:</span>
-        <RouterLink v-for="item in alternatives" :key="item.id" :to="`/materials/${item.id}`" class="link">{{
-          item.name.ru
-        }}</RouterLink>
+        <RouterLink
+          v-for="item in alternatives"
+          :key="item.id"
+          :to="`/materials/${item.id}`"
+          target="_blank"
+          class="link"
+          >{{ item.name.ru }}</RouterLink
+        >
       </p>
     </section>
     <section v-if="scene.selectedEstimate?.lines.length">

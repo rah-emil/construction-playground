@@ -94,6 +94,7 @@ export const substages: Substage[] = [
         consequence: 'Он сползает под своим весом и трескается.',
       },
     ],
+    operations: ['fin.plaster'],
     view: {
       at: { operation: 'fin.plaster' },
       layers: ['finishes', 'walls', 'partitions', 'frame', 'openings', 'foundation'],
@@ -118,6 +119,7 @@ export const substages: Substage[] = [
         consequence: 'Пол в одной комнате выше, и дверь цепляет край.',
       },
     ],
+    operations: ['fin.screed'],
     view: {
       at: { operation: 'fin.screed' },
       layers: ['finishes', 'insulation', 'hvac', 'foundation', 'walls', 'frame', 'waterproofing'],
@@ -185,6 +187,7 @@ export const substages: Substage[] = [
         consequence: 'Вода находит именно эти два отверстия и выходит в соседней спальне.',
       },
     ],
+    operations: ['fin.wet-waterproof'],
     view: {
       at: { operation: 'fin.wet-waterproof' },
       layers: [

@@ -53,15 +53,15 @@ const cases = computed(() => stage.value.cases.filter((item) => matches(item.who
       </select>
     </label>
     <section v-for="step in steps" :key="step.id">
-      <h2 class="section-title">
+      <h3 class="section-title">
         <RouterLink :to="`/learn/${stage.manifest.id}/${step.id}`" class="link">{{ step.title }}</RouterLink>
-      </h2>
+      </h3>
       <ul class="rows">
         <li v-for="item in step.items" :key="item.mistake.mistake"><MistakeCard v-bind="item" /></li>
       </ul>
     </section>
     <section>
-      <h2 class="section-title">Реальные случаи</h2>
+      <h3 class="section-title">Реальные случаи</h3>
       <ul v-if="cases.length" class="rows">
         <li v-for="item in cases" :key="item.id"><CaseCard :item="item" /></li>
       </ul>

@@ -5,6 +5,7 @@ import { OPERATIONS } from '@/construction/operations'
 import type { FindTask, SceneContext, StageTask, StageView } from '@/domain/education'
 import { GLOSSARY, loadStage, REFERENCES, ROLES, STAGES } from '@/education'
 import { CASES } from '@/education/cases'
+import { OVERVIEW, splitTheory, SUMMARY } from '@/services/lessonText'
 import { DEFAULT_ENVIRONMENT, resolveEnvironment, SCENARIOS } from '@/environment'
 
 /** Structure and content gate for every stage. A new stage is covered without touching this file. */
@@ -60,6 +61,19 @@ describe('programme', () => {
   it('assigns every operation to an existing stage', () => {
     const ids = new Set(STAGES.map((stage) => stage.id))
     for (const operation of OPERATIONS) expect(ids).toContain(operation.stageId)
+  })
+
+  it('gives the work of an operation to one step at most', async () => {
+    const owner = new Map<string, string>()
+    for (const { id } of STAGES)
+      for (const step of (await loadStage(id)).module.substages)
+        for (const operation of step.operations ?? []) {
+          expect(owner.get(operation), operation).toBeUndefined()
+          owner.set(operation, step.id)
+          expect(OPERATIONS.find((item) => item.id === operation)?.stageId, operation).toBe(id)
+        }
+    // The stage of the handover has no step about the cleaning itself.
+    expect(OPERATIONS.filter(({ id }) => !owner.has(id)).map(({ id }) => id)).toEqual(['handover.cleanup'])
   })
 
   it('has a consistent glossary', () => {
@@ -202,6 +216,25 @@ describe.each(stages.map((stage) => [stage.id, stage] as const))('%s', (id, mani
           for (const output of result.outputs) expect(Number.isFinite(output.value), task.id).toBe(true)
         }
       }
+    }
+  })
+
+  it('splits its theory between its steps', async () => {
+    const { module, theory } = await loadStage(id)
+    const pieces = splitTheory(theory)
+    // These two ids belong to the pages around the steps.
+    for (const step of module.substages) expect([OVERVIEW, SUMMARY]).not.toContain(step.id)
+    const steps = [OVERVIEW, ...module.substages.map((step) => step.id), SUMMARY]
+    for (const step of pieces.keys()) expect(steps, 'step of a theory marker').toContain(step)
+    expect(pieces.has(OVERVIEW), 'introduction').toBe(true)
+    // A step may do without theory, a stage where many do has lost its markers.
+    const without = module.substages.filter((step) => !pieces.has(step.id)).map((step) => step.id)
+    expect(without.length, `steps without theory: ${without.join(', ')}`).toBeLessThanOrEqual(1)
+    for (const [step, text] of pieces) {
+      expect(text, step).not.toContain('<!--')
+      // The text of a page must not end with an announcement or a heading of what stands on another page.
+      expect(text, step).not.toMatch(/(:|^#+ .*)$/)
+      expect(text, step).not.toMatch(/(?:^|\n)#+ [^\n]*$/)
     }
   })
 

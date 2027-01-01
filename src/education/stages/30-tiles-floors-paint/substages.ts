@@ -81,6 +81,7 @@ export const substages: Substage[] = [
         consequence: 'Стены чуть двигаются, затирка трескается, и вода идёт в щель.',
       },
     ],
+    operations: ['fin.wall-tiles'],
     view: {
       at: { operation: 'fin.wall-tiles' },
       layers: ['finishes', 'waterproofing', 'partitions', 'walls', 'frame', 'openings', 'foundation'],
@@ -106,6 +107,7 @@ export const substages: Substage[] = [
         consequence: 'Потолок дрожит вместе с вентилятором и трескается по швам.',
       },
     ],
+    operations: ['fin.ceilings'],
     view: scheme('ceiling', 1.6),
   },
   {
@@ -148,6 +150,7 @@ export const substages: Substage[] = [
         consequence: 'Краска пузырится и сходит плёнкой.',
       },
     ],
+    operations: ['fin.paint'],
     view: {
       at: { operation: 'fin.paint' },
       layers: ROOMS,
@@ -173,6 +176,7 @@ export const substages: Substage[] = [
         consequence: 'Летом он расширяется, и посередине комнаты появляется горб.',
       },
     ],
+    operations: ['fin.floors'],
     view: {
       at: { operation: 'fin.floors' },
       layers: ROOMS,

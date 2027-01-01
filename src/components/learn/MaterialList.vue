@@ -5,10 +5,14 @@ import MaterialSwatch from '@/components/catalog/MaterialSwatch.vue'
 import EmptyState from '@/components/ui/EmptyState.vue'
 import { getMaterial, getPrice } from '@/catalog'
 import type { Material } from '@/domain/catalog'
+import type { Substage } from '@/domain/education'
 import { formatMoney, formatQuantity } from '@/services/format'
 import { getEstimate } from '@/services/model'
 import { useLessonStore } from '@/stores/lesson'
 import { useProjectStore } from '@/stores/project'
+
+/** Without `step` the list is for the whole stage. */
+const props = defineProps<{ step?: Substage }>()
 
 const lesson = useLessonStore()
 const project = useProjectStore()
@@ -16,19 +20,18 @@ const project = useProjectStore()
 const estimate = computed(() =>
   getEstimate(project.context.model, { type: 'stage', stageId: lesson.stage!.manifest.id }),
 )
-/** Named in the steps plus everything the stage really spends, the current step first. */
+/** Of a stage: named in the steps plus everything it really spends. */
 const materials = computed(() => {
-  const current = new Set(lesson.substage?.materials ?? [])
-  const ids = new Set([
-    ...current,
-    ...lesson.stage!.module.substages.flatMap((step) => step.materials),
-    ...estimate.value.lines.filter((line) => line.itemType === 'material').map((line) => line.itemId),
-  ])
+  const ids = new Set(
+    props.step?.materials ?? [
+      ...lesson.stage!.module.substages.flatMap((step) => step.materials),
+      ...estimate.value.lines.filter((line) => line.itemType === 'material').map((line) => line.itemId),
+    ],
+  )
   return [...ids]
     .flatMap((id) => getMaterial(id) ?? [])
     .map((material) => ({
       material,
-      current: current.has(material.id),
       line: estimate.value.lines.find((line) => line.itemType === 'material' && line.itemId === material.id),
     }))
 })
@@ -41,15 +44,14 @@ function properties(material: Material) {
 </script>
 
 <template>
-  <ul v-if="materials.length" class="rows -mt-3">
-    <li v-for="{ material, current, line } in materials" :key="material.id" class="flex gap-3 py-3">
+  <ul v-if="materials.length" class="rows">
+    <li v-for="{ material, line } in materials" :key="material.id" class="flex gap-3 py-3">
       <MaterialSwatch :look="material.look" class="h-16 w-20 flex-none" />
       <div class="min-w-0 flex-1 text-sm">
-        <RouterLink :to="`/materials/${material.id}`" class="link font-bold">{{
+        <RouterLink :to="`/materials/${material.id}`" target="_blank" class="link font-bold">{{
           material.name.ru
         }}</RouterLink>
         <span class="ml-1.5 text-ink-3">{{ material.name.en }}</span>
-        <span v-if="current" class="tag ml-1.5 text-accent">этот шаг</span>
         <p class="mt-0.5 line-clamp-2">{{ material.purpose[0] ?? material.description }}</p>
         <p v-if="properties(material).length" class="mt-0.5 text-xs text-ink-2">
           <span v-for="property in properties(material)" :key="property.label" class="mr-3"
@@ -65,6 +67,6 @@ function properties(material: Material) {
     </li>
   </ul>
   <EmptyState v-else title="На этом этапе материалы не тратят">
-    <RouterLink to="/materials" class="link">Открыть весь каталог</RouterLink>
+    <RouterLink to="/materials" target="_blank" class="link">Открыть весь каталог</RouterLink>
   </EmptyState>
 </template>

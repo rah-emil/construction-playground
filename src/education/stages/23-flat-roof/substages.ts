@@ -78,6 +78,7 @@ export const substages: Substage[] = [
         consequence: 'После укладки слоёв бортик почти исчезнет, поднять на него ковёр будет некуда.',
       },
     ],
+    operations: ['roof.parapet'],
     view: {
       at: { operation: 'roof.parapet' },
       layers: ['frame', 'slab', 'walls', 'roof', 'site'],
@@ -112,6 +113,7 @@ export const substages: Substage[] = [
         consequence: 'Один пакет или птичье гнездо превратит крышу в бассейн.',
       },
     ],
+    operations: ['roof.falls'],
     view: {
       at: { operation: 'roof.falls' },
       layers: ['frame', 'slab', 'walls', 'roof'],
@@ -197,6 +199,7 @@ export const substages: Substage[] = [
         consequence: 'На холодной стороне она сама станет местом конденсата.',
       },
     ],
+    operations: ['roof.vapour'],
     view: {
       at: { operation: 'roof.membrane' },
       layers: [...ROOF],
@@ -223,6 +226,7 @@ export const substages: Substage[] = [
         consequence: 'Первый дождь зальёт плиты, и вода останется внутри.',
       },
     ],
+    operations: ['roof.insulation'],
     view: {
       at: { operation: 'roof.insulation' },
       layers: [...ROOF],
@@ -267,6 +271,7 @@ export const substages: Substage[] = [
         consequence: 'Утеплитель и плёнка загораются, пожар может начаться уже после ухода бригады.',
       },
     ],
+    operations: ['roof.membrane'],
     view: {
       at: { operation: 'roof.membrane' },
       layers: [...ROOF],
@@ -355,6 +360,7 @@ export const substages: Substage[] = [
         consequence: 'Плита рассчитана на тонкий слой по всей площади, а не на гору в середине.',
       },
     ],
+    operations: ['roof.protection'],
     view: {
       at: { operation: 'roof.protection' },
       layers: [...ROOF],

@@ -8,7 +8,7 @@
 import { openDB, type IDBPDatabase } from 'idb'
 import { cloneJson, isRecord } from './json'
 
-export const SCHEMA_VERSION = 1
+export const SCHEMA_VERSION = 2
 export const DATABASE = 'construction-playground'
 export const STORE = 'state'
 export const KEY = 'app'
@@ -34,7 +34,18 @@ export interface SaveBase {
 
 /** Turns the document of version N into version N + 1. */
 export type Migration = (document: Record<string, unknown>) => Record<string, unknown>
-export const MIGRATIONS: Readonly<Record<number, Migration>> = {}
+export const MIGRATIONS: Readonly<Record<number, Migration>> = {
+  // Steps used to be marked by opening them, now the learner ticks them: the old marks mean nothing.
+  1: (document) => {
+    const sections = isRecord(document.sections) ? document.sections : null
+    const learning = isRecord(sections?.learning) ? sections.learning : null
+    if (isRecord(learning?.records))
+      for (const record of Object.values(learning.records)) if (isRecord(record)) record.steps = []
+    // The lesson has no tabs any more.
+    if (isRecord(sections?.ui)) delete sections.ui.tab
+    return document
+  },
+}
 
 export function migrate(raw: unknown, target = SCHEMA_VERSION, migrations = MIGRATIONS): SavedDocument {
   if (!isRecord(raw) || !Number.isInteger(raw.version)) throw new Error('В сохранении нет номера версии')
