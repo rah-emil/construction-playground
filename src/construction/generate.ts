@@ -5,9 +5,9 @@ import type { ResolvedEnvironment } from '@/domain/environment'
 import { createAdder, facadeBuild, type BuildContext } from './context'
 import { foundationLayout } from './elements/foundation-layout'
 import { rect, rectArea } from './elements/rects'
-import { createTerrain, earthVolumes, stripDepth } from './elements/terrain'
+import { createTerrain, earthVolumes, stripDepth, type Terrain } from './elements/terrain'
 import { levelsFor, normalizeParams, SIZE } from './params'
-import { createPlan, externalOpenings } from './plan'
+import { createPlan, externalOpenings, type Plan } from './plan'
 import { buildEarthworks } from './systems/earthworks'
 import { buildElectrical } from './systems/electrical'
 import { buildFacade } from './systems/facade'
@@ -24,6 +24,16 @@ import { buildRoof, roofSurfaces } from './systems/roof'
 import { buildSite } from './systems/site'
 import { buildSolar } from './systems/solar'
 import { buildWalls, WALL_BLOCK } from './systems/walls'
+
+const terrainFor = (params: HouseParams, env: ResolvedEnvironment, plan: Plan): Terrain =>
+  createTerrain(env.site.slope, stripDepth(env.soil.layers), plan, levelsFor(params).platform, params.pool)
+
+/** Finished ground of the plot and the lines along z where it folds. For schemes drawn over the model. */
+export function finishedGround(input: HouseParams, env: ResolvedEnvironment) {
+  const params = normalizeParams(input)
+  const { finished, platform, zone } = terrainFor(params, env, createPlan(params, levelsFor(params)))
+  return { at: finished, folds: [zone.v0, platform.v0, platform.v1, zone.v1] }
+}
 
 /** The whole house, plot and garden. Pure and deterministic: equal input gives an equal model. */
 export function generateBuilding(input: HouseParams, env: ResolvedEnvironment): BuildingModel {
@@ -43,13 +53,7 @@ export function generateBuilding(input: HouseParams, env: ResolvedEnvironment): 
     add: createAdder(elements),
   }
   const foundation = foundationLayout(params.foundation, plan, adjustments)
-  const terrain = createTerrain(
-    env.site.slope,
-    stripDepth(env.soil.layers),
-    plan,
-    levels.platform,
-    params.pool,
-  )
+  const terrain = terrainFor(params, env, plan)
   const earth = earthVolumes(terrain, foundation)
   const layout = houseLayout(ctx)
   const roof = roofSurfaces(ctx)

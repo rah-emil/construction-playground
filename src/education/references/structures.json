@@ -514,6 +514,19 @@
     "access": "full"
   },
   {
+    "id": "hse-overhead-danger",
+    "title": "Electrical safety: overhead power lines",
+    "url": "https://www.hse.gov.uk/electricity/information/overhead.htm",
+    "publisher": "Health and Safety Executive (HSE)",
+    "region": "Великобритания; физика универсальна",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "Опасно и приближение к проводу под напряжением, не только касание; напряжение ниже 230 В тоже может убить",
+      "Сырые или грязные дерево, пластик и резина проводят ток"
+    ],
+    "access": "full"
+  },
+  {
     "id": "osha-rebar-caps",
     "title": "Mushroom Style Plastic Rebar Covers Used For Impalement Protection",
     "url": "https://www.osha.gov/laws-regs/standardinterpretations/1997-05-29-0",

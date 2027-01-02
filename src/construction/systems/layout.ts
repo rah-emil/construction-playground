@@ -84,7 +84,7 @@ export function houseLayout(ctx: BuildContext): HouseLayout {
       drain: { x: tech.x1 - 0.5, z: tech.z0 + 0.6 },
       waterX: tech.x0 + 1.15,
       spareX: tech.x0 + 1.6,
-      meterX: tech.x0 + 0.75,
+      meterX: tech.x0 + 0.6,
       entryZ: tech.z1 - 0.2,
     },
     acRiser: { x: bed3.x1 - 0.6, z: bed3.z0 + 0.2 },
