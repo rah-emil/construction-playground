@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Component } from 'vue'
+import { computed, provide, type Component } from 'vue'
 import type { StageTask } from '@/domain/education'
 import CalculationTaskView from './CalculationTaskView.vue'
 import ChoiceTaskView from './ChoiceTaskView.vue'
@@ -7,10 +7,16 @@ import FindTaskView from './FindTaskView.vue'
 import OrderTaskView from './OrderTaskView.vue'
 import ParameterTaskView from './ParameterTaskView.vue'
 import SortTaskView from './SortTaskView.vue'
+import { SOLVED_BEFORE } from './solvedBefore'
 
-defineProps<{ task: StageTask }>()
+const props = defineProps<{ task: StageTask; /** The tick is already earned. */ done?: boolean }>()
 /** true = solved, false = checked and wrong. */
 const emit = defineEmits<{ solved: [solved: boolean] }>()
+
+provide(
+  SOLVED_BEFORE,
+  computed(() => props.done),
+)
 
 const VIEWS: Record<StageTask['type'], Component> = {
   choice: ChoiceTaskView,

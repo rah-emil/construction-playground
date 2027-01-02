@@ -59,6 +59,7 @@ function retry() {
         :min="control.min"
         :max="control.max"
         :step="control.step"
+        :hint="control.hint"
         :data-testid="`control-${control.id}`"
       />
     </div>

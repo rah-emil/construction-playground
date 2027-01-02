@@ -18,6 +18,56 @@ const BARE = { facade: 'plain-render', wallInsulationThickness: 0 } as const
 /** Goals of the first task. Invented for teaching. */
 const U_GOAL = 0.6
 const MARGIN = 3
+/** Ends of the sliders. The hint must know them: it may not send the learner past the end. */
+const MAX_THICKNESS = 15
+const MIN_HUMIDITY = 40
+/** Indoor humidity should stay below this, %: advice of the EPA. */
+const DAMP = 60
+
+const degrees = (value: number) => `${formatNumber(value, 1)} °C`
+
+/** What is wrong with the settings of the first task and which control can really fix it. */
+function cornerFeedback(state: {
+  u: number
+  surface: number
+  /** Surface of the column with the slider of the insulation at its end. */
+  warmest: number
+  dew: number
+  humidity: number
+}): string {
+  const { u, surface, warmest, dew, humidity } = state
+  const needed = dew + MARGIN
+  if (surface >= needed) {
+    if (u > U_GOAL)
+      return `Угол сухой, но стена теряет много тепла: U = ${formatNumber(u, 2)}, а нужно не больше ${formatNumber(U_GOAL, 1)}. Добавьте утеплителя.`
+    return humidity >= DAMP
+      ? `Колонна теплее точки росы с запасом, и стена держит тепло. Но ${humidity} % — всё ещё многовато: дома советуют держать ниже ${DAMP} %. Уменьшите влажность, и запас вырастет.`
+      : 'Колонна теплее точки росы с запасом, и стена держит тепло. Попробуйте поднять влажность до 85 %: та же стена перестанет проходить, и никакой утеплитель это не исправит.'
+  }
+  const now =
+    degrees(surface) === degrees(dew)
+      ? 'Колонна остыла до точки росы, на ней может оседать вода.'
+      : surface < dew
+        ? 'Колонна холоднее точки росы, на ней оседает вода.'
+        : 'Пока сухо, но запас мал: если в комнате станет влажнее, могут появиться капли.'
+  const goal = `Точка росы ${degrees(dew)}, с запасом в ${MARGIN} градуса колонне нужно ${degrees(needed)}`
+  /** Two equal rounded numbers would look like a reached goal. */
+  const isShort = (value: number) => degrees(value) !== degrees(needed)
+  const dryingIsEnough = u <= U_GOAL && surface >= dewPoint(INDOOR.temperature, MIN_HUMIDITY) + MARGIN
+  const drier = `Уменьшите влажность, начните с ${DAMP - 5} %${dryingIsEnough ? '' : ', и добавьте утеплителя'}. В жизни влажность снижают вытяжкой и проветриванием, когда на улице суше.`
+  if (needed >= INDOOR.temperature) {
+    const cause = dryingIsEnough
+      ? 'Причина во влажности'
+      : 'Мешают сразу две вещи: стена слабо утеплена, а воздух слишком влажный'
+    return `${now} ${cause}. При ${humidity} % одним утеплителем не обойтись, хоть ${MAX_THICKNESS} см, хоть метр. ${goal}, а в самой комнате только ${INDOOR.temperature} °C. Стена не станет теплее комнаты. ${drier}`
+  }
+  if (warmest < needed)
+    return `${now} ${goal}. Даже ${MAX_THICKNESS} см утеплителя, а это конец ползунка, ${isShort(warmest) ? `дадут только ${degrees(warmest)}` : 'не хватит: недостаёт меньше десятой доли градуса'}. ${drier}`
+  const gap = isShort(surface)
+    ? `, а сейчас на ней ${degrees(surface)}`
+    : '. Не хватает меньше десятой доли градуса'
+  return `${now} ${goal}${gap}. Добавьте утеплителя${dryingIsEnough ? ' или уменьшите влажность' : ': одной влажностью тут не обойтись'}.`
+}
 
 export const tasks: StageTask[] = [
   {
@@ -27,23 +77,45 @@ export const tasks: StageTask[] = [
     intro:
       'Внутри 20 °C. Подберите утеплитель и влажность так, чтобы стена пропускала не больше 0,6 Вт/м²К, а поверхность бетонной колонны была хотя бы на 3 градуса теплее точки росы.',
     controls: [
-      { id: 'thickness', label: 'Утеплитель', unit: 'см', min: 0, max: 15, step: 1, initial: 0 },
-      { id: 'humidity', label: 'Влажность в комнате', unit: '%', min: 40, max: 85, step: 5, initial: 75 },
+      {
+        id: 'thickness',
+        label: 'Утеплитель',
+        unit: 'см',
+        min: 0,
+        max: MAX_THICKNESS,
+        step: 1,
+        initial: 0,
+        hint: `Ползунок кончается на ${MAX_THICKNESS} см. Это граница задания, а не правило стройки. От влажности она не зависит.`,
+      },
+      {
+        id: 'humidity',
+        label: 'Влажность в комнате',
+        unit: '%',
+        min: MIN_HUMIDITY,
+        max: 85,
+        step: 5,
+        initial: 75,
+        hint: `В США советуют держать дома ниже ${DAMP} %, это не норма Кипра. После душа бывает больше: это не страшно, если комнату сразу проветрить и всё быстро высохнет.`,
+      },
       { id: 'outside', label: 'На улице', unit: '°C', min: -10, max: 10, step: 1, initial: 3 },
     ],
     compute: ({ thickness = 0, humidity = 75, outside = 3 }, { model }) => {
-      const params = { ...model.params, facade: 'etics' as const, wallInsulationThickness: thickness / 100 }
-      const wall = temperatures(wallLayers(params, 'masonry'), INDOOR.temperature, outside)
-      const column = temperatures(wallLayers(params, 'column'), INDOOR.temperature, outside)
+      const params = { ...model.params, facade: 'etics' as const }
+      const at = (centimetres: number, core: 'masonry' | 'column') =>
+        temperatures(
+          wallLayers({ ...params, wallInsulationThickness: centimetres / 100 }, core),
+          INDOOR.temperature,
+          outside,
+        )
+      const { u } = at(thickness, 'masonry')
+      const surface = at(thickness, 'column').borders[0]!
+      const warmest = at(MAX_THICKNESS, 'column').borders[0]!
       const dew = dewPoint(INDOOR.temperature, humidity)
-      const surface = column.borders[0]!
-      const warm = surface >= dew + MARGIN
-      const solved = warm && wall.u <= U_GOAL
       return {
         outputs: [
           {
             label: 'U стены',
-            value: wall.u,
+            value: u,
             unit: 'Вт/м²К',
             digits: 2,
             formula: '1 ÷ (0,13 + Σ толщина/λ + 0,04)',
@@ -63,14 +135,8 @@ export const tasks: StageTask[] = [
             formula: 'формула Магнуса для 20 °C и влажности',
           },
         ],
-        solved,
-        feedback: solved
-          ? 'Готово. Утеплитель поднял температуру бетона, а умеренная влажность опустила точку росы. Попробуйте вернуть 85 %: запас резко сократится, хотя стена та же.'
-          : surface < dew
-            ? 'Колонна холоднее точки росы, на ней оседает вода. Утеплите стену снаружи или уменьшите влажность. Зимой помогает вентиляция: холодный наружный воздух содержит мало пара.'
-            : warm
-              ? 'Угол сухой, но стена всё ещё теряет много тепла. Добавьте утеплителя.'
-              : 'Пока сухо, но запас мал: стоит вскипятить чайник, и капли появятся.',
+        solved: surface >= dew + MARGIN && u <= U_GOAL,
+        feedback: cornerFeedback({ u, surface, warmest, dew, humidity }),
       }
     },
     toParams: ({ thickness = 0 }) => ({ facade: 'etics', wallInsulationThickness: thickness / 100 }),
