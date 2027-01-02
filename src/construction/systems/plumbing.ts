@@ -30,7 +30,8 @@ function trunkLevel(ctx: BuildContext, layout: HouseLayout) {
 
 /**
  * Drain from the floor to `end`: straight down, two 45° bends with a straight piece between them, then along the
- * plan points with an even fall. One tight 90° bend at the foot of the drop would collect paper and solids.
+ * plan points with an even fall. One tight 90° bend at the foot of the drop is rougher on the flow and more likely to
+ * block. The first leg of the route must be longer than BEND_STEP.
  */
 function drain(route: [x: number, z: number][], endLevel: number): Primitive {
   const [[x, z], [nextX, nextZ]] = route as [[number, number], [number, number]]
@@ -108,6 +109,9 @@ export function buildUnderSlabPipes(ctx: BuildContext, layout: HouseLayout): voi
     },
   })
   const y = trunk.y(W)
+  // The middle sleeve starts at the face of the rib: the kitchen bend fits through its mouth.
+  const middle = { before: 0.25, after: 0.3 }
+  const middleLength = middle.before + middle.after
   add({
     id: 'sewer.sleeves',
     kind: 'pipe',
@@ -119,13 +123,13 @@ export function buildUnderSlabPipes(ctx: BuildContext, layout: HouseLayout): voi
       'Отрезок трубы большего диаметра там, где канализация проходит край фундамента. Дом даст осадку, а труба внутри гильзы не сломается.',
     geometry: [
       cyl(v3(x, y, W - 0.55), v3(x, y, W + 0.08), 0.08),
-      cyl(v3(x, trunk.y(W / 2), W / 2 - 0.3), v3(x, trunk.y(W / 2), W / 2 + 0.3), 0.08),
+      cyl(v3(x, trunk.y(W / 2), W / 2 - middle.before), v3(x, trunk.y(W / 2), W / 2 + middle.after), 0.08),
     ],
     addedBy: 'ug.sleeves',
     takeoff: [
-      material('pvc-sewer-pipe', 1.23, 'Σ длина гильз', {
+      material('pvc-sewer-pipe', 0.63 + middleLength, 'Σ длина гильз', {
         'Крайнее ребро': [0.63, 'м'],
-        'Среднее ребро': [0.6, 'м'],
+        'Среднее ребро': [middleLength, 'м'],
       }),
     ],
     facts: { Диаметр: '160 мм' },

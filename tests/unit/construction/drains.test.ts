@@ -46,4 +46,39 @@ describe.each(houses)('drains under the slab of the %s house', (_name, params) =
       expect(join.y).toBeCloseTo(start.y + ((end.y - start.y) * (join.z - start.z)) / (end.z - start.z), 6)
     }
   })
+
+  it('leave the kitchen bend inside the middle sleeve, not through its wall', () => {
+    const sleeve = byId(model, 'sewer.sleeves').geometry[1]!
+    if (sleeve.type !== 'cylinder') throw new Error('The sleeve is not a cylinder')
+    const [, a, b] = drains[0] as [Vec3, Vec3, Vec3]
+    // The corner at b is rounded, so the pipe is a little lower than this line and never higher.
+    const above = (z: number) => (z < b.z ? ((b.z - z) / (b.z - a.z)) * (a.y - b.y) : 0)
+    expect(above(sleeve.from.z) + 0.055).toBeLessThan(sleeve.radius)
+  })
+
+  // A strip foundation is deeper than the trunk: there the pipes do cross it.
+  it.each(['raft', 'pad', 'pile'] as const)('keep clear of the ribs of a %s foundation', (foundation) => {
+    const house = build({ ...params, foundation })
+    const ribs = byId(house, 'foundation.beams').geometry.flatMap((g) => (g.type === 'box' ? [g] : []))
+    expect(ribs.length).toBeGreaterThan(0)
+    const hits = byId(house, 'sewer.under-slab').geometry.flatMap((g) =>
+      g.type !== 'tube'
+        ? []
+        : g.points.slice(1).flatMap((end, i) => {
+            const start = g.points[i]!
+            const step = minus(end, start)
+            const count = Math.ceil(size(step) / 0.02)
+            return Array.from({ length: count + 1 }, (_, k) => k / count)
+              .map((t) => ({ x: start.x + step.x * t, y: start.y + step.y * t, z: start.z + step.z * t }))
+              .filter((p) =>
+                ribs.some((r) => {
+                  const gap = (axis: 'x' | 'y' | 'z') =>
+                    Math.max(0, Math.abs(p[axis] - r.center[axis]) - r.size[axis] / 2)
+                  return Math.hypot(gap('x'), gap('y'), gap('z')) < g.radius
+                }),
+              )
+          }),
+    )
+    expect(hits).toEqual([])
+  })
 })
