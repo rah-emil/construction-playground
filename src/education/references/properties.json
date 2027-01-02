@@ -1,0 +1,257 @@
+[
+  {
+    "id": "prop-eu-2026-331",
+    "title": "Delegated Regulation (EU) 2026/331: classes of performance for reaction to fire",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32026R0331",
+    "publisher": "Европейская комиссия, EUR-Lex",
+    "region": "ЕС",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "Классы A1, A2, B, C, D, E, F и условия испытаний для изделий; для полов, трубной изоляции и кабелей свои таблицы",
+      "Класс E: пламя подносят на 15 с, за 20 с оно поднимается не выше 150 мм; класс F: выше 150 мм",
+      "Классы B, C, D: пламя подносят на 30 с, за 60 с не выше 150 мм, и ещё испытание с одним горящим предметом",
+      "s1–s3 — дым, d0–d2 — горящие капли; d0: капель нет за 600 с, d1: капли горят не дольше 10 с, d2: всё остальное",
+      "У класса E отметки о дыме нет, об изделии с каплями, поджёгшими бумагу, пишут d2",
+      "Классы такие же, как в прежнем регламенте 2016/364"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "prop-eu-2016-364",
+    "title": "Delegated Regulation (EU) 2016/364: what class F means",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0364",
+    "publisher": "Европейская комиссия, EUR-Lex",
+    "region": "ЕС",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "Раньше F значил «характеристика не определена»; теперь это класс изделий, которые не дотягивают до E",
+      "«Характеристика не определена» пишут в декларации отдельно, это не класс"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "prop-eu-96-603",
+    "title": "Decision 96/603/EC (consolidated 2003): materials of class A1 without testing",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:01996D0603-20030612",
+    "publisher": "Европейская комиссия, EUR-Lex",
+    "region": "ЕС",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "Без испытаний к A1 относят бетон, минеральные заполнители, сталь, медь, алюминий, растворы на цементе, извести и гипсе, изделия из глины, керамику, стекло, минеральную вату",
+      "Условие: не больше 1 % равномерно распределённой органики по массе или объёму, смотря что строже"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "prop-eu-2007-348",
+    "title": "Decision 2007/348/EC: reaction to fire of wood-based panels",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32007D0348",
+    "publisher": "Европейская комиссия, EUR-Lex",
+    "region": "ЕС",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "Фанера от 400 кг/м³ и 9 мм без воздушного зазора за ней: D-s2, d0; от 3 мм в любых условиях: E",
+      "Класс одной и той же плиты зависит от толщины и воздушного зазора за ней"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "prop-rise-en13501",
+    "title": "EN 13501: European fire classification of construction products",
+    "url": "https://www.ri.se/en/fire-safety/expertise/en-13501-european-fire-classification-of-construction-products",
+    "publisher": "RISE, исследовательский институт Швеции",
+    "region": "ЕС",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "Реакция на огонь и огнестойкость — две разные части классификации",
+      "Огнестойкость — свойство собранной конструкции, а не материалов, из которых она сделана",
+      "Поведение крыши при внешнем огне классифицируют отдельно, например BROOF(t2), вместе с основанием"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "prop-bre-room-corner",
+    "title": "The impact of European fire test and classification standards on wallpaper and similar decorative linings",
+    "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/6379/2107408.pdf",
+    "publisher": "BRE для правительства Великобритании",
+    "region": "ЕС, Великобритания",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "Границы классов выбирали по опыту в комнате 2,4 × 3,6 × 2,4 м: горелка 100 кВт 10 минут, затем 300 кВт ещё 10 минут",
+      "Класс B: общей вспышки нет; C: только при 300 кВт; D: после 2 минут при 100 кВт; E: раньше 2 минут",
+      "Общая вспышка — момент, когда загораются все горючие поверхности в комнате",
+      "Испытание с одним горящим предметом проверяет изделие так, как оно стоит в деле: со стыками, зазорами и креплением"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "prop-eumeps-white-book",
+    "title": "EPS White Book (2014)",
+    "url": "https://my.civil.utah.edu/~bartlett/Geofoam/EPS%20White%20Book%20-%202014.pdf",
+    "publisher": "EUMEPS, объединение производителей пенопласта",
+    "region": "Европа",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "EPS без антипирена — класс F, с антипиреном — класс E. Книга пишет, что F дают без испытаний: это правило действовало до регламента 2016/364",
+      "За гипсокартоном или в полости стены EPS может получить класс B как часть собранной конструкции",
+      "EPS с антипиреном не загорается от искр сварки и маленького пламени, но в сильном огне горит",
+      "С 80 °C EPS размягчается и даёт усадку, потом плавится",
+      "Сжатие при 10 % деформации служит для сравнения марок; постоянная нагрузка — не больше 0,3 этой величины, чтобы за 50 лет сжатие не превысило 2 %"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "prop-pu-europe-24b",
+    "title": "Factsheet 24B: fire performance in end-use conditions, ETICS (2015)",
+    "url": "https://www.pu-europe.eu/wp-content/uploads/2023/06/Factsheet_24B_Fire_performance_of_thermal_insulation_products_in_end_use_conditions_-_Insulation_of_facades_with_external_thermal_insulation_composite_system__ETICS-1.pdf",
+    "publisher": "PU Europe, объединение производителей полиуретана",
+    "region": "Европа",
+    "checkedAt": "2027-01-02",
+    "supports": ["Пример: у голой полиуретановой плиты класс E, у собранной фасадной системы с ней B-s1, d0"],
+    "access": "full"
+  },
+  {
+    "id": "prop-openstax-heat",
+    "title": "University Physics Volume 2, 1.6 Mechanisms of Heat Transfer",
+    "url": "https://openstax.org/books/university-physics-volume-2/pages/1-6-mechanisms-of-heat-transfer",
+    "publisher": "OpenStax, Rice University",
+    "region": "Универсально",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "Поток тепла через слой: P = kA(Th − Tc)/d",
+      "Теплопроводность, Вт/(м·К): воздух 0,023; пенополистирол 0,035; дерево 0,08–0,16; вода 0,6; стекло 0,84; медь 390",
+      "Пена, шерсть и стекловата теплые из-за воздуха, запертого в мелких порах"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "prop-openstax-density",
+    "title": "University Physics Volume 1, 14.1 Fluids, Density, and Pressure",
+    "url": "https://openstax.org/books/university-physics-volume-1/pages/14-1-fluids-density-and-pressure",
+    "publisher": "OpenStax, Rice University",
+    "region": "Универсально",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "Плотность — масса, делённая на объём; от неё зависит, тонет тело или плавает",
+      "Плотность, кг/м³: воздух 1,29; сосна 373; дуб 710; вода 1000; бетон 2400; стекло 2600; железо 7860; медь 8920"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "prop-openstax-expansion",
+    "title": "University Physics Volume 2, 1.3 Thermal Expansion",
+    "url": "https://openstax.org/books/university-physics-volume-2/pages/1-3-thermal-expansion",
+    "publisher": "OpenStax, Rice University",
+    "region": "Универсально",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "Удлинение: ΔL = αLΔT",
+      "α, 1/°C: сталь и бетон 12·10⁻⁶, алюминий 25·10⁻⁶, медь 17·10⁻⁶, обычное стекло 9·10⁻⁶"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "prop-heidelberg-strength",
+    "title": "Types of concrete: strength class",
+    "url": "https://www.heidelbergmaterials.co.uk/en/ready-mixed-concrete/technical-information/types-of-concrete",
+    "publisher": "Heidelberg Materials UK",
+    "region": "Великобритания",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "В классе C28/35 первое число — прочность цилиндра, второе — куба через 28 дней, в МПа",
+      "Куб прочнее по форме, поэтому для того же бетона его число больше"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "prop-egger-use-classes",
+    "title": "Questions and answers about flooring: use classes",
+    "url": "https://www.egger.com/en/flooring/service-and-information/faqs?country=AM",
+    "publisher": "EGGER",
+    "region": "Европа",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "Классы 21–23 — для жилья: спальня, гостиная, коридор и кухня; 31–34 — для коммерческих помещений",
+      "Пол более высокого класса можно стелить там, где нагрузка ниже, но не наоборот"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "prop-oshwiki-slip",
+    "title": "Measuring the slip resistance of floorings and footwear",
+    "url": "https://oshwiki.osha.europa.eu/en/themes/measuring-slip-resistance-floorings-and-footwear",
+    "publisher": "EU-OSHA, OSHwiki",
+    "region": "Европа",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "R9–R13: человек в обуви идёт по наклонной плите, покрытой маслом; R9 — наименьшее сопротивление скольжению, R13 — наибольшее",
+      "Для босых ног отдельное испытание с мыльной водой и классы A, B, C; оно полезно для мокрых зон"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "prop-siga-sd",
+    "title": "What is an Sd value?",
+    "url": "https://blog.siga.swiss/gb-en/what-is-an-sd-value",
+    "publisher": "SIGA",
+    "region": "Европа",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "sd — толщина слоя воздуха в метрах, который так же сопротивляется пару; sd = μ × толщина",
+      "Примеры: алюминиевая фольга около 200 м, дышащая мембрана около 0,1 м"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "prop-db-u-value",
+    "title": "U-value",
+    "url": "https://www.designingbuildings.co.uk/wiki/U-value",
+    "publisher": "Designing Buildings",
+    "region": "Великобритания",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "U измеряют в Вт/(м²·К); чем меньше, тем медленнее уходит тепло",
+      "Примеры: одинарное стекло 4,8–5,8, двойное 1,2–3,7, тройное ниже 1"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "prop-kiwa-ip",
+    "title": "IP testing: solid objects and dust",
+    "url": "https://www.kiwa.com/en/de/services/testing/ip-xx-testing-solid-objects-and-dust-intrusion-up-to-ip-6x/",
+    "publisher": "Kiwa",
+    "region": "Универсально (IEC 60529)",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "Первая цифра IP — защита от касания и твёрдых предметов, вторая — от воды",
+      "IP44: предметы от 1 мм и брызги со всех сторон; 5 по воде — струи, 7 — временное погружение"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "prop-eia-led",
+    "title": "LED light bulbs keep improving in efficiency and quality",
+    "url": "https://www.eia.gov/todayinenergy/detail.php?id=18671",
+    "publisher": "U.S. Energy Information Administration",
+    "region": "США (2014)",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "Лампа накаливания даёт 13–18 лм/Вт, светодиодные уже превышали 100 лм/Вт",
+      "Чем ниже цветовая температура, тем теплее тон; 2500–3500 K близко к лампе накаливания"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "prop-eu-626-2011",
+    "title": "Delegated Regulation (EU) 626/2011: energy label of air conditioners (consolidated 2023)",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02011R0626-20230930",
+    "publisher": "Европейская комиссия, EUR-Lex",
+    "region": "ЕС",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "SEER — холод, нужный за сезон, делённый на электричество за сезон",
+      "Классы для сплит-систем: A+++ от 8,5; A++ от 6,1; A+ от 5,6; A от 5,1"
+    ],
+    "access": "full"
+  }
+]
