@@ -162,6 +162,13 @@ function fallsGuides(): Overlay {
           text: `${Math.round(thickness(way) * 100)} см`,
         },
       })),
+      ...[
+        { id: 'down-near', way: 0.6, text: 'от луча больше' },
+        { id: 'down-far', way: 7.4, text: 'от луча меньше' },
+      ].map(({ id, way, text }) => ({
+        id,
+        dimension: { from: p(x0 + way, top(way), front), to: p(x0 + way, beam, front), text },
+      })),
       note('drain', 'Здесь воронка', p(x0 - 0.1, top(0), -5.3)),
     ],
   }
@@ -180,7 +187,7 @@ function fallsLoad(model: BuildingModel, screed: (x: number) => number): Overlay
   /** Cement screed, kg per cubic metre: catalogue value. */
   const load = (depth: number) => Math.round((depth * 2000) / 10) * 10
   const middle = length / 2
-  const columns = ['A', 'B', 'C', 'D'].map((letter) => boundsOf(model, `beam.${letter}`).x)
+  const beams = ['A', 'B', 'C', 'D'].map((letter) => boundsOf(model, `beam.${letter}`).x)
   const places = Array.from({ length: 9 }, (_, i) => from + 0.15 + ((to - from - 0.3) * i) / 8)
   return {
     id: 'falls-load',
@@ -188,7 +195,7 @@ function fallsLoad(model: BuildingModel, screed: (x: number) => number): Overlay
     items: [
       {
         id: 'frame',
-        geometry: columns.flatMap(([a, b]) => [
+        geometry: beams.flatMap(([a, b]) => [
           box(a, slab[0] - 0.35, front, b, slab[0], back),
           box(a, BASE, front + 0.35, b, slab[0] - 0.35, back - 0.35),
         ]),
@@ -216,9 +223,9 @@ function fallsLoad(model: BuildingModel, screed: (x: number) => number): Overlay
           0.05,
         ),
       ),
-      note('thin', `У воронки ${load(AT_DRAIN)} кг/м²`, p(from, top(from) + 0.5, front)),
+      note('thin', `У воронки ${load(AT_DRAIN)} кг/м²`, p(from, top(from) + 1.1, front)),
       note('thick', `В середине ${load(thickness(middle))} кг/м²`, p(middle, top(middle) + 1.4, front)),
-      ...columns.map(([a, b], i) =>
+      ...beams.map(([a, b], i) =>
         arrow(
           `column-${i}`,
           p((a + b) / 2, slab[0] - 0.45, front + 0.25),
@@ -380,7 +387,7 @@ export const overlays: StageOverlays = ({ model, environment }) => {
         }),
         note(
           'high',
-          `Высокая точка: +${Math.round((high - low) * 1000)} мм к воронке`,
+          `Высокая точка: +${Math.round((high - storeyHeight - AT_DRAIN) * 1000)} мм к воронке`,
           p(length / 2, high + 0.1, 0.5),
         ),
         note('low', 'Воронка: самое низкое место', p(drains[0]!, low + 0.1, middle)),
