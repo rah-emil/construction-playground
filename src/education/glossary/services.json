@@ -96,6 +96,14 @@
     "stageIds": ["26-electrical"]
   },
   {
+    "id": "service-connection",
+    "ru": "Ввод электричества",
+    "en": "Service connection",
+    "definition": "Участок линии от уличной сети до счётчика дома. Бывает воздушным, с опоры, или подземным, кабелем в трубе.",
+    "related": ["distribution-board"],
+    "stageIds": ["01-house-overview", "18-underground-services", "26-electrical"]
+  },
+  {
     "id": "distribution-board",
     "ru": "Электрический щит",
     "en": "Distribution board",

@@ -4,8 +4,10 @@ import { formatNumber as n } from '@/utils/units'
 import type { BuildContext } from '../context'
 import { cyl, runLength, tube, v3 } from '../elements/shapes'
 import { material, pair, work } from '../elements/takeoff'
+import type { Terrain } from '../elements/terrain'
 import { facingBox, facingPoint, roomById, roomSides, type RoomId } from '../plan'
 import { lightGroup, roomEntry, wallGroup } from './cable-routes'
+import { buildPowerSupply } from './power-supply'
 import { lightPoints, switchSpot, wallSpots, type HouseLayout, type Spot, besideColumns } from './layout'
 
 const SOCKETS: Record<RoomId, number> = {
@@ -30,7 +32,7 @@ function roomDevices(ctx: BuildContext, room: Room): { sockets: Spot[]; control:
   return { sockets: wallSpots(ctx, room, SOCKETS[room.id as RoomId]), control: switchSpot(ctx, room) }
 }
 
-export function buildElectrical(ctx: BuildContext, layout: HouseLayout): void {
+export function buildElectrical(ctx: BuildContext, layout: HouseLayout, terrain: Terrain): void {
   const { add, plan, levels } = ctx
   const tech = roomById(plan, 'technical')
   const corridor = roomById(plan, 'corridor')
@@ -57,17 +59,8 @@ export function buildElectrical(ctx: BuildContext, layout: HouseLayout): void {
   })
   const riser = facingPoint(wall, pz, 1.95, 0.05)
   const hub = v3(riser.x, yc, zc)
+  buildPowerSupply(ctx, layout, v3(riser.x, 1.25, pz), terrain)
   const trunk: Primitive[] = [
-    tube(
-      [
-        v3(layout.technical.powerX, 0.4, layout.technical.entryZ),
-        v3(layout.technical.powerX, 1.15, layout.technical.entryZ),
-        v3(riser.x, 1.15, layout.technical.entryZ),
-        v3(riser.x, 1.15, pz),
-        v3(riser.x, 1.25, pz),
-      ],
-      0.012,
-    ),
     tube([riser, v3(riser.x, yc, pz), hub], 0.02),
     tube([v3(corridor.x0 + 0.4, yc, zc), v3(corridor.x1 - 0.3, yc, zc)], 0.02),
   ]

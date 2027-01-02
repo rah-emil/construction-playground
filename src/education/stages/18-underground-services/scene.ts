@@ -39,6 +39,10 @@ export const overlays: StageOverlays = ({ model }) => {
   const drain = stubs.at(-1) ?? p(1, 0.1, 7)
   const sleeve = model.elements.find((e) => e.id === 'water.sleeve')?.geometry.find((g) => g.type === 'tube')
   const entry = sleeve?.points.at(-1) ?? p(1.4, 0.4, W - 0.45)
+  const service = model.elements
+    .find((e) => e.id === 'power.connection')
+    ?.geometry.find((g) => g.type === 'tube')
+  const wire = service?.points[Math.floor(service.points.length / 2)]
   const gravel = model.elements.find((e) => e.id === 'earth.backfill')?.geometry.find((g) => g.type === 'box')
   const ring = gravel ? gravel.center.y - gravel.size.y / 2 : -0.85
   const platform = gravel ? gravel.center.y + gravel.size.y / 2 : -0.5
@@ -232,7 +236,7 @@ export const overlays: StageOverlays = ({ model }) => {
         { id: 'chamber', label: 'Колодец для прочистки', labelAt: p(chamber.x, chamber.y + 0.25, chamber.z) },
         { id: 'sewer', label: 'Канализация: уклон к улице', labelAt: p(x, end.y - 0.05, W + 5.2) },
         { id: 'water', label: 'Вода', labelAt: p(entry.x - 0.1, -0.9, W + 5.8) },
-        { id: 'power', label: 'Кабель в трубе', labelAt: p(entry.x + 0.45, -0.9, W + 3.2) },
+        ...(wire ? [{ id: 'power', label: 'Электричество: по воздуху', labelAt: wire }] : []),
       ],
     },
     {

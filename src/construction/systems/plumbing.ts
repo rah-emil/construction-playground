@@ -85,7 +85,7 @@ export function buildUnderSlabPipes(ctx: BuildContext, layout: HouseLayout): voi
     ],
     facts: { Диаметр: '160 мм' },
   })
-  const entries = [tech.waterX, tech.powerX].map((ex) =>
+  const entries = [tech.waterX, tech.spareX].map((ex) =>
     tube([v3(ex, -0.95, W + 0.6), v3(ex, -0.95, tech.entryZ), v3(ex, 0.4, tech.entryZ)], 0.032),
   )
   add({
@@ -93,10 +93,10 @@ export function buildUnderSlabPipes(ctx: BuildContext, layout: HouseLayout): voi
     kind: 'pipe',
     layer: 'plumbing',
     ru: 'Гильзы для воды и кабеля',
-    en: 'Water and power sleeves',
+    en: 'Water and cable sleeves',
     material: 'conduit',
     description:
-      'Пустые трубы, через которые позже затянут воду и кабель. Их закладывают заранее, чтобы не сверлить готовый фундамент.',
+      'Пустые трубы сквозь край фундамента. Через одну позже затянут воду, вторая запасная: для интернета или кабеля, если ток когда-нибудь пойдёт под землёй. Их закладывают заранее, чтобы не сверлить готовый бетон.',
     geometry: entries,
     addedBy: 'ug.sleeves',
     takeoff: [material('conduit', runLength(entries), 'Σ длина гильз', { Длина: [runLength(entries), 'м'] })],
@@ -447,7 +447,7 @@ function buildPressureTest(ctx: BuildContext, layout: HouseLayout): void {
   })
 }
 
-/** Lines between the house and the north border, where the street is. */
+/** Buried lines between the house and the north border, where the street is. The power: power-supply.ts. */
 export function buildConnections(ctx: BuildContext, layout: HouseLayout, terrain: Terrain): void {
   const { add, plan } = ctx
   const W = plan.width
@@ -538,33 +538,5 @@ export function buildConnections(ctx: BuildContext, layout: HouseLayout, terrain
       digs(waterLength),
     ],
     facts: { Длина: `${n(waterLength, 1)} м` },
-  })
-  const cable = tube(
-    [
-      v3(layout.technical.powerX, 0.4, layout.technical.entryZ),
-      v3(layout.technical.powerX, -0.95, layout.technical.entryZ),
-      ...line(layout.technical.powerX),
-    ],
-    0.02,
-  )
-  const cableLength = runLength([cable])
-  add({
-    id: 'power.connection',
-    kind: 'cable',
-    layer: 'electrical',
-    ru: 'Ввод электричества',
-    en: 'Power connection',
-    material: 'copper-cable',
-    description:
-      'Кабель в трубе от сети до щита. Над ним кладут сигнальную ленту, чтобы лопата остановилась раньше.',
-    geometry: [cable],
-    addedBy: op,
-    takeoff: [
-      ...pair('copper-cable', 'work-cabling', cableLength, 'длина от щита до границы участка', {
-        Длина: [cableLength, 'м'],
-      }),
-      material('conduit', cableLength, 'длина кабеля', { Длина: [cableLength, 'м'] }),
-    ],
-    facts: { Длина: `${n(cableLength, 1)} м`, Сечение: 'подбирает электрик по нагрузке' },
   })
 }

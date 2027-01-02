@@ -1,4 +1,5 @@
 import type { MaterialLook } from '@/domain/catalog'
+import type { BuildingModel } from '@/domain/building'
 import type { Overlay, OverlayItem, StageOverlays } from '@/domain/education'
 import type { BoxPrimitive, Primitive, Vec3 } from '@/domain/geometry'
 
@@ -8,6 +9,8 @@ const BRICK: MaterialLook = { color: '#c4693d', pattern: 'brick' }
 const WOOD: MaterialLook = { color: '#c79a5b', pattern: 'wood' }
 const STEEL: MaterialLook = { color: '#4b6478', pattern: 'metal' }
 const BOARD: MaterialLook = { color: '#e3cfa4', pattern: 'wood', opacity: 0.75 }
+const BURIED: MaterialLook = { color: '#1d6fb8', pattern: 'plain' }
+const TAPE: MaterialLook = { color: '#e8b400', pattern: 'plain' }
 const NORTH: MaterialLook = { color: '#1f4e79', pattern: 'plain' }
 
 const v = (x: number, y: number, z: number): Vec3 => ({ x, y, z })
@@ -17,6 +20,9 @@ const box = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: num
   size: v(x1 - x0, y1 - y0, z1 - z0),
 })
 const bar = (from: Vec3, to: Vec3, radius: number): Primitive => ({ type: 'cylinder', from, to, radius })
+
+/** Ground at the house; the buried supply is drawn from it. */
+const GROUND = -0.3
 
 /** Exploded view: how far the engine lifts each group at the factor used by the substage. */
 export const EXPLODE = 0.6
@@ -81,7 +87,8 @@ export const overlays: StageOverlays = ({ model, environment }) => {
         ),
       })),
     },
-    { id: 'services', title: 'Инженерные сети', items: services(model.rooms, H) },
+    { id: 'services', title: 'Инженерные сети', items: [...services(model.rooms, H), ...streetPower(model)] },
+    { id: 'power-ways', title: 'Два способа подвести ток', items: powerWays(model) },
     { id: 'technologies', title: 'Четыре технологии', items: technologies(ground) },
     {
       id: 'people',
@@ -151,12 +158,85 @@ function services(rooms: { id: string; x0: number; x1: number; z0: number; z1: n
     return v((room.x0 + room.x1) / 2, y, (room.z0 + room.z1) / 2)
   }
   const items: OverlayItem[] = [
-    { id: 'technical', label: 'Щит, счётчик и коллекторы', labelAt: at('technical', 1.3) },
+    { id: 'technical', label: 'Щит и коллекторы', labelAt: at('technical', 1.3) },
     { id: 'bathrooms', label: 'Санузлы рядом: короткая канализация', labelAt: at('bathroom-1', 0.1) },
     { id: 'cooling', label: 'Охлаждение комнат', labelAt: at('bedroom-1', 2.3) },
     { id: 'roof', label: 'Солнце: вода и ток', labelAt: at('living', H + 1) },
   ]
   return items
+}
+
+/** Points of the supply in the model of the house, from the pole to the board. */
+function supplyPoints(model: BuildingModel) {
+  const tube = (id: string): Vec3[] =>
+    (model.elements.find((element) => element.id === id)?.geometry ?? []).flatMap((part) =>
+      part.type === 'tube' ? part.points : [],
+    )
+  const line = tube('power.connection')
+  const cable = tube('cable.supply')
+  return {
+    line,
+    cable,
+    pole: line[0]!,
+    mast: line[line.length - 1]!,
+    meter: cable[0]!,
+    board: cable[cable.length - 1]!,
+  }
+}
+
+function streetPower(model: BuildingModel): OverlayItem[] {
+  const { pole, meter } = supplyPoints(model)
+  return [
+    { id: 'pole', label: 'Опора: отсюда приходит ток', labelAt: v(pole.x, pole.y + 0.5, pole.z) },
+    { id: 'meter', label: 'Счётчик снаружи', labelAt: v(meter.x, meter.y + 0.2, meter.z + 0.2) },
+  ]
+}
+
+/** The real overhead line in orange and, for comparison, the same supply as a buried cable in blue. */
+function powerWays(model: BuildingModel): OverlayItem[] {
+  const { line, cable, pole, mast, meter, board } = supplyPoints(model)
+  const depth = GROUND - 0.75
+  const x = meter.x
+  const z = meter.z + 0.1
+  const run = (points: Vec3[], radius: number): Primitive => ({ type: 'tube', points, radius })
+  return [
+    {
+      id: 'over',
+      label: 'Воздушный ввод, как у нас',
+      labelAt: line[6]!,
+      geometry: [
+        run(line, 0.035),
+        run([v(x, mast.y, mast.z), v(x, meter.y + 0.5, mast.z)], 0.045),
+        run(cable, 0.03),
+      ],
+      look: LOAD,
+    },
+    {
+      id: 'under',
+      label: 'Подземный: труба на глубине 75 см',
+      labelAt: v(x, depth, (pole.z + z) / 2 + 1),
+      geometry: [run([v(x, depth, pole.z), v(x, depth, z), v(x, meter.y - 0.1, z)], 0.055)],
+      look: BURIED,
+    },
+    {
+      id: 'tape',
+      label: 'Сигнальная лента',
+      labelAt: v(x, GROUND - 0.3, pole.z - 2),
+      geometry: [box(x - 0.08, GROUND - 0.31, z + 0.2, x + 0.08, GROUND - 0.3, pole.z)],
+      look: TAPE,
+    },
+    {
+      id: 'ground',
+      label: 'Уровень земли',
+      labelAt: v(x + 1.4, GROUND, pole.z - 1),
+      geometry: [box(x - 1.4, GROUND - 0.02, z, x + 1.4, GROUND, pole.z)],
+      look: { color: '#8a7a55', pattern: 'plain', opacity: 0.3 },
+    },
+    { id: 'pole', label: 'Опора', labelAt: v(pole.x, pole.y + 0.6, pole.z) },
+    { id: 'mast', label: 'Стойка ввода', labelAt: v(x, mast.y + 0.3, mast.z) },
+    { id: 'meter', label: 'Счётчик: дальше сеть ваша', labelAt: v(x, meter.y + 0.2, meter.z + 0.2) },
+    { id: 'board', label: 'Щит', labelAt: v(board.x, board.y + 0.5, board.z) },
+  ]
 }
 
 /** Four corners of a house, 3.6 x 3 m, in two rows. Their sizes only serve the picture. */

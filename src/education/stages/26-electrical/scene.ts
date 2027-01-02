@@ -117,7 +117,8 @@ export const overlays: StageOverlays = ({ model }) => {
   const panel = boxAt('electrical.panel', v(2.2, 1.6, 8.6))
   const router = boxAt('data.router', v(2.2, 1.65, 7.85))
   const entry = parts('power.connection').flatMap((part) => (part.type === 'tube' ? part.points : []))
-  const border = entry[entry.length - 1] ?? v(1.85, -0.95, 18.9)
+  const pole = entry[0] ?? v(-0.8, 7.8, 18.3)
+  const mast = entry[entry.length - 1] ?? v(1, 5.2, 9.8)
   const living = room('living')
   const lamps = parts('luminaire.living').flatMap((part) => (part.type === 'cylinder' ? [part.from] : []))
   const kitchenX = L * 0.45
@@ -129,7 +130,14 @@ export const overlays: StageOverlays = ({ model }) => {
       id: 'supply',
       title: 'Путь энергии',
       items: [
-        flow('from-grid', v(border.x, 0.5, border.z), v(border.x, 0.5, W + 0.6), LIVE, 'От сети и счётчика'),
+        flow(
+          'from-grid',
+          v(pole.x, pole.y + 0.25, pole.z),
+          v(mast.x, mast.y + 0.25, mast.z),
+          LIVE,
+          'От опоры сети',
+        ),
+        note('meter', 'Счётчик снаружи', v(mast.x, 1.9, mast.z)),
         note('panel', 'Щит', v(panel.x, panel.y + 0.4, panel.z)),
         flow('to-rooms', v(3, 3, W * 0.61), v(L * 0.7, 3, W * 0.61), LIVE, 'Группы по коридору'),
       ],

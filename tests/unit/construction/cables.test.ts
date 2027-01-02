@@ -48,3 +48,28 @@ describe.each(houses)('cables of the %s house', (_name, params) => {
     expect(hits).toEqual([])
   })
 })
+
+describe.each(houses)('power supply of the %s house', (_name, params) => {
+  const model = build(params)
+  const line = (id: string) =>
+    model.elements
+      .find((e) => e.id === id)!
+      .geometry.flatMap((part) => (part.type === 'tube' ? part.points : []))
+
+  it('comes through the air from the pole and goes on from the meter to the board', () => {
+    const service = line('power.connection')
+    const cable = line('cable.supply')
+    const [pole, mast] = [service[0]!, service.at(-1)!]
+    // The quick procedure of EAC allows 30 m from the pole at most.
+    expect(Math.hypot(pole.x - mast.x, pole.y - mast.y, pole.z - mast.z)).toBeLessThan(30)
+    // The wire stays above the roof and above people in the yard.
+    expect(Math.min(...service.map((point) => point.y))).toBeGreaterThan(model.params.storeyHeight)
+    expect(cable[0]!.x).toBeCloseTo(mast.x)
+    expect(cable[0]!.z).toBeGreaterThan(model.params.width)
+  })
+
+  it('leaves the line of the grid out of the estimate', () => {
+    for (const e of model.elements.filter((item) => item.id.startsWith('power.')))
+      expect(e.takeoff).toEqual([])
+  })
+})
