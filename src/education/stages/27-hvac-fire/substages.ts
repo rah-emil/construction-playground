@@ -128,7 +128,6 @@ export const substages: Substage[] = [
       at: { operation: 'mep.cooling' },
       layers: ['hvac', 'partitions', 'walls', 'foundation'],
       ghost: ['partitions', 'walls'],
-      highlight: ['ac.indoor.*', 'ac.outdoor'],
       camera: { target: { x: 11.6, y: 2, z: 5.6 }, alpha: -0.85, beta: 1.05, radius: 14 },
       overlays: ['ac-lines'],
     },

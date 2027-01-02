@@ -23,6 +23,11 @@ const distance = ([a, b]: [Vec3, Vec3], [c, d]: [Vec3, Vec3]) =>
     ),
   )
 
+it('the default house needs 29.79 m of pair', () => {
+  // Added up by hand from the routes: living room 9.843, bedroom 1 7.846, bedroom 3 5.530, bedroom 2 6.571.
+  expect(quantity(build(), 'refrigerant-pipe')).toBeCloseTo(29.79, 2)
+})
+
 describe.each(houses)('refrigerant lines of the %s house', (_name, params) => {
   const model = build(params)
   const pipes = byId(model, 'ac.lines').geometry.filter((g) => g.type === 'tube')
@@ -44,6 +49,21 @@ describe.each(houses)('refrigerant lines of the %s house', (_name, params) => {
       for (const other of pipes.slice(i + 1)) {
         const gap = Math.min(...runs(pipe).flatMap((p) => runs(other).map((q) => distance(p, q))))
         expect(gap).toBeGreaterThan(pipe.radius + other.radius)
+      }
+    })
+  })
+
+  it('start at the top of their own indoor unit', () => {
+    const tops = model.elements
+      .filter((e) => e.id.startsWith('ac.indoor.'))
+      .map((e) => e.geometry[0]!)
+      .flatMap((g) => (g.type === 'box' ? [g] : []))
+    tops.forEach((unit, i) => {
+      for (const pipe of pipes.slice(i * 2, i * 2 + 2)) {
+        const start = pipe.points[0]!
+        expect(start.y).toBeCloseTo(unit.center.y + unit.size.y / 2, 6)
+        expect(Math.abs(start.x - unit.center.x)).toBeLessThan(unit.size.x / 2)
+        expect(Math.abs(start.z - unit.center.z)).toBeLessThan(unit.size.z / 2)
       }
     })
   })

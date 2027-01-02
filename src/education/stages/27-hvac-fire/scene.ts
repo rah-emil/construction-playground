@@ -58,8 +58,8 @@ function lineSet(x: number, y: number, z: number): OverlayItem[] {
       v(x - 0.6, y + 0.16, z),
     ),
     solid('set-insulation', [pipe(0, 0.5, -gas, gas), pipe(0, 0.5, liquid, liquid)], look('#5b6168')),
-    solid('set-gas', [pipe(0.5, 1, -gas, 0.0475)], COPPER, 'Газ', v(x + 1, y - 0.05, z - gas)),
-    solid('set-liquid', [pipe(0.5, 1, liquid, 0.032)], COPPER, 'Жидкость', v(x + 0.95, y + 0.03, z + liquid)),
+    solid('set-gas', [pipe(0.5, 1.3, -gas, 0.0475)], COPPER, 'Газ', v(x + 1.3, y, z - gas)),
+    solid('set-liquid', [pipe(0.5, 0.85, liquid, 0.032)], COPPER, 'Жидкость', v(x + 0.85, y, z + liquid)),
     note('set-insulation-label', 'Изоляция', v(x + 0.25, y + gas, z - gas)),
   ]
 }
@@ -75,7 +75,7 @@ const COOLING: OverlayItem[] = [
   solid(
     'gas',
     [{ type: 'tube', points: [v(6.6, 2.2, Z), v(8.9, 2.2, Z), v(8.9, 1.25, Z)], radius: 0.06 }],
-    HOT,
+    COPPER,
   ),
   solid(
     'liquid',
@@ -86,13 +86,14 @@ const COOLING: OverlayItem[] = [
         radius: 0.04,
       },
     ],
-    COLD,
+    COPPER,
   ),
-  note('gas-label', 'Газ', v(8.5, 2.26, Z)),
-  note('liquid-label', 'Жидкость', v(8.2, 1.3, Z)),
   flow('heat-in', v(5.4, 0.5, FRONT), v(5.8, 1.75, FRONT), HOT, 'Тепло комнаты'),
   flow('heat-out', v(9.6, 0.7, FRONT), v(10.9, 0.7, FRONT), HOT, 'Тепло на улицу'),
   flow('drain', v(6.45, 1.8, FRONT), v(6.95, -0.4, FRONT), COLD, 'Конденсат'),
+  // Last: where space is short, the units keep their names first.
+  note('gas-label', 'Газ', v(8.9, 2.26, Z)),
+  note('liquid-label', 'Жидкость', v(8.2, 0.7, Z)),
 ]
 
 const FLOOR: OverlayItem[] = [
