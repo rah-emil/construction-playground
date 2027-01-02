@@ -1,8 +1,9 @@
 import { PLOT } from '@/construction'
-import type { OverlayItem, StageOverlays } from '@/domain/education'
+import type { DemoPart, OverlayItem, StageOverlays } from '@/domain/education'
 import type { MaterialLook } from '@/domain/catalog'
 import type { BuildingModel } from '@/domain/building'
 import type { Primitive, Vec3 } from '@/domain/geometry'
+import { samples } from './samples'
 
 const p = (x: number, y: number, z: number): Vec3 => ({ x, y, z })
 /** Box by two opposite corners. */
@@ -67,10 +68,10 @@ function layers(
   id: string,
   x: number,
   title: string,
-  list: [label: string, thickness: number, look: MaterialLook][],
+  list: [label: string, thickness: number, look: MaterialLook, part: DemoPart][],
 ): OverlayItem[] {
   let y = BASE
-  const items = list.map(([label, thickness, look], i): OverlayItem => {
+  const items = list.map(([label, thickness, look, part], i): OverlayItem => {
     const x1 = x + 3.4 - i * 0.65
     const item = {
       id: `${id}-${i}`,
@@ -78,6 +79,7 @@ function layers(
       labelAt: p(x1 - 0.3, y + thickness, -8.9),
       geometry: [box(x, y, -9, x1, y + thickness, -7.2)],
       look,
+      part,
     }
     y += thickness + 0.015
     return item
@@ -221,18 +223,18 @@ export const overlays: StageOverlays = ({ model, environment }) => {
       title: 'Дорожка и парковка: слои увеличены',
       items: [
         ...layers('path', 1.2, 'Под ноги', [
-          ['Грунт', 0.35, SOIL],
-          ['Геотекстиль', 0.03, { color: '#f8fafc', pattern: 'plain' }],
-          ['Щебень', 0.35, STONES],
-          ['Песок', 0.1, SAND],
-          ['Плитка', 0.14, PAVER],
+          ['Грунт', 0.35, SOIL, samples.soil],
+          ['Геотекстиль', 0.03, { color: '#f8fafc', pattern: 'plain' }, samples.geotextile],
+          ['Щебень', 0.35, STONES, samples.stones],
+          ['Песок', 0.1, SAND, samples.sand],
+          ['Плитка', 0.14, PAVER, samples.paver],
         ]),
         ...layers('car', 7.4, 'Под колёса: основание толще', [
-          ['Грунт', 0.35, SOIL],
-          ['Геотекстиль', 0.03, { color: '#f8fafc', pattern: 'plain' }],
-          ['Щебень слоями', 0.8, STONES],
-          ['Песок', 0.1, SAND],
-          ['Толстая плитка', 0.2, PAVER],
+          ['Грунт', 0.35, SOIL, samples.soil],
+          ['Геотекстиль', 0.03, { color: '#f8fafc', pattern: 'plain' }, samples.geotextile],
+          ['Щебень слоями', 0.8, STONES, samples.thickStones],
+          ['Песок', 0.1, SAND, samples.sand],
+          ['Толстая плитка', 0.2, PAVER, samples.thickPaver],
         ]),
         arrow('wheel', p(7.9, 2.9, -8.1), p(7.9, 1.05, -8.1), FAULT, undefined, 0.14),
         arrow('foot', p(1.7, 1.9, -8.1), p(1.7, 0.5, -8.1), OK, undefined, 0.06),
@@ -242,18 +244,20 @@ export const overlays: StageOverlays = ({ model, environment }) => {
       id: 'infiltration',
       title: 'Куда девается дождь',
       items: [
-        { id: 'solid', geometry: [box(0.8, BASE, -9, 5, 0.1, -6.8)], look: SOIL },
+        { id: 'solid', part: samples.soilDry, geometry: [box(0.8, BASE, -9, 5, 0.1, -6.8)], look: SOIL },
         {
           id: 'solid-top',
+          part: samples.concrete,
           geometry: [box(0.8, 0.1, -9, 5, 0.28, -6.8)],
           look: { color: '#7b8187', pattern: 'concrete' },
           label: 'Сплошной бетон',
           labelAt: p(2.9, 0.3, -7.3),
         },
-        { id: 'open', geometry: [box(7.6, BASE, -9, 11.8, -0.15, -6.8)], look: SOIL },
-        { id: 'open-bed', geometry: [box(7.6, -0.15, -9, 11.8, 0.1, -6.8)], look: STONES },
+        { id: 'open', part: samples.soilWet, geometry: [box(7.6, BASE, -9, 11.8, -0.15, -6.8)], look: SOIL },
+        { id: 'open-bed', part: samples.bed, geometry: [box(7.6, -0.15, -9, 11.8, 0.1, -6.8)], look: STONES },
         {
           id: 'open-top',
+          part: samples.openPaver,
           geometry: Array.from({ length: 28 }, (_, i) =>
             box(
               7.6 + (i % 7) * 0.6,

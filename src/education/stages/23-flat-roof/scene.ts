@@ -1,9 +1,10 @@
 import { annualPrecipitation } from '@/environment'
-import type { OverlayItem, StageOverlays } from '@/domain/education'
+import type { DemoPart, OverlayItem, StageOverlays } from '@/domain/education'
 import type { MaterialLook } from '@/domain/catalog'
 import type { BuildingModel } from '@/domain/building'
 import type { Primitive, Vec3 } from '@/domain/geometry'
 import { details } from './details'
+import { samples } from './samples'
 
 const p = (x: number, y: number, z: number): Vec3 => ({ x, y, z })
 /** Box by two opposite corners. */
@@ -57,12 +58,12 @@ const STONES: MaterialLook = { color: '#9ca3af', pattern: 'gravel' }
 const CUT_X = 9.3
 const BASE = -0.5
 
-type Layer = [name: string, thickness: number, look: MaterialLook]
+type Layer = [name: string, thickness: number, look: MaterialLook, part: DemoPart]
 
 /** Layers of a roof as steps: every upper layer is shorter, so all of them are visible. */
 function stack(id: string, x: number, title: string, layers: Layer[]): OverlayItem[] {
   let y = BASE + 0.4
-  const items = layers.map(([label, thickness, look], i): OverlayItem => {
+  const items = layers.map(([label, thickness, look, part], i): OverlayItem => {
     const x1 = x + 3.3 - i * 0.42
     const item = {
       id: `${id}-${i}`,
@@ -70,6 +71,7 @@ function stack(id: string, x: number, title: string, layers: Layer[]): OverlayIt
       labelAt: p(x1 - 0.2, y + thickness, -5.9),
       geometry: [box(x, y, -6, x1, y + thickness, -4.4)],
       look,
+      part,
     }
     y += thickness + 0.02
     return item
@@ -140,9 +142,10 @@ export const overlays: StageOverlays = ({ model, environment }) => {
       id: 'roof-types',
       title: 'Три формы крыши',
       items: [
-        { id: 'walls', geometry: [house(1.3), house(5.9), house(10.5)], look: WALL },
+        { id: 'walls', part: samples.walls, geometry: [house(1.3), house(5.9), house(10.5)], look: WALL },
         {
           id: 'flat',
+          part: samples.flat,
           label: 'Плоская: уклон не виден',
           labelAt: p(2.9, 1.6, -5.2),
           geometry: [roof(1.3, 2, [1.42, 1.36, 1.42])],
@@ -150,6 +153,7 @@ export const overlays: StageOverlays = ({ model, environment }) => {
         },
         {
           id: 'mono',
+          part: samples.mono,
           label: 'Односкатная',
           labelAt: p(7.5, 2.2, -5.2),
           geometry: [roof(5.9, 1, [2.5, 1.35])],
@@ -157,6 +161,7 @@ export const overlays: StageOverlays = ({ model, environment }) => {
         },
         {
           id: 'gable',
+          part: samples.gable,
           label: 'Двускатная: вода уходит быстро',
           labelAt: p(12.1, 2.9, -5.2),
           geometry: [roof(10.5, 2, [1.3, 2.7, 1.3])],
@@ -174,22 +179,22 @@ export const overlays: StageOverlays = ({ model, environment }) => {
       title: 'Порядок слоёв',
       items: [
         ...stack('warm', 1.1, 'Тёплая: ковёр сверху', [
-          ['Плита', 0.4, CONCRETE],
-          ['Пароизоляция', 0.05, VAPOUR],
-          ['Утеплитель', 0.45, FOAM],
-          ['Гидроизоляция', 0.06, SEAL],
-          ['Гравий', 0.14, STONES],
+          ['Плита', 0.4, CONCRETE, samples.slab],
+          ['Пароизоляция', 0.05, VAPOUR, samples.vapour],
+          ['Утеплитель', 0.45, FOAM, samples.warmFoam],
+          ['Гидроизоляция', 0.06, SEAL, samples.warmSeal],
+          ['Гравий', 0.14, STONES, samples.warmGravel],
         ]),
         ...stack('inverted', 5.6, 'Инверсионная: ковёр под утеплителем', [
-          ['Плита', 0.4, CONCRETE],
-          ['Гидроизоляция', 0.06, SEAL],
-          ['Влагостойкий утеплитель', 0.45, FOAM],
-          ['Гравий', 0.2, STONES],
+          ['Плита', 0.4, CONCRETE, samples.slab],
+          ['Гидроизоляция', 0.06, SEAL, samples.invertedSeal],
+          ['Влагостойкий утеплитель', 0.45, FOAM, samples.invertedFoam],
+          ['Гравий', 0.2, STONES, samples.invertedGravel],
         ]),
         ...stack('bare', 10.1, 'Без утеплителя', [
-          ['Плита', 0.4, CONCRETE],
-          ['Стяжка', 0.15, { color: '#c4c0b6', pattern: 'concrete' }],
-          ['Гидроизоляция', 0.06, SEAL],
+          ['Плита', 0.4, CONCRETE, samples.slab],
+          ['Стяжка', 0.15, { color: '#c4c0b6', pattern: 'concrete' }, samples.screed],
+          ['Гидроизоляция', 0.06, SEAL, samples.bareSeal],
         ]),
       ],
     },

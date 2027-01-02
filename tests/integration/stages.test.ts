@@ -213,6 +213,22 @@ describe.each(stages.map((stage) => [stage.id, stage] as const))('%s', (id, mani
       }
   })
 
+  it('gives different samples of one picture different names', async () => {
+    // The list beside the scene shows equal names once, so a second card under the same name would be out of reach.
+    const { module } = await loadStage(id)
+    for (const overlay of module.overlays(context)) {
+      // Foundation and roof slab are both called by their material there; each still opens by a click on the model.
+      if (id === '02-building-physics' && overlay.id === 'layers') continue
+      const cards = new Map<string, unknown>()
+      for (const { part } of overlay.items) {
+        if (!part) continue
+        const { name } = part
+        expect(cards.get(name.ru) ?? part, `${id} ${overlay.id}: ${name.ru}`).toEqual(part)
+        cards.set(name.ru, part)
+      }
+    }
+  })
+
   it('works in every environment scenario', async () => {
     const { module } = await loadStage(id)
     for (const scene of contexts) {
@@ -300,3 +316,19 @@ function isSolvable(task: Extract<StageTask, { type: 'parameter' }>): boolean {
   }
   return states.some((state) => task.compute(state, context).solved)
 }
+
+/** Steps that stand samples in the yard to compare them: the learner clicks them to find out what they are. */
+const SAMPLE_OVERLAYS: Record<string, string[]> = {
+  '21-masonry-walls': ['samples', 'bond', 'quake'],
+  '23-flat-roof': ['roof-types', 'build-ups', 'outlet', 'overflow', 'penetrations', 'leak'],
+  '32-facade': ['systems', 'adhesive', 'finish-sun'],
+  '33-landscape': ['paving-layers', 'infiltration'],
+}
+
+describe.each(stages.filter(({ id }) => id in SAMPLE_OVERLAYS))('$id', ({ id }) => {
+  it.each(SAMPLE_OVERLAYS[id]!)('lets the learner select the samples of %s', async (overlayId) => {
+    const { module } = await loadStage(id)
+    const overlay = module.overlays(context).find((item) => item.id === overlayId)!
+    expect(overlay.items.filter(({ part }) => part).length).toBeGreaterThan(1)
+  })
+})

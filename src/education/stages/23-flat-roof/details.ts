@@ -1,6 +1,7 @@
 import type { MaterialLook } from '@/domain/catalog'
-import type { Overlay, OverlayItem } from '@/domain/education'
+import type { DemoPart, Overlay, OverlayItem } from '@/domain/education'
 import type { Primitive, Vec3 } from '@/domain/geometry'
+import { samples } from './samples'
 
 /** Stand-alone sections on the empty plot. They are enlarged and not to scale unless a size is written. */
 const p = (x: number, y: number, z = 0): Vec3 => ({ x, y, z })
@@ -19,16 +20,19 @@ const METAL = plain('#64748b')
 const FAULT = plain('#b91c1c')
 const GOOD = plain('#2e7d4f')
 
+/** Body of a section. With a `card` it can be selected; water and marks have none. */
 const part = (
   id: string,
   look: MaterialLook,
   geometry: Primitive[],
+  card?: DemoPart,
   label?: string,
   labelAt?: Vec3,
 ): OverlayItem => ({
   id,
   look,
   geometry,
+  ...(card ? { part: card } : {}),
   ...(label ? { label, labelAt } : {}),
 })
 const note = (id: string, label: string, labelAt: Vec3): OverlayItem => ({ id, label, labelAt })
@@ -57,32 +61,47 @@ function outlet(id: string, x: number, proud: boolean): OverlayItem[] {
   const [far, near] = [1.75, 1.4]
   const rim = proud ? 1.8 : 1.3
   return [
-    part(`${id}-slab`, CONCRETE, [box(x, 0, x + 2, 0.6), box(x + 3, 0, x + 5, 0.6)]),
-    part(`${id}-foam`, FOAM, [
-      slope(x, x + 2, [0.6, 0.6], [far - 0.1, near - 0.1]),
-      slope(x + 3, x + 5, [0.6, 0.6], [near - 0.1, far - 0.1]),
-    ]),
-    part(`${id}-seal`, SEAL, [
-      slope(x, x + 2, [far - 0.1, near - 0.1], [far, near]),
-      slope(x + 3, x + 5, [near - 0.1, far - 0.1], [near, far]),
-      // The membrane goes over the rim and down into the bowl without a break.
-      ...(proud
-        ? []
-        : [
-            box(x + 2, 1.3, x + 2.18, near),
-            box(x + 2.82, 1.3, x + 3, near),
-            box(x + 2.12, 0.85, x + 2.18, near),
-            box(x + 2.82, 0.85, x + 2.88, near),
-          ]),
-    ]),
-    part(`${id}-bowl`, METAL, [
-      box(x + 2, 0.5, x + 2.12, rim),
-      box(x + 2.88, 0.5, x + 3, rim),
-      box(x + 2.12, 0.5, x + 2.3, 0.62),
-      box(x + 2.7, 0.5, x + 2.88, 0.62),
-      box(x + 2.3, -1.2, x + 2.36, 0.62),
-      box(x + 2.64, -1.2, x + 2.7, 0.62),
-    ]),
+    part(`${id}-slab`, CONCRETE, [box(x, 0, x + 2, 0.6), box(x + 3, 0, x + 5, 0.6)], samples.slab),
+    part(
+      `${id}-foam`,
+      FOAM,
+      [
+        slope(x, x + 2, [0.6, 0.6], [far - 0.1, near - 0.1]),
+        slope(x + 3, x + 5, [0.6, 0.6], [near - 0.1, far - 0.1]),
+      ],
+      samples.outletFoam,
+    ),
+    part(
+      `${id}-seal`,
+      SEAL,
+      [
+        slope(x, x + 2, [far - 0.1, near - 0.1], [far, near]),
+        slope(x + 3, x + 5, [near - 0.1, far - 0.1], [near, far]),
+        // The membrane goes over the rim and down into the bowl without a break.
+        ...(proud
+          ? []
+          : [
+              box(x + 2, 1.3, x + 2.18, near),
+              box(x + 2.82, 1.3, x + 3, near),
+              box(x + 2.12, 0.85, x + 2.18, near),
+              box(x + 2.82, 0.85, x + 2.88, near),
+            ]),
+      ],
+      proud ? samples.outletSealCut : samples.outletSeal,
+    ),
+    part(
+      `${id}-bowl`,
+      METAL,
+      [
+        box(x + 2, 0.5, x + 2.12, rim),
+        box(x + 2.88, 0.5, x + 3, rim),
+        box(x + 2.12, 0.5, x + 2.3, 0.62),
+        box(x + 2.7, 0.5, x + 2.88, 0.62),
+        box(x + 2.3, -1.2, x + 2.36, 0.62),
+        box(x + 2.64, -1.2, x + 2.7, 0.62),
+      ],
+      proud ? samples.bowlProud : samples.bowl,
+    ),
   ]
 }
 
@@ -90,7 +109,7 @@ function outlet(id: string, x: number, proud: boolean): OverlayItem[] {
 function tub(id: string, x: number, level: number, sill?: number): OverlayItem[] {
   const wall = (x0: number): Primitive[] => [box(x0, 0.6, x0 + 0.4, 2.8)]
   return [
-    part(`${id}-slab`, CONCRETE, [box(x, 0, x + 6, 0.6), ...wall(x)]),
+    part(`${id}-slab`, CONCRETE, [box(x, 0, x + 6, 0.6), ...wall(x)], samples.tub),
     part(
       `${id}-right`,
       CONCRETE,
@@ -101,22 +120,24 @@ function tub(id: string, x: number, level: number, sill?: number): OverlayItem[]
             box(x + 5.6, sill + 0.5, x + 6, 2.8),
             box(x + 5.6, sill, x + 6, sill + 0.5, 1.2, 2),
           ],
+      sill === undefined ? samples.parapetClosed : samples.parapetOpen,
     ),
     part(`${id}-water`, WATER, [box(x + 0.4, 0.6, x + 5.6, level)]),
     part(
       `${id}-leaves`,
       plain('#8a6d3b'),
       [box(x + 2.6, 0.6, x + 3.4, 0.85, -0.1, 0.8)],
+      samples.leaves,
       sill === undefined ? 'Забито' : undefined,
       p(x + 3, 0.7),
     ),
   ]
 }
 
-const penetrationBase = (x: number): OverlayItem[] => [
-  part(`base-${x}`, CONCRETE, [box(x, 0, x + 6, 0.5)]),
-  part(`foam-${x}`, FOAM, [box(x, 0.5, x + 6, 1.1)]),
-  part(`seal-${x}`, SEAL, [box(x, 1.1, x + 6, 1.2)]),
+const penetrationBase = (x: number, seal: DemoPart): OverlayItem[] => [
+  part(`base-${x}`, CONCRETE, [box(x, 0, x + 6, 0.5)], samples.slab),
+  part(`foam-${x}`, FOAM, [box(x, 0.5, x + 6, 1.1)], samples.foam),
+  part(`seal-${x}`, SEAL, [box(x, 1.1, x + 6, 1.2)], seal),
 ]
 const pipe = (x: number, z = 1): Primitive => ({
   type: 'cylinder',
@@ -162,35 +183,52 @@ export const details: Overlay[] = [
     id: 'penetrations',
     title: 'Дыры, о которых подумали, и дыры наспех',
     items: [
-      ...penetrationBase(0),
-      part('good-pipe', METAL, [pipe(1.3)]),
-      part('collar', GOOD, [{ type: 'cylinder', from: p(1.3, 1.2, 1), to: p(1.3, 2, 1), radius: 0.24 }]),
+      ...penetrationBase(0, samples.wholeSeal),
+      part('good-pipe', METAL, [pipe(1.3)], samples.pipe),
+      part(
+        'collar',
+        GOOD,
+        [{ type: 'cylinder', from: p(1.3, 1.2, 1), to: p(1.3, 2, 1), radius: 0.24 }],
+        samples.collar,
+      ),
       {
         id: 'collar-size',
         dimension: { from: p(0.7, 1.2, 0.6), to: p(0.7, 2, 0.6), text: '150 мм от ковра' },
       },
       note('collar-text', 'Манжета вокруг трубы', p(1.3, 2.1, 1)),
-      part('pads', GOOD, [box(3, 1.2, 3.8, 1.6, 0.4, 1.6), box(4.8, 1.2, 5.6, 1.6, 0.4, 1.6)]),
-      part('good-frame', METAL, [
-        box(3.3, 1.6, 3.5, 2.6, 0.9, 1.1),
-        box(5.1, 1.6, 5.3, 2.6, 0.9, 1.1),
-        box(3.1, 2.6, 5.5, 2.75, 0.5, 1.5),
-      ]),
+      part('pads', GOOD, [box(3, 1.2, 3.8, 1.6, 0.4, 1.6), box(4.8, 1.2, 5.6, 1.6, 0.4, 1.6)], samples.pads),
+      part(
+        'good-frame',
+        METAL,
+        [
+          box(3.3, 1.6, 3.5, 2.6, 0.9, 1.1),
+          box(5.1, 1.6, 5.3, 2.6, 0.9, 1.1),
+          box(3.1, 2.6, 5.5, 2.75, 0.5, 1.5),
+        ],
+        samples.frame,
+      ),
       note('pads-text', 'Рама на опорах, ковёр цел', p(4.3, 2.8, 1)),
-      ...penetrationBase(7.2),
-      part('bad-pipes', METAL, [pipe(8), pipe(8.36), pipe(8.72)]),
+      ...penetrationBase(7.2, samples.piercedSeal),
+      part('bad-pipes', METAL, [pipe(8), pipe(8.36), pipe(8.72)], samples.tightPipes),
       note('bad-pipes-text', 'Между трубами не заделать', p(8.36, 3.05, 1)),
-      part('bad-frame', METAL, [
-        box(10.4, 1.3, 10.6, 2.4, 0, 0.2),
-        box(12.2, 1.3, 12.4, 2.4, 0, 0.2),
-        box(10.2, 1.2, 10.8, 1.3, 0, 0.4),
-        box(12, 1.2, 12.6, 1.3, 0, 0.4),
-        box(10.2, 2.4, 12.6, 2.55, 0, 1),
-      ]),
-      part('bolts', FAULT, [
-        box(10.24, 0.2, 10.34, 1.4, -0.03, 0.1),
-        box(12.46, 0.2, 12.56, 1.4, -0.03, 0.1),
-      ]),
+      part(
+        'bad-frame',
+        METAL,
+        [
+          box(10.4, 1.3, 10.6, 2.4, 0, 0.2),
+          box(12.2, 1.3, 12.4, 2.4, 0, 0.2),
+          box(10.2, 1.2, 10.8, 1.3, 0, 0.4),
+          box(12, 1.2, 12.6, 1.3, 0, 0.4),
+          box(10.2, 2.4, 12.6, 2.55, 0, 1),
+        ],
+        samples.boltedFrame,
+      ),
+      part(
+        'bolts',
+        FAULT,
+        [box(10.24, 0.2, 10.34, 1.4, -0.03, 0.1), box(12.46, 0.2, 12.56, 1.4, -0.03, 0.1)],
+        samples.bolts,
+      ),
       note('bolts-text', 'Болты прошили ковёр', p(11.4, 0.9, -0.05)),
     ],
   },
@@ -198,10 +236,15 @@ export const details: Overlay[] = [
     id: 'leak',
     title: 'Дыра здесь, пятно там',
     items: [
-      part('slab', CONCRETE, [box(0, 0, 7.9, 0.6), box(8.1, 0, 11, 0.6), box(0, 0.6, 0.4, 2.6)]),
-      part('film', plain('#2563eb'), [box(0.4, 0.6, 7.9, 0.68), box(8.1, 0.6, 11, 0.68)]),
-      part('foam', FOAM, [box(0.4, 0.8, 11, 1.6)]),
-      part('seal', SEAL, [box(1, 1.6, 11, 1.7), box(0.4, 1.6, 0.8, 1.7)]),
+      part(
+        'slab',
+        CONCRETE,
+        [box(0, 0, 7.9, 0.6), box(8.1, 0, 11, 0.6), box(0, 0.6, 0.4, 2.6)],
+        samples.leakSlab,
+      ),
+      part('film', plain('#2563eb'), [box(0.4, 0.6, 7.9, 0.68), box(8.1, 0.6, 11, 0.68)], samples.leakFilm),
+      part('foam', FOAM, [box(0.4, 0.8, 11, 1.6)], samples.leakFoam),
+      part('seal', SEAL, [box(1, 1.6, 11, 1.7), box(0.4, 1.6, 0.8, 1.7)], samples.leakSeal),
       flow('in', p(0.9, 3.1, -0.1), p(0.9, 1.7, -0.1), FAULT, 'Вода вошла у края'),
       flow('down', p(0.9, 1.65, -0.1), p(0.9, 0.78, -0.1)),
       flow('along', p(1, 0.74, -0.1), p(7.9, 0.74, -0.1)),

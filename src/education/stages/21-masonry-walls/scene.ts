@@ -1,7 +1,8 @@
 import { BLOCK_FORMATS, getMaterial } from '@/catalog'
-import type { OverlayItem, StageOverlays } from '@/domain/education'
+import type { DemoPart, OverlayItem, StageOverlays } from '@/domain/education'
 import type { MaterialLook } from '@/domain/catalog'
 import type { Primitive, Vec3 } from '@/domain/geometry'
+import { samples } from './samples'
 
 const p = (x: number, y: number, z: number): Vec3 => ({ x, y, z })
 /** Box by two opposite corners. */
@@ -103,7 +104,7 @@ export const overlays: StageOverlays = ({ model, environment }) => {
   const axes = [0, 1, 2, 3].map((i) => 0.15 + (i * (length - 0.3)) / 3)
 
   /** One bay of the frame next to the house. `wall` = height of the masonry. */
-  const bay = (id: string, x: number, wall: number): OverlayItem[] => [
+  const bay = (id: string, x: number, wall: number, infill: DemoPart): OverlayItem[] => [
     {
       id: `${id}-frame`,
       geometry: [
@@ -112,8 +113,14 @@ export const overlays: StageOverlays = ({ model, environment }) => {
         box(x, 2.6, -5, x + 4, 3.05, -4.65),
       ],
       look: CONCRETE,
+      part: samples.frame,
     },
-    { id: `${id}-wall`, geometry: [box(x + 0.37, BASE, -4.95, x + 3.63, BASE + wall, -4.7)], look: CLAY },
+    {
+      id: `${id}-wall`,
+      part: infill,
+      geometry: [box(x + 0.37, BASE, -4.95, x + 3.63, BASE + wall, -4.7)],
+      look: CLAY,
+    },
     arrow(`${id}-push`, p(x - 1.3, 2.82, -4.85), p(x - 0.05, 2.82, -4.85), LOAD, undefined, 0.12),
   ]
   const partitionZone = (
@@ -142,6 +149,7 @@ export const overlays: StageOverlays = ({ model, environment }) => {
       items: [
         {
           id: 'clay',
+          part: samples.clay,
           label: card('hollow-clay-block', 'Керамика'),
           labelAt: p(3.1, 0.6, -4.5),
           geometry: [sample(2.5, -5, size('hollow-clay-block'), grid(5, 4, 0.06))],
@@ -149,6 +157,7 @@ export const overlays: StageOverlays = ({ model, environment }) => {
         },
         {
           id: 'aac',
+          part: samples.aac,
           label: card('aac-block', 'Газобетон'),
           labelAt: p(6, 0.8, -4.5),
           geometry: [sample(4.8, -5, size('aac-block'), [])],
@@ -156,6 +165,7 @@ export const overlays: StageOverlays = ({ model, environment }) => {
         },
         {
           id: 'concrete',
+          part: samples.concrete,
           label: card('concrete-block', 'Бетонный блок'),
           labelAt: p(9.1, 0.6, -4.5),
           geometry: [sample(8.3, -5, size('concrete-block'), grid(2, 1, 0.14))],
@@ -216,8 +226,8 @@ export const overlays: StageOverlays = ({ model, environment }) => {
       id: 'bond',
       title: 'Перевязка рядов',
       items: [
-        { id: 'good', geometry: panel(2, -4.5, true), look: CLAY },
-        { id: 'bad', geometry: panel(6.4, -4.5, false), look: CLAY },
+        { id: 'good', part: samples.goodBond, geometry: panel(2, -4.5, true), look: CLAY },
+        { id: 'bad', part: samples.badBond, geometry: panel(6.4, -4.5, false), look: CLAY },
         note('good-text', 'Швы смещены: силу делят соседние блоки', p(3.5, 1.5, -4.5)),
         note('bad-text', 'Швы один над другим: готовая линия разрыва', p(7.9, 1.5, -4.5)),
         {
@@ -286,8 +296,8 @@ export const overlays: StageOverlays = ({ model, environment }) => {
       id: 'quake',
       title: 'Каркас с заполнением при толчке',
       items: [
-        ...bay('full', 2, 3.08),
-        ...bay('short', 8.2, 1.5),
+        ...bay('full', 2, 3.08, samples.fullWall),
+        ...bay('short', 8.2, 1.5, samples.shortWall),
         { id: 'strut', geometry: [line(0.07, p(2.45, 2.5, -5.05), p(5.55, -0.4, -5.05))], look: LOAD },
         note('strut-text', 'Стена упирается, как раскос', p(4, 1.2, -5.05)),
         {
