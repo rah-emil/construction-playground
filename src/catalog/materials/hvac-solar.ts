@@ -89,7 +89,7 @@ export const HVAC_SOLAR: MaterialCard[] = [
     name: { ru: 'Медная трасса кондиционера', en: 'Insulated copper refrigerant pipe' },
     category: 'hvac',
     description:
-      'Пара медных труб в изоляции между блоками. По одной хладагент идёт жидким, по другой газом.',
+      'Две медные трубы рядом, каждая в своей изоляции. По тонкой хладагент идёт жидким, по толстой газом. Пару обматывают лентой или прячут в короб, поэтому издалека она похожа на одну трубу.',
     purpose: ['Соединение блоков сплит-системы'],
     composition: 'Мягкая медь для холодильной техники и каучуковая изоляция.',
     density: density(8900, '8900 кг/м³ (медь)'),
@@ -105,7 +105,7 @@ export const HVAC_SOLAR: MaterialCard[] = [
     packLabel: 'бухта 25 м (пара)',
     wasteFactor: 0.05,
     look: { color: '#b5652f', pattern: 'metal' },
-    references: [],
+    references: ['daikin-wall-install'],
   },
   {
     id: 'solar-collector',
