@@ -118,10 +118,27 @@ describe('labels', () => {
     expect(placeLabels([mark], viewport, [toolbar])).toEqual([null])
   })
   it('puts a label that points elsewhere exactly where the author placed it, if there is room', () => {
-    const label = { anchor: { x: 150, y: 100, w: 1 }, width: 80, height: 20, centred: false, pointing: true }
+    const target = { x: 20, y: 20, w: 1 }
+    const label = { anchor: { x: 150, y: 100, w: 1 }, target, width: 80, height: 20, centred: false }
     const [first, second] = placeLabels([label, label], { width: 300, height: 200 })
     expect(first).toEqual({ x: 110, y: 90, width: 80, height: 20 })
     expect(second && overlaps(first!, second)).toBe(false)
+  })
+  it('does not cover the end of a leader line while there is another place', () => {
+    const label = { anchor: { x: 150, y: 100, w: 1 }, width: 80, height: 20, centred: false }
+    const dot = { x: 155, y: 102, w: 1 }
+    const [rect] = placeLabels([{ ...label, target: dot }], { width: 300, height: 200 })
+    expect(rect && overlaps(rect, { ...dot, width: 0, height: 0 }, 0)).toBe(false)
+  })
+  it('keeps a label in view as long as the part it points to is in view', () => {
+    const label = { anchor: { x: 350, y: 100, w: 1 }, width: 80, height: 20, centred: false }
+    const viewport = { width: 300, height: 200 }
+    const [shown, hidden] = [
+      { x: 200, y: 50, w: 1 },
+      { x: 400, y: 50, w: 1 },
+    ].map((target) => placeLabels([{ ...label, target }], viewport)[0])
+    expect(shown!.x + shown!.width).toBeLessThan(viewport.width)
+    expect(hidden).toBeNull()
   })
   it('hides labels that find no free place', () => {
     const label = { anchor: { x: 150, y: 100, w: 1 }, width: 80, height: 20, centred: false }
@@ -137,6 +154,15 @@ describe('labels', () => {
 })
 
 describe('overlays', () => {
+  it('passes on where the line of a label ends', () => {
+    const [labelAt, pointTo] = [
+      { x: 1, y: 2, z: 3 },
+      { x: 4, y: 5, z: 6 },
+    ]
+    const items = [{ id: 'a', label: 'A', labelAt, pointTo }]
+    const { labels } = overlayAnnotations([{ id: 'o', title: 'O', items }])
+    expect(labels[0]).toMatchObject({ at: labelAt, target: pointTo })
+  })
   it('formats dimension text and keeps a custom one', () => {
     const from = { x: 0, y: 0, z: 0 }
     const to = { x: 1.25, y: 0, z: 0 }

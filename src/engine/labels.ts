@@ -121,42 +121,53 @@ export function nudge(
   )
 }
 
+interface Placeable {
+  anchor: ScreenPoint
+  /** Where the leader line ends, for a label that stands away from its part. */
+  target?: ScreenPoint | null
+  width: number
+  height: number
+  centred: boolean
+  fixed?: boolean
+}
+
+/** Free space around the end of a leader line, px. */
+const DOT = 3
+
 /**
  * Greedy placement: important labels first, each tries a few positions around its anchor, then the same positions
- * moved into the free area; the rest is hidden.
+ * moved into the free area; the rest is hidden. Positions that cover the end of a leader line are the last choice.
  */
 export function placeLabels(
-  labels: {
-    anchor: ScreenPoint
-    width: number
-    height: number
-    centred: boolean
-    pointing?: boolean
-    fixed?: boolean
-  }[],
+  labels: Placeable[],
   viewport: { width: number; height: number },
   obstacles: readonly Rect[] = [],
 ): (Rect | null)[] {
   const taken: Rect[] = []
-  return labels.map(({ anchor, width, height, centred, pointing, fixed }) => {
-    if (anchor.x < 0 || anchor.y < 0 || anchor.x > viewport.width || anchor.y > viewport.height) return null
+  const outside = (p: ScreenPoint): boolean =>
+    p.x < 0 || p.y < 0 || p.x > viewport.width || p.y > viewport.height
+  const dots = labels.flatMap(({ target }) =>
+    target ? [{ x: target.x - DOT, y: target.y - DOT, width: 2 * DOT, height: 2 * DOT }] : [],
+  )
+  return labels.map(({ anchor, target, width, height, centred, fixed }) => {
+    // While the part is in view, its label comes back from behind the edge.
+    if (outside(anchor) && (!target || outside(target))) return null
     const centre = [-width / 2, -height / 2]
-    const offsets = centred
-      ? [centre]
-      : [
-          ...(pointing ? [centre] : []),
-          [-width / 2, -height - 14],
-          [14, -height / 2],
-          [-width - 14, -height / 2],
-          [-width / 2, 14],
-          [-width / 2, -height * 2 - 20],
-        ]
+    const around = [
+      [-width / 2, -height - 14],
+      [14, -height / 2],
+      [-width - 14, -height / 2],
+      [-width / 2, 14],
+      [-width / 2, -height * 2 - 20],
+    ]
+    const offsets = centred ? [centre] : target ? [centre, ...around] : around
     const natural = offsets.map(([dx, dy]) => ({ x: anchor.x + dx!, y: anchor.y + dy!, width, height }))
     const moved = natural.map((rect) => nudge(rect, viewport, obstacles))
     const inPlace = natural.filter((rect, i) => moved[i]?.x === rect.x && moved[i]?.y === rect.y)
-    const choice = [...inPlace, ...(fixed ? [] : moved)].find(
-      (rect) => rect && !taken.some((other) => overlaps(rect, other)),
+    const free = [...inPlace, ...(fixed ? [] : moved)].filter(
+      (rect): rect is Rect => rect !== null && !taken.some((other) => overlaps(rect, other)),
     )
+    const choice = free.find((rect) => !dots.some((dot) => overlaps(rect, dot, 0))) ?? free[0]
     if (choice) taken.push(choice)
     return choice ?? null
   })
@@ -232,6 +243,7 @@ interface LabelView {
   height: number
   rect: Rect | null
   anchor: ScreenPoint | null
+  target: ScreenPoint | null
 }
 
 /** HTML labels and SVG lines above the canvas. They never catch the pointer. */
@@ -298,6 +310,7 @@ export class LabelLayer {
         height: 0,
         rect: null,
         anchor: null,
+        target: null,
       })
     }
     this.lines = [...lines]
@@ -325,6 +338,7 @@ export class LabelLayer {
         view.height = view.element.offsetHeight
       }
       view.anchor = project(view.item.at, m, width, height)
+      view.target = view.item.target ? project(view.item.target, m, width, height) : null
     }
     const visible = views
       .filter((view) => view.anchor)
@@ -335,7 +349,7 @@ export class LabelLayer {
         width: view.width,
         height: view.height,
         centred: view.item.kind !== 'note',
-        pointing: view.item.target !== undefined,
+        target: view.target,
         // Metre marks belong to their grid line.
         fixed: view.item.kind === 'mark',
       })),
@@ -345,11 +359,11 @@ export class LabelLayer {
     for (const view of views) view.rect = null
     visible.forEach((view, i) => (view.rect = rects[i]!))
     let leader = ''
-    for (const { element, rect, anchor, item } of views) {
+    for (const { element, rect, anchor, target, item } of views) {
       element.style.visibility = rect ? 'visible' : 'hidden'
       if (!rect) continue
       element.style.transform = `translate(${rect.x.toFixed(1)}px,${rect.y.toFixed(1)}px)`
-      const end = item.target ? project(item.target, m, width, height) : anchor
+      const end = item.target ? target : anchor
       if (item.kind === 'note' && end) leader += leaderPath(rect, end)
     }
     this.halo.setAttribute('d', leader)

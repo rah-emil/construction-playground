@@ -205,7 +205,7 @@ export const overlays: StageOverlays = ({ model }) => {
         look: HOT,
       },
       note('command-label', '1. Команда', v(receiver.x + 0.1, receiver.y + 0.53, near)),
-      aside('receiver', '2. Приёмник', receiver, 0.18, -0.46),
+      aside('receiver', '2. Приёмник', receiver, 0.23, 0.15),
       aside('contactor', '3. Контактор: выкл.', contactor, 0.3, -0.34),
       aside('inverter', 'Инвертор', inverter, 0.34, 0.12),
       aside('house', 'Дом: вкл.', breaker, -0.32, -0.24),

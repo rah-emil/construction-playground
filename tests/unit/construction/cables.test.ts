@@ -418,7 +418,7 @@ it.each(houses)('ends the lines of the labels on the parts they name, %s house',
       const spansOf = model.elements
         .filter((e) => e.id === part || e.id.startsWith(`${part}.`))
         .flatMap((e) => e.geometry.flatMap(spans))
-      // Up to 5 cm in front of the part, so that the point is not inside it.
+      // On the part, or up to 5 cm in front of it.
       expect(
         spansOf.some((s) => touches(point, s, 0.05)),
         `${place} ${label}`,
