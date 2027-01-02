@@ -289,5 +289,68 @@
       "Барьер не заменяет присмотр взрослых"
     ],
     "access": "full"
+  },
+  {
+    "id": "ibp-581-etics",
+    "title": "IBP-Mitteilung 581: Beurteilung des Langzeitverhaltens ausgeführter Wärmedämmverbundsysteme (2024)",
+    "url": "https://www.ibp.fraunhofer.de/content/dam/ibp/ibp-neu/de/dokumente/ibpmitteilungen/551-600/581.pdf",
+    "publisher": "Fraunhofer-Institut für Bauphysik IBP",
+    "region": "Германия",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "Повторно осмотренным фасадам с минеральной ватой или EPS от 36 до 53 лет; выборка небольшая.",
+      "Большинство фасадов без повреждений, отдельные имеют трещины и пузыри; часто заметно посерение."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "ibp-damp-walls",
+    "title": "Damp buildings and thermal insulation",
+    "url": "https://ibp.fraunhofer.de/en/projects-references/damp-buildings-and-thermal-insulation.html",
+    "publisher": "Fraunhofer Institute for Building Physics IBP",
+    "region": "Германия",
+    "checkedAt": "2027-01-02",
+    "supports": ["Сырая кладка за минеральным волокном высохла за 18 месяцев, за EPS — вдвое дольше."],
+    "access": "full"
+  },
+  {
+    "id": "sika-dark-colors",
+    "title": "Technical Bulletin: The Use of Dark Colors with EIFS (2024)",
+    "url": "https://usa.sika.com/dam/dms/us01/y/us-senergy-tb-dark-colors-with-eifs.pdf",
+    "publisher": "Sika Corporation",
+    "region": "США",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "Предел длительной температуры плит EPS и XPS в штукатурном фасаде около 74 °C.",
+      "Тёмные цвета могут привести к деформации плит; советуют цвета с коэффициентом отражения света от 20 %.",
+      "Отражающие поверхности рядом (окна, металл) усиливают нагрев фасада."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "sto-eta-05-0130",
+    "title": "ETA-05/0130: StoTherm Vario 1 (7 June 2024)",
+    "url": "https://dibt.de/pdf_storage/2024/ETA-05!0130(8.04.04-89!18)e.pdf",
+    "publisher": "DIBt",
+    "region": "Германия / ЕС",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "Плита EPS в системе: класс E по EN 13501-1.",
+      "Добавочная усиленная сетка повышает категорию стойкости к удару, например с II до I.",
+      "Предполагаемый срок службы не менее 25 лет при осмотрах и ремонте; это не гарантия."
+    ],
+    "access": "full"
+  },
+  {
+    "id": "nunes-termites-2023",
+    "title": "Insulation Materials Susceptibility to Biological Degradation Agents: Molds and Subterranean Termites",
+    "url": "https://www.mdpi.com/2076-3417/13/20/11311",
+    "publisher": "Applied Sciences (MDPI), 2023",
+    "region": "Лабораторный опыт, два вида подземных термитов",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "Оба вида термитов прошли сквозь все испытанные утеплители, включая EPS и минеральную вату; один из видов с ватой выживал хуже. О повреждении дерева за ватой текст и таблица 3 статьи расходятся."
+    ],
+    "access": "full"
   }
 ]
