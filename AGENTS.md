@@ -48,7 +48,7 @@ New calculation: unit test with a hand-checked number. New stage: `npm test` val
 Before finishing: typecheck, lint, tests, build, and look at the result in a real browser.
 
 ## Fact check and review
-Mandatory for every change to this repository, before it is offered for merging or pushed to `master`. The author's own
+Mandatory for every change to this repository, before it is merged or pushed to `master`. The author's own
 check and green tests do not replace it.
 1. **Independent.** Done by someone who did not write the change: a separate agent with a fresh context, or a person.
    Start a subagent for it; this rule is the request to do so. Give it the diff and the task, not your conclusions.
@@ -67,7 +67,31 @@ check and green tests do not replace it.
 
 An AI check is not a professional engineering review.
 
+## Merge and update localhost
+The owner has approved this in advance: do not ask for approval of each pull request. Finish the work yourself.
+1. **Merge** your own pull request, or one handed over to you, into `master` when the fact check and review are done and
+   recorded and every confirmed mistake is fixed. Just before merging run `git fetch`: the branch must contain the current
+   `origin/master`, and both CI jobs, `check` and `e2e`, must be present and passed on its latest commit. Then
+   `gh pr merge <number> --merge --match-head-commit <sha>`. Never force-push `master`.
+   After a clean merge of `master` into the branch, check yourself how the changes work together. Conflicts you resolved
+   and fixes it needed get an independent check.
+2. **Update localhost.** `http://localhost:5180` is the dev server of the owner's main checkout (the first line of
+   `git worktree list`), on `master`. Run `git pull --ff-only` there; the server picks the files up itself. If
+   `package-lock.json` changed: make sure the process on 5180 runs from this checkout, stop it, run `npm ci`, start
+   `npm run dev` there again, detached, so that it outlives your session. Not running: start it the same way.
+   If that checkout has local changes, another branch or no fast-forward, leave it as it is. Then, or when you are not
+   allowed to restart the server or have no access to this computer, tell the owner that localhost is not updated.
+   Never touch port 5173: it belongs to another project.
+3. **Keep the learner's progress.** It is stored in the browser for this address: do not change the port or clear the site
+   data; a changed shape of saved state needs a migration (architecture rule 5).
+4. **Look and report.** Open the changed place on localhost; in the owner's own browser only look, do not tick steps or
+   answer questions. Then tell the owner briefly what changed, what the review found and what stays unverified.
+
+Ask the owner before merging only when a decision is really theirs: the goal or scope changes, saved progress would be
+lost, or a serious finding cannot be resolved.
+
 ## Done means
 It works in the browser, tests pass, docs are updated (`docs/stage-progress.md` is generated: `npm run docs:progress`),
-the independent fact check and review are done and recorded, manifest `status` and `progress` are honest.
+the independent fact check and review are done and recorded, the change is in `master` and on localhost (or the owner
+knows why not), manifest `status` and `progress` are honest.
 `reviewed` needs a named reviewer and scope in `progress.reviews`.
