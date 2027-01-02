@@ -326,8 +326,8 @@ function bending(ground: (z: number) => number): OverlayItem[] {
     })
     const [front, back] = [z0 + 0.08, z0 + depth - 0.08]
     const stirrup = (x: number): Primitive => {
-      const [low, high] = [line(x) + 0.05, top(x) - 0.05]
-      const [near, far] = [front - 0.035, back + 0.035]
+      const [low, high] = [line(x) + 0.039, top(x) - 0.044]
+      const [near, far] = [front - 0.046, back + 0.046]
       return {
         type: 'tube',
         radius: 0.011,
@@ -363,13 +363,13 @@ function bending(ground: (z: number) => number): OverlayItem[] {
         part: {
           name: { ru: 'Балка с арматурой', en: 'Reinforced concrete beam' },
           description:
-            'Низ тоже растянут и трескается, но стержни проходят сквозь трещины и не дают им раскрыться. Балка прогнулась и держит груз.',
+            'Низ тоже растянут и трескается, но стержни проходят сквозь трещины и не дают им широко раскрыться. Балка прогнулась и держит груз.',
           material: { id: 'ready-mix-concrete' },
           facts: { 'На образце': 'справа спереди бетон не нарисован, чтобы была видна сталь' },
         },
         label: 'С арматурой',
-        labelAt: v(x0 + 0.5, top(x0 + 0.5) + 0.45, z0),
-        pointTo: v(x0 + 0.5, top(x0 + 0.5), z0),
+        labelAt: v(x1 - 0.5, top(x1 - 0.5) + 0.45, z0),
+        pointTo: v(x1 - 0.5, top(x1 - 0.5), z0),
         geometry: [
           slab(x0, x1, z0 + cut.depth, z0 + depth),
           slab(x0, cut.from, z0, z0 + cut.depth),
@@ -386,8 +386,8 @@ function bending(ground: (z: number) => number): OverlayItem[] {
           material: { id: 'rebar-b500' },
         },
         label: 'Сталь внизу',
-        labelAt: v(cut.to - 0.3, line(cut.to - 0.3) - 0.5, front),
-        pointTo: v(cut.to - 0.3, line(cut.to - 0.3) + 0.085, front),
+        labelAt: v(x1 + 0.35, line(cut.to) - 0.55, front),
+        pointTo: v(cut.to - 0.08, line(cut.to - 0.08) + 0.085, front),
         geometry: [front, z0 + depth / 2, back].map((z) => bar(0.085, z, 0.034)),
       },
       {
@@ -396,7 +396,7 @@ function bending(ground: (z: number) => number): OverlayItem[] {
         part: {
           name: { ru: 'Хомуты и верхние стержни', en: 'Stirrups and top bars' },
           description:
-            'Хомуты охватывают стержни и сдерживают косые трещины у опор. Тонкие верхние стержни помогают держать форму каркаса.',
+            'Хомуты охватывают стержни и сдерживают косые трещины у опор. Тонкие стержни сверху — часть того же каркаса.',
           material: { id: 'rebar-b500' },
         },
         geometry: [
@@ -408,16 +408,16 @@ function bending(ground: (z: number) => number): OverlayItem[] {
         id: 'reinforced-cracks',
         look: plain('#1f2428'),
         label: 'Тонкие трещины',
-        labelAt: v(middle - 1.15, line(middle - 1.15) - 0.5, z0),
-        pointTo: v(middle - 1.15, line(middle - 1.15) + 0.03, z0),
+        labelAt: v(middle - 1.75, top(middle - 1.75) + 0.45, z0),
+        pointTo: v(middle - 1.15, line(middle - 1.15) + 0.1, z0),
         geometry: [
           [-1.75, 0.2],
           [-1.15, 0.31],
           [-0.6, 0.4],
           [0.02, 0.43],
           [0.62, 0.39],
-          [1.1, 0.33],
-          [1.5, 0.23],
+          [1.2, 0.32],
+          [1.78, 0.2],
         ].flatMap(([offset, tall]) => crack(offset!, tall!)),
       },
       ...around('reinforced', z0, base, line, false),
