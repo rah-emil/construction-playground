@@ -89,5 +89,6 @@ Question: does EPS under the heating pipes suffer from heat, and would XPS be be
 - Found missing and added to the estimate: polyethylene film between the boards and the screed (Timoleon TX 106). The edge
   strip is still not counted: no catalogue item.
 - Cyprus: one seller's specification puts insulation under the screed of every floor and has water floor heating; the
-  material is not named. HHP Residences (Nicosia) has a similar roof order; the purpose of its 4 mm membrane is not stated, gravel is not mentioned. No count of what is usual was found.
+  material is not named. HHP Residences (Nicosia) has a similar roof order; the purpose of its 4 mm membrane is not
+  stated, gravel is not mentioned. No count of what is usual was found.
 - Not found: a Cypriot rule on the grade of floor insulation; long-term creep of EPS 70 under a heated screed.
