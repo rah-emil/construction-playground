@@ -45,9 +45,11 @@ function cornerFeedback(state: {
       : 'Колонна теплее точки росы с запасом, и стена держит тепло. Попробуйте поднять влажность до 85 %: та же стена перестанет проходить, и никакой утеплитель это не исправит.'
   }
   const now =
-    surface < dew
-      ? 'Колонна холоднее точки росы, на ней оседает вода.'
-      : 'Пока сухо, но запас мал: если в комнате станет влажнее, могут появиться капли.'
+    degrees(surface) === degrees(dew)
+      ? 'Колонна остыла до точки росы, на ней может оседать вода.'
+      : surface < dew
+        ? 'Колонна холоднее точки росы, на ней оседает вода.'
+        : 'Пока сухо, но запас мал: если в комнате станет влажнее, могут появиться капли.'
   const goal = `Точка росы ${degrees(dew)}, с запасом в ${MARGIN} градуса колонне нужно ${degrees(needed)}`
   /** Two equal rounded numbers would look like a reached goal. */
   const isShort = (value: number) => degrees(value) !== degrees(needed)
@@ -56,11 +58,11 @@ function cornerFeedback(state: {
   if (needed >= INDOOR.temperature) {
     const cause = dryingIsEnough
       ? 'Причина во влажности'
-      : 'Мешают сразу две вещи: стена холодная, а воздух слишком влажный'
+      : 'Мешают сразу две вещи: стена слабо утеплена, а воздух слишком влажный'
     return `${now} ${cause}. При ${humidity} % одним утеплителем не обойтись, хоть ${MAX_THICKNESS} см, хоть метр. ${goal}, а в самой комнате только ${INDOOR.temperature} °C. Стена не станет теплее комнаты. ${drier}`
   }
   if (warmest < needed)
-    return `${now} ${goal}. Даже ${MAX_THICKNESS} см утеплителя, конец ползунка, ${isShort(warmest) ? `дадут только ${degrees(warmest)}` : 'чуть-чуть не хватит'}. ${drier}`
+    return `${now} ${goal}. Даже ${MAX_THICKNESS} см утеплителя, а это конец ползунка, ${isShort(warmest) ? `дадут только ${degrees(warmest)}` : 'не хватит: недостаёт меньше десятой доли градуса'}. ${drier}`
   const gap = isShort(surface)
     ? `, а сейчас на ней ${degrees(surface)}`
     : '. Не хватает меньше десятой доли градуса'

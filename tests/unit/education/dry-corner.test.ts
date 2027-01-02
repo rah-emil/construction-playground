@@ -30,7 +30,7 @@ it('blames the humidity when no insulation can reach the goal', () => {
 it('says that the slider has ended when more insulation would be needed', () => {
   const { solved, feedback } = run(15, 80, -10)
   expect(solved).toBe(false)
-  expect(feedback).toContain('конец ползунка, дадут только 19,1 °C')
+  expect(feedback).toContain('а это конец ползунка, дадут только 19,1 °C')
   expect(run(15, 80, 3).solved).toBe(true)
 })
 
@@ -44,6 +44,7 @@ it('names both causes when the wall is bare and the air is damp', () => {
   const { feedback } = run(0, 85, 3)
   expect(feedback).toContain('сразу две вещи')
   expect(feedback).toContain('и добавьте утеплителя')
+  expect(run(2, 75, -10).feedback).toContain('остыла до точки росы')
 })
 
 const houses = (['hollow-clay', 'aac', 'concrete-block'] as const).flatMap((wallBlock) =>
