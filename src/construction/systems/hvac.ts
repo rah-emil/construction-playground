@@ -283,9 +283,14 @@ function buildFloorHeating(ctx: BuildContext): void {
         Площадь: [area, 'м²'],
         Толщина: [SIZE.floorInsulation, 'м'],
       }),
+      material('pe-membrane', area, 'площадь полов, разделитель под стяжкой', { Площадь: [area, 'м²'] }),
       work('work-insulation', area, 'площадь полов', { Площадь: [area, 'м²'] }),
     ],
-    facts: { Толщина: `${n(SIZE.floorInsulation)} м`, Упрощение: 'трубы воды показаны внутри плит' },
+    facts: {
+      Толщина: `${n(SIZE.floorInsulation)} м`,
+      'Плёнка сверху': 'учтена в смете, в сцене не показана: она тоньше миллиметра',
+      Упрощение: 'трубы воды показаны внутри плит',
+    },
   })
   const corridor = roomById(plan, 'corridor')
   const heated: RoomId[] = [

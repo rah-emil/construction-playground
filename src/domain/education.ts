@@ -74,6 +74,8 @@ export interface DemoPart {
   /** What it is made of: an id in the materials catalogue, or plain Russian words when the catalogue has no such thing. */
   material: { id: string } | { text: string }
   facts?: Record<string, string>
+  /** Copy of a real part of the house, which the estimate counts where it is built. Without it the card says "only a sample". */
+  copyOfHouse?: boolean
 }
 
 /** Extra teaching graphics of a stage: arrows, zones, labels, schemes. Not part of the house or the estimate. */
