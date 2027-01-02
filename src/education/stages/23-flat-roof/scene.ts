@@ -1,5 +1,5 @@
 import { annualPrecipitation } from '@/environment'
-import type { DemoPart, OverlayItem, StageOverlays } from '@/domain/education'
+import type { DemoPart, Overlay, OverlayItem, StageOverlays } from '@/domain/education'
 import type { MaterialLook } from '@/domain/catalog'
 import type { BuildingModel } from '@/domain/building'
 import type { Primitive, Vec3 } from '@/domain/geometry'
@@ -77,6 +77,175 @@ function stack(id: string, x: number, title: string, layers: Layer[]): OverlayIt
     return item
   })
   return [...items, note(`${id}-title`, title, p(x + 0.7, y + 0.75, -5.2))]
+}
+
+/** Heights of the yard samples of the screed are enlarged, otherwise 1.5 % cannot be seen. */
+const ENLARGED = 5
+/** The screed of the house: thickness at a drain, m, and the fall. */
+const AT_DRAIN = 0.03
+const FALL = 0.015
+const SCREED: MaterialLook = { color: '#c4c0b6', pattern: 'concrete' }
+
+/** A strip with a sloping top between two x, from one thickness to another. */
+const wedge = (
+  [x0, x1]: [number, number],
+  [z0, z1]: [number, number],
+  bottom: number,
+  top: number[],
+): Primitive => ({
+  type: 'gridSolid',
+  x0,
+  z0,
+  x1,
+  z1,
+  nx: top.length - 1,
+  nz: 1,
+  top: [...top, ...top],
+  bottom: Array.from({ length: top.length * 2 }, () => bottom),
+})
+
+/** Eight metres of the roof: guides rise from the drain, the rule rides on them. Plan to scale, height enlarged. */
+function fallsGuides(): Overlay {
+  const [x0, reach, slab] = [2.6, 8, BASE + 0.5]
+  const [front, back] = [-6.4, -4.2]
+  const thickness = (way: number) => AT_DRAIN + FALL * way
+  const top = (way: number) => slab + thickness(way) * ENLARGED
+  const done = 4.6
+  const beam = top(reach) + 0.75
+  const marks = [0, 2, 4, 6, 8]
+  return {
+    id: 'falls-guides',
+    title: 'Уклон по маякам',
+    items: [
+      {
+        id: 'slab',
+        part: samples.levelSlab,
+        label: 'Ровная плита',
+        labelAt: p(x0 + reach + 0.3, slab - 0.15, front),
+        geometry: [box(x0 - 0.5, BASE + 0.2, front - 0.3, x0 + reach + 0.5, slab, back + 0.3)],
+        look: CONCRETE,
+      },
+      {
+        id: 'guides',
+        part: samples.guides,
+        label: 'Маяк',
+        labelAt: p(x0 + 7.2, top(7.2), back),
+        geometry: [front, back].map((z) =>
+          wedge([x0, x0 + reach], [z - 0.06, z + 0.06], slab, [top(0), top(reach)]),
+        ),
+        look: { color: '#b45309', pattern: 'plain' },
+      },
+      {
+        id: 'screed',
+        part: samples.freshScreed,
+        label: 'Раствор между маяками',
+        labelAt: p(x0 + 2.8, top(2.8), -5.1),
+        geometry: [wedge([x0, x0 + done], [front + 0.06, back - 0.06], slab, [top(0), top(done)])],
+        look: SCREED,
+      },
+      {
+        id: 'rule',
+        part: samples.rule,
+        label: 'Правило едет по маякам',
+        labelAt: p(x0 + done + 0.05, top(done) + 0.16, back + 0.1),
+        geometry: [
+          box(x0 + done, top(done + 0.1), front - 0.25, x0 + done + 0.1, top(done) + 0.16, back + 0.25),
+        ],
+        look: { color: '#64748b', pattern: 'plain' },
+      },
+      {
+        id: 'laser',
+        label: 'Лазер: ровная горизонталь',
+        labelAt: p(x0 + 1, beam, front),
+        geometry: [box(x0 - 0.3, beam - 0.012, front - 0.012, x0 + reach + 0.3, beam + 0.012, front + 0.012)],
+        look: FAULT,
+      },
+      ...marks.map((way) => ({
+        id: `mark-${way}`,
+        dimension: {
+          from: p(x0 + way, slab, front - 0.3),
+          to: p(x0 + way, top(way), front - 0.3),
+          text: `${Math.round(thickness(way) * 100)} см`,
+        },
+      })),
+      ...[
+        { id: 'down-near', way: 1.4, text: 'от луча больше' },
+        { id: 'down-far', way: 7.4, text: 'от луча меньше' },
+      ].map(({ id, way, text }) => ({
+        id,
+        dimension: { from: p(x0 + way, top(way), front), to: p(x0 + way, beam, front), text },
+      })),
+      note('drain', 'Здесь воронка', p(x0 - 0.3, slab, front - 0.3)),
+    ],
+  }
+}
+
+/** Section along the house through both drains: length from the model, height of the screed enlarged. */
+function fallsLoad(model: BuildingModel, screed: (x: number) => number): Overlay {
+  const { length, storeyHeight } = model.params
+  const [front, back] = [-5.9, -4.9]
+  const slab: [number, number] = [0.9, 1.15]
+  const thickness = (x: number) => screed(x) - storeyHeight
+  const top = (x: number) => slab[1] + thickness(x) * ENLARGED
+  const [from, to] = [0.55, length - 0.55]
+  const steps = 20
+  const line = Array.from({ length: steps + 1 }, (_, i) => top(from + ((to - from) * i) / steps))
+  /** Cement screed, kg per cubic metre: catalogue value. */
+  const load = (depth: number) => Math.round((depth * 2000) / 10) * 10
+  const middle = length / 2
+  const beams = ['A', 'B', 'C', 'D'].map((letter) => boundsOf(model, `beam.${letter}`).x)
+  const places = Array.from({ length: 9 }, (_, i) => from + 0.15 + ((to - from - 0.3) * i) / 8)
+  return {
+    id: 'falls-load',
+    title: 'Вес уклонной стяжки',
+    items: [
+      {
+        id: 'frame',
+        part: samples.houseFrame,
+        geometry: beams.flatMap(([a, b]) => [
+          box(a, slab[0] - 0.35, front, b, slab[0], back),
+          box(a, BASE, front + 0.35, b, slab[0] - 0.35, back - 0.35),
+        ]),
+        look: CONCRETE,
+      },
+      {
+        id: 'slab',
+        part: samples.houseSlab,
+        label: 'Плита ровная',
+        labelAt: p(length - 2, slab[0] + 0.12, front),
+        geometry: [box(0, slab[0], front, length, slab[1], back)],
+        look: { color: '#8b9299', pattern: 'concrete' },
+      },
+      {
+        id: 'screed',
+        part: samples.houseScreed,
+        geometry: [wedge([from, to], [front, back], slab[1], line)],
+        look: SCREED,
+      },
+      ...places.map((x, i) =>
+        arrow(
+          `weight-${i}`,
+          p(x, top(x) + 0.1 + thickness(x) * 9, -5.4),
+          p(x, top(x) + 0.05, -5.4),
+          WIND,
+          undefined,
+          0.05,
+        ),
+      ),
+      note('thin', `У воронки ${load(AT_DRAIN)} кг/м²`, p(from, top(from) + 1.1, front)),
+      note('thick', `В середине ${load(thickness(middle))} кг/м²`, p(middle, top(middle) + 1.4, front)),
+      ...beams.map(([a, b], i) =>
+        arrow(
+          `column-${i}`,
+          p((a + b) / 2, slab[0] - 0.45, front + 0.25),
+          p((a + b) / 2, BASE + 0.1, front + 0.25),
+          WIND,
+          i === 1 ? 'Балки передают вес колоннам' : undefined,
+          0.07,
+        ),
+      ),
+    ],
+  }
 }
 
 export const overlays: StageOverlays = ({ model, environment }) => {
@@ -230,7 +399,7 @@ export const overlays: StageOverlays = ({ model, environment }) => {
         }),
         note(
           'high',
-          `Высокая точка: +${Math.round((high - low) * 1000)} мм к воронке`,
+          `Высокая точка: +${Math.round((high - storeyHeight - AT_DRAIN) * 1000)} мм к воронке`,
           p(length / 2, high + 0.1, 0.5),
         ),
         note('low', 'Воронка: самое низкое место', p(drains[0]!, low + 0.1, middle)),
@@ -238,6 +407,8 @@ export const overlays: StageOverlays = ({ model, environment }) => {
         note('rain', `Осадков около ${rain} мм в год`, p(length / 2, high + 0.6, middle)),
       ],
     },
+    fallsGuides(),
+    fallsLoad(model, (x) => screed(x, middle)),
     {
       id: 'vapour-stop',
       title: 'Влажный воздух и пароизоляция',

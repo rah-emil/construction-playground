@@ -97,6 +97,53 @@ export const samples = {
     material: { id: 'bitumen-membrane' },
     facts: NOT_TO_SCALE,
   },
+  // Falls: how the screed gets its slope
+  levelSlab: {
+    name: { ru: 'Ровная плита', en: 'Level slab' },
+    description:
+      'Её залили горизонтально, поэтому потолок в комнатах ровный. Наклон появляется только в слое сверху.',
+    material: { id: 'ready-mix-concrete' },
+  },
+  guides: {
+    name: { ru: 'Маяки', en: 'Screed rails' },
+    description: 'Направляющие поднимаются от воронки. По ним ведут правило, и раствор повторяет их наклон.',
+    material: { text: 'Рейки или полосы раствора. Цвет на образце условный.' },
+    facts: { 'На образце': 'высота увеличена в 5 раз, длина настоящая' },
+  },
+  freshScreed: {
+    name: { ru: 'Раствор между маяками', en: 'Screed between the rails' },
+    description:
+      'Его уплотняют и срезают правилом вровень с маяками. У воронки слой тонкий, дальше от неё толще: так и получается уклон.',
+    material: { id: 'cement-screed' },
+    facts: { 'На образце': 'высота увеличена в 5 раз, дальняя часть ещё не уложена' },
+  },
+  rule: {
+    name: { ru: 'Правило', en: 'Screeding rule' },
+    description: 'Длинная ровная рейка. Едет по двум маякам и срезает лишний раствор.',
+    material: { text: 'Не задан: важно, чтобы рейка была ровной.' },
+  },
+  // Falls: where the weight goes
+  houseFrame: {
+    name: { ru: 'Балки и колонны', en: 'Beams and columns' },
+    description:
+      'Принимают вес плиты и стяжки и передают его вниз, к фундаменту. Средним балкам достаётся больше: они собирают вес с обеих сторон.',
+    material: { id: 'ready-mix-concrete' },
+    copyOfHouse: true,
+  },
+  houseSlab: {
+    name: { ru: 'Плита под стяжкой', en: 'Slab under the screed' },
+    description: 'Её верх ровный, поэтому скошенный слой давит на неё только вниз и не толкает вбок.',
+    material: { id: 'ready-mix-concrete' },
+    copyOfHouse: true,
+  },
+  houseScreed: {
+    name: { ru: 'Уклонная стяжка', en: 'Screed to falls' },
+    description:
+      'Чем дальше от воронки, тем толще и тяжелее. Её вес конструктор заранее закладывает в расчёт плиты и балок.',
+    material: { id: 'cement-screed' },
+    facts: { 'На схеме': 'толщина стяжки увеличена в 5 раз' },
+    copyOfHouse: true,
+  },
   // Outlet cut
   outletFoam: {
     name: { ru: 'Утеплитель с уклоном', en: 'Tapered insulation' },

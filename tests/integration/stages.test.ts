@@ -323,6 +323,8 @@ const SAMPLE_OVERLAYS: Record<string, Record<string, string[]>> = {
   '23-flat-roof': {
     'roof-types': [],
     'build-ups': [],
+    'falls-guides': ['laser'],
+    'falls-load': [],
     outlet: ['puddle'],
     overflow: ['high-water', 'low-water'],
     penetrations: [],
