@@ -79,7 +79,7 @@ export const substages: Substage[] = [
     equipment: [],
     people: ['Инженер-конструктор', 'Арматурщики'],
     visualChange:
-      'Две балки под грузом. Синие волокна сжаты, красные растянуты. В дальней балке снизу сталь.',
+      'Две бетонные балки под одинаковым грузом. Ближняя без стали и ломается. Дальняя со сталью внизу: прогнулась, но держит.',
     doneWhen: ['Можете сказать, где появится первая трещина', 'Объясните, почему у балкона сталь сверху'],
     commonMistakes: [
       {
@@ -90,7 +90,7 @@ export const substages: Substage[] = [
     view: {
       at: 'empty-plot',
       layers: ['terrain'],
-      camera: { target: { x: 7, y: 0.9, z: 0.4 }, alpha: -1.62, beta: 1.1, radius: 16 },
+      camera: { target: { x: 7, y: 1.1, z: 0.6 }, alpha: -1.62, beta: 1.16, radius: 11 },
       overlays: ['bending'],
     },
   },
