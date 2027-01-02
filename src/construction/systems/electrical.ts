@@ -1,12 +1,13 @@
-import type { Primitive, Vec3 } from '@/domain/geometry'
+import type { Primitive } from '@/domain/geometry'
 import type { Room } from '@/domain/building'
 import { formatNumber as n } from '@/utils/units'
 import type { BuildContext } from '../context'
-import { cyl, runLength, tube, v3 } from '../elements/shapes'
+import { box, cyl, runLength, tube, v3 } from '../elements/shapes'
 import { material, pair, work } from '../elements/takeoff'
 import type { Terrain } from '../elements/terrain'
 import { facingBox, facingPoint, roomById, roomSides, type RoomId } from '../plan'
 import { lightGroup, roomEntry, wallGroup } from './cable-routes'
+import { breakerTop, buildBoard, mainSwitch } from './board'
 import { buildPowerSupply } from './power-supply'
 import { lightPoints, switchSpot, wallSpots, type HouseLayout, type Spot, besideColumns } from './layout'
 
@@ -24,12 +25,46 @@ const SOCKETS: Record<RoomId, number> = {
 const SOCKET_Y = 0.45
 const SWITCH_Y = 1.05
 const CHASE = 0.008
-const R = 0.006
+/** Cables of rooms. Sockets, lights and data lie at three levels between the ceiling and the beam. */
+const R = 0.0055
+const LEVEL = { sockets: 0.009, lights: 0.0205, data: 0.032 }
+/**
+ * Rooms in the order of their lines in the board and in the corridor. The first line turns into the corridor first
+ * and runs next to the north wall, so a line leaves the bundle without crossing the others at its level.
+ */
+const LINES: RoomId[] = [
+  'hall',
+  'bathroom-2',
+  'bathroom-1',
+  'bedroom-3',
+  'bedroom-2',
+  'bedroom-1',
+  'corridor',
+  'living',
+  'technical',
+]
+const PITCH = 0.0115
 
 const socketHeight = (room: Room) => (room.wet ? 1.2 : SOCKET_Y)
 
-function roomDevices(ctx: BuildContext, room: Room): { sockets: Spot[]; control: Spot | null } {
-  return { sockets: wallSpots(ctx, room, SOCKETS[room.id as RoomId]), control: switchSpot(ctx, room) }
+function roomDevices(
+  ctx: BuildContext,
+  room: Room,
+  meterX: number,
+): { sockets: Spot[]; control: Spot | null } {
+  const count = SOCKETS[room.id as RoomId]
+  // The wall with the board stays free: a socket there would send its cable across the lines to all rooms.
+  // On the north wall the sockets keep clear of the supply and inverter cables that go out to the meter.
+  const sockets =
+    room.id === 'technical'
+      ? wallSpots(ctx, room, count + 4)
+          .filter(
+            ({ side, u }) =>
+              side.side !== 'east' && !(side.side === 'north' && Math.abs(u - meterX - 0.05) < 0.12),
+          )
+          .slice(0, count)
+      : wallSpots(ctx, room, count)
+  return { sockets, control: switchSpot(ctx, room) }
 }
 
 export function buildElectrical(ctx: BuildContext, layout: HouseLayout, terrain: Terrain): void {
@@ -38,33 +73,20 @@ export function buildElectrical(ctx: BuildContext, layout: HouseLayout, terrain:
   const corridor = roomById(plan, 'corridor')
   const wall = roomSides(plan, tech).find((s) => s.side === 'east')!
   const pz = layout.technical.panelZ
-  const yc = levels.beamBottom - 0.012
   const zc = corridor.z1 - 0.25
-  add({
-    id: 'electrical.panel',
-    kind: 'electrical-panel',
-    layer: 'electrical',
-    ru: 'Электрический щит',
-    en: 'Distribution board',
-    material: 'distribution-board',
-    description:
-      'Делит дом на группы и отключает аварийную. Автомат защищает кабель от перегрева, а УЗО — человека от утечки тока.',
-    geometry: [
-      facingBox(wall, pz - 0.22, pz + 0.22, 1.25, 1.95, 0.02, 0.13),
-      facingBox(wall, pz - 0.18, pz + 0.18, 1.35, 1.6, 0.13, 0.135),
-    ],
-    addedBy: 'mep.cables',
-    takeoff: pair('distribution-board', 'work-panel', 1, 'количество', { Количество: [1, 'шт'] }),
-    facts: { Место: 'техническое помещение', Высота: 'низ 1,10 м от пола' },
-  })
-  const riser = facingPoint(wall, pz, 1.95, 0.05)
-  const hub = v3(riser.x, yc, zc)
-  buildPowerSupply(ctx, layout, v3(riser.x, 1.25, pz), terrain)
+  buildBoard(ctx, wall, pz)
+  buildPowerSupply(ctx, layout, mainSwitch(wall, pz), terrain)
+  const bundle = { near: 0.065, far: 0.065 + PITCH * (LINES.length - 1) }
+  const north = zc + 0.04
+  const south = north - PITCH * (LINES.length - 1)
+  const [low, high] = [levels.beamBottom - 0.0265, levels.beamBottom - 0.003]
+  // A thin sleeve around the lines. It is see-through, so that every line can be followed.
   const trunk: Primitive[] = [
-    tube([riser, v3(riser.x, yc, pz), hub], 0.02),
-    tube([v3(corridor.x0 + 0.4, yc, zc), v3(corridor.x1 - 0.3, yc, zc)], 0.02),
+    facingBox(wall, pz - 0.19, pz + 0.19, 1.951, low - 0.001, 0.02, 0.07),
+    facingBox(wall, north + 0.011, pz + 0.19, low, high, 0.04, bundle.far + 0.01),
+    box(corridor.x0 + 0.4, low, south - 0.01, corridor.x1 - 0.2, high, north + 0.01),
   ]
-  const trunkLength = runLength(trunk)
+  const trunkLength = low - 1.95 + (pz - zc) + (corridor.x1 - corridor.x0 - 0.7)
   add({
     id: 'cable.trunk',
     kind: 'cable',
@@ -72,8 +94,9 @@ export function buildElectrical(ctx: BuildContext, layout: HouseLayout, terrain:
     ru: 'Главная кабельная трасса',
     en: 'Main cable route',
     material: 'conduit',
+    look: { color: '#8a949c', pattern: 'plain', opacity: 0.18 },
     description:
-      'Общий путь кабелей от щита по коридору над потолком. Прямые понятные трассы помогают не просверлить кабель потом.',
+      'Общий путь кабелей от щита по коридору над потолком. Оболочка показана прозрачной: внутри видны линии комнат. Прямые понятные трассы помогают не просверлить кабель потом.',
     geometry: trunk,
     addedBy: 'mep.cables',
     takeoff: [
@@ -84,34 +107,52 @@ export function buildElectrical(ctx: BuildContext, layout: HouseLayout, terrain:
     ],
     facts: { Длина: `${n(trunkLength, 1)} м`, Кабели: 'посчитаны по комнатам' },
   })
+  /** One line from its breaker in the board to the place in the corridor where it turns into the room. */
+  const feeder = (group: 'sockets' | 'lights', id: RoomId, x: number) => {
+    const k = LINES.indexOf(id)
+    const y = levels.beamBottom - LEVEL[group]
+    const top = breakerTop(wall, pz, group, k)
+    const lane = facingPoint(wall, top.z, y, bundle.near + PITCH * k)
+    const start = v3(x, y, north - PITCH * k)
+    return { start, line: tube([top, { ...top, y }, lane, { ...lane, z: start.z }, start], R) }
+  }
   for (const room of plan.rooms) {
-    const { sockets, control } = roomDevices(ctx, room)
+    const { sockets, control } = roomDevices(ctx, room, layout.technical.meterX)
     const cx = besideColumns(
       ctx,
       Math.min(Math.max((room.x0 + room.x1) / 2, corridor.x0 + 0.4), corridor.x1 - 0.3),
     )
     // Sockets and lights are two groups; the light group runs a little lower where they cross.
-    const start = v3(cx, yc, zc)
-    const lightStart = room.x0 >= corridor.x1 ? v3(cx, yc - 0.014, zc - 0.05) : v3(cx + 0.05, yc - 0.014, zc)
+    const id = room.id as RoomId
+    const { start, line } = feeder('sockets', id, cx)
+    const { start: lightStart, line: lightLine } = feeder(
+      'lights',
+      id,
+      room.x0 >= corridor.x1 ? cx : cx + 0.05,
+    )
     const entry = roomEntry(room, corridor, start)
     const lightEntry = roomEntry(room, corridor, lightStart)
+    // The run over the technical room keeps clear of the lines that leave the board.
+    const inset = id === 'technical' ? 0.08 : 0
     const lights = lightPoints(room)
-    const geometry = [
+    const inRoom = [
       ...wallGroup(
         ctx,
         room,
         entry,
         start,
         sockets.map((spot) => ({ spot, y: socketHeight(room) })),
+        inset,
       ),
       ...lightGroup(lightEntry, lightStart, lights),
       ...(control
-        ? wallGroup(ctx, room, lightEntry, lightStart, [{ spot: control, y: SWITCH_Y }], 0.04)
+        ? wallGroup(ctx, room, lightEntry, lightStart, [{ spot: control, y: SWITCH_Y }], inset + 0.04)
         : []),
     ]
-    const drawn = runLength(geometry)
+    const drawn = runLength(inRoom)
     // Every group has its own cable from the board: two groups per room.
-    const feed = 2 * (Math.abs(cx - hub.x) + pathLength([riser, v3(riser.x, yc, pz), hub]))
+    const lines = [line, lightLine]
+    const feed = runLength(lines)
     const length = drawn + feed
     add({
       id: `cable.${room.id}`,
@@ -121,8 +162,8 @@ export function buildElectrical(ctx: BuildContext, layout: HouseLayout, terrain:
       en: `Cables: ${room.name.en}`,
       material: 'copper-cable',
       description:
-        'Розетки и свет питаются отдельными группами: если сработает один автомат, комната не останется в темноте. Трассы идут вдоль стен, опуски строго вертикальные: так кабель легко найти.',
-      geometry,
+        'Две линии начинаются у своих автоматов в щите. Розетки и свет питаются отдельными группами: если сработает один автомат, комната не останется в темноте. Трассы идут вдоль стен, опуски строго вертикальные: так кабель легко найти.',
+      geometry: [...lines, ...inRoom],
       addedBy: 'mep.cables',
       takeoff: [
         ...pair('copper-cable', 'work-cabling', length, 'трасса в комнате + 2 линии до щита', {
@@ -221,15 +262,13 @@ export function buildElectrical(ctx: BuildContext, layout: HouseLayout, terrain:
   })
 }
 
-const pathLength = (points: Vec3[]) => runLength([tube(points, R)])
-
 function buildLowCurrent(ctx: BuildContext, layout: HouseLayout): void {
   const { add, plan, levels } = ctx
   const tech = roomById(plan, 'technical')
   const corridor = roomById(plan, 'corridor')
   const wall = roomSides(plan, tech).find((s) => s.side === 'east')!
   const u = layout.technical.panelZ - 0.75
-  const y = levels.beamBottom - 0.03
+  const y = levels.beamBottom - LEVEL.data
   const zc = corridor.z1 - 0.5
   add({
     id: 'data.router',

@@ -204,12 +204,13 @@ export const substages: Substage[] = [
     id: 'energy',
     title: 'От крыши до розетки',
     purpose: 'Проследить, куда ток уходит сначала и что происходит с излишком.',
-    inputs: ['Щит с местом для линии', 'Договор с сетью'],
+    inputs: ['Место для автомата панелей у счётчика', 'Договор с сетью'],
     materials: ['pv-inverter', 'copper-cable'],
     tools: ['multimeter', 'insulation-tester'],
     equipment: ['Двусторонний счётчик от сети'],
     people: ['Электрик с лицензией', 'Инспектор EAC'],
-    visualChange: 'Ток идёт с крыши к инвертору и щиту, оттуда в комнаты, а остаток — на улицу.',
+    visualChange:
+      'Ток идёт с крыши к инвертору, оттуда к автомату у счётчика. Дальше часть уходит в щит и комнаты, а остаток на улицу.',
     doneWhen: [
       'Инвертор висит в тени и проветривается',
       'Есть протокол измерений',
@@ -222,10 +223,10 @@ export const substages: Substage[] = [
       },
     ],
     view: {
-      at: { operation: 'solar.pv' },
+      at: 'complete',
       layers: ['solar', 'electrical', 'partitions', 'walls', 'foundation'],
       ghost: ['partitions', 'walls'],
-      highlight: ['solar.inverter', 'solar.pv-cable'],
+      highlight: ['solar.inverter', 'solar.pv-cable', 'solar.ac-cable'],
       camera: { target: { x: 4.8, y: 1.8, z: 6.8 }, alpha: 2.45, beta: 1.05, radius: 20 },
       overlays: ['energy'],
     },
