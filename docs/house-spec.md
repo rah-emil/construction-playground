@@ -104,7 +104,7 @@ Kitchen: north wall of the living room, x 5.25..9.25. Sewer trunk and shaft: x =
 | mep.sewer / .water / .rain | sewer.branches, sewer.vent / water.meter, water.manifold, water.cold, water.hot, water.insulation / rain.downpipes, rain.soakaways | |
 | mep.pressure-test | test.gauges | (removed by fin.plaster) |
 | mep.cooling | ac.indoor.`<room>`, ac.outdoor, ac.lines | |
-| mep.cables / .low-current | electrical.panel, cable.trunk, cable.`<room>` / data.router, data.cables | |
+| mep.cables / .low-current | electrical.panel, cable.supply, cable.trunk, cable.`<room>` / data.router, data.cables | |
 | fin.plaster | plaster.`<room>`, plaster.reveals | site.pallets, test.gauges |
 | fin.heating / .screed / .wet-waterproof | heating.insulation, heating.`<room>`, heating.manifold / screed.`<room>` / wet-seal.`<room>` | |
 | fac.insulation / .basecoat / .finish | facade.insulation (facade.levelling without insulation) / facade.basecoat / facade.finish, facade.plinth | |
@@ -114,7 +114,7 @@ Kitchen: north wall of the living room, x 5.25..9.25. Sewer trunk and shaft: x =
 | fit.doors / .sanitary | door.`<room>` / sanitary.toilet.`<room>`, .basin.`<room>`, .shower.`<room>` | |
 | fit.kitchen / .electrical / .detectors | kitchen.units, kitchen.appliances / device.`<room>`, luminaire.`<room>` / detector.smoke | |
 | land.pool | pool.shell, pool.water (pool = true) or landscape.patio (false); earth.soil-pool.N, earth.fill-pool | earth.soil.N, earth.platform-fill with a pool |
-| ug.connections | sewer.chamber, sewer.connection, water.connection, power.connection | |
+| ug.connections | sewer.chamber, sewer.connection, water.connection, power.pole, power.street-line, power.connection, power.mast, power.meter | |
 | land.terrace / .paths | landscape.terrace, landscape.apron, landscape.porch, landscape.pergola / landscape.path, landscape.parking | |
 | land.fence / .lighting | landscape.fence, landscape.gate / landscape.lights | site.fence, site.gate |
 | land.planting | landscape.lawn, landscape.trees, landscape.shrubs, landscape.irrigation | earth.topsoil-heap |

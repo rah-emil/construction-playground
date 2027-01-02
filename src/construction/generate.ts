@@ -64,7 +64,7 @@ export function generateBuilding(input: HouseParams, env: ResolvedEnvironment): 
   buildOpenings(ctx)
   buildPlumbing(ctx, layout, roof, terrain)
   buildConnections(ctx, layout, terrain)
-  buildElectrical(ctx, layout)
+  buildElectrical(ctx, layout, terrain)
   buildHvac(ctx, layout, roof)
   buildFinishes(ctx, layout)
   buildFacade(ctx)

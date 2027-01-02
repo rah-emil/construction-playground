@@ -15,6 +15,12 @@
   "cy-etek-geo-zones-2023",
   "cy-dli-owner-duties",
   "cy-eac-connection",
+  "cy-eac-dso-policy",
+  "cy-eac-network",
+  "cy-eac-meter-place",
+  "cy-cera-2013-03",
+  "cy-mail-eac-heat",
+  "ncuc-undergrounding",
   {
     "id": "db-load-bearing-wall",
     "title": "Load-bearing wall",

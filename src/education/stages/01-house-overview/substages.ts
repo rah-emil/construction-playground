@@ -137,7 +137,10 @@ export const substages: Substage[] = [
     equipment: [],
     people: ['Инженеры по сетям', 'Сантехник', 'Электрик'],
     visualChange: 'Стены и каркас полупрозрачны, видны трубы, кабели, воздуховоды и оборудование.',
-    doneWhen: ['Нашли, откуда начинается каждая система', 'Поняли, зачем дому техническое помещение'],
+    doneWhen: [
+      'Нашли, откуда начинается каждая система, и опору, от которой приходит ток',
+      'Поняли, зачем дому техническое помещение',
+    ],
     commonMistakes: [
       {
         mistake: 'Оставить сети «на потом, электрик разберётся»',
@@ -148,8 +151,39 @@ export const substages: Substage[] = [
       at: 'complete',
       layers: ['frame', 'walls', 'partitions', ...NETWORKS],
       ghost: ['frame', 'walls', 'partitions'],
-      camera: { target: { x: 7, y: 1, z: 5.4 }, alpha: 2.2, beta: 0.95, radius: 24 },
+      camera: { target: { x: 5.2, y: 2, z: 10 }, alpha: 2.8, beta: 1.02, radius: 33 },
       overlays: ['services'],
+    },
+  },
+  {
+    id: 'power-supply',
+    title: 'Электричество: с опоры или из-под земли',
+    purpose:
+      'Понять, почему к одному дому ток идёт по столбам, а к другому под землёй, и что из этого выбирать.',
+    inputs: ['Какая сеть проходит по улице'],
+    materials: ['copper-cable', 'conduit'],
+    tools: [],
+    equipment: [],
+    people: ['Электрик с лицензией', 'EAC', 'Собственник'],
+    visualChange:
+      'Оранжевый путь идёт от опоры к стойке на стене. Синий показывает тот же ввод под землёй. Оба приходят в шкаф счётчика.',
+    doneWhen: [
+      'Показали путь тока от опоры до щита',
+      'Можете сказать, что решает улица, а что владелец',
+      'Знаете, где кончается линия сети и начинается ваша',
+    ],
+    commonMistakes: [
+      {
+        mistake: 'Решить, что ввод будет под землёй, когда дорожки и газон уже готовы',
+        consequence: 'Двор вскрывают полосой от улицы до дома и платят за него второй раз.',
+      },
+    ],
+    view: {
+      at: 'complete',
+      layers: ['frame', 'walls', 'partitions', 'electrical'],
+      ghost: ['frame', 'walls', 'partitions'],
+      camera: { target: { x: 0.6, y: 3.1, z: 14.2 }, alpha: 2.85, beta: 1.3, radius: 20 },
+      overlays: ['power-ways'],
     },
   },
   {

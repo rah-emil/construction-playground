@@ -28,7 +28,10 @@ export interface HouseLayout {
     panelZ: number
     drain: { x: number; z: number }
     waterX: number
-    powerX: number
+    /** Spare sleeve under the foundation, beside the water. */
+    spareX: number
+    /** Meter cabinet on the outside of the north wall. The power comes from a pole to the mast above it. */
+    meterX: number
     entryZ: number
   }
   acRiser: { x: number; z: number }
@@ -80,7 +83,8 @@ export function houseLayout(ctx: BuildContext): HouseLayout {
       panelZ: tech.z1 - 0.75,
       drain: { x: tech.x1 - 0.5, z: tech.z0 + 0.6 },
       waterX: tech.x0 + 1.15,
-      powerX: tech.x0 + 1.6,
+      spareX: tech.x0 + 1.6,
+      meterX: tech.x0 + 0.75,
       entryZ: tech.z1 - 0.2,
     },
     acRiser: { x: bed3.x1 - 0.6, z: bed3.z0 + 0.2 },

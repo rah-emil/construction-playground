@@ -9,7 +9,7 @@ export default defineStage({
     at: { operation: 'ug.connections' },
     layers: ['electrical', 'low-current', 'partitions', 'foundation'],
     ghost: ['partitions', 'foundation'],
-    highlight: ['power.connection', 'electrical.panel'],
+    highlight: ['power.connection', 'power.mast', 'power.meter', 'cable.supply', 'electrical.panel'],
     camera: { target: { x: 5, y: 0.8, z: 9 }, alpha: 0.75, beta: 1, radius: 24 },
     overlays: ['supply'],
   },
