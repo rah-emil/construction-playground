@@ -261,7 +261,7 @@
     "en": "Inverter",
     "definition": "Превращает постоянный ток панелей в переменный для дома и сети.",
     "related": ["photovoltaic-panel"],
-    "stageIds": ["28-hot-water-solar"]
+    "stageIds": ["01-house-overview", "28-hot-water-solar"]
   },
   {
     "id": "net-billing",

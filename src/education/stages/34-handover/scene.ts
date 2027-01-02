@@ -124,7 +124,7 @@ export const overlays: StageOverlays = ({ model }) => {
   const chamberBox = boxOf(model, 'sewer.chamber', { x: 6.05, y: -0.6, z: W + 2 })
   const chamber = middle(chamberBox)
   const panel = middle(boxOf(model, 'electrical.panel', { x: tech.x0 + 0.1, y: 1.6, z: tech.z1 - 0.7 }))
-  const inverter = middle(boxOf(model, 'solar.inverter', { x: tech.x0 + 0.1, y: 1.6, z: tech.z0 + 1 }))
+  const inverter = middle(boxOf(model, 'solar.inverter', { x: tech.x0 + 1.2, y: 1.2, z: W + 0.2 }))
   const manifold = middle(boxOf(model, 'water.manifold', { x: tech.x0 + 0.1, y: 0.6, z: tech.z1 - 1 }))
   const ring = boxOf(model, 'earthing.ring', { x: L + 0.7, y: -0.8, z: W + 0.7 })
   const terrace = boxOf(model, 'landscape.terrace', { x: 5, y: 0.1, z: -2 })

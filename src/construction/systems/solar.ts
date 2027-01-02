@@ -232,11 +232,13 @@ export function buildSolar(ctx: BuildContext, layout: HouseLayout, roof: RoofSur
   const { meterX } = layout.technical
   const face = plan.width + facade.total
   const u = meterX + METER_CABINET.half + 0.37
-  const inverter = { y0: 1.3, y1: 1.75 }
-  const dcSwitch = { y0: 1.86, y1: 1.98 }
-  const acSwitch = { y0: 1.08, y1: 1.2 }
-  /** On the outside of the wall, `d` from its finished face. */
-  const at = (y: number, d = 0.06) => v3(u, y, face + d)
+  // Low enough to reach both switches from the ground, and under the deck of the scaffold.
+  const inverter = { y0: 1, y1: 1.43 }
+  const dcSwitch = { y0: 1.53, y1: 1.65 }
+  const acSwitch = { y0: 0.83, y1: 0.93 }
+  /** The cables run along the outside of the wall, clear of the cap of the parapet. */
+  const cableZ = face + 0.06
+  const at = (y: number) => v3(u, y, cableZ)
   const onWall = (half: number, y0: number, y1: number, d0: number, d1: number) =>
     box(u - half, y0, face + d0, u + half, y1, face + d1)
   add({
@@ -291,7 +293,7 @@ export function buildSolar(ctx: BuildContext, layout: HouseLayout, roof: RoofSur
   const acY = CONTACTOR.y0 + 0.04
   const ac = [
     tube([at(inverter.y0), at(acSwitch.y1)], 0.008),
-    tube([at(acSwitch.y0), at(acY), v3(acX, acY, face + 0.06)], 0.008),
+    tube([at(acSwitch.y0), at(acY), v3(acX, acY, cableZ)], 0.008),
   ]
   const acLength = runLength(ac)
   add({
@@ -302,7 +304,7 @@ export function buildSolar(ctx: BuildContext, layout: HouseLayout, roof: RoofSur
     en: 'Inverter AC cable',
     material: 'copper-cable',
     description:
-      'Несёт переменный ток от инвертора к счётчику, через контактор и автомат панелей. Там он встречается с током сети, и в щит дома приходит уже общий ток.',
+      'Несёт переменный ток от инвертора к счётчику, через контактор и автомат панелей. Там он встречается с током сети, и в щит дома приходит уже общий ток. Пока коробок у счётчика нет, свободный конец ждёт подключения.',
     geometry: ac,
     addedBy: 'solar.pv',
     takeoff: [
@@ -391,12 +393,13 @@ export function buildSolar(ctx: BuildContext, layout: HouseLayout, roof: RoofSur
   const x = cx + 1.05
   const yr = Math.max(roof.top(x, zs), roof.top(x, north), roof.top(u, north)) + 0.08
   const over = levels.parapetTop + COPING + 0.02
-  const clear = facade.total + 0.05
   const inner = plan.width - 0.26
   // Between the west edge of the modules and the drain.
   const west = Math.max(0.35, x0 - 0.3)
   const roofCable = tube(
     [
+      // From the first module.
+      v3(x0 + 0.1, yr + 0.1, 0.86),
       v3(x0 + 0.1, yr + 0.1, zs),
       v3(x0 + 0.1, yr, zs),
       v3(west, yr, zs),
@@ -406,8 +409,8 @@ export function buildSolar(ctx: BuildContext, layout: HouseLayout, roof: RoofSur
       v3(u, yr, north),
       v3(u, yr, inner),
       v3(u, over, inner),
-      v3(u, over, plan.width + clear),
-      v3(u, dcSwitch.y1, plan.width + clear),
+      v3(u, over, cableZ),
+      at(dcSwitch.y1),
     ],
     0.012,
   )

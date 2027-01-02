@@ -260,12 +260,12 @@ function powerWays(model: BuildingModel, ground: ReturnType<typeof finishedGroun
   ]
 }
 
+const boxesOf = (model: BuildingModel, id: string): BoxPrimitive[] =>
+  (model.elements.find((element) => element.id === id)?.geometry ?? []).filter((part) => part.type === 'box')
+
 /** The open board. Labels and arrows follow the parts of the model. */
 function board(model: BuildingModel): OverlayItem[] {
-  const boxes = (id: string): BoxPrimitive[] =>
-    (model.elements.find((element) => element.id === id)?.geometry ?? []).filter(
-      (part) => part.type === 'box',
-    )
+  const boxes = (id: string) => boxesOf(model, id)
   const case_ = boxes('electrical.panel')[0]!.center
   const x = case_.x - 0.16
   const at = (y: number, dz: number) => v(x, y, case_.z + dz)
@@ -303,12 +303,9 @@ function board(model: BuildingModel): OverlayItem[] {
 
 /** The inverter outside beside the meter: where its cables come from and go to. Labels stand clear of the devices. */
 function inverterPlace(model: BuildingModel): OverlayItem[] {
-  const boxesOf = (id: string) =>
-    (model.elements.find((element) => element.id === id)?.geometry ?? []).filter(
-      (part): part is BoxPrimitive => part.type === 'box',
-    )
-  const meter = boxesOf('power.meter')[0]!.center
-  const supply = boxesOf('power.breaker')[0]!.center
+  const boxes = (id: string) => boxesOf(model, id)
+  const meter = boxes('power.meter')[0]!.center
+  const supply = boxes('power.breaker')[0]!.center
   const near = meter.z + 0.2
   const flow = (id: string, from: Vec3, to: Vec3, look: MaterialLook): OverlayItem => ({
     id,
@@ -321,7 +318,7 @@ function inverterPlace(model: BuildingModel): OverlayItem[] {
     flow('grid', v(meter.x, meter.y + 1, near - 0.08), v(meter.x, meter.y + 0.45, near - 0.08), LOAD),
     text('grid-label', 'Из сети', v(meter.x - 0.25, meter.y + 0.8, near)),
   ]
-  const [inverter] = boxesOf('solar.inverter')
+  const [inverter] = boxes('solar.inverter')
   if (!inverter) return [...common, text('no-pv', 'Панелей нет, инвертора тоже', v(meter.x + 0.7, 1.6, near))]
   const sun: MaterialLook = { color: '#d9a400', pattern: 'plain' }
   const { x, y } = inverter.center
