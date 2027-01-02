@@ -18,6 +18,8 @@
   "cy-eac-dso-policy",
   "cy-eac-network",
   "cy-eac-meter-place",
+  "cy-eac-meter-cabinets",
+  "hse-overhead-danger",
   "cy-cera-2013-03",
   "cy-mail-eac-heat",
   "ncuc-undergrounding",

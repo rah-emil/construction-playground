@@ -71,7 +71,7 @@ export default defineStage({
       referenceIds: ['cy-etek-contractor-2026'],
     },
     {
-      text: 'Где на улице опоры, EAC советует дому воздушный ввод; где сеть подземная, ввод делают только под землёй.',
+      text: 'Где сеть воздушная, EAC советует дому воздушный ввод; где сеть подземная, ввод делают только под землёй.',
       kind: 'regional-practice',
       referenceIds: ['cy-eac-dso-policy'],
     },

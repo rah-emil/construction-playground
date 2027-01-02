@@ -264,14 +264,16 @@ export function buildSolar(ctx: BuildContext, layout: HouseLayout, roof: RoofSur
     addedBy: 'solar.pv',
     facts: noLine,
   })
-  const { meterX, entryZ } = layout.technical
+  const { meterX } = layout.technical
+  // Along the walls, below the supply cable.
+  const wallZ = tech.z1 - 0.03
   const face = plan.width + facade.total
   const acX = meterX + 0.1
   const acY = SUPPLY_BOX.cableY - 0.1
   const ac = [
     tube([at(inverter.y0), at(acSwitch.y1)], 0.008),
     tube(
-      [at(acSwitch.y0), at(acY), { ...at(acY), z: entryZ }, v3(acX, acY, entryZ), v3(acX, acY, face)],
+      [at(acSwitch.y0), at(acY), { ...at(acY), z: wallZ }, v3(acX, acY, wallZ), v3(acX, acY, face)],
       0.008,
     ),
   ]

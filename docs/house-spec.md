@@ -66,7 +66,7 @@ Kitchen: north wall of the living room, x 5.25..9.25. Sewer trunk and shaft: x =
 |---|---|---|
 | (empty plot) | nature.vegetation, terrain.topsoil, nature.soil.N, nature.groundwater | |
 | site.fence | site.fence, site.gate | |
-| site.clear | | nature.vegetation |
+| site.clear | power.pole, power.street-line | nature.vegetation |
 | site.facilities | site.cabin, .store, .toilet, .power-water, .pallets | |
 | earth.topsoil | terrain.topsoil-rest, earth.topsoil-heap | terrain.topsoil |
 | earth.setout | setout.boards, setout.axes | |
@@ -114,7 +114,7 @@ Kitchen: north wall of the living room, x 5.25..9.25. Sewer trunk and shaft: x =
 | fit.doors / .sanitary | door.`<room>` / sanitary.toilet.`<room>`, .basin.`<room>`, .shower.`<room>` | |
 | fit.kitchen / .electrical / .detectors | kitchen.units, kitchen.appliances / device.`<room>`, luminaire.`<room>` / detector.smoke | |
 | land.pool | pool.shell, pool.water (pool = true) or landscape.patio (false); earth.soil-pool.N, earth.fill-pool | earth.soil.N, earth.platform-fill with a pool |
-| ug.connections | sewer.chamber, sewer.connection, water.connection, power.pole, power.street-line, power.connection, power.mast, power.meter, power.breaker, solar.breaker | |
+| ug.connections | sewer.chamber, sewer.connection, water.connection, power.connection, power.mast, power.meter, power.breaker, solar.breaker | |
 | land.terrace / .paths | landscape.terrace, landscape.apron, landscape.porch, landscape.pergola / landscape.path, landscape.parking | |
 | land.fence / .lighting | landscape.fence, landscape.gate / landscape.lights | site.fence, site.gate |
 | land.planting | landscape.lawn, landscape.trees, landscape.shrubs, landscape.irrigation | earth.topsoil-heap |
@@ -139,7 +139,7 @@ the first one is `nature.soil.2`. `earth.platform-fill` exists only where the st
   Default house (loam, 3°): topsoil 141.8 m3, excavation 39.9 m3, removal 0; backfill and fill together 164.7 m3.
 - Pipes, ducts, cables: length of the drawn route.
 - Room cables run parallel to the walls above the ceiling and drop vertically; sockets and switches keep clear of columns. Default
-  house: `copper-cable` 412.7 m, `conduit` 302.0 m, `data-cable` 59.6 m.
+  house: `copper-cable` 404.1 m, `conduit` 289.7 m, `data-cable` 59.6 m.
 - Delivery: 4 % of purchased materials except concretes, whose pack is already "delivered". A teaching rule. Tax: `null`.
 
 ## Simplifications

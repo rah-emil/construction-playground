@@ -291,9 +291,9 @@ export const substages: Substage[] = [
     title: 'Вводы с улицы',
     purpose: 'Соединить дом с сетями и оставить доступ для прочистки.',
     inputs: ['Согласия поставщиков', 'Свободная полоса до северной границы'],
-    materials: ['pvc-sewer-pipe', 'inspection-chamber', 'pex-pipe', 'conduit'],
+    materials: ['pvc-sewer-pipe', 'inspection-chamber', 'pex-pipe'],
     tools: ['excavator', 'laser-level', 'pressure-test-pump'],
-    equipment: ['eq-excavator', 'Сигнальная лента'],
+    equipment: ['eq-excavator'],
     people: ['Сантехник', 'Электрик с лицензией', 'Представители сетей'],
     visualChange:
       'В земле к северной границе идут канализация с колодцем и вода. Электричество приходит сверху, с опоры на улице.',

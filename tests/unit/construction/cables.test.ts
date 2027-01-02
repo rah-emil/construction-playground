@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import type { HouseParams } from '@/domain/building'
-import type { Vec3 } from '@/domain/geometry'
+import type { TubePrimitive, Vec3 } from '@/domain/geometry'
 import { createPlan } from '@/construction/plan'
-import { levelsFor } from '@/construction'
+import { elementsAt, finishedGround, levelsFor } from '@/construction'
+import { DEFAULT_ENVIRONMENT, resolveEnvironment } from '@/environment'
 import { build } from './helpers'
 
 const houses: [string, Partial<HouseParams>][] = [
@@ -67,6 +68,55 @@ describe.each(houses)('power supply of the %s house', (_name, params) => {
     expect(Math.min(...service.map((point) => point.y))).toBeGreaterThan(model.params.storeyHeight)
     expect(cable[0]!.x).toBeCloseTo(mast.x)
     expect(cable[0]!.z).toBeGreaterThan(model.params.width)
+  })
+
+  it('keeps the supply cable on the walls and counts it', () => {
+    const room = model.rooms.find((r) => r.id === 'technical')!
+    const cable = line('cable.supply')
+    for (const [i, b] of cable.entries()) {
+      const a = cable[i - 1]
+      if (!a || a.x === b.x) continue
+      expect(room.z1 - a.z).toBeLessThan(0.05)
+    }
+    const length = cable.slice(1).reduce((sum, b, i) => {
+      const a = cable[i]!
+      return sum + Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z)
+    }, 0)
+    const takeoff = model.elements.find((e) => e.id === 'cable.supply')!.takeoff
+    expect(takeoff.find((t) => t.itemId === 'copper-cable')!.quantity).toBeCloseTo(length)
+    expect(takeoff.find((t) => t.itemId === 'work-cabling')!.quantity).toBeCloseTo(length)
+  })
+
+  it.each([0, 3, 22])('leaves room for a buried supply on a slope of %s degrees', async (slope) => {
+    const site = build(params, { slope })
+    const { overlays } = await import('@/education/stages/01-house-overview/scene')
+    const environment = resolveEnvironment({
+      ...DEFAULT_ENVIRONMENT,
+      site: { ...DEFAULT_ENVIRONMENT.site, slope },
+    })
+    const scheme = overlays({ model: site, environment }).find((o) => o.id === 'power-ways')!
+    const duct = scheme.items.find((i) => i.id === 'under')!.geometry![0]!
+    if (duct.type !== 'tube') throw new Error('The duct is a tube')
+    const ground = finishedGround(site.params, environment)
+    const buried = duct.points.slice(0, -1)
+    for (const [i, b] of buried.entries()) {
+      const a = buried[i - 1] ?? b
+      const middle = { x: b.x, y: (a.y + b.y) / 2, z: (a.z + b.z) / 2 }
+      expect(ground.at(middle.x, middle.z) - middle.y).toBeCloseTo(0.75, 2)
+    }
+    const water = site.elements.find((e) => e.id === 'water.connection')!.geometry[0]!
+    if (water.type !== 'tube') throw new Error('The water pipe is a tube')
+    const gap = Math.min(...water.points.map((p) => p.x)) - duct.points[0]!.x
+    expect(gap - water.radius - duct.radius).toBeGreaterThanOrEqual(0.6)
+  })
+
+  it('is joined to the street line, which is there before the building starts', () => {
+    const start = line('power.connection')[0]!
+    expect(line('power.street-line')).toContainEqual(start)
+    const before = elementsAt(model, 'empty-plot').map((e) => e.id)
+    expect(before).toContain('power.pole')
+    expect(before).toContain('power.street-line')
+    expect(before).not.toContain('power.connection')
   })
 
   it('leaves the line of the grid out of the estimate', () => {
@@ -134,6 +184,29 @@ describe.each(houses)('distribution board of the %s house', (_name, params) => {
     const solar = tubes('solar.ac-cable')
     expect(inside(solar[0]!.points[0]!, 'solar.inverter')).toBe(true)
     expect(inside(solar.at(-1)!.points.at(-1)!, 'power.breaker', 0.01)).toBe(true)
+    // On the wall all the way, and clear of the supply cable on the same walls.
+    const along = solar.at(-1)!.points
+    const room = model.rooms.find((r) => r.id === 'technical')!
+    for (const [i, b] of along.slice(1).entries())
+      if (along[i]!.x !== b.x) expect(room.z1 - b.z).toBeLessThan(0.05)
+    const runs = (line: TubePrimitive) =>
+      line.points
+        .slice(1)
+        .map((b, i) =>
+          (['x', 'y', 'z'] as const).map(
+            (k) =>
+              [
+                Math.min(line.points[i]![k], b[k]) - line.radius,
+                Math.max(line.points[i]![k], b[k]) + line.radius,
+              ] as const,
+          ),
+        )
+    const supply = tubes('cable.supply').flatMap(runs)
+    const touching = solar
+      .flatMap(runs)
+      .filter((a) => supply.some((b) => a.every(([lo, hi], k) => lo < b[k]![1] && hi > b[k]![0])))
+    expect(touching).toEqual([])
+
     const [body] = boxes('solar.inverter')
     const through = model.elements
       .filter((e) => e.id.startsWith('cable.'))
