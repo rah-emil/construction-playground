@@ -1,9 +1,20 @@
 [
+  "cy-cedar-court-spec",
+  "cy-hhp-spec",
+  "cy-domoplus-spec",
+  "cy-cut-cost-optimal",
+  "cy-brunel-insulation",
+  "fc-cy-kdp-121-2020-text",
+  "cy-renovation-plan-2025",
+  "ibp-581-etics",
+  "ibp-damp-walls",
+  "sika-dark-colors",
+  "sto-eta-05-0130",
+  "nunes-termites-2023",
   "nrc-cbd-34",
   "eae-etics-guideline",
   "bsc-perfect-wall",
   "bsc-thermal-control",
-  "cy-energy-requirements-history",
   "mat-rockwool-hd",
   "baumit-etics-guide",
   "mat-hse-scaffold",
@@ -13,10 +24,12 @@
     "url": "https://www.vfdb.de/media/doc/positionspapiere/Fachempfehlungen_WDVS_vfdb-2017-06-final-eng.pdf",
     "publisher": "vfdb, AGBF, DFV",
     "region": "Germany",
-    "checkedAt": "2026-12-31",
+    "checkedAt": "2027-01-02",
     "supports": [
       "About two thirds of the collected fires started outside",
-      "Keep bins and vehicles away, repair damage promptly"
+      "Keep bins and vehicles away, repair damage promptly",
+      "More than 90 cases listed with 11 fatalities; the deaths occurred on floors above the fire origin",
+      "For new systems: mineral wool belts in each floor"
     ],
     "access": "full"
   }
