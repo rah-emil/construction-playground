@@ -4,6 +4,7 @@ import type { BoxPrimitive, Primitive, Vec3 } from '@/domain/geometry'
 import { SIZE } from '@/construction'
 import { gridSolid } from '@/construction/elements/shapes'
 import { formatNumber } from '@/utils/units'
+import { getMaterial } from '@/catalog'
 import { CUT_X, CUT_Y, CUT_Z } from './cuts'
 import { dewPoint, INDOOR, temperatures, wallLayers } from './physics'
 
@@ -62,6 +63,7 @@ export const overlays: StageOverlays = (context) => {
     { id: 'heat', title: 'Пути тепла', items: heat(context) },
     { id: 'wall-profile', title: 'Температура внутри стены', items: wallProfile(context) },
     { id: 'water', title: 'Четыре дороги воды', items: water(context) },
+    { id: 'layers', title: 'Слои пола и крыши (раздвинуты)', items: layers(context, ground(0)) },
     { id: 'air', title: 'Движение воздуха', items: air(context) },
     { id: 'dew-point', title: 'Где выпадет конденсат', items: condensation(context) },
   ]
@@ -610,6 +612,159 @@ function water({ model }: SceneContext): OverlayItem[] {
       v(x, 1.6, 3.6),
     ),
     arrow('vapour-leak', plain('#7aa7c7'), v(x, 1.9, 1.2), v(x, 2.5, -0.5), 0.05),
+  ]
+}
+
+interface StackLayer {
+  id: string
+  label: string
+  /** Real thickness, m. Absent: only the name is shown. */
+  thickness?: number
+  varies?: boolean
+  level: number
+  description: string
+  material: string
+}
+
+/** Floor of a bathroom and the roof pulled apart. Order and thickness come from the house, drawn sizes do not. */
+function layers({ model }: SceneContext, ground: number): OverlayItem[] {
+  const pitch = 0.56
+  const width = 2.1
+  const [front, back] = [0, 1.5]
+  const base = ground + 1.15
+
+  /** A layer of the house: lowest point of its first body and its thickness. */
+  const read = (id: string, label: string): StackLayer[] => {
+    const element = model.elements.find((item) => item.id === id)
+    const body = element?.geometry[0]
+    if (!element?.materialId || !body) return []
+    const common = { id, label, description: element.description, material: element.materialId }
+    if (body.type === 'box')
+      return [{ ...common, level: body.center.y - body.size.y / 2, thickness: body.size.y }]
+    if (body.type !== 'gridSolid') return []
+    const sizes = body.top.map((top, i) => top - body.bottom[i]!)
+    const thickness = Math.min(...sizes)
+    return [
+      {
+        ...common,
+        level: Math.min(...body.bottom),
+        thickness,
+        varies: Math.max(...sizes) - thickness > 0.001,
+      },
+    ]
+  }
+
+  const draw = (stack: string, x: number, list: StackLayer[]) => {
+    const sorted = [...list].sort((a, b) => a.level - b.level)
+    const x1 = x + width
+    const bottomOf = (id: string) => base + pitch * sorted.findIndex((layer) => layer.id === id)
+    const heightOf = (layer: StackLayer) => Math.min(0.3, Math.max(0.07, (layer.thickness ?? 0) * 2.4))
+    const items = sorted.map((layer, i): OverlayItem => {
+      const y = base + pitch * i
+      const h = heightOf(layer)
+      const size =
+        layer.thickness === undefined || layer.thickness < 0.0095
+          ? ''
+          : `, ${layer.varies ? 'от ' : ''}${formatNumber(layer.thickness * 1000, 0)} мм`
+      // The screed stops short of the edge, so that the pipes come out of it.
+      const end = layer.id.startsWith('screed.') ? x1 - 0.7 : x1
+      return {
+        id: `${stack}-${layer.id}`,
+        label: `${i + 1}. ${layer.label}${size}`,
+        labelAt: v(x1 + 1.35, y + h / 2, front),
+        pointTo: v(end, y + h / 2, front),
+        geometry: [box(x, y, front, end, y + h, back)],
+        look: getMaterial(layer.material)?.look ?? CONCRETE,
+        part: {
+          name: getMaterial(layer.material)?.name ?? { ru: layer.label, en: layer.label },
+          description: layer.description,
+          material: { id: layer.material },
+          ...(size ? { facts: { 'Толщина в доме': size.slice(2) } } : {}),
+        },
+      }
+    })
+    return { items, bottomOf, x1 }
+  }
+
+  const insulation = read('heating.insulation', 'Утеплитель EPS')
+  const film: StackLayer[] = insulation.map((layer) => ({
+    id: 'film',
+    label: 'Плёнка',
+    level: layer.level + (layer.thickness ?? 0) - 0.0005,
+    description:
+      'Не пускает воду свежей стяжки в плиты и их стыки. В доме она тоньше миллиметра, поэтому отдельно не нарисована.',
+    material: 'pe-membrane',
+  }))
+  const floor = draw('floor', 3.8, [
+    ...read('foundation.gravel', 'Щебень'),
+    ...read('foundation.blinding', 'Бетонная подготовка'),
+    ...read('foundation.membrane', 'Мембрана'),
+    ...read('foundation.slab', 'Плита'),
+    ...insulation,
+    ...film,
+    ...read('screed.bathroom-1', 'Стяжка с трубами'),
+    ...read('wet-seal.bathroom-1', 'Гидроизоляция санузла'),
+    ...read('floor.bathroom-1', 'Плитка'),
+  ])
+  const roof = draw('roof', 8.9, [
+    ...read('roof-slab', 'Плита'),
+    ...read('roof.falls', 'Стяжка с уклоном'),
+    ...read('roof.vapour', 'Пароизоляция'),
+    ...read('roof.insulation', 'Утеплитель XPS'),
+    ...read('roof.membrane', 'Ковёр от дождя'),
+    ...read('roof.gravel', 'Гравий'),
+  ])
+  const pipeY = floor.bottomOf('screed.bathroom-1') + 0.05
+  const near = front - 0.14
+  const top = base + pitch * 6
+  return [
+    ...floor.items,
+    ...roof.items,
+    {
+      id: 'pipes',
+      look: getMaterial('underfloor-pipe')?.look ?? STEEL,
+      geometry: [0.25, 0.6, 0.95, 1.3].map((z): Primitive => ({
+        type: 'cylinder',
+        from: v(floor.x1 - 0.75, pipeY, z),
+        to: v(floor.x1, pipeY, z),
+        radius: 0.045,
+      })),
+      part: {
+        name: { ru: 'Труба тёплого пола', en: 'Underfloor heating pipe' },
+        description:
+          'По ней идёт вода 30–40 °C. Это не электрический кабель. Труба лежит в стяжке, а не в плите.',
+        material: { id: 'underfloor-pipe' },
+      },
+    },
+    arrow(
+      'damp',
+      WATER,
+      v(4.2, base - 0.85, near),
+      v(4.2, floor.bottomOf('foundation.membrane') - 0.03, near),
+      0.07,
+      'Влага из грунта',
+      v(4.2, base - 0.6, near),
+    ),
+    arrow(
+      'rain',
+      WATER,
+      v(9.3, top + 1, near),
+      v(9.3, roof.bottomOf('roof.membrane') + 0.1, near),
+      0.07,
+      'Дождь',
+      v(9.3, top + 0.8, near),
+    ),
+    arrow(
+      'steam',
+      plain('#7aa7c7'),
+      v(9.3, base - 0.85, near),
+      v(9.3, roof.bottomOf('roof.vapour') - 0.03, near),
+      0.06,
+      'Пар из комнат',
+      v(9.3, base - 0.6, near),
+    ),
+    { id: 'floor-title', label: 'ПОЛ', labelAt: v(4.9, base + pitch * 8 + 0.45, front) },
+    { id: 'roof-title', label: 'КРЫША', labelAt: v(10.3, base + pitch * 5 + 0.5, front) },
   ]
 }
 

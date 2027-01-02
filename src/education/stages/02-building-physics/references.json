@@ -20,6 +20,8 @@
   "psu-aquifers",
   "epa-mold-course-2",
   "cy-tabula-stock",
+  "mat-dibt-fibran",
+  "mat-nbs-eps70",
   {
     "id": "openstax-stress-strain",
     "title": "University Physics Volume 1, 12.3 Stress, Strain, and Elastic Modulus",
@@ -98,6 +100,101 @@
     "supports": [
       "Тёплый воздух легче: он выходит через верхние отверстия, а холодный входит через нижние",
       "Зимой эффект заметен даже в одно- и двухэтажных домах и растёт с высотой и разницей температур"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "nhbc-ufh",
+    "title": "Underfloor heating: a guide for house builders",
+    "url": "https://www.nhbc.co.uk/binaries/content/assets/nhbc/foundation/underfloor-heating.pdf",
+    "publisher": "NHBC Foundation",
+    "region": "Великобритания",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "Тёплому полу обычно нужна вода 35–45 °C от источника тепла",
+      "На бетонное основание кладут утеплитель, на него трубы, затем их заливают стяжкой",
+      "Утеплитель нужен, чтобы уменьшить потери тепла вниз"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "timoleon-tx106",
+    "title": "TX 106: Screed Floor Constructions",
+    "url": "https://www.specifiedby.com/timoleon/staple-underfloor-heating/Timoleon_Staple_Technical_TX106-DataSheet.pdf",
+    "publisher": "Timoleon (производитель тёплых полов)",
+    "region": "Великобритания (лист производителя)",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "Между полистиролом и стяжкой нужен слой, обычно полиэтиленовая плёнка 0,15 мм",
+      "Эта плёнка не заменяет гидроизоляцию несущей плиты"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "jabfloor-eps",
+    "title": "Jabfloor Insulation: Technical Data Sheet",
+    "url": "https://cdn.shopify.com/s/files/1/0417/1104/2721/files/Jabfloor-Insulation-Technical-Datasheet.pdf",
+    "publisher": "Jablite",
+    "region": "Великобритания (лист производителя)",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "Напольные плиты EPS применяют при температуре до 80 °C, они подходят для тёплого пола",
+      "Jabfloor 70 назначен для жилья под стяжку поверх плиты; 20 кПа при 1 % сжатия, 70 кПа при 10 %"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "sika-xps-300sl",
+    "title": "Sikatherm XPS 300 SL: Product Data Sheet",
+    "url": "https://gbr.sika.com/dms/getdocument.get/16a14901-b1b2-4b8f-a015-7452d4649314/sikatherm-xps-300sl.pdf",
+    "publisher": "Sika Limited",
+    "region": "Великобритания (лист производителя)",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "Рабочая температура плит XPS от −50 до +75 °C",
+      "Плиты предназначены для инверсионных крыш"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "bewi-ufh-grades",
+    "title": "BEWI UFH-M Board: Technical Datasheet",
+    "url": "https://www.bewi.com/wp-content/uploads/2026/06/BEWI-UFH-M-Board-Technical-Datasheet-120526.pdf",
+    "publisher": "BEWI",
+    "region": "Великобритания (лист производителя)",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "Плиты EPS под водяной тёплый пол: при жилой нагрузке марка 70 допустима под цементно-песчаной стяжкой от 65 мм",
+      "Под модифицированной или наливной стяжкой 35 мм нужна марка не ниже 150",
+      "Большие сосредоточенные или долгие нагрузки, например баки, могут требовать отдельной опоры на несущее основание"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "sika-sarnatherm-xps",
+    "title": "Sarnatherm XPS: Product Data Sheet",
+    "url": "https://usa.sika.com/dms/getdocument.get/ee9046c9-1165-44a4-8c2d-7d706d6b3c53/sarnatherm_xps.pdf",
+    "publisher": "Sika Corporation",
+    "region": "США (лист производителя)",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "Предел температуры плит XPS 74 °C",
+      "Под тёмной мембраной, где ждут отражённое солнечное тепло, полистиролу нужна дополнительная защита",
+      "XPS укладывают под мембраной или над ней, в зависимости от системы"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cy-cea-spec",
+    "title": "Building specifications",
+    "url": "https://cyprusestateagency.com/wp-content/uploads/2020/05/Building-specifications-by-CEA.pdf",
+    "publisher": "Cyprus Estate Agency (описание продавца)",
+    "region": "Кипр",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "На каждом этаже утеплитель кладут под стяжку пола, материал не назван",
+      "Водяной тёплый пол",
+      "На крыше стяжка с уклоном, 8 см утеплителя и водонепроницаемая мембрана"
     ],
     "access": "full"
   }
