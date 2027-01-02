@@ -9,6 +9,7 @@ const HOT = look('#d9482b')
 const COLD = look('#3b82c4')
 const EXIT = look('#2f9e44')
 const SMOKE = look('#4b4f55', 0.6)
+const COPPER: MaterialLook = { color: '#b5652f', pattern: 'metal' }
 const WALL = look('#cbb9a8')
 
 const v = (x: number, y: number, z: number): Vec3 => ({ x, y, z })
@@ -32,6 +33,38 @@ const box = (x: number, y: number, z: number, w: number, h: number, d: number): 
   size: v(w, h, d),
 })
 
+/**
+ * A piece of the line set, ten times larger: copper 9.5 and 6.4 mm, 10 mm of insulation on each, tape around both.
+ * Cut in steps towards the east, so that every layer shows. The bare pipes differ in length to leave room for both
+ * labels on a phone.
+ */
+function lineSet(x: number, y: number, z: number): OverlayItem[] {
+  const [gas, liquid] = [0.148, 0.132]
+  const pipe = (from: number, to: number, dz: number, radius: number): Primitive => ({
+    type: 'cylinder',
+    from: v(x + from, y, z + dz),
+    to: v(x + to, y, z + dz),
+    radius,
+  })
+  return [
+    solid(
+      'set-tape',
+      [
+        pipe(-0.8, 0, -gas, gas + 0.012),
+        pipe(-0.8, 0, liquid, liquid + 0.012),
+        box(x - 0.4, y, z - 0.008, 0.8, 2 * liquid + 0.024, gas + liquid),
+      ],
+      look('#eceae4'),
+      'Общая лента',
+      v(x - 0.6, y + 0.16, z),
+    ),
+    solid('set-insulation', [pipe(0, 0.5, -gas, gas), pipe(0, 0.5, liquid, liquid)], look('#5b6168')),
+    solid('set-liquid', [pipe(0.5, 1.3, liquid, 0.032)], COPPER, 'Жидкость', v(x + 1.3, y, z + liquid)),
+    solid('set-gas', [pipe(0.5, 2.2, -gas, 0.0475)], COPPER, 'Газ', v(x + 2.2, y, z - gas)),
+    note('set-insulation-label', 'Изоляция', v(x + 0.08, y + gas, z - gas)),
+  ]
+}
+
 /** Free-standing schemes stand south of the house and are seen from the south. */
 const Z = -4
 const FRONT = Z - 0.55
@@ -43,7 +76,7 @@ const COOLING: OverlayItem[] = [
   solid(
     'gas',
     [{ type: 'tube', points: [v(6.6, 2.2, Z), v(8.9, 2.2, Z), v(8.9, 1.25, Z)], radius: 0.06 }],
-    HOT,
+    COPPER,
   ),
   solid(
     'liquid',
@@ -54,11 +87,13 @@ const COOLING: OverlayItem[] = [
         radius: 0.04,
       },
     ],
-    COLD,
+    COPPER,
   ),
   flow('heat-in', v(5.4, 0.5, FRONT), v(5.8, 1.75, FRONT), HOT, 'Тепло комнаты'),
   flow('heat-out', v(9.6, 0.7, FRONT), v(10.9, 0.7, FRONT), HOT, 'Тепло на улицу'),
   flow('drain', v(6.45, 1.8, FRONT), v(6.95, -0.4, FRONT), COLD, 'Конденсат'),
+  note('gas-label', 'Газ', v(8.9, 2.26, Z)),
+  note('liquid-label', 'Жидкость', v(8.2, 0.7, Z)),
 ]
 
 const FLOOR: OverlayItem[] = [
@@ -176,6 +211,8 @@ export const overlays: StageOverlays = ({ model }) => {
         note('indoor', 'Внутренний блок', indoor),
         note('outdoor', 'Наружные блоки на крыше', v(outdoor.x + 1, outdoor.y + 0.4, outdoor.z)),
         flow('blow', v(indoor.x + 0.2, 2.2, indoor.z), v(indoor.x + 2, 1.3, indoor.z), COLD, 'Не на кровать'),
+        // Hangs in front of the camera of this step, whatever the size of the house.
+        ...lineSet(15.8, 3.3, 2.1),
       ],
     },
     {
