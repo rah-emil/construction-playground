@@ -14,9 +14,19 @@ import { useSceneStore } from '@/stores/scene'
 
 const scene = useSceneStore()
 const element = computed(() => scene.selected)
-const material = computed(() =>
-  element.value?.materialId ? getMaterial(element.value.materialId) : undefined,
-)
+const demo = computed(() => scene.selectedDemo)
+const material = computed(() => {
+  const made = demo.value?.material
+  const id = element.value?.materialId ?? (made && 'id' in made ? made.id : undefined)
+  return id ? getMaterial(id) : undefined
+})
+/** What the body is made of when the catalogue has no such material. */
+const plainMaterial = computed(() => {
+  const made = demo.value?.material
+  return made && 'text' in made ? made.text : null
+})
+/** A house element or a demonstration body: both have a name, a purpose and facts. */
+const shown = computed(() => element.value ?? demo.value)
 const operation = computed(() => element.value && getOperation(element.value.addedBy))
 const removedBy = computed(() => element.value?.removedBy && getOperation(element.value.removedBy))
 const stage = computed(() => operation.value && getStage(operation.value.stageId))
@@ -25,14 +35,14 @@ const alternatives = computed(() => material.value?.alternatives.flatMap((id) =>
 </script>
 
 <template>
-  <div v-if="element" class="grid gap-3.5" data-testid="element-panel">
+  <div v-if="shown" class="grid gap-3.5" data-testid="element-panel">
     <div>
-      <h2 class="text-md font-bold">{{ element.name.ru }}</h2>
-      <p class="label">{{ element.name.en }}</p>
-      <p class="mt-1.5">{{ element.description }}</p>
+      <h2 class="text-md font-bold">{{ shown.name.ru }}</h2>
+      <p class="label">{{ shown.name.en }}</p>
+      <p class="mt-1.5">{{ shown.description }}</p>
     </div>
-    <dl class="rows border-y border-rule text-sm">
-      <div v-for="(value, label) in element.facts" :key="label" class="flex justify-between gap-3 py-1">
+    <dl v-if="element || shown.facts" class="rows border-y border-rule text-sm">
+      <div v-for="(value, label) in shown.facts" :key="label" class="flex justify-between gap-3 py-1">
         <dt class="text-ink-3">{{ label }}</dt>
         <dd class="text-right">{{ value }}</dd>
       </div>
@@ -82,7 +92,14 @@ const alternatives = computed(() => material.value?.alternatives.flatMap((id) =>
         >
       </p>
     </section>
-    <section v-if="scene.selectedEstimate?.lines.length">
+    <section v-if="plainMaterial">
+      <h3 class="section-title">Материал</h3>
+      <p class="mt-1.5">{{ plainMaterial }}</p>
+    </section>
+    <p v-if="demo" class="text-sm text-ink-2">
+      Это учебный образец для сравнения. Он не часть нашего дома, и в смету не входит.
+    </p>
+    <section v-else-if="scene.selectedEstimate?.lines.length">
       <h3 class="section-title flex justify-between">
         Количество и стоимость <span>{{ formatMoney(scene.selectedEstimate.total) }}</span>
       </h3>

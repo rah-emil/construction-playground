@@ -4,7 +4,13 @@ import { OPERATIONS } from '@/construction/operations'
 import { STAGES } from '@/education'
 import { SCENARIOS } from '@/environment'
 import { getContext, getEstimate } from '@/services/model'
-import { drawnElements, planScene, type SceneRequest, type UserDisplay } from '@/services/scenePlan'
+import {
+  demoParts,
+  drawnElements,
+  planScene,
+  type SceneRequest,
+  type UserDisplay,
+} from '@/services/scenePlan'
 import { useLearningStore } from '@/stores/learning'
 import { useProjectStore } from '@/stores/project'
 import { useSceneStore } from '@/stores/scene'
@@ -154,6 +160,31 @@ describe('scene', () => {
     const withOverlays = { ...request({ at: 'complete', overlays: ['water'] }), overlays }
     expect(planScene(withOverlays, user).overlays.map((overlay) => overlay.id)).toEqual(['water'])
     expect(planScene({ ...withOverlays, view: { at: 'complete' } }, user).overlays).toEqual([])
+  })
+
+  it('selects a demonstration body without giving it an estimate', () => {
+    const geometry = [{ type: 'sphere' as const, center: { x: 0, y: 0, z: 0 }, radius: 1 }]
+    const part = { name: { ru: 'Лист', en: 'Board' }, description: '', material: { text: 'OSB' } }
+    const overlays = () => [
+      {
+        id: 'corners',
+        title: '',
+        items: [
+          { id: 'board', geometry, part },
+          { id: 'zone', geometry },
+          { id: 'label', label: 'A', part },
+        ],
+      },
+    ]
+    const scene = useSceneStore()
+    scene.show({ ...request({ at: 'empty-plot', overlays: ['corners'] }), overlays })
+    expect(demoParts(scene.plan!).map(({ id }) => id)).toEqual(['corners/board'])
+    scene.pick('corners/board')
+    expect(scene.selectedDemo?.name.ru).toBe('Лист')
+    expect(scene.selected).toBeNull()
+    expect(scene.selectedEstimate).toBeNull()
+    scene.pick('corners/zone')
+    expect(scene.selectedDemo).toBeNull()
   })
 
   it('applies temporary parameters of a step to the scene only', () => {

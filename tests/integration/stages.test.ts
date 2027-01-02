@@ -200,6 +200,19 @@ describe.each(stages.map((stage) => [stage.id, stage] as const))('%s', (id, mani
     expect(new Set(views).size, 'substages must look different').toBe(views.length)
   })
 
+  it('names a real material for every selectable demonstration body', async () => {
+    const { module } = await loadStage(id)
+    for (const overlay of module.overlays(context))
+      for (const { id: item, part, geometry } of overlay.items) {
+        if (!part) continue
+        const where = `${id} ${overlay.id}/${item}`
+        expect(geometry?.length, where).toBeGreaterThan(0)
+        expect(part.description.length, where).toBeGreaterThan(20)
+        if ('id' in part.material) expect(MATERIAL_IDS, where).toContain(part.material.id)
+        else expect(part.material.text.length, where).toBeGreaterThan(2)
+      }
+  })
+
   it('works in every environment scenario', async () => {
     const { module } = await loadStage(id)
     for (const scene of contexts) {

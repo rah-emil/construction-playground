@@ -1,4 +1,4 @@
-import type { ClaimKind, Reference } from './common'
+import type { ClaimKind, LocalizedName, Reference } from './common'
 import type { BuildingModel, ElementKind, HouseParams, LayerId } from './building'
 import type { EnvironmentState, ResolvedEnvironment } from './environment'
 import type { Primitive, Vec3 } from './geometry'
@@ -66,6 +66,16 @@ export interface StageView {
   dimensions?: boolean
 }
 
+/** Card of a demonstration body that is not part of the house: what a click on it tells. It never enters the estimate. */
+export interface DemoPart {
+  name: LocalizedName
+  /** What it does here, Russian. */
+  description: string
+  /** What it is made of: an id in the materials catalogue, or plain Russian words when the catalogue has no such thing. */
+  material: { id: string } | { text: string }
+  facts?: Record<string, string>
+}
+
 /** Extra teaching graphics of a stage: arrows, zones, labels, schemes. Not part of the house or the estimate. */
 export interface OverlayItem {
   id: string
@@ -77,6 +87,8 @@ export interface OverlayItem {
   description?: string
   geometry?: Primitive[]
   look?: MaterialLook
+  /** Makes the geometry selectable, as "overlay/item". Without it a click goes through to what stands behind. */
+  part?: DemoPart
   /**
    * Geometry and arrow ignore the section plane and are drawn over solids: zones and curves on a cut face, layers
    * inside the ground. Items with `onTop` still hide each other by depth. Default false.

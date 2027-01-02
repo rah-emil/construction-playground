@@ -364,7 +364,7 @@ function inverterPlace(model: BuildingModel): OverlayItem[] {
   ]
 }
 
-/** Four corners of a house, 3.6 x 3 m, in two rows. Their sizes only serve the picture. */
+/** Four corners of a house, 3.6 x 3 m, in two rows. Their sizes only serve the picture. A click names the material. */
 function technologies(ground: (z: number) => number): OverlayItem[] {
   const width = 3.6
   const row = (z0: number) => {
@@ -376,6 +376,12 @@ function technologies(ground: (z: number) => number): OverlayItem[] {
   const [left, right] = [2.4, 8.6]
   const base = (id: string, x: number, { z0, z1, y }: ReturnType<typeof row>): OverlayItem => ({
     id,
+    part: {
+      name: { ru: 'Бетонное основание', en: 'Concrete base' },
+      description:
+        'Принимает вес образца и передаёт его грунту. У настоящего дома здесь фундамент, его рассчитывают отдельно.',
+      material: { id: 'ready-mix-concrete' },
+    },
     geometry: [box(x - 0.25, y - 0.6, z0 - 0.25, x + width + 0.25, y, z1 + 0.25)],
     look: { color: '#8f9499', pattern: 'concrete' },
   })
@@ -406,6 +412,13 @@ function massive(a: number, b: number, width: number, spot: Spot): OverlayItem[]
   return [
     {
       id: 'rc',
+      part: {
+        name: { ru: 'Железобетонный каркас', en: 'Reinforced concrete frame' },
+        description:
+          'Колонны, балки и плита держат весь дом. Вес крыши идёт по ним, а не через стены. Так построен и наш дом.',
+        material: { id: 'ready-mix-concrete' },
+        facts: { 'Внутри бетона': 'стальная арматура, на образце не нарисована' },
+      },
       label: 'Железобетонный каркас',
       labelAt: v(a + width / 2, top + 0.45, z0),
       geometry: [
@@ -420,6 +433,13 @@ function massive(a: number, b: number, width: number, spot: Spot): OverlayItem[]
     },
     {
       id: 'rc-infill',
+      part: {
+        name: { ru: 'Заполнение каркаса', en: 'Infill masonry' },
+        description:
+          'Блоки закрывают проём между колоннами от дождя, жары и шума. Вес крыши несут не они, а каркас; так и в нашем доме. Но при землетрясении они влияют на каркас, поэтому без конструктора их не убирают.',
+        material: { id: 'hollow-clay-block' },
+        facts: { 'На образце': 'передняя стена выложена не до верха, чтобы был виден каркас' },
+      },
       label: 'Блоки только заполняют',
       labelAt: v(a + 1.3, y + 0.6, z0),
       geometry: [
@@ -430,6 +450,14 @@ function massive(a: number, b: number, width: number, spot: Spot): OverlayItem[]
     },
     {
       id: 'masonry',
+      part: {
+        name: { ru: 'Несущая кладка', en: 'Load-bearing masonry' },
+        description:
+          'Колонн нет: вес плиты уходит в землю прямо через стены. Поэтому такую стену нельзя убрать, а проёмы в ней ограничены.',
+        material: {
+          text: 'Кирпич или блоки на растворе. Здесь они несут нагрузку, поэтому их марку задаёт конструктор: блок для заполнения сам по себе не подходит.',
+        },
+      },
       label: 'Несущая кладка',
       labelAt: v(b + width / 2, top + 0.45, z0),
       geometry: [
@@ -444,6 +472,13 @@ function massive(a: number, b: number, width: number, spot: Spot): OverlayItem[]
     },
     {
       id: 'masonry-slab',
+      part: {
+        name: { ru: 'Плита и перемычка', en: 'Slab and lintel' },
+        description:
+          'Плита лежит прямо на стенах. Перемычка переносит вес того, что лежит над проёмом, на стену по бокам.',
+        material: { id: 'ready-mix-concrete' },
+        facts: { 'Внутри бетона': 'стальная арматура, на образце не нарисована' },
+      },
       label: 'Стена сама держит плиту',
       labelAt: v(b + 2.9, y + 1.5, z0),
       geometry: [
@@ -463,6 +498,14 @@ function light(c: number, d: number, width: number, spot: Spot): OverlayItem[] {
   return [
     {
       id: 'timber',
+      part: {
+        name: { ru: 'Деревянный каркас', en: 'Timber frame' },
+        description:
+          'Частые тонкие стойки передают вес вниз. Сверху и снизу их связывают горизонтальные бруски, на верхних лежат балки крыши.',
+        material: {
+          text: 'Деревянные бруски небольшого сечения, рассчитанные на нагрузку. Это не опалубочная доска.',
+        },
+      },
       label: 'Деревянный каркас',
       labelAt: v(c + width / 2, top + 0.45, z0),
       geometry: [
@@ -484,16 +527,36 @@ function light(c: number, d: number, width: number, spot: Spot): OverlayItem[] {
     },
     {
       id: 'timber-board',
-      label: 'Лист не даёт раме сложиться',
+      part: {
+        name: { ru: 'Листовая обшивка: OSB', en: 'OSB sheathing' },
+        description:
+          'Лист прибит сразу к нескольким стойкам и не даёт прямоугольной раме превратиться в ромб от ветра или толчка. Без него стойки держат вес, но легко складываются набок.',
+        material: {
+          text: 'OSB (ОСП): крупные плоские щепки уложены слоями крест-накрест и склеены под давлением. Вместо неё берут и конструкционную фанеру. Обычная мебельная ДСП сюда не годится.',
+        },
+        facts: {
+          'Какой класс ищут': 'для несущих конструкций и влажных условий, например OSB/3',
+          'На образце':
+            'обшита только часть стен, лист полупрозрачный, чтобы были видны стойки; щепки не нарисованы',
+        },
+      },
+      label: 'Лист OSB не даёт раме сложиться',
       labelAt: v(c + 0.7, y + 1.2, z0),
       geometry: [
-        box(c, y, z0 - 0.03, c + 1.75, top, z0 - 0.005),
+        // Ends on the middle of the fourth stud.
+        box(c, y, z0 - 0.03, c + 1.8, top, z0 - 0.005),
         box(c + width + 0.005, y, z0, c + width + 0.03, top, z1),
       ],
       look: BOARD,
     },
     {
       id: 'steel',
+      part: {
+        name: { ru: 'Стальной каркас', en: 'Steel frame' },
+        description: 'Стальные колонны и балки держат крышу. Между ними можно оставить большие пролёты.',
+        material: { text: 'Стальные профили. Сталь защищают от ржавчины и огня.' },
+        facts: { 'Что лежит сверху': 'стальной настил под крышу' },
+      },
       label: 'Стальной каркас',
       labelAt: v(d + width / 2, top + 0.45, z0),
       geometry: [
@@ -510,6 +573,11 @@ function light(c: number, d: number, width: number, spot: Spot): OverlayItem[] {
     },
     {
       id: 'steel-brace',
+      part: {
+        name: { ru: 'Диагональные связи', en: 'Diagonal bracing' },
+        description: 'Делают ту же работу, что лист на деревянном каркасе: не дают раме сложиться набок.',
+        material: { text: 'Стальные стержни. Оранжевый цвет только для того, чтобы их было видно.' },
+      },
       label: 'Диагональные связи',
       labelAt: v(d + 1.1, y + 0.85, z0),
       geometry: [
