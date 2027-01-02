@@ -11,7 +11,7 @@ export {
   type Levels,
   type NumericParam,
 } from './params'
-export { generateBuilding } from './generate'
+export { finishedGround, generateBuilding } from './generate'
 export { elementsAt, elementsOfStage, isPreExisting, type TimelinePoint } from './timeline'
 export {
   buildEstimate,

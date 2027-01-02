@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import type { HouseParams } from '@/domain/building'
 import { createPlan } from '@/construction/plan'
-import { elementsAt, levelsFor } from '@/construction'
+import { elementsAt, finishedGround, levelsFor } from '@/construction'
+import { DEFAULT_ENVIRONMENT, resolveEnvironment } from '@/environment'
 import { build } from './helpers'
 
 const houses: [string, Partial<HouseParams>][] = [
@@ -83,6 +84,29 @@ describe.each(houses)('power supply of the %s house', (_name, params) => {
     const takeoff = model.elements.find((e) => e.id === 'cable.supply')!.takeoff
     expect(takeoff.find((t) => t.itemId === 'copper-cable')!.quantity).toBeCloseTo(length)
     expect(takeoff.find((t) => t.itemId === 'work-cabling')!.quantity).toBeCloseTo(length)
+  })
+
+  it.each([0, 3, 22])('leaves room for a buried supply on a slope of %s degrees', async (slope) => {
+    const site = build(params, { slope })
+    const { overlays } = await import('@/education/stages/01-house-overview/scene')
+    const environment = resolveEnvironment({
+      ...DEFAULT_ENVIRONMENT,
+      site: { ...DEFAULT_ENVIRONMENT.site, slope },
+    })
+    const scheme = overlays({ model: site, environment }).find((o) => o.id === 'power-ways')!
+    const duct = scheme.items.find((i) => i.id === 'under')!.geometry![0]!
+    if (duct.type !== 'tube') throw new Error('The duct is a tube')
+    const ground = finishedGround(site.params, environment)
+    const buried = duct.points.slice(0, -1)
+    for (const [i, b] of buried.entries()) {
+      const a = buried[i - 1] ?? b
+      const middle = { x: b.x, y: (a.y + b.y) / 2, z: (a.z + b.z) / 2 }
+      expect(ground.at(middle.x, middle.z) - middle.y).toBeCloseTo(0.75, 2)
+    }
+    const water = site.elements.find((e) => e.id === 'water.connection')!.geometry[0]!
+    if (water.type !== 'tube') throw new Error('The water pipe is a tube')
+    const gap = Math.min(...water.points.map((p) => p.x)) - duct.points[0]!.x
+    expect(gap - water.radius - duct.radius).toBeGreaterThanOrEqual(0.6)
   })
 
   it('is joined to the street line, which is there before the building starts', () => {
