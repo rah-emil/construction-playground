@@ -16,6 +16,19 @@
     "access": "full"
   },
   {
+    "id": "geberit-din-1986-stack",
+    "title": "Abwasserhydraulik: Fallleitungen nach DIN 1986-100 (2024)",
+    "url": "https://cdn-geberit-country-de.prod.web.geberit.com/_assets/local-media/service/messen-veranstaltungen/nahdran/2024-1/abwasserhydraulik-vortrag-geberit-nahdran-2024.pdf",
+    "publisher": "Geberit",
+    "region": "Германия",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "Стояк до 10 м можно повернуть в лежачую трубу одним отводом 88° ± 2°, рекомендуют два по 45° (с. 7)",
+      "Стояк от 10 до 22 м: два отвода по 45° и вставка, от вершины до вершины не меньше 250 мм (с. 9)"
+    ],
+    "access": "full"
+  },
+  {
     "id": "ad-g-water",
     "title": "Approved Document G — Sanitation, hot water safety and water efficiency (с изменениями 2024)",
     "url": "https://assets.publishing.service.gov.uk/media/66f6c6ce3b919067bb4828cc/ADG_with_2024_amendments.pdf",
