@@ -291,12 +291,12 @@ function board(model: BuildingModel): OverlayItem[] {
   })
   return [
     flow('supply', 1.08, 1.28, 0),
-    pointer('supply-label', '1. Кабель от счётчика', v(busbar.x, 1.12, z), 0.89),
-    pointer('main', '2. Главный выключатель', v(main.x, main.y - 0.02, main.z), main.y - 0.22),
+    pointer('supply-label', '1. Кабель от счётчика', v(busbar.x, 1.12, z), 0.8),
+    pointer('main', '2. Главный выключатель', v(main.x, main.y - 0.02, main.z), main.y - 0.29),
     pointer('water', 'На крышу', face('panel.water', 1), 1.1, 0.42),
-    pointer('busbar', '3. Медная шина', v(busbar.x, busbar.y, z - 0.03), busbar.y - 0.07),
-    pointer('rcd', '4. УЗО', rcd, rcd.y + 0.05),
-    pointer('breakers', '5. Автоматы линий', breakers, breakers.y + 0.08),
+    pointer('busbar', '3. Медная шина', v(busbar.x, busbar.y, z - 0.03), busbar.y - 0.11),
+    pointer('rcd', '4. УЗО', rcd, rcd.y + 0.07),
+    pointer('breakers', '5. Автоматы линий', breakers, breakers.y + 0.16),
     flow('sockets', 1.8, 2.15, 0.1),
     flow('lights', 1.8, 2.15, -0.1),
     pointer('sockets-label', '6. К розеткам', v(busbar.x, 2.2, z + 0.1), 2.25, 0.4),
