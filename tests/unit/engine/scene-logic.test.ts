@@ -117,6 +117,12 @@ describe('labels', () => {
     const mark = { ...size, anchor: { x: 20, y: 100, w: 1 }, centred: true, fixed: true }
     expect(placeLabels([mark], viewport, [toolbar])).toEqual([null])
   })
+  it('puts a label that points elsewhere exactly where the author placed it, if there is room', () => {
+    const label = { anchor: { x: 150, y: 100, w: 1 }, width: 80, height: 20, centred: false, pointing: true }
+    const [first, second] = placeLabels([label, label], { width: 300, height: 200 })
+    expect(first).toEqual({ x: 110, y: 90, width: 80, height: 20 })
+    expect(second && overlaps(first!, second)).toBe(false)
+  })
   it('hides labels that find no free place', () => {
     const label = { anchor: { x: 150, y: 100, w: 1 }, width: 80, height: 20, centred: false }
     const rects = placeLabels(

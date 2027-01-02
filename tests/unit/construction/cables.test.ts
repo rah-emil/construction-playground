@@ -381,3 +381,48 @@ it('shows no inverter in the lessons of a house without modules', async () => {
     expect(items.some((item) => item.label?.startsWith('Панелей нет'))).toBe(true)
   }
 })
+
+it.each(houses)('ends the lines of the labels on the parts they name, %s house', async (_name, params) => {
+  const model = build(params)
+  const environment = resolveEnvironment(DEFAULT_ENVIRONMENT)
+  const named = {
+    '01-house-overview/panel': {
+      'supply-label': 'cable.supply',
+      main: 'panel.main',
+      water: 'panel.water',
+      busbar: 'panel.busbar',
+      rcd: 'panel.rcd',
+      breakers: 'panel.breakers',
+      'sockets-label': 'cable',
+      'lights-label': 'cable',
+    },
+    '01-house-overview/inverter': {
+      meter: 'power.meter',
+      inverter: 'solar.inverter',
+      'to-meter-label': 'power.breaker',
+    },
+    '28-hot-water-solar/cut-off': {
+      receiver: 'solar.receiver',
+      contactor: 'solar.contactor',
+      inverter: 'solar.inverter',
+      house: 'power.breaker',
+    },
+  }
+  for (const [place, labels] of Object.entries(named)) {
+    const [stage, id] = place.split('/')
+    const { overlays } = await import(`../../../src/education/stages/${stage}/scene.ts`)
+    const items = (overlays({ model, environment }) as Overlay[]).find((o) => o.id === id)!.items
+    for (const [label, part] of Object.entries(labels)) {
+      const { pointTo } = items.find((item) => item.id === label)!
+      const point = { min: Object.values(pointTo!), max: Object.values(pointTo!) }
+      const spansOf = model.elements
+        .filter((e) => e.id === part || e.id.startsWith(`${part}.`))
+        .flatMap((e) => e.geometry.flatMap(spans))
+      // Up to 5 cm in front of the part, so that the point is not inside it.
+      expect(
+        spansOf.some((s) => touches(point, s, 0.05)),
+        `${place} ${label}`,
+      ).toBe(true)
+    }
+  }
+})

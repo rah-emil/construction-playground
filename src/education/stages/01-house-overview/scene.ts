@@ -266,51 +266,51 @@ const boxesOf = (model: BuildingModel, id: string): BoxPrimitive[] =>
 /** The open board. Labels and arrows follow the parts of the model. */
 function board(model: BuildingModel): OverlayItem[] {
   const boxes = (id: string) => boxesOf(model, id)
-  const case_ = boxes('electrical.panel')[0]!.center
-  const x = case_.x - 0.16
-  const at = (y: number, dz: number) => v(x, y, case_.z + dz)
-  const [main, rcd, breakers] = ['panel.main', 'panel.rcd', 'panel.breakers'].map(
-    (id) => boxes(id)[0]!.center,
-  ) as [Vec3, Vec3, Vec3]
+  const { z } = boxes('electrical.panel')[0]!.center
+  /** Front of the device of a row that is nearest to its label: the southern one, or the northern one. */
+  const face = (id: string, side: 1 | -1 = -1): Vec3 => {
+    const { center, size } = boxes(id).reduce((a, b) => ((b.center.z - a.center.z) * side > 0 ? b : a))
+    return v(center.x - size.x / 2, center.y, center.z)
+  }
+  const [main, rcd, breakers] = [face('panel.main'), face('panel.rcd'), face('panel.breakers')]
   // The widest copper strip is the common busbar.
   const busbar = boxes('panel.busbar').reduce((a, b) => (b.size.z > a.size.z ? b : a)).center
-  /** A line from the part to a label beside the board, so that the label does not hide the board. */
-  const pointer = (id: string, label: string, y: number, from: number, end = y): OverlayItem => ({
+  /** In front of the conductors, close to them: the arrows must not drift aside in perspective. */
+  const x = busbar.x - 0.035
+  /** A label beside the board with a line to the part itself. */
+  const pointer = (id: string, label: string, pointTo: Vec3, y: number, dz = -0.5): OverlayItem => ({
     id,
     label,
-    labelAt: at(end, -0.4),
-    geometry: [bar(at(y, from), at(end, -0.4), 0.0025)],
-    look: { color: '#1f2937', pattern: 'plain' },
+    labelAt: v(x, y, z + dz),
+    pointTo,
   })
-  const flow = (id: string, from: Vec3, to: Vec3, look: MaterialLook, label?: string, labelAt?: Vec3) => ({
+  const flow = (id: string, y0: number, y1: number, dz: number): OverlayItem => ({
     id,
-    label,
-    labelAt,
-    arrow: { from, to, flow: true, width: 0.02 },
-    look,
+    arrow: { from: v(x, y0, z + dz), to: v(x, y1, z + dz), flow: true, width: 0.02 },
+    look: LOAD,
   })
   return [
-    flow('supply', at(1.0, 0), at(1.22, 0), LOAD),
-    pointer('supply-label', '1. Кабель от счётчика', 1.08, -0.03, 1.02),
-    pointer('main', '2. Главный выключатель', main.y - 0.03, -0.03, main.y - 0.12),
-    {
-      id: 'water',
-      label: 'На крышу',
-      labelAt: at(main.y - 0.25, 0.42),
-      geometry: [bar(at(main.y, 0.1), at(main.y - 0.25, 0.42), 0.0025)],
-      look: { color: '#1f2937', pattern: 'plain' },
-    },
-    pointer('busbar', '3. Медная шина', busbar.y, -0.11),
-    pointer('rcd', '4. УЗО', rcd.y, -0.13),
-    pointer('breakers', '5. Автоматы линий', breakers.y, -0.18),
-    flow('sockets', at(1.8, 0.1), at(2.15, 0.1), LOAD, '6. К розеткам', at(2.17, 0.1)),
-    flow('lights', at(1.8, -0.1), at(2.15, -0.1), LOAD, '6. К свету', at(2.17, -0.16)),
+    flow('supply', 1.08, 1.28, 0),
+    pointer('supply-label', '1. Кабель от счётчика', v(busbar.x, 1.12, z), 0.89),
+    pointer('main', '2. Главный выключатель', v(main.x, main.y - 0.02, main.z), main.y - 0.22),
+    pointer('water', 'На крышу', face('panel.water', 1), 1.1, 0.42),
+    pointer('busbar', '3. Медная шина', v(busbar.x, busbar.y, z - 0.06), busbar.y - 0.07),
+    pointer('rcd', '4. УЗО', rcd, rcd.y + 0.05),
+    pointer('breakers', '5. Автоматы линий', breakers, breakers.y + 0.08),
+    flow('sockets', 1.8, 2.15, 0.1),
+    flow('lights', 1.8, 2.15, -0.1),
+    pointer('sockets-label', '6. К розеткам', v(busbar.x, 2.2, z + 0.1), 2.25, 0.4),
+    pointer('lights-label', '6. К свету', v(busbar.x, 2.2, z - 0.1), 2.25),
   ]
 }
 
 /** The inverter outside beside the meter: where its cables come from and go to. Labels stand clear of the devices. */
 function inverterPlace(model: BuildingModel): OverlayItem[] {
   const boxes = (id: string) => boxesOf(model, id)
+  const front = (id: string) => {
+    const { center, size } = boxes(id)[0]!
+    return v(center.x, center.y, center.z + size.z / 2)
+  }
   const meter = boxes('power.meter')[0]!.center
   const supply = boxes('power.breaker')[0]!.center
   const near = meter.z + 0.2
@@ -319,11 +319,21 @@ function inverterPlace(model: BuildingModel): OverlayItem[] {
     arrow: { from, to, flow: true, width: 0.02 },
     look,
   })
-  const text = (id: string, label: string, labelAt: Vec3): OverlayItem => ({ id, label, labelAt })
+  const text = (id: string, label: string, labelAt: Vec3, pointTo?: Vec3): OverlayItem => ({
+    id,
+    label,
+    labelAt,
+    pointTo,
+  })
   const common = [
-    text('meter', 'Счётчик', v(meter.x - 0.42, meter.y + 0.1, near)),
+    text('meter', 'Счётчик', v(meter.x - 0.42, meter.y + 0.1, near), front('power.meter')),
     flow('grid', v(meter.x, meter.y + 1, near - 0.08), v(meter.x, meter.y + 0.45, near - 0.08), LOAD),
-    text('grid-label', 'Из сети', v(meter.x - 0.25, meter.y + 0.8, near)),
+    text(
+      'grid-label',
+      'Из сети',
+      v(meter.x - 0.35, meter.y + 0.8, near),
+      v(meter.x, meter.y + 0.75, near - 0.08),
+    ),
   ]
   const [inverter] = boxes('solar.inverter')
   if (!inverter) return [...common, text('no-pv', 'Панелей нет, инвертора тоже', v(meter.x + 0.7, 1.6, near))]
@@ -331,16 +341,26 @@ function inverterPlace(model: BuildingModel): OverlayItem[] {
   const { x, y } = inverter.center
   return [
     ...common,
-    text('inverter', 'Инвертор', v(x + 0.42, y, near)),
+    text('inverter', 'Инвертор', v(x + 0.42, y, near), front('solar.inverter')),
     flow('sun', v(x + 0.1, y + 1, near - 0.08), v(x + 0.1, y + 0.55, near - 0.08), sun),
-    text('sun-label', 'С крыши: постоянный ток', v(x + 0.3, y + 0.9, near)),
+    text(
+      'sun-label',
+      'С крыши: постоянный ток',
+      v(x + 0.38, y + 0.9, near),
+      v(x + 0.1, y + 0.8, near - 0.08),
+    ),
     flow(
       'to-meter',
       v(x - 0.04, supply.y - 0.2, near - 0.08),
       v(supply.x + 0.24, supply.y - 0.2, near - 0.08),
       sun,
     ),
-    text('to-meter-label', 'Здесь солнце встречает сеть', v(supply.x + 0.2, supply.y - 0.42, near)),
+    text(
+      'to-meter-label',
+      'Здесь солнце встречает сеть',
+      v(supply.x + 0.1, supply.y - 0.42, near),
+      front('power.breaker'),
+    ),
   ]
 }
 
