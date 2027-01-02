@@ -1,6 +1,7 @@
 import type { MaterialLook } from '@/domain/catalog'
 import type { BuildingModel } from '@/domain/building'
 import type { Overlay, OverlayItem, StageOverlays } from '@/domain/education'
+import { gridSolid } from '@/construction/elements/shapes'
 import type { BoxPrimitive, Primitive, Vec3 } from '@/domain/geometry'
 
 const LOAD: MaterialLook = { color: '#c2410c', pattern: 'plain' }
@@ -21,8 +22,10 @@ const box = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: num
 })
 const bar = (from: Vec3, to: Vec3, radius: number): Primitive => ({ type: 'cylinder', from, to, radius })
 
-/** Ground at the house; the buried supply is drawn from it. */
+/** Level ground around the house; the plot climbs to the street behind it. */
 const GROUND = -0.3
+const PLATFORM = 2.8
+const BANK = 1 / 1.5
 
 /** Exploded view: how far the engine lifts each group at the factor used by the substage. */
 export const EXPLODE = 0.6
@@ -88,7 +91,7 @@ export const overlays: StageOverlays = ({ model, environment }) => {
       })),
     },
     { id: 'services', title: 'Инженерные сети', items: [...services(model.rooms, H), ...streetPower(model)] },
-    { id: 'power-ways', title: 'Два способа подвести ток', items: powerWays(model) },
+    { id: 'power-ways', title: 'Два способа подвести ток', items: powerWays(model, ground) },
     { id: 'technologies', title: 'Четыре технологии', items: technologies(ground) },
     {
       id: 'people',
@@ -193,11 +196,19 @@ function streetPower(model: BuildingModel): OverlayItem[] {
 }
 
 /** The real overhead line in orange and, for comparison, the same supply as a buried cable in blue. */
-function powerWays(model: BuildingModel): OverlayItem[] {
+function powerWays(model: BuildingModel, natural: (z: number) => number): OverlayItem[] {
   const { line, cable, pole, mast, meter, board } = supplyPoints(model)
-  const depth = GROUND - 0.75
   const x = meter.x
   const z = meter.z + 0.1
+  // Level ground, a bank, then the untouched slope: the trench keeps its depth below all of them.
+  const edge = model.params.width + PLATFORM
+  const surface = (at: number) =>
+    Math.min(Math.max(GROUND, natural(at)), GROUND + Math.max(0, at - edge) * BANK)
+  const stops = Array.from({ length: 13 }, (_, i) => z + ((pole.z - z) * i) / 12)
+  // 60 cm clear of the water pipe, as EAC asks.
+  const duct = x - 0.15
+  const follow = (at: number, below: number) => [...stops].reverse().map((s) => v(at, surface(s) - below, s))
+  const middle = stops[7]!
   const run = (points: Vec3[], radius: number): Primitive => ({ type: 'tube', points, radius })
   return [
     {
@@ -214,22 +225,30 @@ function powerWays(model: BuildingModel): OverlayItem[] {
     {
       id: 'under',
       label: 'Подземный: труба на глубине 75 см',
-      labelAt: v(x, depth, (pole.z + z) / 2 + 1),
-      geometry: [run([v(x, depth, pole.z), v(x, depth, z), v(x, meter.y - 0.1, z)], 0.055)],
+      labelAt: v(duct, surface(middle) - 0.75, middle),
+      geometry: [run([...follow(duct, 0.75), v(duct, meter.y - 0.1, z)], 0.055)],
       look: BURIED,
     },
     {
       id: 'tape',
       label: 'Сигнальная лента',
-      labelAt: v(x, GROUND - 0.3, pole.z - 2),
-      geometry: [box(x - 0.08, GROUND - 0.31, z + 0.2, x + 0.08, GROUND - 0.3, pole.z)],
+      labelAt: v(duct, surface(stops[10]!) - 0.3, stops[10]!),
+      geometry: [run(follow(duct, 0.3), 0.03)],
       look: TAPE,
     },
     {
       id: 'ground',
       label: 'Уровень земли',
-      labelAt: v(x + 1.4, GROUND, pole.z - 1),
-      geometry: [box(x - 1.4, GROUND - 0.02, z, x + 1.4, GROUND, pole.z)],
+      labelAt: v(x + 1.4, surface(stops[11]!), stops[11]!),
+      geometry: [
+        gridSolid(
+          { u0: x - 1.4, v0: z, u1: x + 1.4, v1: pole.z },
+          1,
+          12,
+          (_x, at) => surface(at),
+          (_x, at) => surface(at) - 0.02,
+        ),
+      ],
       look: { color: '#8a7a55', pattern: 'plain', opacity: 0.3 },
     },
     { id: 'pole', label: 'Опора', labelAt: v(pole.x, pole.y + 0.6, pole.z) },

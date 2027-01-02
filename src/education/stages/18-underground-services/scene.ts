@@ -58,7 +58,7 @@ export const overlays: StageOverlays = ({ model }) => {
         { id: 'kitchen', label: 'От кухни', labelAt: p(start.x, 0.2, start.z) },
         { id: 'toilets', label: 'Выпуски двух санузлов', labelAt: p(toilet.x, 0.2, toilet.z) },
         { id: 'technical', label: 'Слив техпомещения', labelAt: p(drain.x, 0.2, drain.z) },
-        { id: 'sleeves', label: 'Гильзы: вода и кабель', labelAt: p(entry.x, 0.5, entry.z) },
+        { id: 'sleeves', label: 'Гильзы: вода и запасная', labelAt: p(entry.x, 0.5, entry.z) },
         {
           id: 'out',
           label: 'К смотровому колодцу',

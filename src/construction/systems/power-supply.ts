@@ -6,6 +6,7 @@ import { box, cyl, runLength, sphere, tube, v3 } from '../elements/shapes'
 import { material, pair } from '../elements/takeoff'
 import type { Terrain } from '../elements/terrain'
 import { PLOT } from '../params'
+import { roomById } from '../plan'
 import type { HouseLayout } from './layout'
 
 /** Teaching sizes, m: the grid operator sets the real ones. */
@@ -29,7 +30,9 @@ function hanging(from: Vec3, to: Vec3, sag: number): Vec3[] {
 
 export function buildPowerSupply(ctx: BuildContext, layout: HouseLayout, board: Vec3, terrain: Terrain) {
   const { add, plan, levels, facade } = ctx
-  const { meterX: x, entryZ } = layout.technical
+  const { meterX: x } = layout.technical
+  // Along the inner face of the north wall, then along the wall of the board.
+  const wallZ = roomById(plan, 'technical').z1 - 0.03
   const op = 'ug.connections' as const
   const face = plan.width + facade.total
   const poleZ = PLOT.z1 - POLE.toBorder
@@ -43,12 +46,12 @@ export function buildPowerSupply(ctx: BuildContext, layout: HouseLayout, board: 
     ru: 'Опора уличной линии',
     en: 'Distribution pole',
     description:
-      'Держит провода низкого напряжения вдоль улицы. Она принадлежит сети и стоит здесь до стройки, а в модели появляется вместе с подключением.',
+      'Держит провода низкого напряжения вдоль улицы. Она принадлежит сети и стоит здесь ещё до стройки.',
     geometry: [
       cyl(v3(POLE.x, base - POLE.buried, poleZ), v3(POLE.x, top, poleZ), 0.13, 0.09),
       cyl(v3(POLE.x, top - 0.35, poleZ), hook, 0.025),
     ],
-    addedBy: op,
+    addedBy: 'site.clear',
     look: { color: '#7a5a3c', pattern: 'wood' },
     facts: { Чья: 'сети (EAC)', Высота: `${n(POLE.height)} м (учебная)` },
   })
@@ -64,8 +67,12 @@ export function buildPowerSupply(ctx: BuildContext, layout: HouseLayout, board: 
     en: 'Overhead street line',
     description:
       'Низкое напряжение, 230/400 В. От неё питаются дома вдоль улицы. Провода линии показаны одним жгутом.',
-    geometry: ends.map((end) => tube([v3(POLE.x, lineY, poleZ), end], 0.022)),
-    addedBy: op,
+    geometry: [
+      ...ends.map((end) => tube([v3(POLE.x, lineY, poleZ), end], 0.022)),
+      // The jumper that feeds the house.
+      tube([v3(POLE.x, lineY, poleZ), v3(POLE.x, lineY, hook.z), hook], 0.014),
+    ],
+    addedBy: 'site.clear',
     look: { color: '#2b2f33', pattern: 'plain' },
     facts: { Чья: 'сети (EAC)' },
   })
@@ -132,8 +139,8 @@ export function buildPowerSupply(ctx: BuildContext, layout: HouseLayout, board: 
   const main = tube(
     [
       v3(x, CABLE_Y, face),
-      v3(x, CABLE_Y, entryZ),
-      v3(board.x, CABLE_Y, entryZ),
+      v3(x, CABLE_Y, wallZ),
+      v3(board.x, CABLE_Y, wallZ),
       v3(board.x, CABLE_Y, board.z),
       board,
     ],

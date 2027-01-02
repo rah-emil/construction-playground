@@ -28,7 +28,7 @@ export const substages: Substage[] = [
     ],
     view: {
       at: 'empty-plot',
-      layers: ['terrain', 'site'],
+      layers: ['terrain', 'site', 'electrical'],
       camera: { target: { x: 7.5, y: -0.5, z: 5 }, alpha: -1.05, beta: 0.82, radius: 40 },
       overlays: ['before-start'],
     },
@@ -58,7 +58,7 @@ export const substages: Substage[] = [
     operations: ['site.fence'],
     view: {
       at: { operation: 'site.fence' },
-      layers: ['terrain', 'site'],
+      layers: ['terrain', 'site', 'electrical'],
       highlight: ['site.gate'],
       camera: { target: { x: 7.5, y: 0.8, z: 18 }, alpha: 1.85, beta: 1.15, radius: 19 },
       overlays: ['two-entrances'],
@@ -88,7 +88,7 @@ export const substages: Substage[] = [
     operations: ['site.clear'],
     view: {
       at: { operation: 'site.clear' },
-      layers: ['terrain', 'site'],
+      layers: ['terrain', 'site', 'electrical'],
       camera: { target: { x: 7.5, y: -0.4, z: 4 }, alpha: -1.9, beta: 0.7, radius: 40 },
       overlays: ['clear-zones'],
     },
@@ -117,7 +117,7 @@ export const substages: Substage[] = [
     ],
     view: {
       at: { operation: 'site.facilities' },
-      layers: ['terrain', 'site'],
+      layers: ['terrain', 'site', 'electrical'],
       camera: PLAN_CAMERA,
       overlays: ['logistics'],
     },
@@ -146,7 +146,7 @@ export const substages: Substage[] = [
     operations: ['site.facilities'],
     view: {
       at: { operation: 'site.facilities' },
-      layers: ['terrain', 'site'],
+      layers: ['terrain', 'site', 'electrical'],
       highlight: ['site.cabin', 'site.store', 'site.toilet'],
       camera: { target: { x: 20.4, y: 0.9, z: 8.5 }, alpha: -2.75, beta: 1.15, radius: 22 },
       overlays: ['facility-names'],
@@ -175,7 +175,7 @@ export const substages: Substage[] = [
     ],
     view: {
       at: { operation: 'site.facilities' },
-      layers: ['terrain', 'site'],
+      layers: ['terrain', 'site', 'electrical'],
       highlight: ['site.power-water'],
       camera: { target: { x: 17.2, y: 1.5, z: 17.3 }, alpha: -2.1, beta: 1.2, radius: 8 },
       overlays: ['temporary-supply'],
@@ -204,7 +204,7 @@ export const substages: Substage[] = [
     ],
     view: {
       at: { operation: 'site.facilities' },
-      layers: ['terrain', 'site'],
+      layers: ['terrain', 'site', 'electrical'],
       camera: { target: { x: 9.5, y: 0, z: 7 }, alpha: -0.35, beta: 0.9, radius: 34 },
       overlays: ['daily-hazards'],
     },

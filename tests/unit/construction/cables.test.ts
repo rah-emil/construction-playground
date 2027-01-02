@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { HouseParams } from '@/domain/building'
 import { createPlan } from '@/construction/plan'
-import { levelsFor } from '@/construction'
+import { elementsAt, levelsFor } from '@/construction'
 import { build } from './helpers'
 
 const houses: [string, Partial<HouseParams>][] = [
@@ -66,6 +66,32 @@ describe.each(houses)('power supply of the %s house', (_name, params) => {
     expect(Math.min(...service.map((point) => point.y))).toBeGreaterThan(model.params.storeyHeight)
     expect(cable[0]!.x).toBeCloseTo(mast.x)
     expect(cable[0]!.z).toBeGreaterThan(model.params.width)
+  })
+
+  it('keeps the supply cable on the walls and counts it', () => {
+    const room = model.rooms.find((r) => r.id === 'technical')!
+    const cable = line('cable.supply')
+    for (const [i, b] of cable.entries()) {
+      const a = cable[i - 1]
+      if (!a || a.x === b.x) continue
+      expect(room.z1 - a.z).toBeLessThan(0.05)
+    }
+    const length = cable.slice(1).reduce((sum, b, i) => {
+      const a = cable[i]!
+      return sum + Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z)
+    }, 0)
+    const takeoff = model.elements.find((e) => e.id === 'cable.supply')!.takeoff
+    expect(takeoff.find((t) => t.itemId === 'copper-cable')!.quantity).toBeCloseTo(length)
+    expect(takeoff.find((t) => t.itemId === 'work-cabling')!.quantity).toBeCloseTo(length)
+  })
+
+  it('is joined to the street line, which is there before the building starts', () => {
+    const start = line('power.connection')[0]!
+    expect(line('power.street-line')).toContainEqual(start)
+    const before = elementsAt(model, 'empty-plot').map((e) => e.id)
+    expect(before).toContain('power.pole')
+    expect(before).toContain('power.street-line')
+    expect(before).not.toContain('power.connection')
   })
 
   it('leaves the line of the grid out of the estimate', () => {
