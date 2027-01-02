@@ -130,9 +130,11 @@ describe.each(houses)('cold water tank, pump and heater of the %s house', (_name
 
   it('meets nothing on the way except what it is joined to and what it goes through', () => {
     const through = /^(roof-slab|formwork|rebar|ceiling|paint|plaster|partition)/
-    /** Only the risers go through the roof. */
+    /** Only the upright parts of these go through the roof. */
     const risers = ['water.roof-pipes', 'cable.water-heater', 'cable.water-pump']
     const roofing = /^roof\.(falls|vapour|insulation|membrane|gravel)$/
+    const passes = (a: string, b: string) => risers.includes(a) && roofing.test(b)
+    const upright = ([, [low, high]]: Bounds) => high - low > 0.3
     const joints = new Set([
       'water.roof-pipes water.cold-tank',
       'water.roof-pipes water.pump',
@@ -153,14 +155,15 @@ describe.each(houses)('cold water tank, pump and heater of the %s house', (_name
       .filter((a) => NEW.includes(a.id))
       .flatMap((a) =>
         all
-          .filter((b) => !(risers.includes(a.id) && roofing.test(b.id)))
           .filter((b) => a.id !== b.id && !joints.has(`${a.id} ${b.id}`) && !joints.has(`${b.id} ${a.id}`))
           .filter((b) =>
-            a.pieces.some((p) =>
-              b.pieces.some((q) =>
-                p.every(([lo, hi], i) => Math.min(hi, q[i]![1]) - Math.max(lo, q[i]![0]) > 1e-4),
+            a.pieces
+              .filter((p) => !(passes(a.id, b.id) && upright(p)))
+              .some((p) =>
+                b.pieces.some((q) =>
+                  p.every(([lo, hi], i) => Math.min(hi, q[i]![1]) - Math.max(lo, q[i]![0]) > 1e-4),
+                ),
               ),
-            ),
           )
           .map((b) => `${a.id} meets ${b.id}`),
       )

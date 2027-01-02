@@ -121,7 +121,9 @@ export function buildWaterHeating(
     geometry: [
       box(pump.x - 0.27, by + 0.48, pump.z - 0.22, pump.x + 0.27, by + 0.5, pump.z + 0.22),
       box(pump.x - 0.27, by, pump.z - 0.22, pump.x - 0.255, by + 0.48, pump.z + 0.22),
-      box(pump.x + 0.255, by, pump.z - 0.22, pump.x + 0.27, by + 0.48, pump.z + 0.22),
+      // The east side stays open: the pump needs air and can be seen.
+      box(pump.x + 0.245, by, pump.z - 0.22, pump.x + 0.27, by + 0.48, pump.z - 0.195),
+      box(pump.x + 0.245, by, pump.z + 0.195, pump.x + 0.27, by + 0.48, pump.z + 0.22),
     ],
     addedBy: op,
     facts: noLine,
@@ -210,7 +212,7 @@ export function buildWaterHeating(
     en: 'Stop valve of the stored water',
     look: { color: '#c0392b', pattern: 'plain' },
     description:
-      'Обычно открыт. При протечке в доме мало закрыть главный кран: насос продолжит качать запас с крыши. Закройте и этот кран, и вода в дом не пойдёт.',
+      'Обычно открыт. При протечке в доме мало закрыть главный кран: насос продолжит качать запас с крыши. Закройте и этот кран, и новая вода в дом не пойдёт. Остаток из труб и бака горячей воды ещё может вытечь.',
     geometry: [
       box(backX - 0.03, 1, mz + 0.17, backX + 0.03, 1.07, mz + 0.23),
       box(backX + 0.03, 1.027, mz + 0.192, backX + 0.05, 1.043, mz + 0.208),

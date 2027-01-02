@@ -295,9 +295,9 @@ function board(model: BuildingModel): OverlayItem[] {
     pointer('main', '2. Главный выключатель', main.y - 0.03, -0.03, main.y - 0.12),
     {
       id: 'water',
-      label: 'Нагрев воды и насос',
-      labelAt: at(main.y - 0.1, 0.42),
-      geometry: [bar(at(main.y, 0.1), at(main.y - 0.1, 0.42), 0.0025)],
+      label: 'На крышу',
+      labelAt: at(main.y - 0.25, 0.42),
+      geometry: [bar(at(main.y, 0.1), at(main.y - 0.25, 0.42), 0.0025)],
       look: { color: '#1f2937', pattern: 'plain' },
     },
     pointer('busbar', '3. Медная шина', busbar.y, -0.11),
