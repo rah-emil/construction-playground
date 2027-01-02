@@ -398,7 +398,7 @@ export function buildSolar(ctx: BuildContext, layout: HouseLayout, roof: RoofSur
   const west = Math.max(0.35, x0 - 0.3)
   const roofCable = tube(
     [
-      // From the first module.
+      // Starts under the first module.
       v3(x0 + 0.1, yr + 0.1, 0.86),
       v3(x0 + 0.1, yr + 0.1, zs),
       v3(x0 + 0.1, yr, zs),

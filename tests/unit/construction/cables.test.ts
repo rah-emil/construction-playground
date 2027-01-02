@@ -18,7 +18,7 @@ interface Span {
   min: number[]
   max: number[]
 }
-/** Bounding boxes of the straight parts of a primitive. */
+/** Bounding boxes of the straight parts of a box, cylinder or tube. Other shapes are skipped. */
 function spans(part: Primitive): Span[] {
   const list = ({ x, y, z }: Vec3) => [x, y, z]
   const between = (a: number[], b: number[], r: number): Span => ({
