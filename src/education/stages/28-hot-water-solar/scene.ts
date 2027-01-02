@@ -178,6 +178,36 @@ export const overlays: StageOverlays = ({ model }) => {
     parts('solar.ac-cable')
       .flatMap((part) => (part.type === 'tube' ? part.points : []))
       .at(-1) ?? v(1.1, 0.9, W + 0.3)
+  // Labels stand beside the boxes, each on a line of its own: on the boxes they would hide them.
+  // They are short, because a phone shows them next to each other.
+  function cutOff(): OverlayItem[] {
+    const [receiver] = boxes('solar.receiver')
+    const [contactor] = boxes('solar.contactor')
+    const breaker = boxes('power.breaker')[1]
+    if (!receiver || !contactor || !breaker)
+      return [note('no-pv', 'В доме без панелей приёмника и контактора нет', v(1, 1.8, W + 0.3))]
+    const near = Math.max(receiver.z, contactor.z, breaker.z) + 0.04
+    const aside = (id: string, label: string, from: Vec3, x: number, y: number): OverlayItem => {
+      const to = v(from.x + x, from.y + y, near)
+      return solid(id, [tube([from, to], 0.004)], STEEL, label, to)
+    }
+    return [
+      {
+        id: 'command',
+        arrow: {
+          from: v(receiver.x + 0.36, receiver.y + 0.3, near),
+          to: v(receiver.x + 0.05, receiver.y + 0.05, near),
+          flow: true,
+          width: 0.025,
+        },
+        look: HOT,
+      },
+      note('command-label', '1. Команда', v(receiver.x + 0.36, receiver.y + 0.33, near)),
+      aside('receiver', '2. Приёмник', receiver, 0.4, -0.14),
+      aside('contactor', '3. Контактор: выкл.', contactor, 0.3, -0.34),
+      aside('house', 'Дом: вкл.', breaker, -0.32, -0.24),
+    ]
+  }
   const rows = parts('solar.pv')
     .flatMap((part) => (part.type === 'prism' ? [] : part.type === 'box' ? [part.center] : []))
     .map((point) => point.z)
@@ -246,6 +276,7 @@ export const overlays: StageOverlays = ({ model }) => {
         ),
       ],
     },
+    { id: 'cut-off', title: 'EAC отключила панели', items: cutOff() },
     { id: 'day', title: 'Один июньский день', items: dayScheme() },
   ]
   return list
