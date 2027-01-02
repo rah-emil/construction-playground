@@ -41,8 +41,12 @@ async function resetEverything() {
   await persistence.resetEverything()
   await router.push('/learn')
 }
-/** The test of a part belongs to the lessons and has no mode of its own. */
-const openMode = computed(() => (route.name === 'test' ? 'learn' : String(route.name ?? 'learn')))
+/** Screens without a mode of their own: the test belongs to the lessons, the properties to the materials. */
+const PARENT_MODES: Record<string, string> = { test: 'learn', properties: 'materials' }
+const openMode = computed(() => {
+  const name = String(route.name ?? 'learn')
+  return PARENT_MODES[name] ?? name
+})
 const mobileMode = ref('')
 watch(
   () => route.name,

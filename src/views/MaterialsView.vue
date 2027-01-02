@@ -35,9 +35,14 @@ const groups = computed(() => {
 <template>
   <CatalogLayout back="/materials" back-label="Все материалы" :opened="id">
     <template #filters>
-      <h1 class="text-lg font-bold">
-        Материалы <span class="font-normal text-ink-3">{{ MATERIALS.length }}</span>
-      </h1>
+      <div class="flex items-baseline justify-between gap-3">
+        <h1 class="text-lg font-bold">
+          Материалы <span class="font-normal text-ink-3">{{ MATERIALS.length }}</span>
+        </h1>
+        <RouterLink to="/properties" class="link text-sm" data-testid="open-properties"
+          >Что значат свойства</RouterLink
+        >
+      </div>
       <div class="mt-2 grid grid-cols-2 gap-2">
         <input
           v-model="search"

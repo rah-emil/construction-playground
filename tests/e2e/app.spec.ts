@@ -444,3 +444,29 @@ test('is readable on a phone', async ({ page }) => {
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
   expect(overflow).toBeLessThanOrEqual(0)
 })
+
+test('says what a property means beside its value and opens the guide', async ({ page }) => {
+  await page.goto('/#/materials/eps')
+  const fire = id(page, 'material-properties').getByRole('row', { name: /Реакция на огонь/ })
+  await expect(fire).toContainText('маленькое пламя')
+  await fire.getByRole('link').click()
+  await expect(page).toHaveURL(/\/properties\/reaction-to-fire$/)
+  await expect(id(page, 'property-card')).toContainText('Классы от лучшего к худшему')
+  await id(page, 'property-materials').getByRole('link', { name: /EPS/ }).click()
+  await expect(page).toHaveURL(/\/materials\/eps$/)
+})
+
+test('orders the values of a property and fits them on a phone', async ({ page }) => {
+  await page.goto('/#/properties/thermal-conductivity')
+  const ordered = id(page, 'property-materials').first().getByRole('listitem')
+  await expect(ordered.first()).toContainText('Монтажная пена')
+  await expect(ordered.last()).toContainText('380')
+  await expect(id(page, 'property-materials').last()).toContainText('Porotherm 30 Profi')
+  await page.setViewportSize({ width: 375, height: 812 })
+  for (const path of ['/properties/reaction-to-fire', '/materials/xps']) {
+    await page.goto(`/#${path}`)
+    await expect(id(page, path.includes('xps') ? 'material-card' : 'property-card')).toBeVisible()
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
+    expect(overflow).toBeLessThanOrEqual(0)
+  }
+})
