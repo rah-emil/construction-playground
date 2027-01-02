@@ -8,6 +8,7 @@ import { facingBox, facingPoint, roomById, roomSides } from '../plan'
 import type { HouseLayout } from './layout'
 import { METER_CABINET, SUPPLY_BOX } from './power-supply'
 import type { RoofSurfaces } from './roof'
+import { buildWaterHeating, waterDevices } from './water-heating'
 
 const PV = {
   width: 1.72,
@@ -76,11 +77,14 @@ export function buildSolar(ctx: BuildContext, layout: HouseLayout, roof: RoofSur
   const heaterFeet = [cx + 0.1, cx + 1.95].flatMap((x) =>
     [cz + 0.12, cz + cDepth, cz + cDepth + 0.55].map((z) => ({ x, z, top: foot(x, z) })),
   )
+  const water = waterDevices(plan, cx)
+  const coldBase = foot(water.coldTank.x, water.coldTank.z, water.coldTank.plinth)
+  const pumpBase = foot(water.pump.x, water.pump.z, water.pump.plinth)
   add({
     id: 'solar.supports',
     kind: 'device',
     layer: 'solar',
-    ru: 'Опоры солнечного оборудования',
+    ru: 'Опоры оборудования на крыше',
     en: 'Solar supports',
     material: 'ready-mix-concrete',
     description:
@@ -202,6 +206,8 @@ export function buildSolar(ctx: BuildContext, layout: HouseLayout, roof: RoofSur
     ],
     facts: { Длина: `${n(length, 1)} м` },
   })
+
+  buildWaterHeating(ctx, layout, roof, { x: cx, tankY, tankZ, coldBase, pumpBase })
 
   if (params.pvPanels === 0) return
   add({

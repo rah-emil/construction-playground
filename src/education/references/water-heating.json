@@ -1,0 +1,100 @@
+[
+  {
+    "id": "wh-kalogirou-typical",
+    "title": "Solar water heaters in Cyprus: manufacturing, performance and applications",
+    "url": "https://ktisis.cut.ac.cy/bitstream/20.500.14279/2462/3/C71-Iran-WREC.pdf",
+    "publisher": "S. A. Kalogirou (репозиторий Cyprus University of Technology)",
+    "region": "Кипр",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "Типичный набор на раме: два плоских коллектора, бак горячей воды 150–180 л и бак холодной воды",
+      "Зимой при слабом солнце используют электрический погружной нагреватель 3 кВт",
+      "Бак холодной воды обычно ставят над коллектором, он питает и бак горячей, и холодные краны дома",
+      "Насосная установка (pressure unit) позволяет перенести бак холодной воды ниже",
+      "Если вода идёт из городской сети без бака холодной воды, нужен редуктор давления",
+      "В домах с котлом на дизельном топливе воду догревает котёл через теплообменник в баке"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "wh-eac-tips",
+    "title": "Saving tips",
+    "url": "https://pilot.eac.com.cy/en/supply/for-the-house/saving-tips/",
+    "publisher": "Electricity Authority of Cyprus (EAC)",
+    "region": "Кипр",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "Совет не оставлять водонагреватель включённым: поставить напоминание в телефоне или таймер на нагреватель"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "wh-drought-storage",
+    "title": "Cyprus confronts a record drought as reservoirs run dry",
+    "url": "https://smartwatermagazine.com/news/smart-water-magazine/cyprus-confronts-a-record-drought-reservoirs-run-dry",
+    "publisher": "Smart Water Magazine",
+    "region": "Кипр",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "Февраль 2026 года: власти готовили планы коротких отключений воды и советовали семьям рассчитывать на баки на крыше"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "wh-smartsolar-winter",
+    "title": "Ζεστό Νερό με Ήλιο στην Κύπρο: Ηλιακός ή Φωτοβολταϊκά",
+    "url": "https://www.smartsolarcyprus.com/el/blog/solar-water-heating-cyprus",
+    "publisher": "Smart Solar Cyprus (продавец солнечных систем)",
+    "region": "Кипр",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "С конца ноября по март бак часто доходит только до 30–35 °C, дальше греет электрический нагреватель",
+      "У большинства кипрских баков нагреватель 3 или 4 кВт и выключатель, который люди забывают выключить",
+      "При своих солнечных панелях нагрев выгоднее ставить примерно на 12:00–15:00"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "wh-nobel-manual",
+    "title": "Nobel Classic: οδηγίες εγκατάστασης (manual_classic.pdf)",
+    "url": "https://www.diavatoudis.gr/images/thermos/manual_classic.pdf",
+    "publisher": "Nobel (производитель, Греция)",
+    "region": "Греция",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "Электрический нагреватель нельзя включать, пока бак пуст: гарантия на нагреватель пропадает",
+      "Подключает только электрик с лицензией",
+      "Пример сечения для нагревателя 4 кВт: 3 × 4 мм²"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "wh-dab-esybox-mini",
+    "title": "e.sybox mini: instruction manual",
+    "url": "https://www.pump.co.uk/downloads/DAB_ESYBOX_MINI_Instruction-Manual.pdf",
+    "publisher": "DAB Pumps",
+    "region": "Европа",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "Насос сам включается и выключается по датчикам расхода и давления",
+      "Гидробак смягчает гидроудар и при мелких утечках держит давление, чтобы насос не включался без конца",
+      "Есть защита от работы без воды",
+      "Эту модель нельзя ставить на улице и под прямым действием погоды"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "wh-kitcher-inspection",
+    "title": "Practical Guide to Inspection, Testing and Certification of Electrical Installations, 3rd ed.",
+    "url": "https://www.bsbelectrical.co.uk/wp-content/uploads/Practical-Guide-to-Inspection.pdf",
+    "publisher": "Christopher Kitcher, Routledge",
+    "region": "Великобритания",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "Водонагревателю от 15 л нужна своя линия (со ссылкой на On-Site Guide, приложение H)",
+      "Для погружного нагревателя лучше всего двухполюсный выключатель на 20 А",
+      "Нагреватель не подключают вилкой и розеткой, шнур берут термостойкий"
+    ],
+    "access": "full"
+  }
+]

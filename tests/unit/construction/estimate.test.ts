@@ -104,7 +104,7 @@ describe('export', () => {
     expect(csv.startsWith('\uFEFFТип;')).toBe(true)
     const rows = csv.trimEnd().split('\r\n')
     const concrete = rows.find((r) => r.includes('ready-mix-concrete'))!
-    expect(concrete).toContain(';88,764;')
+    expect(concrete).toContain(';88,999;')
     const unquoted = rows.slice(0, house.lines.length + 1).map((r) => r.replace(/"[^"]*"/g, ''))
     expect(new Set(unquoted.map((r) => r.split(';').length))).toEqual(new Set([14]))
   })

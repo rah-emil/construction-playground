@@ -4,14 +4,14 @@ Entry file: `src/catalog/index.ts`. Pure data: no Vue, no Babylon, no network.
 
 | What | Where | Count |
 |---|---|---|
-| Material cards | `src/catalog/materials/*.ts`, grouped by topic | 83 |
+| Material cards | `src/catalog/materials/*.ts`, grouped by topic | 86 |
 | Tools | `src/catalog/tools/{measuring,site,finishing}.ts` | 50 |
 | Works, equipment | `src/catalog/works/` | 54 + 8 |
 | Tool photos, their licences | `src/catalog/tools/photos.ts`, files in `public/photos/tools` | 48 |
-| Material photos, their licences | `src/catalog/materials/photos.ts`, files in `public/photos/materials` | 130, for 74 materials |
+| Material photos, their licences | `src/catalog/materials/photos.ts`, files in `public/photos/materials` | 132, for 76 materials |
 | Tool prices of shops and hire companies | `src/catalog/tools/offers.ts` | 96 |
 | Units, block formats, consumption rates | `src/catalog/units.ts` | |
-| Demo prices | `src/catalog/prices.ts` | one per item, 145 |
+| Demo prices | `src/catalog/prices.ts` | one per item, 148 |
 | Demo products and suppliers | `src/catalog/products.ts` | 13 products, 3 suppliers |
 | Importer of supplier offers | `src/catalog/import.ts` | |
 | Sources | `src/education/references/materials.json`, ids start with `mat-` | 36 |
@@ -122,6 +122,9 @@ The take-off must use the unit from `units.ts` (`unitOf(id)`). Decisions that ar
 | `refrigerant-pipe` | Медная трасса кондиционера | m | бухта 25 м (пара) | 25 | 5 % |
 | `solar-collector` | Солнечный коллектор | pcs | коллектор около 2 м² | 1 | 0 % |
 | `hot-water-tank` | Бак горячей воды | pcs | бак 160–200 л | 1 | 0 % |
+| `cold-water-tank` | Бак холодной воды | pcs | бак около 500 л | 1 | 0 % |
+| `pressure-set` | Насос с гидробаком | set | комплект | 1 | 0 % |
+| `water-heater-switch` | Выключатель нагрева воды | pcs | шт. с коробкой и рамкой | 1 | 0 % |
 | `pv-module` | Фотоэлектрический модуль | pcs | модуль | 1 | 0 % |
 | `pv-inverter` | Инвертор PV | pcs | шт. | 1 | 0 % |
 | `parapet-coping` | Крышка парапета | m | элемент 2 м | 2 | 5 % |
@@ -155,8 +158,8 @@ No free photo was found for `cover-meter` and `hot-air-welder`.
 A material has up to two photos, `<id>-item.webp` (the material itself) and `<id>-use.webp` (the same material at work). The
 list shows the first one there is, so only that one has a small copy. When the author of a photo does not name the grade or
 the composition, the caption says so. No free photo was found for `liquid-waterproofing`,
-`sealing-tape`, `parapet-coping`, `thin-bed-adhesive`, `precast-lintel`, `wall-tie`, `etics-adhesive`, `fibreglass-mesh` and
-`aluminium-window`.
+`sealing-tape`, `parapet-coping`, `thin-bed-adhesive`, `precast-lintel`, `wall-tie`, `etics-adhesive`, `fibreglass-mesh`,
+`pressure-set` and `aluminium-window`.
 
 ## Tool prices
 Every offer in `offers.ts` was read on the seller's own page. VAT is `not-stated` unless the seller says otherwise. An offer from

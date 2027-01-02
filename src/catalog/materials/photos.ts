@@ -777,6 +777,36 @@ export const MATERIAL_PHOTOS: Partial<Record<MaterialId, MaterialPhotos>> = {
       height: 720,
     },
   },
+  'cold-water-tank': {
+    item: {
+      file: 'materials/cold-water-tank-item.webp',
+      shows:
+        'Пластиковый бак на сплошном бетонном основании, школа в Руанде. Он собирает дождь с крыши и больше домашнего, но устроен так же.',
+      title:
+        "Kirwa Primary School Rainwater Tank - le réservoir d'eau de pluies de l'école primaire de Kirwa (4134009757).jpg",
+      author: 'E. Dusingizumuremyi, SuSanA Secretariat',
+      license: 'CC BY 2.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by/2.0',
+      source:
+        'https://commons.wikimedia.org/wiki/File:Kirwa_Primary_School_Rainwater_Tank_-_le_r%C3%A9servoir_d%27eau_de_pluies_de_l%27%C3%A9cole_primaire_de_Kirwa_(4134009757).jpg',
+      width: 960,
+      height: 720,
+    },
+  },
+  'water-heater-switch': {
+    item: {
+      file: 'materials/water-heater-switch-item.webp',
+      shows:
+        'Британская панель нагревателя воды: справа выключатель, слева таймер на сутки и ручка разового нагрева на час. Простой выключатель выглядит как одна широкая клавиша с лампочкой.',
+      title: 'Immersion heater controls.jpg',
+      author: 'SpicyPhoto',
+      license: 'CC0',
+      licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/deed.en',
+      source: 'https://commons.wikimedia.org/wiki/File:Immersion_heater_controls.jpg',
+      width: 960,
+      height: 720,
+    },
+  },
   'pv-module': {
     item: {
       file: 'materials/pv-module-item.webp',
