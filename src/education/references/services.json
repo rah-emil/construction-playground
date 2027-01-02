@@ -16,6 +16,45 @@
     "access": "full"
   },
   {
+    "id": "geberit-din-1986-stack",
+    "title": "Abwasserhydraulik: Fallleitungen nach DIN 1986-100 (2024)",
+    "url": "https://cdn-geberit-country-de.prod.web.geberit.com/_assets/local-media/service/messen-veranstaltungen/nahdran/2024-1/abwasserhydraulik-vortrag-geberit-nahdran-2024.pdf",
+    "publisher": "Geberit",
+    "region": "Германия",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "Стояк до 10 м можно повернуть в лежачую трубу одним отводом 88° ± 2°, рекомендуют два по 45° (с. 7)",
+      "Стояк от 10 до 22 м: два отвода по 45° и вставка, от вершины до вершины не меньше 250 мм (с. 9)"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "sbz-drain-bends",
+    "title": "Immer schön erreichbar: Sammelleitungen (SBZ Monteur 1/2009)",
+    "url": "https://www.sbz-monteur.de/sites/default/files/sbzm_pdf/file_233467.pdf",
+    "publisher": "SBZ Monteur",
+    "region": "Германия",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "Лежачие сборные трубы поворачивают отводами не круче 45°, поворот на 90° собирают из двух; так намного меньше риск засора (с. 32)",
+      "Более крутой отвод — отступление от DIN 1986-100 (с. 32)"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "ru-sp-30-2020",
+    "title": "СП 30.13330.2020 «Внутренний водопровод и канализация зданий» (редакция от 18.12.2023)",
+    "url": "https://meganorm.ru/mega_doc/norm/pravila/0/sp_30_13330_2020_svod_pravil_vnutrenniy_vodoprovod_i.html",
+    "publisher": "Минстрой России, копия на meganorm.ru",
+    "region": "Россия",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "Переход стояка в горизонтальную трубу одним отводом 90° (87,5°) запрещён: нужно не менее двух отводов по 45° или трёх по 30° (п. 18.4)",
+      "Горизонтальные трубы поворачивают не менее чем двумя фасонными частями (п. 18.4)"
+    ],
+    "access": "full"
+  },
+  {
     "id": "ad-g-water",
     "title": "Approved Document G — Sanitation, hot water safety and water efficiency (с изменениями 2024)",
     "url": "https://assets.publishing.service.gov.uk/media/66f6c6ce3b919067bb4828cc/ADG_with_2024_amendments.pdf",

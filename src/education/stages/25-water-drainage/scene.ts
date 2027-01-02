@@ -89,7 +89,8 @@ export const overlays: StageOverlays = ({ model }) => {
   const cylinders = (id: string) => parts(id).filter((part) => part.type === 'cylinder')
   const boxes = (id: string) => parts(id).filter((part) => part.type === 'box')
 
-  const [, trunkStart = v(6, -0.8, 4), trunkEnd = v(6, -0.9, W)] = tube('sewer.under-slab')
+  // The long straight part: the last two points, below the bends.
+  const [trunkStart = v(6, -0.8, 4), trunkEnd = v(6, -0.9, W)] = tube('sewer.under-slab').slice(-2)
   const run = trunkEnd.z - trunkStart.z
   const drop = trunkStart.y - trunkEnd.y
   const vent = cylinders('sewer.vent')[0]
