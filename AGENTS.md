@@ -47,6 +47,27 @@ Metres, degrees, kg, °C, EUR. x = east, y = up, z = north; y = 0 is the top of 
 New calculation: unit test with a hand-checked number. New stage: `npm test` validates its structure automatically.
 Before finishing: typecheck, lint, tests, build, and look at the result in a real browser.
 
+## Fact check and review
+Mandatory for every change to this repository, before it is offered for merging or pushed to `master`. The author's own
+check and green tests do not replace it.
+1. **Independent.** Done by someone who did not write the change: a separate agent with a fresh context, or a person.
+   Start a subagent for it; this rule is the request to do so. Give it the diff and the task, not your conclusions.
+2. **Fact check.** Every new or changed fact in lessons, questions, labels, the 3D scene, calculations, catalogue and docs:
+   open the cited source again and compare the statement, number, unit and region; recalculate the numbers. A fact that
+   needs a source (table in `docs/research-guidelines.md`) and has none gets one or is removed; an invented teaching
+   value is labelled `demo-assumption`. A source that cannot be opened now: record the fact as unverified.
+   No facts in the change: say so and do only the review.
+3. **Review.** Read the whole diff for errors, contradictions with other stages and docs, broken rules of this file and
+   missing tests. For a visible change, also look at it in a browser.
+4. **Fix and repeat.** Fix every confirmed mistake, then have the corrections, and anything else changed after the review,
+   checked again the same way.
+5. **Record in the pull request:** who checked (AI or a named person), what was checked, what was found and fixed, what
+   stays unverified. For a stage, also add an entry to `progress.reviews` (the entry itself needs no new
+   check). Until both checks are done, the pull request stays a draft and says which one is missing.
+
+An AI check is not a professional engineering review.
+
 ## Done means
-Works in the browser, tests pass, docs updated (`docs/stage-progress.md` is generated: `npm run docs:progress`),
-manifest `status` and `progress` are honest. `reviewed` needs a named reviewer and scope in `progress.reviews`.
+It works in the browser, tests pass, docs are updated (`docs/stage-progress.md` is generated: `npm run docs:progress`),
+the independent fact check and review are done and recorded, manifest `status` and `progress` are honest.
+`reviewed` needs a named reviewer and scope in `progress.reviews`.
