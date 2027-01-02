@@ -409,7 +409,7 @@ function bending(ground: (z: number) => number): OverlayItem[] {
         look: plain('#1f2428'),
         label: 'Тонкие трещины',
         labelAt: v(middle - 1.75, top(middle - 1.75) + 0.45, z0),
-        pointTo: v(middle - 1.15, line(middle - 1.15) + 0.1, z0),
+        pointTo: v(middle - 1.11, line(middle - 1.11) + 0.32, z0),
         geometry: [
           [-1.75, 0.2],
           [-1.15, 0.31],
