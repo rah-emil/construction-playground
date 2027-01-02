@@ -243,7 +243,7 @@ export const substages: Substage[] = [
     visualChange:
       'У счётчика видны приёмник и контактор. Команда приходит в приёмник, контактор размыкает линию панелей, а дом питается из сети.',
     doneWhen: [
-      'Хозяин знает, какой прибор на стене инвертор, а какой батарея',
+      'Хозяин знает, какой прибор на стене инвертор, а какой батарея, если она есть',
       'После отключения проверено, что панели снова работают',
     ],
     commonMistakes: [
@@ -255,7 +255,7 @@ export const substages: Substage[] = [
     view: {
       at: 'complete',
       layers: ['solar', 'electrical', 'walls', 'facade', 'foundation'],
-      camera: { target: { x: 1.1, y: 1.2, z: 10 }, alpha: 1.5, beta: 1.35, radius: 2.4 },
+      camera: { target: { x: 1.1, y: 1.2, z: 10 }, alpha: 1.5, beta: 1.35, radius: 2.7 },
       overlays: ['cut-off'],
     },
   },

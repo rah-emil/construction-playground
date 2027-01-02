@@ -18,6 +18,9 @@ const PV = {
   thickness: 0.035,
   clear: 0.22,
 } as const
+/** Heights of the devices on the front of the box beside the meter, and the depth of the contactor, m. */
+const PV_BREAKER = { y0: 0.84, y1: 0.96 } as const
+const CONTACTOR = { y0: 0.74, y1: 0.82, depth: 0.04 } as const
 const COLLECTOR = { width: 1, length: 2, tilt: 40, thickness: 0.08, clear: 0.2 } as const
 
 export function buildSolar(ctx: BuildContext, layout: HouseLayout, roof: RoofSurfaces): void {
@@ -240,7 +243,7 @@ export function buildSolar(ctx: BuildContext, layout: HouseLayout, roof: RoofSur
     material: 'pv-inverter',
     look: { color: '#f1f3f4', pattern: 'plain' },
     description:
-      'Делает из постоянного тока панелей обычный ток розетки. Сверху в него входит кабель с крыши, снизу выходит кабель к автомату панелей у счётчика. При отключении сети он сам останавливается, чтобы не ударить током ремонтников.',
+      'Делает из постоянного тока панелей обычный ток розетки. Сверху в него входит кабель с крыши, снизу выходит кабель к счётчику. При отключении сети он сам останавливается, чтобы не ударить током ремонтников.',
     geometry: [
       facingBox(wall, u - 0.17, u + 0.17, inverter.y0, inverter.y1, 0.02, 0.17),
       facingBox(wall, u - 0.06, u + 0.06, 1.76, 1.84, 0.17, 0.174),
@@ -283,7 +286,8 @@ export function buildSolar(ctx: BuildContext, layout: HouseLayout, roof: RoofSur
   const wallZ = tech.z1 - 0.03
   const face = plan.width + facade.total
   const acX = meterX + 0.1
-  const acY = SUPPLY_BOX.cableY - 0.1
+  // Into the box at the contactor, which comes before the breaker.
+  const acY = CONTACTOR.y0 + 0.04
   const ac = [
     tube([at(inverter.y0), at(acSwitch.y1)], 0.008),
     tube(
@@ -300,7 +304,7 @@ export function buildSolar(ctx: BuildContext, layout: HouseLayout, roof: RoofSur
     en: 'Inverter AC cable',
     material: 'copper-cable',
     description:
-      'Несёт переменный ток от инвертора к автомату панелей у счётчика. Там он встречается с током сети, и в щит дома приходит уже общий ток.',
+      'Несёт переменный ток от инвертора к счётчику, через контактор и автомат панелей. Там он встречается с током сети, и в щит дома приходит уже общий ток.',
     geometry: ac,
     addedBy: 'solar.pv',
     takeoff: [
@@ -319,16 +323,24 @@ export function buildSolar(ctx: BuildContext, layout: HouseLayout, roof: RoofSur
     description:
       'Отдельный автомат линии панелей. Стоит рядом с вводным, а не за ним: вводной его не отключает. Здесь солнечный ток присоединяется к дому: часть уходит в щит, излишек через счётчик в сеть.',
     geometry: [
-      box(acX - 0.05, 0.84, face + SUPPLY_BOX.depth, acX + 0.03, 0.96, face + SUPPLY_BOX.depth + 0.02),
+      box(
+        acX - 0.05,
+        PV_BREAKER.y0,
+        face + SUPPLY_BOX.depth,
+        acX + 0.03,
+        PV_BREAKER.y1,
+        face + SUPPLY_BOX.depth + 0.02,
+      ),
     ],
     // It sits on the box of the main breaker, which comes with the meter.
     addedBy: 'ug.connections',
     facts: noLine,
   })
   // The remote switch-off of the grid operator: receiver beside the meter, contactor in the line of the modules.
+  // Both sit on the boxes that come with the meter.
   const front = { cabinet: face + METER_CABINET.depth, box: face + SUPPLY_BOX.depth }
   const receiver = { x0: meterX + 0.12, x1: meterX + 0.21, y0: 1.42, y1: 1.56, depth: 0.05 }
-  const contactor = { x0: acX - 0.05, x1: acX + 0.03, y0: 0.74, y1: 0.82, depth: 0.04 }
+  const contactor = { x0: acX - 0.05, x1: acX + 0.03, ...CONTACTOR }
   add({
     id: 'solar.receiver',
     kind: 'device',
@@ -341,9 +353,10 @@ export function buildSolar(ctx: BuildContext, layout: HouseLayout, roof: RoofSur
     geometry: [
       box(receiver.x0, receiver.y0, front.cabinet, receiver.x1, receiver.y1, front.cabinet + receiver.depth),
     ],
-    addedBy: 'solar.pv',
+    addedBy: 'ug.connections',
     facts: { ...noLine, Чей: 'сети (EAC)', Место: 'у счётчика; вид и размер учебные' },
   })
+  const linkX = (contactor.x0 + contactor.x1) / 2
   const wireX = (receiver.x0 + receiver.x1) / 2
   const wireY = (contactor.y0 + contactor.y1) / 2
   const bend = METER_CABINET.y0 - 0.02
@@ -355,7 +368,7 @@ export function buildSolar(ctx: BuildContext, layout: HouseLayout, roof: RoofSur
     en: 'PV contactor',
     look: { color: '#c0392b', pattern: 'plain' },
     description:
-      'Выключатель, которым управляет провод от приёмника. Есть напряжение на проводе: линия панелей замкнута. Пропало: разомкнута. Линия дома идёт мимо него.',
+      'Выключатель, которым управляет провод от приёмника. Есть напряжение на проводе: линия панелей замкнута. Пропало: разомкнута. Линия дома идёт мимо него. Хозяин его не открывает.',
     geometry: [
       box(contactor.x0, contactor.y0, front.box, contactor.x1, contactor.y1, front.box + contactor.depth),
       tube(
@@ -368,8 +381,10 @@ export function buildSolar(ctx: BuildContext, layout: HouseLayout, roof: RoofSur
         ],
         0.005,
       ),
+      // On to the breaker of the modules above it.
+      tube([v3(linkX, contactor.y1, front.box + 0.01), v3(linkX, PV_BREAKER.y0, front.box + 0.01)], 0.008),
     ],
-    addedBy: 'solar.pv',
+    addedBy: 'ug.connections',
     facts: { ...noLine, Чей: 'хозяина дома', Место: 'в коробке у счётчика; вид и размер учебные' },
   })
   const end = at(dcSwitch.y1)
