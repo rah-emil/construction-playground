@@ -102,6 +102,8 @@ npm run typecheck && npm run lint && npm run docs:progress
 ```
 Then open `/#/learn/<stage-id>` and walk through every substage, task and quiz question in a browser.
 
+Then the independent fact check and review: mandatory for every change, see "Fact check and review" in `AGENTS.md`.
+
 ## Status
 `draft` structure only · `basic` complete lesson, simplified · `detailed` deep lesson, calculations and several tasks ·
 `reviewed` checked by a named reviewer, scope recorded in `progress.reviews`. AI review is recorded as such and is not a
