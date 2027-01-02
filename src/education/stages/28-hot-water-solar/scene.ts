@@ -187,10 +187,12 @@ export const overlays: StageOverlays = ({ model }) => {
     if (!receiver || !contactor || !breaker || !inverter)
       return [note('no-pv', 'В доме без панелей приёмника и контактора нет', v(1, 1.8, W + 0.3))]
     const near = Math.max(receiver.z, contactor.z, breaker.z) + 0.04
-    const aside = (id: string, label: string, from: Vec3, x: number, y: number): OverlayItem => {
-      const to = v(from.x + x, from.y + y, near)
-      return solid(id, [tube([from, to], 0.004)], STEEL, label, to)
-    }
+    const aside = (id: string, label: string, part: Vec3, x: number, y: number): OverlayItem => ({
+      id,
+      label,
+      labelAt: v(part.x + x, part.y + y, near),
+      pointTo: part,
+    })
     return [
       {
         id: 'command',
@@ -203,9 +205,9 @@ export const overlays: StageOverlays = ({ model }) => {
         look: HOT,
       },
       note('command-label', '1. Команда', v(receiver.x + 0.1, receiver.y + 0.53, near)),
-      aside('receiver', '2. Приёмник', receiver, 0.18, -0.46),
+      aside('receiver', '2. Приёмник', receiver, 0.37, 0.03),
       aside('contactor', '3. Контактор: выкл.', contactor, 0.3, -0.34),
-      note('inverter', 'Инвертор', v(inverter.x + 0.34, inverter.y + 0.12, near)),
+      aside('inverter', 'Инвертор', inverter, 0.34, -0.05),
       aside('house', 'Дом: вкл.', breaker, -0.32, -0.24),
     ]
   }

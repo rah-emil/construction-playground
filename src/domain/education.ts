@@ -72,6 +72,8 @@ export interface OverlayItem {
   label?: string
   /** Where the label is attached; default = centre of the geometry. */
   labelAt?: Vec3
+  /** The label stands at `labelAt` and its line ends here, on the part it names. Default: the line ends at `labelAt`. */
+  pointTo?: Vec3
   description?: string
   geometry?: Primitive[]
   look?: MaterialLook

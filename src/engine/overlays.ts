@@ -65,7 +65,7 @@ export function overlayAnnotations(overlays: readonly Overlay[]): { labels: Labe
         item.label && (!item.dimension || item.labelAt || item.geometry || item.arrow)
           ? labelPoint(item)
           : null
-      if (at) labels.push({ id, text: item.label!, at, kind: 'note', priority: 5 })
+      if (at) labels.push({ id, text: item.label!, at, target: item.pointTo, kind: 'note', priority: 5 })
     }
   }
   return { labels, lines }

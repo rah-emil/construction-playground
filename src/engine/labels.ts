@@ -4,6 +4,8 @@ export interface LabelItem {
   id: string
   text: string
   at: Vec3
+  /** End of the leader line when the label stands away from the part it names. */
+  target?: Vec3
   kind: 'note' | 'dimension' | 'mark'
   /** Higher wins when labels collide. */
   priority: number
@@ -119,33 +121,53 @@ export function nudge(
   )
 }
 
+interface Placeable {
+  anchor: ScreenPoint
+  /** Where the leader line ends, for a label that stands away from its part. */
+  target?: ScreenPoint | null
+  width: number
+  height: number
+  centred: boolean
+  fixed?: boolean
+}
+
+/** Free space around the end of a leader line, px. */
+const DOT = 3
+
 /**
  * Greedy placement: important labels first, each tries a few positions around its anchor, then the same positions
- * moved into the free area; the rest is hidden.
+ * moved into the free area; the rest is hidden. Positions that cover the end of a leader line are the last choice.
  */
 export function placeLabels(
-  labels: { anchor: ScreenPoint; width: number; height: number; centred: boolean; fixed?: boolean }[],
+  labels: Placeable[],
   viewport: { width: number; height: number },
   obstacles: readonly Rect[] = [],
 ): (Rect | null)[] {
   const taken: Rect[] = []
-  return labels.map(({ anchor, width, height, centred, fixed }) => {
-    if (anchor.x < 0 || anchor.y < 0 || anchor.x > viewport.width || anchor.y > viewport.height) return null
-    const offsets = centred
-      ? [[-width / 2, -height / 2]]
-      : [
-          [-width / 2, -height - 14],
-          [14, -height / 2],
-          [-width - 14, -height / 2],
-          [-width / 2, 14],
-          [-width / 2, -height * 2 - 20],
-        ]
+  const outside = (p: ScreenPoint): boolean =>
+    p.x < 0 || p.y < 0 || p.x > viewport.width || p.y > viewport.height
+  const dots = labels.flatMap(({ target }) =>
+    target ? [{ x: target.x - DOT, y: target.y - DOT, width: 2 * DOT, height: 2 * DOT }] : [],
+  )
+  return labels.map(({ anchor, target, width, height, centred, fixed }) => {
+    // While the part is in view, its label comes back from behind the edge.
+    if (outside(anchor) && (!target || outside(target))) return null
+    const centre = [-width / 2, -height / 2]
+    const around = [
+      [-width / 2, -height - 14],
+      [14, -height / 2],
+      [-width - 14, -height / 2],
+      [-width / 2, 14],
+      [-width / 2, -height * 2 - 20],
+    ]
+    const offsets = centred ? [centre] : target ? [centre, ...around] : around
     const natural = offsets.map(([dx, dy]) => ({ x: anchor.x + dx!, y: anchor.y + dy!, width, height }))
     const moved = natural.map((rect) => nudge(rect, viewport, obstacles))
     const inPlace = natural.filter((rect, i) => moved[i]?.x === rect.x && moved[i]?.y === rect.y)
-    const choice = [...inPlace, ...(fixed ? [] : moved)].find(
-      (rect) => rect && !taken.some((other) => overlaps(rect, other)),
+    const free = [...inPlace, ...(fixed ? [] : moved)].filter(
+      (rect): rect is Rect => rect !== null && !taken.some((other) => overlaps(rect, other)),
     )
+    const choice = free.find((rect) => !dots.some((dot) => overlaps(rect, dot, 0))) ?? free[0]
     if (choice) taken.push(choice)
     return choice ?? null
   })
@@ -210,6 +232,7 @@ const STYLE: Record<
   },
   mark: { background: 'rgba(238,241,243,.75)', color: '#4a5863', border: 'transparent', padding: '0 2px' },
 }
+const HALO = 'rgba(255,255,255,.85)'
 const LINE_COLOR: Record<LineItem['kind'], string> = { dimension: '#1f4e79', measure: '#c2410c' }
 
 interface LabelView {
@@ -220,6 +243,7 @@ interface LabelView {
   height: number
   rect: Rect | null
   anchor: ScreenPoint | null
+  target: ScreenPoint | null
 }
 
 /** HTML labels and SVG lines above the canvas. They never catch the pointer. */
@@ -231,6 +255,7 @@ export class LabelLayer {
   obstacles: Rect[] = []
   private lines: LineItem[] = []
   private paths = new Map<string, SVGPathElement>()
+  private halo: SVGPathElement
   private leader: SVGPathElement
   private readonly ruler = document.createElement('canvas').getContext('2d')
 
@@ -240,6 +265,8 @@ export class LabelLayer {
       'position:absolute;inset:0;overflow:hidden;pointer-events:none;user-select:none;contain:strict'
     this.svg = document.createElementNS(SVG, 'svg')
     this.svg.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none'
+    // A light edge keeps the thin line visible on dark parts.
+    this.halo = this.createPath(HALO, 3)
     this.leader = this.createPath('#1d2730', 1)
     this.root.append(this.svg)
     parent.append(this.root)
@@ -283,6 +310,7 @@ export class LabelLayer {
         height: 0,
         rect: null,
         anchor: null,
+        target: null,
       })
     }
     this.lines = [...lines]
@@ -310,6 +338,7 @@ export class LabelLayer {
         view.height = view.element.offsetHeight
       }
       view.anchor = project(view.item.at, m, width, height)
+      view.target = view.item.target ? project(view.item.target, m, width, height) : null
     }
     const visible = views
       .filter((view) => view.anchor)
@@ -320,6 +349,7 @@ export class LabelLayer {
         width: view.width,
         height: view.height,
         centred: view.item.kind !== 'note',
+        target: view.target,
         // Metre marks belong to their grid line.
         fixed: view.item.kind === 'mark',
       })),
@@ -329,12 +359,14 @@ export class LabelLayer {
     for (const view of views) view.rect = null
     visible.forEach((view, i) => (view.rect = rects[i]!))
     let leader = ''
-    for (const { element, rect, anchor, item } of views) {
+    for (const { element, rect, anchor, target, item } of views) {
       element.style.visibility = rect ? 'visible' : 'hidden'
       if (!rect) continue
       element.style.transform = `translate(${rect.x.toFixed(1)}px,${rect.y.toFixed(1)}px)`
-      if (item.kind === 'note') leader += leaderPath(rect, anchor!)
+      const end = item.target ? target : anchor
+      if (item.kind === 'note' && end) leader += leaderPath(rect, end)
     }
+    this.halo.setAttribute('d', leader)
     this.leader.setAttribute('d', leader)
   }
 
@@ -349,9 +381,13 @@ export class LabelLayer {
       context.lineWidth = line.kind === 'measure' ? 2 : 1.3
       context.stroke(new Path2D(d))
     }
+    const leader = new Path2D(this.leader.getAttribute('d') ?? '')
+    context.strokeStyle = HALO
+    context.lineWidth = 3
+    context.stroke(leader)
     context.strokeStyle = '#1d2730'
     context.lineWidth = 1
-    context.stroke(new Path2D(this.leader.getAttribute('d') ?? ''))
+    context.stroke(leader)
     context.font = FONT
     context.textBaseline = 'middle'
     context.textAlign = 'center'
