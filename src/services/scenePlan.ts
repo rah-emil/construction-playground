@@ -2,7 +2,7 @@
 import { LAYERS, elementsAt } from '@/construction'
 import type { BuildingElement, ElementKind, HouseParams, LayerId } from '@/domain/building'
 import type { MaterialLook } from '@/domain/catalog'
-import type { Overlay, SceneContext, StageOverlays, StageView } from '@/domain/education'
+import type { DemoPart, Overlay, SceneContext, StageOverlays, StageView } from '@/domain/education'
 import type { Primitive } from '@/domain/geometry'
 import type { EnvironmentState } from '@/domain/environment'
 import { getMaterial } from '@/catalog'
@@ -82,6 +82,15 @@ export function drawnElements({ elements, hiddenLayers, section }: ScenePlan): B
     ({ layer, geometry }) =>
       !hiddenLayers.includes(layer) &&
       (!section || geometry.some((primitive) => startOf(primitive, section.axis) < section.position)),
+  )
+}
+
+/** Selectable bodies of the overlays in the picture, by the id the engine reports. */
+export function demoParts({ overlays }: Pick<ScenePlan, 'overlays'>): (DemoPart & { id: string })[] {
+  return overlays.flatMap((overlay) =>
+    overlay.items.flatMap(({ id, part, geometry }) =>
+      part && geometry?.length ? [{ ...part, id: `${overlay.id}/${id}` }] : [],
+    ),
   )
 }
 

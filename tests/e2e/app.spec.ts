@@ -79,6 +79,23 @@ test('selects an element with a real click on the canvas', async ({ page }) => {
   await expect(id(page, 'element-panel')).toContainText(/м²|м³|шт|кг| м/)
 })
 
+test('names the material of a demonstration body, by a list and by a click on the model', async ({
+  page,
+}) => {
+  await open(page, '/learn/01-house-overview/technologies')
+  await id(page, 'step-samples').getByRole('button', { name: 'Листовая обшивка: OSB' }).click()
+  const card = id(page, 'element-card')
+  await expect(card).toContainText('щепки')
+  await expect(card).toContainText('в смету он не входит')
+  await id(page, 'element-close').click()
+  await expect(card).toBeHidden()
+  // The camera has to stand still first. The point lies on the sheet, below its label.
+  await restingDistance(page)
+  const box = (await id(page, 'scene-canvas').boundingBox())!
+  await page.mouse.click(box.x + box.width * 0.13, box.y + box.height * 0.76)
+  await expect(card).toContainText('Листовая обшивка: OSB')
+})
+
 const cameraDistance = (page: Page) => page.evaluate(() => window.__cp!.cameraDistance()!)
 
 /** The camera has to stand still first: a new scene may still fly to its view. */

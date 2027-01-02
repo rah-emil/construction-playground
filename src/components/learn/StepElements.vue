@@ -1,7 +1,7 @@
 <script setup lang="ts">
-/** What the step adds to the house; a click shows the element on the model with its size and cost. */
+/** What the step adds to the house, and its demonstration bodies; a click shows the element on the model with its size and cost. */
 import { computed } from 'vue'
-import { drawnElements } from '@/services/scenePlan'
+import { demoParts, drawnElements } from '@/services/scenePlan'
 import type { Substage } from '@/domain/education'
 import { useSceneStore } from '@/stores/scene'
 
@@ -23,6 +23,10 @@ const elements = computed(() => {
   }
   return [...names].map(([name, item]) => ({ name, ...item }))
 })
+const samples = computed(() => {
+  const parts = scene.plan ? demoParts(scene.plan) : []
+  return parts.filter((part, i) => parts.findIndex(({ name }) => name.ru === part.name.ru) === i)
+})
 </script>
 
 <template>
@@ -39,6 +43,14 @@ const elements = computed(() => {
         {{ item.name }}<template v-if="item.count > 1"> × {{ item.count }}</template>
       </button>
       <span v-if="elements.length > SHOWN" class="text-ink-2">и ещё {{ elements.length - SHOWN }}</span>
+    </p>
+  </section>
+  <section v-if="samples.length" data-testid="step-samples">
+    <h3 class="section-title">Из чего собраны образцы</h3>
+    <p class="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-sm">
+      <button v-for="item in samples" :key="item.id" type="button" class="link" @click="scene.pick(item.id)">
+        {{ item.name.ru }}
+      </button>
     </p>
   </section>
 </template>

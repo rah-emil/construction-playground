@@ -60,5 +60,92 @@
       "Огнестойкость повышают внутренней обшивкой и преградами в полостях"
     ],
     "access": "full"
+  },
+  {
+    "id": "db-sheathing",
+    "title": "Sheathing in construction",
+    "url": "https://www.designingbuildings.co.uk/wiki/Sheathing_in_construction",
+    "publisher": "Designing Buildings — The Construction Wiki",
+    "region": "Великобритания; принципы универсальны",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "Для обшивки чаще всего берут инженерную древесину, фанеру, гипсовые листы и OSB",
+      "Обшивка усиливает конструкцию; обшивка стен бывает несущей и ненесущей"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "db-chipboard",
+    "title": "Chipboard",
+    "url": "https://www.designingbuildings.co.uk/wiki/Chipboard",
+    "publisher": "Designing Buildings — The Construction Wiki",
+    "region": "Великобритания; принципы универсальны",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "ДСП прессуют из мелкой стружки и щепы с клеем; из неё делают мебель, полы, полки",
+      "От сырости ДСП может разбухнуть; сортов много, и сорт подбирают под задачу"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "apa-osb",
+    "title": "OSB (Oriented Strand Board)",
+    "url": "https://www.apawood.org/engineered-wood-products/plywood-osb/osb-oriented-strand-board/",
+    "publisher": "APA — The Engineered Wood Association",
+    "region": "США; устройство плиты одинаково везде",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "OSB делают из тонких прямоугольных щепок, уложенных слоями крест-накрест и склеенных под нагревом и давлением",
+      "Плита прочна в обоих направлениях; среди применений — обшивка стен"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "apa-plywood",
+    "title": "Plywood",
+    "url": "https://www.apawood.org/engineered-wood-products/plywood-osb/plywood/",
+    "publisher": "APA — The Engineered Wood Association",
+    "region": "США; устройство плиты одинаково везде",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "Фанеру склеивают из тонких слоёв шпона, уложенных крест-накрест; среди применений — обшивка стен"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "bs-en-300",
+    "title": "BS EN 300 — Oriented strand boards (OSB). Definitions, classification and specifications",
+    "url": "https://knowledge.bsigroup.com/products/oriented-strand-boards-osb-definitions-classification-and-specifications",
+    "publisher": "BSI",
+    "region": "Европейский стандарт, британское издание",
+    "checkedAt": "2027-01-02",
+    "supports": ["OSB/3 — плиты для несущих конструкций во влажных условиях (по открытому оглавлению)"],
+    "access": "abstract"
+  },
+  {
+    "id": "bs-en-312",
+    "title": "BS EN 312:2010 — Particleboards. Specifications",
+    "url": "https://knowledge.bsigroup.com/products/particleboards-specifications-1",
+    "publisher": "BSI",
+    "region": "Европейский стандарт, британское издание",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "P2 — плиты для внутренней отделки и мебели в сухих условиях, P5 — для несущих конструкций во влажных (по открытому оглавлению)",
+      "Плиты P4–P7 предназначены для несущих или придающих жёсткость частей здания, например стен (по открытой части)"
+    ],
+    "access": "abstract"
+  },
+  {
+    "id": "swisskrono-osb-moisture",
+    "title": "OSB and moisture: how much moisture do OSB boards tolerate?",
+    "url": "https://www.swisskrono.com/de-en/products/wooden-building-materials/prefabricated-construction/timber-construction-guide/osb-and-moisture-how-much-moisture-do-osb-boards-tolerate/",
+    "publisher": "SWISS KRONO",
+    "region": "Германия; указания производителя",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "OSB/3 применяют в несущих конструкциях, в том числе во влажных условиях",
+      "OSB/3 и OSB/4 всегда защищают от непогоды, например навесным фасадом"
+    ],
+    "access": "full"
   }
 ]

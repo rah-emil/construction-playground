@@ -83,6 +83,9 @@ build schemes with overlays next to or on the house; do not reuse the same scene
 `camera` object: Babylon ArcRotate angles in radians. Target in model coordinates; alpha -PI/2 looks from the south
 (-z) to the north, 0 looks from the east; beta 0 = from above, PI/2 = horizontal; radius in metres (house ~22, detail 3–8).
 
+A sample that stands for a real thing (another wall type, a cut node) gets a `part` in its overlay item: name, purpose and
+material. Then a click opens its card, as with the house. Leave `part` out for arrows, zones and marks.
+
 Need a new permanent thing in the house (not a teaching mark)? It belongs to `src/construction` with an operation and
 takeoff lines, not to an overlay.
 

@@ -154,6 +154,8 @@ export class HouseScene {
   private readonly leaving = new Set<Part>()
   private readonly overlayParts = new Map<string, OverlayPart>()
   private readonly byMesh = new Map<AbstractMesh, Part>()
+  /** Selectable demonstration bodies: mesh -> "overlay/item". */
+  private readonly demoByMesh = new Map<AbstractMesh, string>()
   private guides: Extra[] = []
   private content: SceneContent = {
     elements: [],
@@ -396,7 +398,10 @@ export class HouseScene {
     for (const [key, part] of this.overlayParts) {
       const item = wanted.get(key)
       if (item && overlaySignature(item) === part.signature) continue
-      part.extras.forEach((extra) => this.disposeExtra(extra))
+      part.extras.forEach((extra) => {
+        this.demoByMesh.delete(extra.mesh)
+        this.disposeExtra(extra)
+      })
       this.overlayParts.delete(key)
     }
     for (const [key, item] of wanted) {
@@ -420,7 +425,11 @@ export class HouseScene {
     }
     if (item.geometry?.length) {
       const look = item.look ?? { color: '#f2a33a', pattern: 'plain', opacity: 0.4 }
-      put(`${key}:zone`, item.geometry, this.materials.surface(look, { whole: item.onTop }))
+      const mesh = put(`${key}:zone`, item.geometry, this.materials.surface(look, { whole: item.onTop }))
+      if (mesh && item.part) {
+        mesh.isPickable = true
+        this.demoByMesh.set(mesh, key)
+      }
     }
     if (item.arrow) {
       const color = item.look?.color ?? ARROW_COLOR
@@ -569,6 +578,7 @@ export class HouseScene {
     this.outline.clearSelection()
     const part = this.selected ? this.parts.get(this.selected) : undefined
     if (part?.mesh.isEnabled()) this.outline.addSelection(meshes(part))
+    for (const [mesh, id] of this.demoByMesh) if (id === this.selected) this.outline.addSelection([mesh])
   }
 
   // ------------------------------------------------------------ guides: grid, north, sizes
@@ -844,14 +854,15 @@ export class HouseScene {
     const ray = this.scene.createPickingRay(x, y, Matrix.Identity(), camera)
     ray.length = 300
     const accepts = (mesh: AbstractMesh): boolean =>
-      mesh.isPickable && mesh.isEnabled() && this.byMesh.has(mesh)
+      mesh.isPickable &&
+      mesh.isEnabled() &&
+      // The sizes of demonstration bodies are only for the eye: nothing to measure.
+      (this.byMesh.has(mesh) || (this.mode !== 'measure' && this.demoByMesh.has(mesh)))
     if (this.display.xray && this.mode !== 'measure') {
-      const service = pickVisible(
-        this.scene,
-        ray,
-        this.plane,
-        (mesh) => accepts(mesh) && SERVICE_LAYERS.has(this.byMesh.get(mesh)!.element.layer),
-      )
+      const service = pickVisible(this.scene, ray, this.plane, (mesh) => {
+        const part = this.byMesh.get(mesh)
+        return part !== undefined && accepts(mesh) && SERVICE_LAYERS.has(part.element.layer)
+      })
       if (service) return service
     }
     return pickVisible(this.scene, ray, this.plane, accepts)
@@ -872,7 +883,7 @@ export class HouseScene {
       this.invalidate()
       return
     }
-    const id = hit ? this.byMesh.get(hit.mesh)!.element.id : null
+    const id = hit ? (this.byMesh.get(hit.mesh)?.element.id ?? this.demoByMesh.get(hit.mesh) ?? null) : null
     // A repeated click is reported too: the user may want to see the card again.
     if (id === null && this.selected === null) return
     this.select(id)
@@ -1114,6 +1125,7 @@ export class HouseScene {
     this.parts.clear()
     this.overlayParts.forEach((part) => part.extras.forEach((extra) => this.disposeExtra(extra)))
     this.overlayParts.clear()
+    this.demoByMesh.clear()
     this.guides.forEach((guide) => this.disposeExtra(guide))
     this.outline.dispose()
     this.highlightOutline.dispose()
@@ -1126,7 +1138,7 @@ export class HouseScene {
 }
 
 function overlaySignature(item: OverlayItem): string {
-  return JSON.stringify([item.geometry, item.look, item.arrow, item.onTop])
+  return JSON.stringify([item.geometry, item.look, item.arrow, item.onTop, Boolean(item.part)])
 }
 
 function shift(bounds: Bounds, by: Vec3): Bounds {

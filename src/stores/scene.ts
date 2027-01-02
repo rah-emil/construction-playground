@@ -4,7 +4,7 @@ import { computed, ref, shallowRef } from 'vue'
 import type { LayerId } from '@/domain/building'
 import type { CameraPreset, StageView } from '@/domain/education'
 import type { Vec3 } from '@/domain/geometry'
-import { layerMode, planScene, type SceneRequest, type UserDisplay } from '@/services/scenePlan'
+import { demoParts, layerMode, planScene, type SceneRequest, type UserDisplay } from '@/services/scenePlan'
 import { getEstimate } from '@/services/model'
 
 const freshDisplay = (): UserDisplay => ({
@@ -41,6 +41,10 @@ export const useSceneStore = defineStore('scene', () => {
   const plan = computed(() => (request.value ? planScene(request.value, user.value) : null))
   const selected = computed(
     () => plan.value?.context.model.elements.find((element) => element.id === selectedId.value) ?? null,
+  )
+  /** A demonstration body of the lesson: it is not in the model of the house and has no estimate. */
+  const selectedDemo = computed(
+    () => (plan.value && demoParts(plan.value).find((part) => part.id === selectedId.value)) ?? null,
   )
   const selectedEstimate = computed(() =>
     selected.value && plan.value
@@ -115,6 +119,7 @@ export const useSceneStore = defineStore('scene', () => {
     camera,
     plan,
     selected,
+    selectedDemo,
     selectedEstimate,
     lookFrom,
     show,
