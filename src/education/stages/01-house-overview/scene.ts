@@ -276,7 +276,7 @@ function board(model: BuildingModel): OverlayItem[] {
   const items: OverlayItem[] = [
     flow('supply', at(1.0, 0), at(1.22, 0), LOAD),
     pointer('supply-label', '1. Кабель от счётчика', 1.08, -0.03, 1.02),
-    pointer('main', '2. Главный выключатель', main.y, -0.05, main.y - 0.12),
+    pointer('main', '2. Главный выключатель', main.y - 0.03, -0.03, main.y - 0.12),
     pointer('busbar', '3. Медная шина', busbar.y, -0.11),
     pointer('rcd', '4. УЗО', rcd.y, -0.13),
     pointer('breakers', '5. Автоматы линий', breakers.y, -0.18),

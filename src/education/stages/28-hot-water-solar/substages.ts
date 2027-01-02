@@ -223,7 +223,7 @@ export const substages: Substage[] = [
       },
     ],
     view: {
-      at: { operation: 'solar.pv' },
+      at: 'complete',
       layers: ['solar', 'electrical', 'partitions', 'walls', 'foundation'],
       ghost: ['partitions', 'walls'],
       highlight: ['solar.inverter', 'solar.pv-cable', 'solar.ac-cable'],

@@ -111,6 +111,19 @@ describe.each(houses)('distribution board of the %s house', (_name, params) => {
     expect(hits).toEqual([])
   })
 
+  it('keeps the handover tag on the case of the board', () => {
+    const near = model.elements.filter((e) => e.addedBy === 'handover.tests').flatMap((e) => boxes(e.id))
+    const sides = boxes('electrical.panel')
+    const touching = near.filter((tag) =>
+      sides.some((b) =>
+        (['x', 'y', 'z'] as const).every(
+          (k) => Math.abs(tag.center[k] - b.center[k]) <= (tag.size[k] + b.size[k]) / 2 + 1e-6,
+        ),
+      ),
+    )
+    expect(touching.length).toBeGreaterThan(0)
+  })
+
   it('takes the supply cable to the main switch', () => {
     const cable = tubes('cable.supply')[0]!.points
     expect(inside(cable[0]!, 'power.breaker', 0.01)).toBe(true)

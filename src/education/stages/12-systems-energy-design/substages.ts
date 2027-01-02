@@ -132,7 +132,8 @@ export const substages: Substage[] = [
         'solar',
       ],
       highlight: ['electrical.panel', 'water.manifold'],
-      section: { axis: 'z', position: 9.1 },
+      // South of the inverter, north of the board.
+      section: { axis: 'z', position: 8.86 },
       camera: { target: { x: 1.25, y: 1.4, z: 7.6 }, alpha: 1.5, beta: 1.2, radius: 5.6 },
       overlays: ['access'],
     },

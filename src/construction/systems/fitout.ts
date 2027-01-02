@@ -274,7 +274,8 @@ export function buildHandover(ctx: BuildContext, layout: HouseLayout): void {
       box(tx - 0.16, y, 1.95, tx + 0.16, y + 0.05, 2.2),
       box(tx + 0.22, y, 1.98, tx + 0.4, y + 0.012, 2.1),
       sphere(tx + 0.5, y + 0.02, 2.05, 0.02),
-      box(tech.x1 - 0.14, 1.7, panelZ - 0.05, tech.x1 - 0.136, 1.85, panelZ + 0.05),
+      // On the side of the board case: its front is open.
+      box(tech.x1 - 0.12, 1.7, panelZ - 0.224, tech.x1 - 0.04, 1.85, panelZ - 0.22),
       box(tech.x0 + 0.241, 0.7, manifoldZ - 0.05, tech.x0 + 0.245, 0.82, manifoldZ + 0.05),
     ],
     addedBy: 'handover.tests',

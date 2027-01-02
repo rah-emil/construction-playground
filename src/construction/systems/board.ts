@@ -72,7 +72,7 @@ export function buildBoard({ add }: BuildContext, wall: RoomSide, pz: number): v
     en: 'Main switch',
     look: { color: '#4b5563', pattern: 'plain' },
     description:
-      'Сюда приходит кабель от счётчика. Выключатель снимает напряжение со всех линий сразу, но сам ни от перегрузки, ни от утечки не защищает.',
+      'Сюда приходит кабель от счётчика. Выключатель снимает напряжение со всех линий сразу, но обычно ни от перегрузки, ни от утечки не защищает.',
     geometry: device(0, 0.072, Y.main),
     facts: included,
   })
@@ -119,7 +119,7 @@ export function buildBoard({ add }: BuildContext, wall: RoomSide, pz: number): v
     en: 'Circuit breakers',
     look: { color: '#e08a3c', pattern: 'plain' },
     description:
-      'У каждой линии свой автомат: он отключает её, если кабель перегружен. Отсюда начинаются медные линии. Девять слева ведут к розеткам комнат, девять справа к свету.',
+      'У каждой линии свой автомат: он отключает её при перегрузке и коротком замыкании. Отсюда начинаются медные линии. Девять слева ведут к розеткам комнат, девять справа к свету.',
     geometry: places.flatMap((row) => row.flatMap((u) => device(u, BREAKER - 0.002, Y.breaker))),
     facts: { Количество: `${2 * PER_GROUP}: по две линии на комнату`, ...included },
   })

@@ -83,7 +83,7 @@ export const substages: Substage[] = [
     tools: ['multimeter', 'insulation-tester'],
     equipment: [],
     people: ['Электрик с лицензией'],
-    visualChange: 'Увеличенный щит: главный выключатель, УЗО, ряд автоматов и линии к группам.',
+    visualChange: 'Схема, а не вид нашего щита: главный выключатель, УЗО, ряд автоматов и линии к группам.',
     doneWhen: ['Каждый аппарат подписан', 'Схема лежит в щите', 'Есть место для новых линий'],
     commonMistakes: [
       {

@@ -173,7 +173,7 @@ export const overlays: StageOverlays = ({ model }) => {
   const supports = boxes('solar.supports')[0] ?? v(1.2, roofY, 7)
   const inverter = boxes('solar.inverter')[0] ?? v(2.2, 2.2, 8.6)
   const panel = boxes('electrical.panel')[0] ?? v(2.2, 1.6, 8.6)
-  // The cable of the inverter ends at the main breaker, outside on the north wall.
+  // The cable of the inverter ends at the box beside the meter, outside on the north wall.
   const joint =
     parts('solar.ac-cable')
       .flatMap((part) => (part.type === 'tube' ? part.points : []))
