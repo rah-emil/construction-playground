@@ -14,10 +14,41 @@ const FALL = 0.02
 /** Top of the short pipes that stick out of the slab, inside the floor build-up. */
 const STUB = 0.1
 
+/** Apexes of the two 45° bends at the foot of a drop lie this far apart, m. */
+const BEND_SPACING = 0.25
+/** The same distance along each of the two directions, m. */
+const BEND_STEP = BEND_SPACING * Math.SQRT1_2
+
+/** The kitchen drain goes down here: under the sink, clear of the middle foundation rib. */
+const kitchenDropZ = (layout: HouseLayout) => layout.kitchen.z - 0.5
+
 /** Level of the sewer trunk under the slab: falls to the north, to the chamber. */
 function trunkLevel(ctx: BuildContext, layout: HouseLayout) {
-  const z0 = layout.kitchen.z - 0.3
+  const z0 = kitchenDropZ(layout)
   return { z0, y: (z: number) => -0.8 - FALL * (z - z0), end: ctx.plan.width + 0.6 }
+}
+
+/**
+ * Drain from the floor to `end`: straight down, two 45° bends with a straight piece between them, then along the
+ * plan points with an even fall. One tight 90° bend at the foot of the drop would collect paper and solids.
+ */
+function drain(route: [x: number, z: number][], endLevel: number): Primitive {
+  const [[x, z], [nextX, nextZ]] = route as [[number, number], [number, number]]
+  const first = Math.hypot(nextX - x, nextZ - z)
+  const foot: [number, number] = [
+    x + ((nextX - x) / first) * BEND_STEP,
+    z + ((nextZ - z) / first) * BEND_STEP,
+  ]
+  let level = endLevel
+  const run = [foot, ...route.slice(1)]
+    .reverse()
+    .map(([px, pz], i, all) => {
+      const after = all[i - 1]
+      if (after) level += FALL * Math.hypot(px - after[0], pz - after[1])
+      return v3(px, level, pz)
+    })
+    .reverse()
+  return tube([v3(x, STUB, z), v3(x, level + BEND_STEP, z), ...run], 0.055)
 }
 
 export function buildUnderSlabPipes(ctx: BuildContext, layout: HouseLayout): void {
@@ -26,25 +57,34 @@ export function buildUnderSlabPipes(ctx: BuildContext, layout: HouseLayout): voi
   const W = plan.width
   const trunk = trunkLevel(ctx, layout)
   const { stack, technical: tech } = layout
+  /** Joins the trunk at 45° to it, with the flow. */
   const branch = (bx: number, bz: number): Primitive => {
-    const y = trunk.y(bz) + 0.06
-    return tube([v3(bx, STUB, bz), v3(bx, y, bz), v3(x, trunk.y(bz + 0.3), bz + 0.3)], 0.055)
+    const join = bz + Math.abs(bx - x)
+    return drain(
+      [
+        [bx, bz],
+        [x, join],
+      ],
+      trunk.y(join),
+    )
   }
   const drains: Primitive[] = [
-    tube(
-      [v3(x, STUB, trunk.z0), v3(x, trunk.y(trunk.z0), trunk.z0), v3(x, trunk.y(trunk.end), trunk.end)],
-      0.055,
+    drain(
+      [
+        [x, trunk.z0],
+        [x, trunk.end],
+      ],
+      trunk.y(trunk.end),
     ),
     ...layout.baths.map((b) => branch(b.wallX + b.dir * 0.3, b.toiletZ)),
     branch(stack.x, stack.z),
-    tube(
+    drain(
       [
-        v3(tech.drain.x, STUB, tech.drain.z),
-        v3(tech.drain.x, trunk.y(tech.drain.z) + 0.1, tech.drain.z),
-        v3(x - 0.3, trunk.y(tech.drain.z) + 0.03, tech.drain.z),
-        v3(x, trunk.y(tech.drain.z + 0.3), tech.drain.z + 0.3),
+        [tech.drain.x, tech.drain.z],
+        [x - 0.3, tech.drain.z],
+        [x, tech.drain.z + 0.3],
       ],
-      0.055,
+      trunk.y(tech.drain.z + 0.3),
     ),
   ]
   const length = runLength(drains)
@@ -56,11 +96,16 @@ export function buildUnderSlabPipes(ctx: BuildContext, layout: HouseLayout): voi
     en: 'Under-slab drains',
     material: 'pvc-sewer-pipe',
     description:
-      'Трубы от санузлов и кухни лежат под плитой с уклоном к колодцу. После бетона ошибку в их месте исправить почти невозможно.',
+      'Трубы от санузлов и кухни лежат под плитой с уклоном к колодцу. Внизу каждого спуска поворот собран из двух отводов по 45°: так вода и бумага проходят плавно. После бетона ошибку в их месте исправить почти невозможно.',
     geometry: drains,
     addedBy: 'ug.sleeves',
     takeoff: pair('pvc-sewer-pipe', 'work-sewer', length, 'Σ длина труб по оси', { Длина: [length, 'м'] }),
-    facts: { Диаметр: '110 мм', Уклон: '2 % (учебное значение)', Длина: `${n(length, 1)} м` },
+    facts: {
+      Диаметр: '110 мм',
+      Уклон: '2 % (учебное значение)',
+      'Поворот вниз и вбок': 'два отвода по 45°',
+      Длина: `${n(length, 1)} м`,
+    },
   })
   const y = trunk.y(W)
   add({
@@ -120,7 +165,7 @@ function buildSewer(ctx: BuildContext, layout: HouseLayout, roof: RoofSurfaces):
   const { add, plan } = ctx
   const x = plan.shaftX
   const y = 0.08
-  const zk = layout.kitchen.z - 0.3
+  const zk = kitchenDropZ(layout)
   const { stack, technical: tech } = layout
   const pipes: Primitive[] = [tube([v3(x, STUB, zk), v3(x, 0.55, zk)], 0.025)]
   for (const b of layout.baths) {
