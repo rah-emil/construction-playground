@@ -91,8 +91,8 @@ export function houseLayout(ctx: BuildContext): HouseLayout {
     acUnits: [
       { roomId: 'living', side: side('living', 'east'), u: living.z0 + 1.6 },
       { roomId: 'bedroom-1', side: side('bedroom-1', 'north'), u: plan.length - 1.3 },
-      { roomId: 'bedroom-2', side: side('bedroom-2', 'west'), u: tech.z1 - 1.1 },
       { roomId: 'bedroom-3', side: side('bedroom-3', 'east'), u: tech.z1 - 1.1 },
+      { roomId: 'bedroom-2', side: side('bedroom-2', 'west'), u: tech.z1 - 1.1 },
     ],
   }
 }
