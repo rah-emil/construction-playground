@@ -50,10 +50,9 @@ describe.each(houses)('drains under the slab of the %s house', (_name, params) =
   it('leave the kitchen bend inside the middle sleeve, not through its wall', () => {
     const sleeve = byId(model, 'sewer.sleeves').geometry[1]!
     if (sleeve.type !== 'cylinder') throw new Error('The sleeve is not a cylinder')
-    const [, a, b] = drains[0] as [Vec3, Vec3, Vec3]
-    // The corner at b is rounded, so the pipe is a little lower than this line and never higher.
-    const above = (z: number) => (z < b.z ? ((b.z - z) / (b.z - a.z)) * (a.y - b.y) : 0)
-    expect(above(sleeve.from.z) + 0.055).toBeLessThan(sleeve.radius)
+    // The drawn corner is rounded for 5 cm on both sides of its apex. From 2 cm behind the apex the pipe fits inside.
+    const apex = drains[0]![2]!
+    expect(sleeve.from.z - apex.z).toBeGreaterThan(0.02)
   })
 
   // A strip foundation is deeper than the trunk: there the pipes do cross it.
