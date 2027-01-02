@@ -16,7 +16,11 @@ export const FLOORING: MaterialCard[] = [
     otherProperties: [
       prop('Водопоглощение', 'не более 0,5 %, по определению ISO 13006', 'mat-iso-13006'),
       prop('Толщина', '8–10 мм для пола, около 20 мм для плит на опорах'),
-      prop('Скользкость', 'класс R показывает сопротивление скольжению; для мокрых зон берут более высокий'),
+      prop(
+        'Скользкость',
+        'R9–R13 — в обуви, A, B или C — босиком на мокром; для душа смотрят на буквы',
+        'prop-oshwiki-slip',
+      ),
     ],
     useConditions: [
       'Клей C2 и сплошное заполнение под плиткой.',
@@ -38,7 +42,7 @@ export const FLOORING: MaterialCard[] = [
     packLabel: 'коробка 1,44 м²',
     wasteFactor: 0.1,
     look: { color: '#cfc7b8', pattern: 'tile', scale: 0.6 },
-    references: ['mat-iso-13006', 'mat-sika-205'],
+    references: ['mat-iso-13006', 'mat-sika-205', 'prop-oshwiki-slip'],
   },
   {
     id: 'ceramic-wall-tile',
@@ -84,7 +88,11 @@ export const FLOORING: MaterialCard[] = [
     moisture: 'Боится стоячей воды: край разбухает и уже не восстанавливается.',
     otherProperties: [
       prop('Толщина', '7–12 мм'),
-      prop('Класс нагрузки', '31–33 для дома, чем больше, тем износостойкее'),
+      prop(
+        'Класс нагрузки',
+        '21–23 для дома, 31–34 для магазинов и офисов; более высокий можно стелить и дома',
+        'prop-egger-use-classes',
+      ),
     ],
     useConditions: [
       'Пачки выдержать в комнате около 48 часов.',
@@ -107,7 +115,7 @@ export const FLOORING: MaterialCard[] = [
     packLabel: 'пачка 2,22 м²',
     wasteFactor: 0.08,
     look: { color: '#b98a58', pattern: 'wood', scale: 1.2 },
-    references: [],
+    references: ['prop-egger-use-classes'],
   },
   {
     id: 'engineered-wood',
