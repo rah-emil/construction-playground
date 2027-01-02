@@ -113,7 +113,7 @@
 | 24-windows-airtightness | F2, F12 | `basc-flashing`, `bsc-air-barriers` |
 | 25-water-drainage | U1, U2, U3, U5, U6, U17 | `ad-h-drainage`, `nwl-pressure-testing` |
 | 26-electrical | U7, U8, U9, U10, U21 | `obo-earthing-guide`, `iet-rcd-testing` |
-| 27-hvac-fire | U11, U12, U18, U19, U22 | `ad-f-ventilation`, `usfa-smoke-alarms` |
+| 27-hvac-fire | U11, U12, U18, U19, U22, U26 | `ad-f-ventilation`, `usfa-smoke-alarms`, `daikin-wall-install`, `mitsubishi-wall-install` |
 | 28-hot-water-solar | U4a, U6, U20, U24 | `hse-hot-cold-water`, `basc-thermosiphon`, `pvgis-manual` |
 | 29-wet-finishes | F13, F14, U18 | `nrmca-cip-28`, `level-tiled-showers` |
 | 30-tiles-floors-paint | F13, F14, F15 | `bca-ceramic-tiling`, `usg-paint-prep` |

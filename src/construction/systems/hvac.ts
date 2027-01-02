@@ -94,9 +94,45 @@ function buildVentilation(ctx: BuildContext, layout: HouseLayout, roof: RoofSurf
   }
 }
 
+/** Outer radii of the insulated pipes, m: copper 9.5 and 6.4 mm with about 10 mm of insulation around it. */
+const GAS_PIPE = 0.016
+const LIQUID_PIPE = 0.0135
+/** Between the axes of the two pipes. Real ones touch; the gap lets the eye see two. */
+const PAIR_SPACING = 0.04
+/** Between the lines of neighbouring units. */
+const LINE_PITCH = 0.085
+
+/** Parallel to a route of level and vertical runs, moved sideways in plan: the two pipes never cross. */
+function besideRoute(route: Vec3[], offset: number): Vec3[] {
+  let sign = 1
+  let last: Vec3 | undefined
+  const sides = route.slice(1).map((to, i) => {
+    const from = route[i]!
+    const run = Math.hypot(to.x - from.x, to.z - from.z)
+    // A vertical run has no side of its own and keeps the one of the run before it.
+    if (run < 1e-4) return last
+    let side = v3((sign * (to.z - from.z)) / run, 0, (sign * (from.x - to.x)) / run)
+    if (last && side.x * last.x + side.z * last.z < -0.5) {
+      // After a riser the route turns back: stay on the same side of the house, not of the travel.
+      sign = -sign
+      side = v3(-side.x, 0, -side.z)
+    }
+    last = side
+    return side
+  })
+  const first = sides.find(Boolean)!
+  return route.map((p, i) => {
+    const a = sides[i - 1] ?? first
+    const b = sides[i] ?? sides[i - 1] ?? first
+    const k = offset / (1 + a.x * b.x + a.z * b.z)
+    return v3(p.x + (a.x + b.x) * k, p.y, p.z + (a.z + b.z) * k)
+  })
+}
+
 function buildCooling(ctx: BuildContext, layout: HouseLayout, roof: RoofSurfaces): void {
   const { add, levels, plan } = ctx
   const lines: Primitive[] = []
+  const routes: Primitive[] = []
   const outdoor: Primitive[] = []
   const { x: rx, z: rz } = layout.acRiser
   const oz = plan.width - 1.25
@@ -124,23 +160,31 @@ function buildCooling(ctx: BuildContext, layout: HouseLayout, roof: RoofSurfaces
       facts: { 'Площадь помещения': `${n(area, 1)} м²`, Мощность: 'подбирают расчётом теплопритоков' },
     })
     const start = facingPoint(unit.side, unit.u, top, 0.06)
-    const cx = rx + (i - (count - 1) / 2) * 0.07
+    const cx = rx + (i - (count - 1) / 2) * LINE_PITCH
     const ox = rx + (i - (count - 1) / 2) * 1
     const z = plan.axesZ[1]! + 0.45 + i * 0.05
+    // Of two units on the north side the far one turns first: its line passes the near one without touching.
+    const northZ = start.z - (i === count - 1 ? LINE_PITCH : 0)
+    // On the roof the outer lines turn first, so no line crosses another.
+    const roofZ = rz + 0.3 + Math.min(i, count - 1 - i) * LINE_PITCH
     const roofY = Math.max(roof.top(cx, rz), roof.top(ox, oz)) + 0.12
     const route: Vec3[] = [
       start,
       v3(start.x, y, start.z),
       ...(start.z > z
-        ? [v3(cx, y, start.z)]
+        ? [v3(start.x, y, northZ), v3(cx, y, northZ)]
         : [v3(besideColumns(ctx, start.x), y, start.z), v3(besideColumns(ctx, start.x), y, z), v3(cx, y, z)]),
       v3(cx, y, rz),
       v3(cx, roofY, rz),
-      v3(cx, roofY, rz + 0.3 + i * 0.05),
-      v3(ox, roofY, rz + 0.3 + i * 0.05),
-      v3(ox, roofY, oz - 0.2),
+      v3(cx, roofY, roofZ),
+      v3(ox, roofY, roofZ),
+      v3(ox, roofY, oz - 0.18),
     ]
-    lines.push(tube(route, 0.02))
+    routes.push(tube(route, GAS_PIPE))
+    lines.push(
+      tube(besideRoute(route, -PAIR_SPACING / 2), GAS_PIPE),
+      tube(besideRoute(route, PAIR_SPACING / 2), LIQUID_PIPE),
+    )
     const base = roof.top(ox, oz)
     outdoor.push(
       box(ox - 0.35, base, oz - 0.12, ox - 0.27, base + 0.08, oz + 0.2),
@@ -163,7 +207,8 @@ function buildCooling(ctx: BuildContext, layout: HouseLayout, roof: RoofSurfaces
     takeoff: [equipment('eq-crane', 1, 'подъём блоков на крышу', { Время: [1, 'ч'] })],
     facts: { Количество: String(count), Стоимость: 'входит в комплект кондиционера' },
   })
-  const length = runLength(lines)
+  // The catalogue sells an insulated pair by the metre: measure the route, not both pipes.
+  const length = runLength(routes)
   add({
     id: 'ac.lines',
     kind: 'pipe',
@@ -172,14 +217,18 @@ function buildCooling(ctx: BuildContext, layout: HouseLayout, roof: RoofSurfaces
     en: 'Refrigerant lines',
     material: 'refrigerant-pipe',
     description:
-      'Две медные трубы в изоляции между блоками. Если изоляция порвана, на трубе летом собирается вода и капает с потолка.',
+      'Две медные трубы рядом, каждая в своей изоляции. По толстой идёт газ, по тонкой жидкость. На стройке пару обматывают общей лентой, и издалека она похожа на одну трубу. Если изоляция порвана, на трубе летом собирается вода и капает с потолка.',
     geometry: lines,
     addedBy: 'mep.cooling',
     takeoff: [
-      material('refrigerant-pipe', length, 'Σ длина трасс', { Трасс: [count, 'шт'], Длина: [length, 'м'] }),
+      material('refrigerant-pipe', length, 'Σ длина трасс (пара труб)', {
+        Трасс: [count, 'шт'],
+        Длина: [length, 'м'],
+      }),
     ],
     facts: {
-      Длина: `${n(length, 1)} м`,
+      Длина: `${n(length, 1)} м пары труб`,
+      Вид: 'медный цвет и зазор между трубами условные: на деле видна изоляция или лента',
       Монтаж: 'работа учтена в комплекте',
       Конденсат: 'отвод воды условно не показан',
     },

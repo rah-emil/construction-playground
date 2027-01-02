@@ -328,6 +328,33 @@
     "access": "full"
   },
   {
+    "id": "daikin-wall-install",
+    "title": "Room Air Conditioner Installation Manual (indoor unit), 3P686875-1",
+    "url": "https://daikinac.com/docs/default-source/daikin-aurora-wall-mount/im-3p686875-1.pdf",
+    "publisher": "Daikin (производитель)",
+    "region": "США (инструкция производителя)",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "С. 10: газовая и жидкостная трубы отдельные, у каждой своя изоляция не тоньше 10 мм",
+      "С. 10: медь газовой трубы 9,5–15,9 мм, жидкостной 6,4 мм",
+      "С. 10: трубы и дренажный шланг обматывают вместе лентой, шланг ниже труб"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "mitsubishi-wall-install",
+    "title": "Installation Manual MSZ-AS90VGD-A1, JG79J842H01",
+    "url": "https://www.mitsubishielectric.com.au/wp-content/uploads/2022/03/Installation_Manual-MSZ-AS90VGD-A1_IM_JG79J842H01_Jan2021.pdf",
+    "publisher": "Mitsubishi Electric Australia (производитель)",
+    "region": "Австралия (инструкция производителя)",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "Раздел 2-4, рисунок: жидкостная и газовая трубы и кабель между блоками под общей лентой",
+      "Раздел 2-4, текст: дренажный шланг кладут под трубами и обматывают вместе с ними; он идёт вниз, без подъёмов"
+    ],
+    "access": "full"
+  },
+  {
     "id": "pbc-ufh-screeds",
     "title": "Technical advice: Underfloor heating & floor screeds",
     "url": "https://www.pbctoday.co.uk/news/building-control-news/ufh-systems/51320/",

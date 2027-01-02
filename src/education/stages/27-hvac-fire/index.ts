@@ -68,6 +68,11 @@ export default defineStage({
       referenceIds: ['iea-heat-pump'],
     },
     {
+      text: 'Трасса кондиционера — две медные трубы рядом, газовая и жидкостная, каждая в своей изоляции.',
+      kind: 'manufacturer',
+      referenceIds: ['daikin-wall-install', 'mitsubishi-wall-install'],
+    },
+    {
       text: 'Контуры пола испытывают давлением до стяжки и не делают стыков внутри неё.',
       kind: 'common-practice',
       referenceIds: ['pbc-ufh-screeds'],
