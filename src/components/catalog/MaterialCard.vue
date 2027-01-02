@@ -97,7 +97,7 @@ const sourceName = (id: string) =>
         <RouterLink to="/properties" class="link text-sm">Что значат все свойства</RouterLink>
       </div>
       <!-- On a phone each property is a block: three columns do not fit there. -->
-      <table class="data-table mt-1 max-sm:block" data-testid="material-properties">
+      <table role="table" class="data-table mt-1 max-sm:block" data-testid="material-properties">
         <thead class="max-sm:hidden">
           <tr>
             <th class="w-[22%]">Показатель</th>
@@ -105,13 +105,14 @@ const sourceName = (id: string) =>
             <th>Что это значит</th>
           </tr>
         </thead>
-        <tbody class="max-sm:block">
+        <tbody role="rowgroup" class="max-sm:block">
           <tr
             v-for="property in properties"
             :key="property.label"
+            role="row"
             class="max-sm:block max-sm:border-b max-sm:border-rule max-sm:py-2 max-sm:[&>td]:block max-sm:[&>td]:border-0 max-sm:[&>td]:p-0"
           >
-            <td>
+            <td role="cell">
               <RouterLink
                 v-if="property.explanation"
                 :to="`/properties/${property.explanation.guideId}`"
@@ -120,11 +121,11 @@ const sourceName = (id: string) =>
               >
               <template v-else>{{ property.label }}</template>
             </td>
-            <td>
+            <td role="cell">
               <b>{{ property.value }}</b>
               <span class="block text-xs text-ink-3">{{ sourceName(property.source) }}</span>
             </td>
-            <td class="max-sm:mt-1">{{ property.explanation?.meaning }}</td>
+            <td role="cell" class="max-sm:mt-1">{{ property.explanation?.meaning }}</td>
           </tr>
         </tbody>
       </table>

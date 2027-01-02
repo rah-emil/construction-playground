@@ -11,16 +11,26 @@ const id = computed(() => (route.params.id as string) || null)
 const guide = computed(() => (id.value ? getPropertyGuide(id.value) : PROPERTY_GUIDES[0]))
 const references = computed(() => guide.value?.references.flatMap((key) => REFERENCES.get(key) ?? []) ?? [])
 
-/** Every value of this property in the catalogue, from low to high where they can be compared. */
-const values = computed(() => {
+/** The values of this property in the catalogue. Ones without a number cannot stand in an order: they go apart. */
+const valueGroups = computed(() => {
   const found = MATERIALS.flatMap((material) =>
     propertiesOf(material).flatMap((property) => {
       const explanation = explainProperty(material.id, property)
-      return explanation?.guideId === guide.value?.id ? [{ material, property, ...explanation! }] : []
+      return explanation && explanation.guideId === guide.value?.id
+        ? [{ material, property, meaning: explanation.meaning }]
+        : []
     }),
   )
-  if (!guide.value?.sortable) return found
-  return found.sort((a, b) => (a.property.numeric ?? Infinity) - (b.property.numeric ?? Infinity))
+  if (!guide.value?.sortable) return [{ title: 'У материалов каталога', items: found }]
+  return [
+    {
+      title: 'У материалов каталога, от меньшего к большему',
+      items: found
+        .filter(({ property }) => property.numeric !== undefined)
+        .sort((a, b) => a.property.numeric! - b.property.numeric!),
+    },
+    { title: 'Другие сведения', items: found.filter(({ property }) => property.numeric === undefined) },
+  ].filter(({ items }) => items.length)
 })
 </script>
 
@@ -84,13 +94,11 @@ const values = computed(() => {
             <li v-for="item in guide.limits" :key="item">{{ item }}</li>
           </ul>
         </section>
-        <section data-testid="property-materials">
-          <h2 class="section-title">
-            У материалов каталога<template v-if="guide.sortable">, от меньшего к большему</template>
-          </h2>
+        <section v-for="group in valueGroups" :key="group.title" data-testid="property-materials">
+          <h2 class="section-title">{{ group.title }}</h2>
           <ul class="rows mt-1 border-y border-rule text-sm">
             <li
-              v-for="{ material, property, meaning } in values"
+              v-for="{ material, property, meaning } in group.items"
               :key="material.id + property.label"
               class="py-2"
             >

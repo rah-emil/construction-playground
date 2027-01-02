@@ -125,7 +125,7 @@ const number = (value: number, digits = 0) =>
 
 /** "в 2,4 раза", "в 30 раз" */
 function times(ratio: number): string {
-  const rounded = ratio < 10 ? Number(ratio.toFixed(1)) : Math.round(ratio)
+  const rounded = ratio < 10 ? Math.round(ratio * 10) / 10 : Math.round(ratio)
   const few = !Number.isInteger(rounded) || (/[234]$/.test(`${rounded}`) && !/1[234]$/.test(`${rounded}`))
   return `в ${number(rounded, 1)} ${few ? 'раза' : 'раз'}`
 }

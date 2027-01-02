@@ -49,10 +49,35 @@ describe('explanations of material properties', () => {
 
   it('compares weight with water, 1000 kg per cubic metre', () => {
     expect(weightText(2400)).toBe('1 м³ весит около 2,4 т, в 2,4 раза тяжелее воды.')
+    expect(weightText(7850)).toContain('в 7,9 раза')
     expect(weightText(1000)).toBe('1 м³ весит около 1 т, как вода.')
     expect(weightText(850)).toBe('1 м³ весит около 850 кг, чуть легче воды.')
     expect(weightText(500)).toBe('1 м³ весит около 500 кг, в 2 раза легче воды.')
     expect(weightText(33)).toBe('1 м³ весит около 33 кг, в 30 раз легче воды.')
+  })
+
+  it('keeps numbers written by hand in step with the values', () => {
+    const value = (id: string, label: string) =>
+      propertiesOf(getMaterial(id)!).find((property) => property.label === label)!.numeric!
+    const text = (id: string, label: string) =>
+      explainProperty(
+        id,
+        propertiesOf(getMaterial(id)!).find((property) => property.label === label)!,
+      )!.meaning
+    const lambda = 'Теплопроводность λ'
+    const ratio = value('ready-mix-concrete', lambda) / value('xps', lambda)
+    expect(Math.abs(ratio - 55)).toBeLessThan(1)
+    expect(text('xps', lambda)).toContain('в 55 раз')
+    // 1 MPa is about 100 t per square metre; 0.3 of the value for a lasting load.
+    const foam = 'Сжатие при 10 % деформации'
+    expect(value('xps', foam) * 100).toBeCloseTo(30)
+    expect(text('xps', foam)).toContain('30 тонн')
+    expect(value('eps', foam) * 100).toBeCloseTo(7)
+    expect(text('eps', foam)).toContain('7 тонн')
+    expect(value('eps', foam) * 100 * 0.3).toBeCloseTo(2.1)
+    // 3 m of pipe, 30 degrees warmer.
+    expect(value('pvc-sewer-pipe', 'Тепловое расширение') * 3000 * 30).toBeCloseTo(5.4)
+    expect(text('pvc-sewer-pipe', 'Тепловое расширение')).toContain('на 5 мм')
   })
 
   it('reads "Расход" of a fan as a flow of air', () => {
