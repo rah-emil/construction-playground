@@ -310,5 +310,21 @@
     "definition": "Подаёт сигнал при опасном угарном газе. Нужен там, где что-то горит; датчик дыма его не заменяет.",
     "related": ["carbon-monoxide", "smoke-alarm"],
     "stageIds": ["27-hvac-fire"]
+  },
+  {
+    "id": "pv-curtailment",
+    "ru": "Отключение панелей сетью",
+    "en": "PV curtailment",
+    "definition": "Сеть на время ограничивает или останавливает солнечную выработку, когда энергии больше, чем нужно. Дом при этом питается из сети.",
+    "related": ["zero-export"],
+    "stageIds": ["28-hot-water-solar"]
+  },
+  {
+    "id": "zero-export",
+    "ru": "Нулевая отдача",
+    "en": "Zero export",
+    "definition": "Режим, при котором панели питают дом, но ничего не отдают в сеть. Бывает постоянным или включается по команде сети.",
+    "related": ["pv-curtailment"],
+    "stageIds": ["28-hot-water-solar"]
   }
 ]

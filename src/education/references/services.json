@@ -421,5 +421,27 @@
       "При пропаже сети инвертор должен отключиться от неё"
     ],
     "access": "full"
+  },
+  {
+    "id": "huawei-sun2000-l1-manual",
+    "title": "SUN2000-(2KTL-6KTL)-L1 User Manual, Issue 04 (копия у продавца)",
+    "url": "https://midsummer.ie/pdfs/huawei-sun2000-2ktl-6ktl-l1-user-manual.pdf",
+    "publisher": "Huawei",
+    "region": "Международный",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "Раздел 6, таблица индикаторов: оба огонька ровно зелёные — работа вместе с сетью; первый медленно мигает зелёным, второй погашен — постоянный ток есть, переменного нет"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "tesla-powerwall2-manual",
+    "title": "Powerwall 2 Owner’s Manual (EMEA)",
+    "url": "https://service.tesla.com/docs/Public/Energy/Powerwall/Powerwall_2_Owner_Manual_EMEA-EN.pdf",
+    "publisher": "Tesla",
+    "region": "Европа, Ближний Восток, Африка",
+    "checkedAt": "2027-01-02",
+    "supports": ["На боку батареи есть световой индикатор состояния"],
+    "access": "full"
   }
 ]

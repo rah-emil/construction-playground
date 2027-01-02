@@ -178,6 +178,46 @@ export const overlays: StageOverlays = ({ model }) => {
     parts('solar.ac-cable')
       .flatMap((part) => (part.type === 'tube' ? part.points : []))
       .at(-1) ?? v(1.1, 0.9, W + 0.3)
+  const north = v(1, 1.5, W + 0.3)
+  const receiver = boxes('solar.receiver')[0] ?? north
+  const contactor = boxes('solar.contactor')[0] ?? north
+  const breaker = boxes('power.breaker')[1] ?? north
+  // Labels stand beside the boxes, each on a line of its own: on the boxes they would hide them.
+  const aside = (id: string, label: string, from: Vec3, to: Vec3): OverlayItem =>
+    solid(id, [tube([from, to], 0.004)], STEEL, label, to)
+  const thin = (id: string, from: Vec3, to: Vec3, colour: MaterialLook): OverlayItem => ({
+    id,
+    arrow: { from, to, flow: true, width: 0.025 },
+    look: colour,
+  })
+  const near = Math.max(receiver.z, contactor.z, breaker.z) + 0.04
+  const cutOff: OverlayItem[] = [
+    thin(
+      'command',
+      v(receiver.x + 0.5, receiver.y + 0.35, near),
+      v(receiver.x + 0.05, receiver.y + 0.05, near),
+      HOT,
+    ),
+    note('command-label', '1. Команда сети', v(receiver.x + 0.5, receiver.y + 0.38, near)),
+    aside(
+      'receiver',
+      '2. Приёмник снимает напряжение',
+      receiver,
+      v(receiver.x + 0.5, receiver.y - 0.12, near),
+    ),
+    aside(
+      'contactor',
+      '3. Контактор разомкнут: панели стоят',
+      contactor,
+      v(contactor.x + 0.5, contactor.y - 0.12, near),
+    ),
+    aside(
+      'house',
+      'Автомат дома включён: ток идёт из сети',
+      breaker,
+      v(breaker.x - 0.42, breaker.y - 0.05, near),
+    ),
+  ]
   const rows = parts('solar.pv')
     .flatMap((part) => (part.type === 'prism' ? [] : part.type === 'box' ? [part.center] : []))
     .map((point) => point.z)
@@ -246,6 +286,7 @@ export const overlays: StageOverlays = ({ model }) => {
         ),
       ],
     },
+    { id: 'cut-off', title: 'EAC отключила панели', items: cutOff },
     { id: 'day', title: 'Один июньский день', items: dayScheme() },
   ]
   return list

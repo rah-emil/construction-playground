@@ -6,7 +6,7 @@ import { box, cyl, gridSolid, runLength, slab, tube, v3 } from '../elements/shap
 import { equipment, material, pair, work } from '../elements/takeoff'
 import { facingBox, facingPoint, roomById, roomSides } from '../plan'
 import type { HouseLayout } from './layout'
-import { SUPPLY_BOX } from './power-supply'
+import { METER_CABINET, SUPPLY_BOX } from './power-supply'
 import type { RoofSurfaces } from './roof'
 
 const PV = {
@@ -238,6 +238,7 @@ export function buildSolar(ctx: BuildContext, layout: HouseLayout, roof: RoofSur
     ru: 'Инвертор',
     en: 'PV inverter',
     material: 'pv-inverter',
+    look: { color: '#f1f3f4', pattern: 'plain' },
     description:
       'Делает из постоянного тока панелей обычный ток розетки. Сверху в него входит кабель с крыши, снизу выходит кабель к автомату панелей у счётчика. При отключении сети он сам останавливается, чтобы не ударить током ремонтников.',
     geometry: [
@@ -248,6 +249,19 @@ export function buildSolar(ctx: BuildContext, layout: HouseLayout, roof: RoofSur
     takeoff: pair('pv-inverter', 'work-device', 1, 'количество', { Количество: [1, 'шт'] }),
   })
   const noLine = { 'В смете': 'нет отдельной строки' }
+  add({
+    id: 'solar.inverter-light',
+    kind: 'device',
+    layer: 'solar',
+    ru: 'Индикатор инвертора',
+    en: 'Inverter status light',
+    look: { color: '#2fb344', pattern: 'plain' },
+    description:
+      'По нему видно, работает ли инвертор. Цвет и мигание у каждой модели свои: таблица есть в её инструкции.',
+    geometry: [facingBox(wall, u - 0.05, u + 0.05, 1.67, 1.69, 0.17, 0.176)],
+    addedBy: 'solar.pv',
+    facts: noLine,
+  })
   add({
     id: 'solar.isolators',
     kind: 'device',
@@ -310,6 +324,53 @@ export function buildSolar(ctx: BuildContext, layout: HouseLayout, roof: RoofSur
     // It sits on the box of the main breaker, which comes with the meter.
     addedBy: 'ug.connections',
     facts: noLine,
+  })
+  // The remote switch-off of the grid operator: receiver beside the meter, contactor in the line of the modules.
+  const front = { cabinet: face + METER_CABINET.depth, box: face + SUPPLY_BOX.depth }
+  const receiver = { x0: meterX + 0.12, x1: meterX + 0.21, y0: 1.42, y1: 1.56, depth: 0.05 }
+  const contactor = { x0: acX - 0.05, x1: acX + 0.03, y0: 0.74, y1: 0.82, depth: 0.04 }
+  add({
+    id: 'solar.receiver',
+    kind: 'device',
+    layer: 'solar',
+    ru: 'Приёмник команд EAC',
+    en: 'Remote control receiver',
+    look: { color: '#f1f3f4', pattern: 'plain' },
+    description:
+      'Ловит команду сетевой компании и снимает питание с контактора. Тогда панели отключаются, а дом остаётся на токе из сети. Приёмник ставит и настраивает EAC.',
+    geometry: [
+      box(receiver.x0, receiver.y0, front.cabinet, receiver.x1, receiver.y1, front.cabinet + receiver.depth),
+    ],
+    addedBy: 'solar.pv',
+    facts: { ...noLine, Чей: 'сети (EAC)', Место: 'у счётчика; вид и размер учебные' },
+  })
+  const wireX = (receiver.x0 + receiver.x1) / 2
+  const wireY = (contactor.y0 + contactor.y1) / 2
+  const bend = METER_CABINET.y0 - 0.02
+  add({
+    id: 'solar.contactor',
+    kind: 'device',
+    layer: 'solar',
+    ru: 'Контактор линии панелей',
+    en: 'PV contactor',
+    look: { color: '#c0392b', pattern: 'plain' },
+    description:
+      'Выключатель, которым управляет провод от приёмника. Есть напряжение на проводе: линия панелей замкнута. Пропало: разомкнута. Линия дома идёт мимо него.',
+    geometry: [
+      box(contactor.x0, contactor.y0, front.box, contactor.x1, contactor.y1, front.box + contactor.depth),
+      tube(
+        [
+          v3(wireX, receiver.y0, front.cabinet + 0.015),
+          v3(wireX, bend, front.cabinet + 0.015),
+          v3(wireX, bend, front.box + 0.015),
+          v3(wireX, wireY, front.box + 0.015),
+          v3(contactor.x1, wireY, front.box + 0.015),
+        ],
+        0.005,
+      ),
+    ],
+    addedBy: 'solar.pv',
+    facts: { ...noLine, Чей: 'хозяина дома', Место: 'в коробке у счётчика; вид и размер учебные' },
   })
   const end = at(dcSwitch.y1)
   const zs = 0.6

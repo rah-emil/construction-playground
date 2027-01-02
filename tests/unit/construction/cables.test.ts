@@ -220,11 +220,39 @@ describe.each(houses)('distribution board of the %s house', (_name, params) => {
       )
     expect(through).toEqual([])
   })
+
+  it('wires the receiver beside the meter to the contactor below the PV breaker, outside the boxes', () => {
+    const [receiver] = boxes('solar.receiver')
+    const [contactor] = boxes('solar.contactor')
+    const [cabinet] = boxes('power.meter')
+    const [box] = boxes('power.breaker')
+    const [breaker] = boxes('solar.breaker')
+    const back = (b: typeof receiver) => b!.center.z - b!.size.z / 2
+    const front = (b: typeof receiver) => b!.center.z + b!.size.z / 2
+    expect(back(receiver)).toBeCloseTo(front(cabinet), 6)
+    expect(back(contactor)).toBeCloseTo(front(box), 6)
+    expect(contactor!.center.y + contactor!.size.y / 2).toBeLessThan(breaker!.center.y - breaker!.size.y / 2)
+    const [wire] = tubes('solar.contactor')
+    expect(inside(wire!.points[0]!, 'solar.receiver', 0.001)).toBe(true)
+    expect(inside(wire!.points.at(-1)!, 'solar.contactor', 0.001)).toBe(true)
+    for (const p of wire!.points.slice(1, -1)) {
+      expect(inside(p, 'power.meter')).toBe(false)
+      expect(inside(p, 'power.breaker')).toBe(false)
+    }
+  })
 })
 
 it('leaves out everything solar at the board and the meter in a house without PV modules', () => {
   const ids = build({ pvPanels: 0 }).elements.map((e) => e.id)
-  for (const id of ['solar.inverter', 'solar.isolators', 'solar.ac-cable', 'solar.breaker'])
+  for (const id of [
+    'solar.inverter',
+    'solar.inverter-light',
+    'solar.isolators',
+    'solar.ac-cable',
+    'solar.breaker',
+    'solar.receiver',
+    'solar.contactor',
+  ])
     expect(ids).not.toContain(id)
   expect(ids).toContain('power.breaker')
 })

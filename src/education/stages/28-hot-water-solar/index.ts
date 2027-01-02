@@ -82,6 +82,11 @@ export default defineStage({
       referenceIds: ['cy-eac-net-billing'],
     },
     {
+      text: 'Новые системы с панелями на Кипре любой мощности подключают так, чтобы сеть могла отключить их на расстоянии.',
+      kind: 'regulation',
+      referenceIds: ['cy-eac-res-guide-2026'],
+    },
+    {
       text: 'Положение солнца считается упрощённой формулой, график потребления дома придуман для урока.',
       kind: 'demo-assumption',
       referenceIds: [],
