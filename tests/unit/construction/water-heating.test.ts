@@ -18,8 +18,10 @@ const NEW = [
   'water.pump-cover',
   'water.roof-pipes',
   'water.bypass',
+  'water.tank-valve',
   'solar.heater',
   'device.water-heater',
+  'device.water-heater-lamp',
   'panel.water',
   'cable.water-heater',
   'cable.water-pump',
@@ -40,10 +42,31 @@ function bounds(part: Primitive): Bounds[] {
   if (part.type === 'box')
     return [AXES.map((k) => [part.center[k] - part.size[k] / 2, part.center[k] + part.size[k] / 2])]
   if (part.type === 'cylinder') return [piece(part.from, part.to, part.radius)]
-  if (part.type !== 'tube') return []
+  if (part.type === 'sphere') return [piece(part.center, part.center, part.radius)]
+  if (part.type === 'prism') {
+    const range = (k: 'x' | 'z'): [number, number] => {
+      const all = part.polygon.map((p) => p[k])
+      return [Math.min(...all), Math.max(...all)]
+    }
+    return [[range('x'), [part.y0, part.y1], range('z')]]
+  }
+  if (part.type === 'gridSolid') {
+    const { nx, nz } = part
+    const at = (lo: number, hi: number, t: number) => lo + (hi - lo) * t
+    return Array.from({ length: nx * nz }, (_, n) => {
+      const [i, j] = [n % nx, Math.floor(n / nx)]
+      const corners = [0, 1, nx + 1, nx + 2].map((k) => j * (nx + 1) + i + k)
+      return [
+        [at(part.x0, part.x1, i / nx), at(part.x0, part.x1, (i + 1) / nx)],
+        [Math.min(...corners.map((k) => part.bottom[k]!)), Math.max(...corners.map((k) => part.top[k]!))],
+        [at(part.z0, part.z1, j / nz), at(part.z0, part.z1, (j + 1) / nz)],
+      ]
+    })
+  }
   return part.points.slice(1).flatMap((b, i) => {
     const a = part.points[i]!
-    const steps = a.x !== b.x && a.z !== b.z ? Math.ceil(Math.hypot(a.x - b.x, a.z - b.z) / 0.05) : 1
+    const slanted = AXES.filter((k) => Math.abs(a[k] - b[k]) > 1e-6).length > 1
+    const steps = slanted ? Math.ceil(Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z) / 0.05) : 1
     const at = (t: number): Vec3 => ({
       x: a.x + (b.x - a.x) * t,
       y: a.y + (b.y - a.y) * t,
@@ -52,6 +75,9 @@ function bounds(part: Primitive): Bounds[] {
     return Array.from({ length: steps }, (_, n) => piece(at(n / steps), at((n + 1) / steps), part.radius))
   })
 }
+
+/** Heights of the ends of a primitive. */
+const ends = (part: Primitive) => bounds(part).flatMap((b) => b[1]!)
 
 describe.each(houses)('cold water tank, pump and heater of the %s house', (_name, params) => {
   const model = build(params)
@@ -104,12 +130,16 @@ describe.each(houses)('cold water tank, pump and heater of the %s house', (_name
 
   it('meets nothing on the way except what it is joined to and what it goes through', () => {
     const through = /^(roof-slab|formwork|rebar|ceiling|paint|plaster|partition)/
+    /** Only the risers go through the roof. */
+    const risers = ['water.roof-pipes', 'cable.water-heater', 'cable.water-pump']
+    const roofing = /^roof\.(falls|vapour|insulation|membrane|gravel)$/
     const joints = new Set([
       'water.roof-pipes water.cold-tank',
       'water.roof-pipes water.pump',
       'water.roof-pipes water.meter',
       'water.roof-pipes water.manifold',
       'water.bypass water.meter',
+      'water.tank-valve water.roof-pipes',
       'solar.heater solar.tank',
       'cable.water-roof solar.heater',
       'cable.water-roof water.pump',
@@ -123,6 +153,7 @@ describe.each(houses)('cold water tank, pump and heater of the %s house', (_name
       .filter((a) => NEW.includes(a.id))
       .flatMap((a) =>
         all
+          .filter((b) => !(risers.includes(a.id) && roofing.test(b.id)))
           .filter((b) => a.id !== b.id && !joints.has(`${a.id} ${b.id}`) && !joints.has(`${b.id} ${a.id}`))
           .filter((b) =>
             a.pieces.some((p) =>
@@ -163,4 +194,13 @@ it('lays the cables before the plaster and brings the devices with the solar hea
     ]),
   )
   expect(ids('complete')).toContain('device.water-heater')
+})
+
+it('keeps the height and the pressure that the lesson names', () => {
+  const model = build()
+  const top = (id: string) => Math.max(...byId(model, id).geometry.flatMap(ends))
+  const bottom = Math.min(...byId(model, 'water.cold-tank').geometry.slice(0, 1).flatMap(ends))
+  const head = top('sanitary.shower.bathroom-1')
+  expect(bottom - head).toBeGreaterThan(1.2)
+  expect(bottom - head).toBeLessThan(1.7)
 })

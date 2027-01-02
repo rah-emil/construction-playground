@@ -291,7 +291,8 @@ function buildWater(ctx: BuildContext, layout: HouseLayout): void {
     ru: 'Ввод воды и фильтр',
     en: 'Water entry and filter',
     material: 'pex-pipe',
-    description: 'Главный кран, фильтр и регулятор давления. Этим краном перекрывают весь дом при аварии.',
+    description:
+      'Главный кран, фильтр и регулятор давления. Этим краном перекрывают воду с улицы. Когда на крыше появится бак с запасом, у его воды будет свой кран, рядом с коллектором.',
     geometry: [
       entry,
       cyl(v3(waterX - 0.35, 0.55, entryZ), v3(waterX - 0.35, 0.73, entryZ), 0.05),

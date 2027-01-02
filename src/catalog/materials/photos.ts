@@ -781,7 +781,7 @@ export const MATERIAL_PHOTOS: Partial<Record<MaterialId, MaterialPhotos>> = {
     item: {
       file: 'materials/cold-water-tank-item.webp',
       shows:
-        'Пластиковый бак на сплошном бетонном основании, школа в Руанде. Он собирает дождь с крыши и больше домашнего, но устроен так же.',
+        'Пластиковый бак на сплошном бетонном основании, школа в Руанде. Он собирает дождь с крыши и больше домашнего, но сам бак похож.',
       title:
         "Kirwa Primary School Rainwater Tank - le réservoir d'eau de pluies de l'école primaire de Kirwa (4134009757).jpg",
       author: 'E. Dusingizumuremyi, SuSanA Secretariat',

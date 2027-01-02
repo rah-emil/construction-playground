@@ -54,13 +54,12 @@ function roomDevices(
 ): { sockets: Spot[]; control: Spot | null } {
   const count = SOCKETS[room.id as RoomId]
   // The wall with the board stays free: a socket there would send its cable across the lines to all rooms.
-  // On the north wall the sockets keep clear of the supply and inverter cables that go out to the meter.
+  // On the north wall the sockets keep clear of the supply cable that comes in from the meter.
   const sockets =
     room.id === 'technical'
       ? wallSpots(ctx, room, count + 4)
           .filter(
-            ({ side, u }) =>
-              side.side !== 'east' && !(side.side === 'north' && Math.abs(u - meterX - 0.05) < 0.12),
+            ({ side, u }) => side.side !== 'east' && !(side.side === 'north' && Math.abs(u - meterX) < 0.12),
           )
           .slice(0, count)
       : wallSpots(ctx, room, count)

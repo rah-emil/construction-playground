@@ -472,5 +472,42 @@
       "На боку батареи есть световой индикатор состояния; на рисунке на печатной с. 10 корпус белый, индикатор зелёный"
     ],
     "access": "full"
+  },
+  {
+    "id": "sma-sb-mounting",
+    "title": "SB1.5/2.0/2.5-1VL-40: Requirements for Mounting, Technical Data",
+    "url": "https://manuals.sma.de/SBxx-1VL-40/en-US/391431051.html",
+    "publisher": "SMA",
+    "region": "Международный",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "Место установки не должно быть под прямым солнцем; нужны зазоры",
+      "Технические данные (https://manuals.sma.de/SBxx-1VL-40/en-US/43470603.html): номинальная мощность 1,5, 2 и 2,5 кВт, степень защиты IP65, категория среды «на улице»",
+      "К прибору должен быть свободный безопасный доступ без вспомогательных средств, место должно быть недоступно детям"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "daikin-inverter-faq",
+    "title": "What is inverter technology?",
+    "url": "https://www.daikin.co.uk/en_gb/faq/what-is-inverter-technology-.html",
+    "publisher": "Daikin UK",
+    "region": "Великобритания; принцип универсален",
+    "checkedAt": "2027-01-02",
+    "supports": ["Инвертор в кондиционере меняет скорость компрессора и так регулирует охлаждение и нагрев"],
+    "access": "full"
+  },
+  {
+    "id": "qld-home-battery",
+    "title": "How home battery storage works",
+    "url": "https://www.qld.gov.au/housing/buying-owning-home/energy-water-home/solar/battery-buyers-guide/how-home-battery-storage-works",
+    "publisher": "Queensland Government",
+    "region": "Австралия; принцип универсален",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "Домашняя батарея хранит постоянный ток, для дома его преобразует инвертор",
+      "Некоторые батареи можно заряжать из сети"
+    ],
+    "access": "full"
   }
 ]

@@ -163,7 +163,7 @@ export const substages: Substage[] = [
       'Бак наполняется и сам останавливается',
       'Кран открыли, и насос включился; закрыли, и он замолчал',
       'Крышка бака закрыта плотно',
-      'Хозяин знает, какой кран открыть, если нет света',
+      'Хозяин знает, какой кран открыть, если нет света, и какие два закрыть при протечке',
     ],
     commonMistakes: [
       {
@@ -179,7 +179,7 @@ export const substages: Substage[] = [
       at: { operation: 'solar.thermal' },
       layers: [...ROOF, 'plumbing'],
       highlight: ['water.cold-tank', 'water.pump', 'water.roof-pipes'],
-      camera: { target: { x: 2.1, y: 4.3, z: 8.1 }, alpha: 1.0, beta: 1.05, radius: 8.6 },
+      camera: { target: { x: 2.1, y: 4.1, z: 8 }, alpha: 0.35, beta: 0.85, radius: 8 },
       overlays: ['water-way'],
     },
   },
@@ -189,13 +189,13 @@ export const substages: Substage[] = [
     purpose: 'Проследить линию от щита через выключатель до нагревателя в баке и понять, когда его включать.',
     inputs: ['Своя линия в щите', 'Место у двери технического помещения', 'Бак, полный воды'],
     materials: ['water-heater-switch', 'copper-cable', 'conduit'],
-    tools: ['multimeter', 'insulation-tester', 'rotary-hammer'],
-    equipment: ['Таймер, если он нужен'],
+    tools: ['insulation-tester', 'rotary-hammer'],
+    equipment: ['Таймер, если он нужен', 'Двухполюсный указатель напряжения'],
     people: ['Электрик с лицензией'],
     visualChange:
       'Стены прозрачные, солнечные панели на время убраны. Виден путь: щит, выключатель у двери, кабель над потолком и через крышу к красному колпаку на баке.',
     doneWhen: [
-      'Лампочка горит, когда нагрев включён, и гаснет вместе с ним',
+      'Лампочка горит, когда выключатель включён, и гаснет вместе с ним',
       'Насос и свет работают при выключенном нагревателе',
       'Выключатель и аппарат в щите подписаны',
     ],
@@ -220,7 +220,7 @@ export const substages: Substage[] = [
         'solar.heater',
         'panel.water',
       ],
-      camera: { target: { x: 2.3, y: 3, z: 7 }, alpha: -0.95, beta: 1.3, radius: 10 },
+      camera: { target: { x: 2.3, y: 3, z: 7 }, alpha: -2.2, beta: 1.25, radius: 9 },
       params: { pvPanels: 0 },
       overlays: ['heater-line'],
     },
@@ -271,7 +271,7 @@ export const substages: Substage[] = [
     operations: ['solar.pv'],
     view: {
       at: { operation: 'solar.pv' },
-      layers: ROOF,
+      layers: [...ROOF, 'plumbing'],
       highlight: ['solar.pv'],
       camera: { target: { x: 7, y: 3.8, z: 2.8 }, alpha: -0.85, beta: 1.2, radius: 14 },
       overlays: ['pv-rows'],

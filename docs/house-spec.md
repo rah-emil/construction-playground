@@ -108,7 +108,7 @@ Kitchen: north wall of the living room, x 5.25..9.25. Sewer trunk and shaft: x =
 | fin.plaster | plaster.`<room>`, plaster.reveals | site.pallets, test.gauges |
 | fin.heating / .screed / .wet-waterproof | heating.insulation, heating.`<room>`, heating.manifold / screed.`<room>` / wet-seal.`<room>` | |
 | fac.insulation / .basecoat / .finish | facade.insulation (facade.levelling without insulation) / facade.basecoat / facade.finish, facade.plinth | |
-| solar.thermal / solar.pv | solar.collector, solar.tank, solar.pipes, solar.heater, water.cold-tank, water.pump, water.pump-cover, water.roof-pipes, water.bypass, cable.water-roof / solar.pv, solar.inverter, solar.inverter-light, solar.isolators, solar.pv-cable, solar.ac-cable | |
+| solar.thermal / solar.pv | solar.collector, solar.tank, solar.pipes, solar.heater, water.cold-tank, water.pump, water.pump-cover, water.roof-pipes, water.bypass, water.tank-valve, cable.water-roof / solar.pv, solar.inverter, solar.inverter-light, solar.isolators, solar.pv-cable, solar.ac-cable | |
 | fac.scaffold-down | | scaffold.* |
 | fin.wall-tiles / .ceilings / .paint / .floors | wall-tiles.`<room>` / ceiling.`<room>` / paint.`<room>` / floor.`<room>`, floor.grout | |
 | fit.doors / .sanitary | door.`<room>` / sanitary.toilet.`<room>`, .basin.`<room>`, .shower.`<room>` | |

@@ -30,7 +30,7 @@ export const breakerTop = (wall: RoomSide, panelZ: number, group: LineGroup, ind
 /** The place where the supply cable ends. */
 export const mainSwitch = (wall: RoomSide, panelZ: number): Vec3 => facingPoint(wall, panelZ, Y.main[0], WIRE)
 
-/** Lines of the water heater and the pump: devices of their own on the lower rail, to the right of the main switch. */
+/** Lines of the water heater and the pump: devices of their own on the lower rail, beside the main switch, towards the north. */
 const WATER = { heater: 0.065, pump: 0.09 } as const
 
 /** The place where one of these lines starts, at the lower edge of its device. */
@@ -59,7 +59,7 @@ export function buildBoard({ add }: BuildContext, wall: RoomSide, pz: number): v
     en: 'Distribution board',
     material: 'distribution-board',
     description:
-      'Здесь ток от счётчика делится на линии: снизу входит один толстый кабель, сверху уходят отдельные линии к розеткам и свету. Крышка снята, чтобы была видна схема. В жизни её снимает только электрик.',
+      'Здесь ток от счётчика делится на линии: снизу входит один толстый кабель, сверху уходят отдельные линии к розеткам и свету, а снизу ещё две на крышу: к нагревателю воды и насосу. Крышка снята, чтобы была видна схема. В жизни её снимает только электрик.',
     geometry: [
       part(-0.22, 0.22, 1.25, 1.95, 0.02, 0.03),
       part(-0.22, -0.21, 1.25, 1.95, 0.03, 0.13),
