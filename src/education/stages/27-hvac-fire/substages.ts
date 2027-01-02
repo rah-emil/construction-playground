@@ -137,7 +137,7 @@ export const substages: Substage[] = [
     title: 'Контуры тёплого пола',
     purpose: 'Дать каждой комнате свою петлю, чтобы управлять ей отдельно.',
     inputs: ['Закрытый от дождя дом', 'Утеплитель на плите', 'Схема раскладки'],
-    materials: ['eps', 'underfloor-pipe'],
+    materials: ['eps', 'pe-membrane', 'underfloor-pipe'],
     tools: ['tape-measure', 'pressure-test-pump'],
     equipment: ['Размотчик трубы'],
     people: ['Монтажник отопления'],

@@ -96,7 +96,10 @@ const alternatives = computed(() => material.value?.alternatives.flatMap((id) =>
       <h3 class="section-title">Материал</h3>
       <p class="mt-1.5">{{ plainMaterial }}</p>
     </section>
-    <p v-if="demo" class="text-sm text-ink-2">
+    <p v-if="demo?.copyOfHouse" class="text-sm text-ink-2">
+      Это копия слоя нашего дома для схемы. В смете он посчитан на том этапе, где его строят.
+    </p>
+    <p v-else-if="demo" class="text-sm text-ink-2">
       Это учебный образец для сравнения. Он не часть нашего дома, и в смету не входит.
     </p>
     <section v-else-if="scene.selectedEstimate?.lines.length">

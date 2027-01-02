@@ -663,15 +663,15 @@ function layers({ model }: SceneContext, ground: number): OverlayItem[] {
       const y = base + pitch * i
       const h = heightOf(layer)
       const size =
-        layer.thickness === undefined || layer.thickness < 0.0095
+        layer.varies || layer.thickness === undefined || layer.thickness < 0.0095
           ? ''
-          : `, ${layer.varies ? 'от ' : ''}${formatNumber(layer.thickness * 1000, 0)} мм`
+          : `, ${formatNumber(layer.thickness * 1000, 0)} мм`
       // The screed stops short of the edge, so that the pipes come out of it.
       const end = layer.id.startsWith('screed.') ? x1 - 0.7 : x1
       return {
         id: `${stack}-${layer.id}`,
         label: `${i + 1}. ${layer.label}${size}`,
-        labelAt: v(x1 + 1.35, y + h / 2, front),
+        labelAt: v(x1 + 1.3, y + h / 2, front),
         pointTo: v(end, y + h / 2, front),
         geometry: [box(x, y, front, end, y + h, back)],
         look: getMaterial(layer.material)?.look ?? CONCRETE,
@@ -680,6 +680,8 @@ function layers({ model }: SceneContext, ground: number): OverlayItem[] {
           description: layer.description,
           material: { id: layer.material },
           ...(size ? { facts: { 'Толщина в доме': size.slice(2) } } : {}),
+          ...(layer.varies ? { facts: { 'Толщина в доме': 'разная, растёт от воронки' } } : {}),
+          copyOfHouse: true,
         },
       }
     })
@@ -695,9 +697,9 @@ function layers({ model }: SceneContext, ground: number): OverlayItem[] {
       'Не пускает воду свежей стяжки в плиты и их стыки. В доме она тоньше миллиметра, поэтому отдельно не нарисована.',
     material: 'pe-membrane',
   }))
-  const floor = draw('floor', 3.8, [
+  const floor = draw('floor', 3.9, [
     ...read('foundation.gravel', 'Щебень'),
-    ...read('foundation.blinding', 'Бетонная подготовка'),
+    ...read('foundation.blinding', 'Подготовка'),
     ...read('foundation.membrane', 'Мембрана'),
     ...read('foundation.slab', 'Плита'),
     ...insulation,
@@ -706,12 +708,12 @@ function layers({ model }: SceneContext, ground: number): OverlayItem[] {
     ...read('wet-seal.bathroom-1', 'Гидроизоляция санузла'),
     ...read('floor.bathroom-1', 'Плитка'),
   ])
-  const roof = draw('roof', 8.9, [
+  const roof = draw('roof', 9.2, [
     ...read('roof-slab', 'Плита'),
     ...read('roof.falls', 'Стяжка с уклоном'),
     ...read('roof.vapour', 'Пароизоляция'),
     ...read('roof.insulation', 'Утеплитель XPS'),
-    ...read('roof.membrane', 'Ковёр от дождя'),
+    ...read('roof.membrane', 'Ковёр'),
     ...read('roof.gravel', 'Гравий'),
   ])
   const pipeY = floor.bottomOf('screed.bathroom-1') + 0.05
@@ -734,6 +736,7 @@ function layers({ model }: SceneContext, ground: number): OverlayItem[] {
         description:
           'По ней идёт вода 30–40 °C. Это не электрический кабель. Труба лежит в стяжке, а не в плите.',
         material: { id: 'underfloor-pipe' },
+        copyOfHouse: true,
       },
     },
     arrow(
@@ -748,23 +751,23 @@ function layers({ model }: SceneContext, ground: number): OverlayItem[] {
     arrow(
       'rain',
       WATER,
-      v(9.3, top + 1, near),
-      v(9.3, roof.bottomOf('roof.membrane') + 0.1, near),
+      v(9.5, top + 1, near),
+      v(9.5, roof.bottomOf('roof.membrane') + 0.1, near),
       0.07,
       'Дождь',
-      v(9.3, top + 0.8, near),
+      v(9.5, top + 0.8, near),
     ),
     arrow(
       'steam',
       plain('#7aa7c7'),
-      v(9.3, base - 0.85, near),
-      v(9.3, roof.bottomOf('roof.vapour') - 0.03, near),
+      v(9.5, base - 0.85, near),
+      v(9.5, roof.bottomOf('roof.vapour') - 0.03, near),
       0.06,
       'Пар из комнат',
-      v(9.3, base - 0.6, near),
+      v(9.5, base - 0.6, near),
     ),
     { id: 'floor-title', label: 'ПОЛ', labelAt: v(4.9, base + pitch * 8 + 0.45, front) },
-    { id: 'roof-title', label: 'КРЫША', labelAt: v(10.3, base + pitch * 5 + 0.5, front) },
+    { id: 'roof-title', label: 'КРЫША', labelAt: v(10.6, base + pitch * 5 + 0.5, front) },
   ]
 }
 

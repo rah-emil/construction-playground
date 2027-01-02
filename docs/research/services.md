@@ -84,9 +84,10 @@ Question: does EPS under the heating pipes suffer from heat, and would XPS be be
   the house uses 30–40 °C (teaching value).
 - Jablite floor EPS: up to 80 °C. Sikatherm XPS 300 SL: up to +75 °C. Heat is no reason to change EPS for XPS.
 - Load: BEWI allows EPS 70 in homes under a sand and cement screed of 65 mm or more, EPS 150 under a 35 mm flowing screed.
-  The house: EPS 70 under 75 mm. The plan keeps EPS.
+  That table is for BEWI's own 16–20 mm pipe boards, 1.5 kN/m² and a 2 kN point load, so it is indirect; Jablite names its
+  grade 70 for homes under a screed over the slab. The house: EPS 70 under 75 mm. The plan keeps EPS.
 - Found missing and added to the estimate: polyethylene film between the boards and the screed (Timoleon TX 106). The edge
   strip is still not counted: no catalogue item.
 - Cyprus: one seller's specification puts insulation under the screed of every floor and has water floor heating; the
-  material is not named. HHP Residences (Nicosia) has the same roof order as the house. No count of what is usual was found.
+  material is not named. HHP Residences (Nicosia) has a similar roof order; the purpose of its 4 mm membrane is not stated, gravel is not mentioned. No count of what is usual was found.
 - Not found: a Cypriot rule on the grade of floor insulation; long-term creep of EPS 70 under a heated screed.

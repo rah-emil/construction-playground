@@ -205,7 +205,7 @@ export const substages: Substage[] = [
     view: {
       at: 'empty-plot',
       layers: ['terrain'],
-      camera: { target: { x: 8.05, y: 3.1, z: 0 }, alpha: -1.57, beta: 1.33, radius: 13 },
+      camera: { target: { x: 8.3, y: 3.1, z: 0 }, alpha: -1.57, beta: 1.33, radius: 14 },
       overlays: ['layers'],
     },
   },
