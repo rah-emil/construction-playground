@@ -47,6 +47,7 @@ onBeforeUnmount(() => lesson.showTaskView('', null))
         v-if="openId === task.id"
         class="pb-4"
         :task="task"
+        :done="solved[task.id] === true"
         @solved="learning.recordTask(lesson.stage!.manifest.id, task.id, $event)"
       />
     </li>

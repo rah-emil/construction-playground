@@ -199,6 +199,8 @@ export interface ParameterTask extends TaskBase {
     max: number
     step: number
     initial: number
+    /** Short line under the slider: why it ends there, or what values are usual. */
+    hint?: string
   }[]
   compute: (values: Record<string, number>, context: SceneContext) => ParameterResult
   /** Optional link to the real model: the scene is rebuilt with these. */

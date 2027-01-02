@@ -79,7 +79,8 @@ interface DisplayOptions {
 - `sun.azimuth` is clockwise from north; the caller applies `params.orientation`. `select(id)` does not fire `onSelect`;
   a repeated click on the selected element does.
 - `CalculationTask.answer().tolerance` is absolute, in the unit of the answer.
-- `ParameterTask.compute` with `toParams` receives the context of the rebuilt house.
+- `ParameterTask.compute` with `toParams` receives the context of the rebuilt house. The feedback must name a control that
+  can still help: never advise past the end of a slider. `hint` of a control explains its limit or usual values.
 - `StageView.overlays` omitted = no overlays.
 - `OverlayItem.part` = the geometry of this item can be selected; `onSelect` and `select` use the id `overlay/item`. The card
   shows `part`, the estimate never sees it. Items without `part` (arrows, zones, labels) never stop a click. The measuring
