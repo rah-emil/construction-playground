@@ -446,7 +446,7 @@ test('is readable on a phone', async ({ page }) => {
 })
 
 test('says what a property means beside its value and opens the guide', async ({ page }) => {
-  await open(page, '/materials/eps')
+  await page.goto('/#/materials/eps')
   const fire = id(page, 'material-properties').getByRole('row', { name: /Реакция на огонь/ })
   await expect(fire).toContainText('маленькое пламя')
   await fire.getByRole('link').click()

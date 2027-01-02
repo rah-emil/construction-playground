@@ -69,7 +69,9 @@ const values = computed(() => {
           <table class="data-table mt-1">
             <tbody>
               <tr v-for="row in scale.rows" :key="row.value">
-                <th scope="row" class="w-28 border-rule! align-top! text-sm! font-bold! text-ink!">{{ row.value }}</th>
+                <th scope="row" class="w-28 border-rule! align-top! text-sm! font-bold! text-ink!">
+                  {{ row.value }}
+                </th>
                 <td>{{ row.text }}</td>
               </tr>
             </tbody>
