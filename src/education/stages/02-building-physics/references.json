@@ -12,6 +12,7 @@
   "schoeck-thermal-bridges",
   "level-thermal-mass",
   "iitk-eq-tip-9",
+  "fc-iitk-eq-tip-18",
   "iitk-eq-tip-17",
   "cbd-81-foundation",
   "nrc-cbd-34",
@@ -29,6 +30,47 @@
     "supports": [
       "Напряжение — это сила, делённая на площадь; растягивающие силы удлиняют тело, сжимающие укорачивают",
       "При изгибе одна сторона бруса растянута, другая сжата; тяжёлые балки прогибаются и под собственным весом"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "carpinteri-beam-cracks",
+    "title": "Propagation of flexural and shear cracks through reinforced concrete beams by the bridged crack model (Magazine of Concrete Research, 2007)",
+    "url": "https://staff.polito.it/alberto.carpinteri/papers/CARPINTERI_2007_N.451_MCR.pdf",
+    "publisher": "A. Carpinteri, J. R. Carmona, G. Ventura; Politecnico di Torino",
+    "region": "Универсально (балки без хомутов, груз посередине)",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "Первая трещина обычно появляется от изгиба примерно в середине пролёта, перпендикулярно нижней грани, и растёт к грузу",
+      "Дальше вдоль пролёта обычно появляются другие трещины; они начинаются у нижней грани и загибаются к грузу",
+      "При очень малом количестве арматуры других трещин может не быть"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "cafarelli-min-steel",
+    "title": "Failure-mode scale transitions in RC and PC beams (Smart Construction and Sustainable Cities, 2024)",
+    "url": "https://staff.polito.it/alberto.carpinteri/papers/970_CARPINTERI_MO.pdf",
+    "publisher": "R. Cafarelli, F. Accornero, A. Carpinteri; Springer, открытый доступ",
+    "region": "Универсально",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "Если стали меньше минимума, ожидают хрупкого разрушения: трещина растёт неустойчиво",
+      "При количестве стали между минимумом и максимумом сталь течёт, а балка не теряет несущую способность внезапно"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "aspire-crack-mechanics",
+    "title": "A Crack Is Not a Crack: Mechanics of Reinforced Concrete (ASPIRE, Summer 2024)",
+    "url": "https://aspirebridge.com/magazine/2024Summer/CBT-ACrackIsNotACrack-MechanicsOfReinforcedConcrete.pdf",
+    "publisher": "O. Bayrak, University of Texas at Austin; журнал ASPIRE",
+    "region": "США; механика универсальна",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "Трещина от изгиба шире всего у нижней грани, у арматуры уже, а к нейтральной оси закрывается",
+      "В месте трещины растяжение несёт арматура",
+      "Одни виды трещин обычны и ожидаемы, другие нет; для оценки нужно понимать работу конструкции"
     ],
     "access": "full"
   },

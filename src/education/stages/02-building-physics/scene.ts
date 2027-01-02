@@ -2,6 +2,7 @@ import type { MaterialLook } from '@/domain/catalog'
 import type { Overlay, OverlayItem, SceneContext, StageOverlays } from '@/domain/education'
 import type { BoxPrimitive, Primitive, Vec3 } from '@/domain/geometry'
 import { SIZE } from '@/construction'
+import { gridSolid } from '@/construction/elements/shapes'
 import { formatNumber } from '@/utils/units'
 import { CUT_X, CUT_Y, CUT_Z } from './cuts'
 import { dewPoint, INDOOR, temperatures, wallLayers } from './physics'
@@ -21,9 +22,10 @@ const WATER = plain('#2f7fb8')
 const COLD = plain('#2563a8')
 const SQUEEZED = plain('#2563a8')
 const STRETCHED = plain('#c0262d')
-const NEUTRAL = plain('#9aa3a8')
+const WEIGHT = plain('#6b5b4b')
 const CONCRETE: MaterialLook = { color: '#b4b8ba', pattern: 'concrete' }
 const STEEL: MaterialLook = { color: '#4b6478', pattern: 'metal' }
+const REBAR: MaterialLook = { color: '#8a4b2a', pattern: 'metal' }
 
 const v = (x: number, y: number, z: number): Vec3 => ({ x, y, z })
 const box = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number): BoxPrimitive => ({
@@ -184,83 +186,244 @@ function specimens(ground: number): OverlayItem[] {
   ]
 }
 
-/** Two beams made of fibres. The deflection is exaggerated, fibres are coloured by what happens to them. */
+/** Crack line: sideways steps as parts of its height, so that it looks torn and not drawn with a ruler. */
+const JAGGED = [0, 0.05, -0.04, 0.04, -0.03, 0.03, 0]
+
+/**
+ * Two equal beams on columns under equal weights, sagging exaggerated. Near: plain concrete at the moment it breaks.
+ * Far: reinforced, with thin bending cracks; part of its front is left out to show the cage.
+ */
 function bending(ground: (z: number) => number): OverlayItem[] {
-  const x0 = 3
-  const x1 = 11
-  const middle = (x0 + x1) / 2
-  const beam = (id: string, z0: number, steel: boolean): OverlayItem[] => {
-    const base = Math.max(ground(z0), ground(z0 + 1)) + 1.3
-    const sag = steel ? 0.4 : 0.6
-    const line = (x: number) => base - sag * (1 - ((x - middle) / ((x1 - x0) / 2)) ** 2)
-    const fibre = (level: number, row: number): Primitive => ({
-      type: 'tube',
-      radius: 0.085,
-      points: Array.from({ length: 17 }, (_, i) => {
-        const x = x0 + ((x1 - x0) * i) / 16
-        return v(x, line(x) + level * 0.17, z0 + row * 0.17)
-      }),
-    })
-    const rows = [0, 1, 2, 3]
-    const layer = (levels: number[]) => levels.flatMap((level) => rows.map((row) => fibre(level, row)))
-    const crack = (x: number, height: number, width: number): Primitive =>
-      box(x - width, line(x) - 0.1, z0 - 0.12, x + width, line(x) + height, z0 - 0.08)
-    const cracks = steel
-      ? [-1.6, -0.8, 0, 0.8, 1.6].map((d) => crack(middle + d, 0.18, 0.012))
-      : [crack(middle, 0.62, 0.035)]
+  const [x0, x1, middle] = [4.3, 9.7, 7]
+  const [height, depth, column] = [0.64, 0.5, 0.45]
+  const inner = x0 + column
+  const half = middle - inner
+
+  /** Columns, weight and arrows. `line` = underside of the beam. */
+  const around = (
+    id: string,
+    z0: number,
+    base: number,
+    line: (x: number) => number,
+    labels: boolean,
+  ): OverlayItem[] => {
+    const z = z0 + depth / 2
+    const top = line(middle - 0.35) + height
+    const face = z0 - 0.07
+    const along = (from: number, to: number, level: number) =>
+      [
+        v(middle + from, line(middle + from) + level, face),
+        v(middle + to, line(middle + to) + level, face),
+      ] as const
+    const pair = (
+      name: string,
+      look: MaterialLook,
+      from: number,
+      to: number,
+      level: number,
+      rise: number,
+      label: string,
+    ) =>
+      [-1, 1].map((side) => {
+        const [a, b] = along(side * from, side * to, level)
+        const named = labels && side > 0
+        return {
+          ...arrow(`${id}-${name}-${side}`, look, a, b, 0.07),
+          ...(named ? { label, labelAt: v(a.x + 0.3, a.y + rise, a.z), pointTo: a } : {}),
+        }
+      })
     return [
       {
-        id: `${id}-top`,
-        look: SQUEEZED,
-        geometry: layer([4, 5]),
-        ...(steel ? {} : { label: 'Верх сжат', labelAt: v(x0 + 1.6, line(x0 + 1.6) + 0.95, z0) }),
-      },
-      { id: `${id}-middle`, look: NEUTRAL, geometry: layer([2, 3]) },
-      {
-        id: `${id}-bottom`,
-        look: STRETCHED,
-        geometry: layer(steel ? [1] : [0, 1]),
-        ...(steel ? {} : { label: 'Низ растянут', labelAt: v(x1 - 1.6, line(x1 - 1.6) - 0.05, z0) }),
-      },
-      ...(steel
-        ? [
-            {
-              id: `${id}-steel`,
-              look: STEEL,
-              label: 'Со сталью: трещины тонкие',
-              labelAt: v(middle + 2, line(middle + 2), z0 - 0.1),
-              geometry: rows.map((row) => fibre(0, row)),
-            },
-          ]
-        : []),
-      {
-        id: `${id}-cracks`,
-        look: plain('#111827'),
-        geometry: cracks,
-        ...(steel ? {} : { label: 'Без стали: трещина снизу', labelAt: v(middle, line(middle), z0 - 0.1) }),
-      },
-      {
-        id: `${id}-supports`,
+        id: `${id}-columns`,
         look: CONCRETE,
-        geometry: [x0 + 0.15, x1 - 0.15].map((x) => ({
-          type: 'cylinder' as const,
-          from: v(x, ground(z0) - 0.2, z0 + 0.25),
-          to: v(x, base - 0.12, z0 + 0.25),
-          radius: 0.45,
-          radiusTo: 0.1,
-        })),
+        part: {
+          name: { ru: 'Колонна', en: 'Column' },
+          description:
+            'Держит конец балки и передаёт вес вниз. Сама колонна от этого груза в основном сжата.',
+          material: { id: 'ready-mix-concrete' },
+        },
+        geometry: [x0, x1 - column].map((x) => box(x, ground(z0) - 0.4, z0, x + column, base, z0 + depth)),
       },
-      arrow(
-        `${id}-load`,
-        LOAD,
-        v(middle, base + 2.1, z0 + 0.25),
-        v(middle, line(middle) + 1, z0 + 0.25),
-        0.2,
-        steel ? undefined : 'Груз',
-      ),
+      {
+        id: `${id}-weight`,
+        look: WEIGHT,
+        part: {
+          name: { ru: 'Груз', en: 'Load' },
+          description:
+            'Одинаковый на обеих балках. Он давит на середину, поэтому там балку гнёт сильнее всего.',
+          material: { text: 'Условный груз, вес не задан.' },
+        },
+        geometry: [box(middle - 0.35, top, z0 + 0.03, middle + 0.35, top + 0.5, z0 + depth - 0.03)],
+      },
+      arrow(`${id}-load`, LOAD, v(middle, top + 1.15, z), v(middle, top + 0.55, z), 0.12),
+      ...pair('squeezed', SQUEEZED, 1.5, 0.5, height - 0.07, 0.55, 'Верх сжат'),
+      ...pair('stretched', STRETCHED, 0.6, 1.6, -0.1, -0.4, 'Низ растянут'),
     ]
   }
-  return [...beam('plain', -2.5, false), ...beam('reinforced', 3.5, true)]
+
+  const plainBeam = (z0: number): OverlayItem[] => {
+    const base = ground(z0) + 1.2
+    const sag = 0.3
+    const line = (x: number) => base - sag * (1 - Math.abs(x - middle) / half)
+    const top = (x: number) => line(x) + height
+    // Two straight halves still touch at the top. Turned by sag / half, they part at the bottom by this much each.
+    const gap = (height * sag) / half
+    // The two edges step at different heights: the crack wanders instead of being a neat wedge.
+    const torn = (steps: number[]) => (x: number) =>
+      line(x) + height * steps[Math.round((1 - Math.abs(x - middle) / gap) * (steps.length - 1))]!
+    return [
+      {
+        id: 'plain-beam',
+        look: CONCRETE,
+        part: {
+          name: { ru: 'Балка без арматуры', en: 'Plain concrete beam' },
+          description:
+            'Показана в момент разрушения. Низ не выдержал растяжения, трещина пошла вверх, и держать половины вместе нечему.',
+          material: { id: 'ready-mix-concrete' },
+          facts: { Арматура: 'нет' },
+        },
+        label: 'Без арматуры',
+        labelAt: v(x0 + 0.5, top(x0 + 0.5) + 0.45, z0),
+        pointTo: v(x0 + 0.5, top(x0 + 0.5), z0),
+        geometry: [
+          gridSolid({ u0: x0, u1: middle - gap, v0: z0, v1: z0 + depth }, 1, 1, top, line),
+          gridSolid(
+            { u0: middle - gap, u1: middle, v0: z0, v1: z0 + depth },
+            7,
+            1,
+            top,
+            torn([0, 0.05, 0.3, 0.36, 0.42, 0.7, 0.76, 0.96]),
+          ),
+          gridSolid(
+            { u0: middle, u1: middle + gap, v0: z0, v1: z0 + depth },
+            7,
+            1,
+            top,
+            torn([0, 0.18, 0.22, 0.27, 0.55, 0.6, 0.86, 0.96]),
+          ),
+          gridSolid({ u0: middle + gap, u1: x1, v0: z0, v1: z0 + depth }, 1, 1, top, line),
+        ],
+      },
+      ...around('plain', z0, base, line, true),
+    ]
+  }
+
+  const reinforcedBeam = (z0: number): OverlayItem[] => {
+    const base = ground(z0) + 1.2
+    const sag = 0.16
+    const line = (x: number) => base - sag * (1 - ((x - middle) / half) ** 2)
+    const top = (x: number) => line(x) + height
+    const cut = { from: middle + 0.3, to: x1 - column - 0.25, depth: 0.16 }
+    const slab = (u0: number, u1: number, v0: number, v1: number) =>
+      gridSolid({ u0, u1, v0, v1 }, Math.ceil((u1 - u0) / 0.3), 1, top, line)
+    const bar = (level: number, z: number, radius: number): Primitive => ({
+      type: 'tube',
+      radius,
+      points: Array.from({ length: 25 }, (_, i) => {
+        const x = x0 + 0.05 + ((x1 - x0 - 0.1) * i) / 24
+        return v(x, line(x) + level, z)
+      }),
+    })
+    const [front, back] = [z0 + 0.08, z0 + depth - 0.08]
+    const stirrup = (x: number): Primitive => {
+      const [low, high] = [line(x) + 0.039, top(x) - 0.044]
+      const [near, far] = [front - 0.046, back + 0.046]
+      return {
+        type: 'tube',
+        radius: 0.011,
+        points: [v(x, low, near), v(x, high, near), v(x, high, far), v(x, low, far), v(x, low, near)],
+      }
+    }
+    /** Starts at the bottom edge, is widest there, closes below the squeezed top and leans towards the weight. */
+    const crack = (offset: number, tall: number): Primitive[] => {
+      const x = middle + offset
+      const z = x > cut.from && x < cut.to ? z0 + cut.depth : z0
+      const lean = -Math.sign(offset) * Math.max(0, Math.abs(offset) - 0.8) * 0.12
+      const last = JAGGED.length - 1
+      const point = (i: number) => {
+        const t = i / last
+        return v(x + lean * t * t + JAGGED[i]! * tall, line(x) + tall * t, z)
+      }
+      const radius = (i: number) => 0.003 + 0.013 * (1 - i / last)
+      return [
+        { type: 'cylinder', from: v(x, line(x), z), to: v(x, line(x), z0 + depth), radius: radius(0) },
+        ...JAGGED.slice(1).map((_, i): Primitive => ({
+          type: 'cylinder',
+          from: point(i),
+          to: point(i + 1),
+          radius: radius(i),
+          radiusTo: radius(i + 1),
+        })),
+      ]
+    }
+    return [
+      {
+        id: 'reinforced-beam',
+        look: CONCRETE,
+        part: {
+          name: { ru: 'Балка с арматурой', en: 'Reinforced concrete beam' },
+          description:
+            'Низ тоже растянут и трескается, но стержни проходят сквозь трещины и не дают им широко раскрыться. Балка прогнулась и держит груз.',
+          material: { id: 'ready-mix-concrete' },
+          facts: { 'На образце': 'справа спереди бетон не нарисован, чтобы была видна сталь' },
+        },
+        label: 'С арматурой',
+        labelAt: v(x1 - 0.5, top(x1 - 0.5) + 0.45, z0),
+        pointTo: v(x1 - 0.5, top(x1 - 0.5), z0),
+        geometry: [
+          slab(x0, x1, z0 + cut.depth, z0 + depth),
+          slab(x0, cut.from, z0, z0 + cut.depth),
+          slab(cut.to, x1, z0, z0 + cut.depth),
+        ],
+      },
+      {
+        id: 'reinforced-bars',
+        look: REBAR,
+        part: {
+          name: { ru: 'Рабочая арматура', en: 'Main reinforcement' },
+          description:
+            'Стальные стержни у нижней грани, там, где балка растянута. В месте трещины растяжение несут они, а не бетон.',
+          material: { id: 'rebar-b500' },
+        },
+        label: 'Сталь внизу',
+        labelAt: v(x1 + 0.35, line(cut.to) - 0.55, front),
+        pointTo: v(cut.to - 0.08, line(cut.to - 0.08) + 0.085, front),
+        geometry: [front, z0 + depth / 2, back].map((z) => bar(0.085, z, 0.034)),
+      },
+      {
+        id: 'reinforced-cage',
+        look: REBAR,
+        part: {
+          name: { ru: 'Хомуты и верхние стержни', en: 'Stirrups and top bars' },
+          description:
+            'Хомуты охватывают стержни и сдерживают косые трещины у опор. Тонкие стержни сверху — часть того же каркаса.',
+          material: { id: 'rebar-b500' },
+        },
+        geometry: [
+          ...[front, back].map((z) => bar(height - 0.07, z, 0.014)),
+          ...Array.from({ length: 18 }, (_, i) => stirrup(x0 + 0.15 + i * 0.3)),
+        ],
+      },
+      {
+        id: 'reinforced-cracks',
+        look: plain('#1f2428'),
+        label: 'Тонкие трещины',
+        labelAt: v(middle - 1.75, top(middle - 1.75) + 0.45, z0),
+        pointTo: v(middle - 1.11, line(middle - 1.11) + 0.32, z0),
+        geometry: [
+          [-1.75, 0.2],
+          [-1.15, 0.31],
+          [-0.6, 0.4],
+          [0.02, 0.43],
+          [0.62, 0.39],
+          [1.2, 0.32],
+          [1.78, 0.2],
+        ].flatMap(([offset, tall]) => crack(offset!, tall!)),
+      },
+      ...around('reinforced', z0, base, line, false),
+    ]
+  }
+  return [...plainBeam(-1.4), ...reinforcedBeam(3)]
 }
 
 function heat({ model, environment }: SceneContext): OverlayItem[] {
