@@ -103,5 +103,42 @@
       "Утеплитель под ковром прерывает путь тока, если заранее не положить проводящий слой"
     ],
     "access": "full"
+  },
+  {
+    "id": "jlc-mortar-bed",
+    "title": "Mortar Bed Shower Floors",
+    "url": "https://www.jlconline.com/how-to/interiors/mortar-bed-shower-floors_o",
+    "publisher": "JLC (Journal of Light Construction)",
+    "region": "США",
+    "checkedAt": "2027-01-02",
+    "supports": ["Рейки по периметру пола душа служат направляющими для укладки раствора с уклоном к трапу"],
+    "access": "full"
+  },
+  {
+    "id": "kingspan-flat-roof",
+    "title": "Flat Roof Constructions",
+    "url": "https://www.insulation.kingspan.com/gb/en/knowledge-articles/flat-roof-constructions",
+    "publisher": "Kingspan Insulation",
+    "region": "Великобритания",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "Уклон создают клиновидным утеплителем вместо стяжки или деревянных клиньев",
+      "Клиновидный утеплитель намного легче стяжки и меньше нагружает конструкцию"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "lrwa-falls",
+    "title": "Guidance Note No 7. Specifier Guidance for Flat Roof Falls",
+    "url": "https://www.lrwa.org.uk/wp-content/uploads/2024/02/Guidance-Note-No-7-v2-05.2020.pdf",
+    "publisher": "Liquid Roofing and Waterproofing Association (LRWA)",
+    "region": "Великобритания",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "Уклон обычно делают в самом основании или клиновидным утеплителем",
+      "Слой воды 1 мм на 1 м² весит 1 кг",
+      "Стоячая вода увеличивает нагрузку и вызывает дальнейший прогиб"
+    ],
+    "access": "full"
   }
 ]
