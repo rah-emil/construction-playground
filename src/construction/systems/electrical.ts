@@ -47,13 +47,21 @@ const PITCH = 0.0115
 
 const socketHeight = (room: Room) => (room.wet ? 1.2 : SOCKET_Y)
 
-function roomDevices(ctx: BuildContext, room: Room): { sockets: Spot[]; control: Spot | null } {
+function roomDevices(
+  ctx: BuildContext,
+  room: Room,
+  meterX: number,
+): { sockets: Spot[]; control: Spot | null } {
   const count = SOCKETS[room.id as RoomId]
   // The wall with the board stays free: a socket there would send its cable across the lines to all rooms.
+  // On the north wall the sockets keep clear of the supply and inverter cables that go out to the meter.
   const sockets =
     room.id === 'technical'
-      ? wallSpots(ctx, room, count + 2)
-          .filter((spot) => spot.side.side !== 'east')
+      ? wallSpots(ctx, room, count + 4)
+          .filter(
+            ({ side, u }) =>
+              side.side !== 'east' && !(side.side === 'north' && Math.abs(u - meterX - 0.05) < 0.12),
+          )
           .slice(0, count)
       : wallSpots(ctx, room, count)
   return { sockets, control: switchSpot(ctx, room) }
@@ -109,7 +117,7 @@ export function buildElectrical(ctx: BuildContext, layout: HouseLayout, terrain:
     return { start, line: tube([top, { ...top, y }, lane, { ...lane, z: start.z }, start], R) }
   }
   for (const room of plan.rooms) {
-    const { sockets, control } = roomDevices(ctx, room)
+    const { sockets, control } = roomDevices(ctx, room, layout.technical.meterX)
     const cx = besideColumns(
       ctx,
       Math.min(Math.max((room.x0 + room.x1) / 2, corridor.x0 + 0.4), corridor.x1 - 0.3),
