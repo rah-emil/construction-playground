@@ -104,6 +104,21 @@ describe.each(houses)('power supply of the %s house', (_name, params) => {
       const middle = { x: b.x, y: (a.y + b.y) / 2, z: (a.z + b.z) / 2 }
       expect(ground.at(middle.x, middle.z) - middle.y).toBeCloseTo(0.75, 2)
     }
+    // It ends in the meter cabinet and passes beside the box after the meter.
+    const end = duct.points.at(-1)!
+    const holds = (id: string) =>
+      site.elements
+        .find((e) => e.id === id)!
+        .geometry.some(
+          (b) =>
+            b.type === 'box' &&
+            Math.abs(end.x - b.center.x) < b.size.x / 2 &&
+            Math.abs(end.y - b.center.y) < b.size.y / 2,
+        )
+    expect(holds('power.meter')).toBe(true)
+    const [box] = site.elements.find((e) => e.id === 'power.breaker')!.geometry
+    if (box?.type !== 'box') throw new Error('The breaker stands in a box')
+    expect(Math.abs(end.x - box.center.x) - duct.radius).toBeGreaterThan(box.size.x / 2)
     const water = site.elements.find((e) => e.id === 'water.connection')!.geometry[0]!
     if (water.type !== 'tube') throw new Error('The water pipe is a tube')
     const gap = Math.min(...water.points.map((p) => p.x)) - duct.points[0]!.x
@@ -202,10 +217,12 @@ describe.each(houses)('distribution board of the %s house', (_name, params) => {
           ),
         )
     const supply = tubes('cable.supply').flatMap(runs)
-    const touching = solar
-      .flatMap(runs)
-      .filter((a) => supply.some((b) => a.every(([lo, hi], k) => lo < b[k]![1] && hi > b[k]![0])))
-    expect(touching).toEqual([])
+    const clash = (a: ReturnType<typeof runs>, b: ReturnType<typeof runs>) =>
+      a.filter((one) => b.some((two) => one.every(([lo, hi], k) => lo < two[k]![1] && hi > two[k]![0])))
+    const technical = tubes('cable.technical').flatMap(runs)
+    expect(clash(supply, technical)).toEqual([])
+    expect(clash(solar.flatMap(runs), technical)).toEqual([])
+    expect(clash(solar.flatMap(runs), supply)).toEqual([])
 
     const [body] = boxes('solar.inverter')
     const through = model.elements

@@ -201,8 +201,8 @@ function powerWays(model: BuildingModel, ground: ReturnType<typeof finishedGroun
   const { line, cable, pole, mast, meter, board } = supplyPoints(model)
   const x = meter.x
   const z = meter.z + 0.1
-  // 60 cm clear of the water pipe, as EAC asks.
-  const duct = x - 0.15
+  // 60 cm clear of the water pipe, as EAC asks; past the box of the main breaker, up into the meter cabinet.
+  const duct = x - 0.21
   const surface = (at: number) => ground.at(duct, at)
   // Straight pieces between the folds of the ground keep the depth of the trench everywhere.
   const stops = [pole.z, ...ground.folds.filter((fold) => fold > z && fold < pole.z).sort((a, b) => b - a), z]
@@ -227,7 +227,7 @@ function powerWays(model: BuildingModel, ground: ReturnType<typeof finishedGroun
       id: 'under',
       label: 'Подземный: труба на глубине 75 см',
       labelAt: v(duct, surface(along(0.55)) - 0.75, along(0.55)),
-      geometry: [run([...follow(0.75), v(duct, meter.y - 0.1, z)], 0.055)],
+      geometry: [run([...follow(0.75), v(duct, meter.y + 0.12, z)], 0.028)],
       look: BURIED,
     },
     {
