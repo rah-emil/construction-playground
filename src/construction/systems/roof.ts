@@ -11,7 +11,8 @@ import { masonry, WALL_BLOCK } from './walls'
 const FALL = 0.015
 const VAPOUR = 0.004
 const GRAVEL = 0.05
-const COPING = 0.04
+/** Thickness of the parapet cap, m. */
+export const COPING = 0.04
 
 export interface RoofSurfaces {
   /** Inside the parapets. */

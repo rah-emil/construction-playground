@@ -4,10 +4,10 @@ import type { BuildContext } from '../context'
 import { rect } from '../elements/rects'
 import { box, cyl, gridSolid, runLength, slab, tube, v3 } from '../elements/shapes'
 import { equipment, material, pair, work } from '../elements/takeoff'
-import { facingBox, facingPoint, roomById, roomSides } from '../plan'
+import { roomById } from '../plan'
 import type { HouseLayout } from './layout'
 import { METER_CABINET, SUPPLY_BOX } from './power-supply'
-import type { RoofSurfaces } from './roof'
+import { COPING, type RoofSurfaces } from './roof'
 
 const PV = {
   width: 1.72,
@@ -24,7 +24,7 @@ const CONTACTOR = { y0: 0.74, y1: 0.82, depth: 0.04 } as const
 const COLLECTOR = { width: 1, length: 2, tilt: 40, thickness: 0.08, clear: 0.2 } as const
 
 export function buildSolar(ctx: BuildContext, layout: HouseLayout, roof: RoofSurfaces): void {
-  const { add, plan, params, facade } = ctx
+  const { add, plan, params, facade, levels } = ctx
   const L = plan.length
   // Upstands cross the waterproofing: they start on the screed and end above the gravel.
   const supports: Primitive[] = []
@@ -227,13 +227,20 @@ export function buildSolar(ctx: BuildContext, layout: HouseLayout, roof: RoofSur
       Наклон: `${PV.tilt}° (учебное значение)`,
     },
   })
-  const wall = roomSides(plan, tech).find((s) => s.side === 'east')!
-  // The inverter hangs beside the board, above its own cable to the meter.
-  const u = layout.technical.panelZ + 0.48
-  const inverter = { y0: 1.5, y1: 1.95 }
-  const dcSwitch = { y0: 2.06, y1: 2.18 }
-  const acSwitch = { y0: 1.28, y1: 1.4 }
-  const at = (y: number) => facingPoint(wall, u, y, 0.09)
+  // The inverter hangs outside on the north wall, beside the meter and clear of its cabinet: in the shade at
+  // noon all year, with air around it and a short cable to the breaker of the modules.
+  const { meterX } = layout.technical
+  const face = plan.width + facade.total
+  const u = meterX + METER_CABINET.half + 0.37
+  // Low enough to reach both switches from the ground, and under the deck of the scaffold.
+  const inverter = { y0: 1, y1: 1.43 }
+  const dcSwitch = { y0: 1.53, y1: 1.65 }
+  const acSwitch = { y0: 0.83, y1: 0.93 }
+  /** The cables run along the outside of the wall, clear of the cap of the parapet. */
+  const cableZ = face + 0.06
+  const at = (y: number) => v3(u, y, cableZ)
+  const onWall = (half: number, y0: number, y1: number, d0: number, d1: number) =>
+    box(u - half, y0, face + d0, u + half, y1, face + d1)
   add({
     id: 'solar.inverter',
     kind: 'device',
@@ -243,10 +250,10 @@ export function buildSolar(ctx: BuildContext, layout: HouseLayout, roof: RoofSur
     material: 'pv-inverter',
     look: { color: '#f1f3f4', pattern: 'plain' },
     description:
-      'Делает из постоянного тока панелей обычный ток розетки. Сверху в него входит кабель с крыши, снизу выходит кабель к счётчику. При отключении сети он сам останавливается, чтобы не ударить током ремонтников.',
+      'Делает из постоянного тока панелей обычный ток розетки. Сверху в него входит кабель с крыши, снизу выходит кабель к счётчику. При отключении сети он сам останавливается, чтобы не ударить током ремонтников. В доме без солнечных панелей такого прибора нет.',
     geometry: [
-      facingBox(wall, u - 0.17, u + 0.17, inverter.y0, inverter.y1, 0.02, 0.17),
-      facingBox(wall, u - 0.06, u + 0.06, 1.76, 1.84, 0.17, 0.174),
+      onWall(0.17, inverter.y0, inverter.y1, 0.02, 0.17),
+      onWall(0.06, inverter.y0 + 0.26, inverter.y0 + 0.34, 0.17, 0.174),
     ],
     addedBy: 'solar.pv',
     takeoff: pair('pv-inverter', 'work-device', 1, 'количество', { Количество: [1, 'шт'] }),
@@ -261,7 +268,7 @@ export function buildSolar(ctx: BuildContext, layout: HouseLayout, roof: RoofSur
     look: { color: '#2fb344', pattern: 'plain' },
     description:
       'По нему видно, работает ли инвертор. Цвет и мигание у каждой модели свои: таблица есть в её инструкции.',
-    geometry: [facingBox(wall, u - 0.05, u + 0.05, 1.67, 1.69, 0.17, 0.176)],
+    geometry: [onWall(0.05, inverter.y0 + 0.17, inverter.y0 + 0.19, 0.17, 0.176)],
     addedBy: 'solar.pv',
     facts: noLine,
   })
@@ -275,25 +282,18 @@ export function buildSolar(ctx: BuildContext, layout: HouseLayout, roof: RoofSur
     description:
       'Верхний отключает постоянный ток с крыши, нижний переменный ток к счётчику. Перед снятием инвертора электрик отключает обе стороны. Кабель с крыши до верхнего выключателя днём всё равно под напряжением.',
     geometry: [dcSwitch, acSwitch].flatMap(({ y0, y1 }) => [
-      facingBox(wall, u - 0.05, u + 0.05, y0, y1, 0.02, 0.12),
-      facingBox(wall, u - 0.012, u + 0.012, y0 + 0.03, y1 - 0.03, 0.12, 0.135),
+      onWall(0.05, y0, y1, 0.005, 0.12),
+      onWall(0.012, y0 + 0.03, y1 - 0.03, 0.12, 0.135),
     ]),
     addedBy: 'solar.pv',
     facts: noLine,
   })
-  const { meterX } = layout.technical
-  // Along the walls, below the supply cable.
-  const wallZ = tech.z1 - 0.03
-  const face = plan.width + facade.total
   const acX = meterX + 0.1
-  // Into the box at the contactor, which comes before the breaker.
+  // Along the wall below the cabinet and into the box at the contactor, which comes before the breaker.
   const acY = CONTACTOR.y0 + 0.04
   const ac = [
     tube([at(inverter.y0), at(acSwitch.y1)], 0.008),
-    tube(
-      [at(acSwitch.y0), at(acY), { ...at(acY), z: wallZ }, v3(acX, acY, wallZ), v3(acX, acY, face)],
-      0.008,
-    ),
+    tube([at(acSwitch.y0), at(acY), v3(acX, acY, cableZ)], 0.008),
   ]
   const acLength = runLength(ac)
   add({
@@ -304,7 +304,7 @@ export function buildSolar(ctx: BuildContext, layout: HouseLayout, roof: RoofSur
     en: 'Inverter AC cable',
     material: 'copper-cable',
     description:
-      'Несёт переменный ток от инвертора к счётчику, через контактор и автомат панелей. Там он встречается с током сети, и в щит дома приходит уже общий ток.',
+      'Несёт переменный ток от инвертора к счётчику, через контактор и автомат панелей. Там он встречается с током сети, и в щит дома приходит уже общий ток. Пока коробок у счётчика нет, свободный конец ждёт подключения.',
     geometry: ac,
     addedBy: 'solar.pv',
     takeoff: [
@@ -387,20 +387,30 @@ export function buildSolar(ctx: BuildContext, layout: HouseLayout, roof: RoofSur
     addedBy: 'ug.connections',
     facts: { ...noLine, Чей: 'хозяина дома', Место: 'в коробке у счётчика; вид и размер учебные' },
   })
-  const end = at(dcSwitch.y1)
   const zs = 0.6
-  const yr = Math.max(roof.top(end.x, zs), roof.top(end.x, u)) + 0.08
-  // Between the west edge of the modules and the drain, then to the shaft above the technical room.
+  // Under the tank, between its feet, then over the parapet: the roof is not drilled.
+  const north = plan.width - 0.4
+  const x = cx + 1.05
+  const yr = Math.max(roof.top(x, zs), roof.top(x, north), roof.top(u, north)) + 0.08
+  const over = levels.parapetTop + COPING + 0.02
+  const inner = plan.width - 0.26
+  // Between the west edge of the modules and the drain.
   const west = Math.max(0.35, x0 - 0.3)
   const roofCable = tube(
     [
+      // Starts under the first module.
+      v3(x0 + 0.1, yr + 0.1, 0.86),
       v3(x0 + 0.1, yr + 0.1, zs),
       v3(x0 + 0.1, yr, zs),
       v3(west, yr, zs),
       v3(west, yr, cz - 0.3),
-      v3(end.x, yr, cz - 0.3),
-      v3(end.x, yr, u),
-      end,
+      v3(x, yr, cz - 0.3),
+      v3(x, yr, north),
+      v3(u, yr, north),
+      v3(u, yr, inner),
+      v3(u, over, inner),
+      v3(u, over, cableZ),
+      at(dcSwitch.y1),
     ],
     0.012,
   )
@@ -414,7 +424,7 @@ export function buildSolar(ctx: BuildContext, layout: HouseLayout, roof: RoofSur
     en: 'PV cable',
     material: 'copper-cable',
     description:
-      'Линия постоянного тока от крыши до инвертора. Пока светит солнце, она под напряжением, поэтому у неё есть свой выключатель.',
+      'Линия постоянного тока от крыши до инвертора. Идёт через парапет и вниз по стене. Пока светит солнце, она под напряжением, поэтому у неё есть свой выключатель.',
     geometry: cables,
     addedBy: 'solar.pv',
     takeoff: [

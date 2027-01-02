@@ -171,7 +171,7 @@ export const overlays: StageOverlays = ({ model }) => {
   }
 
   const supports = boxes('solar.supports')[0] ?? v(1.2, roofY, 7)
-  const inverter = boxes('solar.inverter')[0] ?? v(2.2, 2.2, 8.6)
+  const inverter = boxes('solar.inverter')[0]
   const panel = boxes('electrical.panel')[0] ?? v(2.2, 1.6, 8.6)
   // The cable of the inverter ends at the box beside the meter, outside on the north wall.
   const joint =
@@ -184,7 +184,7 @@ export const overlays: StageOverlays = ({ model }) => {
     const [receiver] = boxes('solar.receiver')
     const [contactor] = boxes('solar.contactor')
     const breaker = boxes('power.breaker')[1]
-    if (!receiver || !contactor || !breaker)
+    if (!receiver || !contactor || !breaker || !inverter)
       return [note('no-pv', 'В доме без панелей приёмника и контактора нет', v(1, 1.8, W + 0.3))]
     const near = Math.max(receiver.z, contactor.z, breaker.z) + 0.04
     const aside = (id: string, label: string, from: Vec3, x: number, y: number): OverlayItem => {
@@ -195,17 +195,40 @@ export const overlays: StageOverlays = ({ model }) => {
       {
         id: 'command',
         arrow: {
-          from: v(receiver.x + 0.36, receiver.y + 0.3, near),
-          to: v(receiver.x + 0.05, receiver.y + 0.05, near),
+          from: v(receiver.x + 0.1, receiver.y + 0.5, near),
+          to: v(receiver.x + 0.02, receiver.y + 0.09, near),
           flow: true,
           width: 0.025,
         },
         look: HOT,
       },
-      note('command-label', '1. Команда', v(receiver.x + 0.36, receiver.y + 0.33, near)),
-      aside('receiver', '2. Приёмник', receiver, 0.4, -0.14),
+      note('command-label', '1. Команда', v(receiver.x + 0.1, receiver.y + 0.53, near)),
+      aside('receiver', '2. Приёмник', receiver, 0.18, -0.46),
       aside('contactor', '3. Контактор: выкл.', contactor, 0.3, -0.34),
+      note('inverter', 'Инвертор', v(inverter.x + 0.34, inverter.y + 0.12, near)),
       aside('house', 'Дом: вкл.', breaker, -0.32, -0.24),
+    ]
+  }
+  function energy(): OverlayItem[] {
+    const board = [
+      note('board', 'Щит', v(panel.x, panel.y - 0.25, panel.z)),
+      flow('house', v(panel.x + 0.3, 1.5, panel.z - 0.4), v(8, 1.5, 5.5), POWER, 'Сначала в дом'),
+    ]
+    const [street, meter] = [v(joint.x, 0.9, joint.z + 4), v(joint.x, 0.9, joint.z + 0.3)]
+    const grid = look('#2f6fb0')
+    if (!inverter) return [...board, flow('grid', street, meter, grid, 'Панелей нет: весь ток из сети')]
+    // Over the parapet and down the wall, as the cable goes.
+    const edge = Math.max(
+      ...parts('solar.pv-cable').flatMap((p) => (p.type === 'tube' ? p.points.map((q) => q.y) : [])),
+    )
+    const front = inverter.z + 0.15
+    return [
+      flow('dc', v(2.9, edge + 0.2, 1.6), v(inverter.x, edge + 0.2, front), SUN, 'Постоянный ток'),
+      flow('dc-down', v(inverter.x, edge + 0.1, front), v(inverter.x, inverter.y + 0.5, front), SUN),
+      note('inverter', 'Инвертор', inverter),
+      note('joint', 'Здесь солнце встречает сеть', joint),
+      ...board,
+      flow('grid', meter, street, grid, 'Излишек в сеть'),
     ]
   }
   const rows = parts('solar.pv')
@@ -261,20 +284,7 @@ export const overlays: StageOverlays = ({ model }) => {
     {
       id: 'energy',
       title: 'Путь электричества',
-      items: [
-        flow('dc', v(2.9, roofY, 1.6), v(inverter.x + 0.2, 2.7, inverter.z - 0.3), SUN, 'Постоянный ток'),
-        note('inverter', 'Инвертор', inverter),
-        note('joint', 'Здесь солнце встречает сеть', joint),
-        note('board', 'Щит', v(panel.x, panel.y - 0.25, panel.z)),
-        flow('house', v(panel.x + 0.3, 1.5, panel.z - 0.4), v(8, 1.5, 5.5), POWER, 'Сначала в дом'),
-        flow(
-          'grid',
-          v(joint.x, 0.9, joint.z + 0.3),
-          v(joint.x, 0.9, joint.z + 4),
-          look('#2f6fb0'),
-          'Излишек в сеть',
-        ),
-      ],
+      items: energy(),
     },
     { id: 'cut-off', title: 'EAC отключила панели', items: cutOff() },
     { id: 'day', title: 'Один июньский день', items: dayScheme() },
