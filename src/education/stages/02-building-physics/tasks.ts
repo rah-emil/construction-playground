@@ -21,8 +21,8 @@ const MARGIN = 3
 /** Ends of the sliders. The hint must know them: it may not send the learner past the end. */
 const MAX_THICKNESS = 15
 const MIN_HUMIDITY = 40
-/** Upper end of the indoor humidity the EPA advises, %. */
-const COMMON_HUMIDITY = 60
+/** Indoor humidity should stay below this, %: advice of the EPA. */
+const DAMP = 60
 
 const degrees = (value: number) => `${formatNumber(value, 1)} °C`
 
@@ -40,22 +40,31 @@ function cornerFeedback(state: {
   if (surface >= needed) {
     if (u > U_GOAL)
       return `Угол сухой, но стена теряет много тепла: U = ${formatNumber(u, 2)}, а нужно не больше ${formatNumber(U_GOAL, 1)}. Добавьте утеплителя.`
-    return humidity > COMMON_HUMIDITY
-      ? `Цель достигнута: колонна теплее точки росы с запасом. Но ${humidity} % — много для жилой комнаты, обычно советуют держать ниже ${COMMON_HUMIDITY} %. Уменьшите влажность, и запас вырастет.`
-      : 'Готово. Колонна теплее точки росы с запасом, и стена держит тепло. Попробуйте поднять влажность до 85 %: та же стена перестанет проходить, и никакой утеплитель это не исправит.'
+    return humidity >= DAMP
+      ? `Колонна теплее точки росы с запасом, и стена держит тепло. Но ${humidity} % — всё ещё многовато: дома советуют держать ниже ${DAMP} %. Уменьшите влажность, и запас вырастет.`
+      : 'Колонна теплее точки росы с запасом, и стена держит тепло. Попробуйте поднять влажность до 85 %: та же стена перестанет проходить, и никакой утеплитель это не исправит.'
   }
   const now =
     surface < dew
       ? 'Колонна холоднее точки росы, на ней оседает вода.'
-      : 'Пока сухо, но запас мал: стоит вскипятить чайник, и капли появятся.'
+      : 'Пока сухо, но запас мал: если в комнате станет влажнее, могут появиться капли.'
   const goal = `Точка росы ${degrees(dew)}, с запасом в ${MARGIN} градуса колонне нужно ${degrees(needed)}`
-  const drier = `Уменьшите влажность, начните с ${COMMON_HUMIDITY} %. В жизни для этого включают вытяжку и проветривают, когда на улице суше.`
-  if (needed >= INDOOR.temperature)
-    return `${now} Причина во влажности: при ${humidity} % одним утеплителем не обойтись, хоть 15 см, хоть метр. ${goal}, а в самой комнате только ${INDOOR.temperature} °C. Стена не станет теплее комнаты. ${drier}`
+  /** Two equal rounded numbers would look like a reached goal. */
+  const isShort = (value: number) => degrees(value) !== degrees(needed)
+  const dryingIsEnough = u <= U_GOAL && surface >= dewPoint(INDOOR.temperature, MIN_HUMIDITY) + MARGIN
+  const drier = `Уменьшите влажность, начните с ${DAMP - 5} %${dryingIsEnough ? '' : ', и добавьте утеплителя'}. В жизни влажность снижают вытяжкой и проветриванием, когда на улице суше.`
+  if (needed >= INDOOR.temperature) {
+    const cause = dryingIsEnough
+      ? 'Причина во влажности'
+      : 'Мешают сразу две вещи: стена холодная, а воздух слишком влажный'
+    return `${now} ${cause}. При ${humidity} % одним утеплителем не обойтись, хоть ${MAX_THICKNESS} см, хоть метр. ${goal}, а в самой комнате только ${INDOOR.temperature} °C. Стена не станет теплее комнаты. ${drier}`
+  }
   if (warmest < needed)
-    return `${now} ${goal}. Даже ${MAX_THICKNESS} см утеплителя, конец ползунка, дадут только ${degrees(warmest)}. ${drier}`
-  const humidityHelps = u <= U_GOAL && surface >= dewPoint(INDOOR.temperature, MIN_HUMIDITY) + MARGIN
-  return `${now} ${goal}, а сейчас на ней ${degrees(surface)}. Добавьте утеплителя${humidityHelps ? ' или уменьшите влажность' : ': одной влажностью тут не обойтись'}.`
+    return `${now} ${goal}. Даже ${MAX_THICKNESS} см утеплителя, конец ползунка, ${isShort(warmest) ? `дадут только ${degrees(warmest)}` : 'чуть-чуть не хватит'}. ${drier}`
+  const gap = isShort(surface)
+    ? `, а сейчас на ней ${degrees(surface)}`
+    : '. Не хватает меньше десятой доли градуса'
+  return `${now} ${goal}${gap}. Добавьте утеплителя${dryingIsEnough ? ' или уменьшите влажность' : ': одной влажностью тут не обойтись'}.`
 }
 
 export const tasks: StageTask[] = [
@@ -74,7 +83,7 @@ export const tasks: StageTask[] = [
         max: MAX_THICKNESS,
         step: 1,
         initial: 0,
-        hint: `В этом задании не больше ${MAX_THICKNESS} см. Предел один при любой влажности.`,
+        hint: `Ползунок кончается на ${MAX_THICKNESS} см. Это граница задания, а не правило стройки. От влажности она не зависит.`,
       },
       {
         id: 'humidity',
@@ -84,7 +93,7 @@ export const tasks: StageTask[] = [
         max: 85,
         step: 5,
         initial: 75,
-        hint: `Дома советуют держать ниже ${COMMON_HUMIDITY} %. После душа бывает больше: это не страшно, если комнату сразу проветрить и всё быстро высохнет.`,
+        hint: `В США советуют держать дома ниже ${DAMP} %, это не норма Кипра. После душа бывает больше: это не страшно, если комнату сразу проветрить и всё быстро высохнет.`,
       },
       { id: 'outside', label: 'На улице', unit: '°C', min: -10, max: 10, step: 1, initial: 3 },
     ],

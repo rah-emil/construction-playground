@@ -51,9 +51,10 @@ const text = computed(() => `${formatNumber(shown.value, digits.value)} ${unitLa
       :step="step"
       :value="shown"
       :aria-valuetext="text"
+      :aria-describedby="hint ? `${id}-hint` : undefined"
       @input="onInput"
       @change="flush"
     />
-    <p v-if="hint" class="text-xs text-ink-3">{{ hint }}</p>
+    <p v-if="hint" :id="`${id}-hint`" class="text-xs text-ink-3">{{ hint }}</p>
   </div>
 </template>

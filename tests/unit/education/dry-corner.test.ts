@@ -35,35 +35,46 @@ it('says that the slider has ended when more insulation would be needed', () => 
 })
 
 it('warns about damp air also when the goal is reached', () => {
-  expect(run(9, 75, 3).feedback).toContain('много для жилой комнаты')
-  expect(run(9, 60, 3).feedback).toContain('Готово')
+  expect(run(9, 75, 3).feedback).toContain('всё ещё многовато')
+  expect(run(9, 60, 3).feedback).toContain('всё ещё многовато')
+  expect(run(9, 55, 3).feedback).toContain('Попробуйте поднять влажность')
 })
 
-it.each(['hollow-clay', 'aac', 'concrete-block'] as const)('never gives dead-end advice: %s', (wallBlock) => {
-  const context = contextOf({ wallBlock })
+it('names both causes when the wall is bare and the air is damp', () => {
+  const { feedback } = run(0, 85, 3)
+  expect(feedback).toContain('сразу две вещи')
+  expect(feedback).toContain('и добавьте утеплителя')
+})
+
+const houses = (['hollow-clay', 'aac', 'concrete-block'] as const).flatMap((wallBlock) =>
+  (['eps', 'xps', 'mineral-wool'] as const).map((wallInsulation) => ({ wallBlock, wallInsulation })),
+)
+it.each(houses)('never gives dead-end advice: $wallBlock, $wallInsulation', (params) => {
+  const context = contextOf(params)
   const range = (id: string) => {
     const { min, max, step } = controls.find((control) => control.id === id)!
     return Array.from({ length: (max - min) / step + 1 }, (_, index) => min + index * step)
   }
-  for (const outside of range('outside'))
+  for (const outside of range('outside')) {
+    const solves = (thickness: number, humidity: number) => run(thickness, humidity, outside, context).solved
     for (const humidity of range('humidity'))
       for (const thickness of range('thickness')) {
         const where = `${thickness} cm, ${humidity} %, ${outside} °C`
         const { solved, feedback } = run(thickness, humidity, outside, context)
         if (solved) continue
-        const more = range('thickness').some(
-          (value) => value > thickness && run(value, humidity, outside, context).solved,
-        )
-        const drier = range('humidity').some(
-          (value) => value < humidity && run(thickness, value, outside, context).solved,
-        )
+        const more = range('thickness').some((value) => value > thickness && solves(value, humidity))
+        const drier = range('humidity').some((value) => value < humidity && solves(thickness, value))
+        expect(feedback, where).toMatch(/Добавьте утеплителя|Уменьшите влажность/)
         if (feedback.includes('Добавьте утеплителя')) expect(more, where).toBe(true)
         if (feedback.includes('или уменьшите влажность')) expect(drier, where).toBe(true)
         if (feedback.includes('Уменьшите влажность')) {
           expect(more, where).toBe(false)
-          expect(run(15, 60, outside, context).solved, where).toBe(true)
-          expect(humidity, where).toBeGreaterThan(60)
+          expect(feedback.includes('и добавьте утеплителя'), where).toBe(!drier)
+          expect(solves(15, 55), where).toBe(true)
         }
-        expect(feedback).toMatch(/Добавьте утеплителя|Уменьшите влажность/)
+        if (feedback.includes('Причина во влажности')) expect(drier, where).toBe(true)
+        const [, needed, got] = feedback.match(/нужно ([\d,]+) °C.*(?:на ней|дадут только) ([\d,]+) °C/) ?? []
+        if (got) expect(got, where).not.toBe(needed)
       }
+  }
 })
