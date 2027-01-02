@@ -392,5 +392,34 @@
       "Обязанности частного заказчика по безопасности обычно переходят подрядчику или проектировщику (правила Великобритании)"
     ],
     "access": "full"
+  },
+  {
+    "id": "iet-consumer-units",
+    "title": "Consumer units",
+    "url": "https://electrical.theiet.org/courses-resources-career/free-resources/consumer-guidance/consumer-units/",
+    "publisher": "IET (Institution of Engineering and Technology)",
+    "region": "Великобритания",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "Главный выключатель служит только для отключения и электрической защиты не даёт",
+      "У каждой конечной линии свой автомат: плита, душ, розетки, свет",
+      "УЗО защищают людей от удара током"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "iet-renewables-overview",
+    "title": "Renewable sources of electricity: a brief overview (Wiring Matters, 2011)",
+    "url": "https://electrical.theiet.org/media/1552/renewable-sources-of-electricity-a-brief-overview.pdf",
+    "publisher": "IET (Institution of Engineering and Technology)",
+    "region": "Великобритания; 17-е издание BS 7671",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "Источник предпочтительно подключать отдельной линией до защитных аппаратов конечных линий",
+      "Инвертор должен отключаться и со стороны постоянного, и со стороны переменного тока",
+      "Оборудование на стороне постоянного тока считают находящимся под напряжением, даже если переменный ток отключён",
+      "При пропаже сети инвертор должен отключиться от неё"
+    ],
+    "access": "full"
   }
 ]
