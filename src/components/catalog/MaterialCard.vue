@@ -8,8 +8,10 @@ import {
   PRODUCTS,
   SHOP,
   SUPPLIERS,
+  explainProperty,
   getMaterial,
   getPrice,
+  propertiesOf,
   shopPricesOf,
   type MaterialId,
 } from '@/catalog'
@@ -26,12 +28,12 @@ import StageLinks from './StageLinks.vue'
 const props = defineProps<{ material: Material }>()
 const project = useProjectStore()
 
-const properties = computed(() => {
-  const { density, thermalConductivity, strength, fireReaction, otherProperties = [] } = props.material
-  return [density, thermalConductivity, strength, fireReaction, ...otherProperties].filter(
-    (item) => item !== undefined,
-  )
-})
+const properties = computed(() =>
+  propertiesOf(props.material).map((property) => ({
+    ...property,
+    explanation: explainProperty(props.material.id, property),
+  })),
+)
 const photos = computed(() => MATERIAL_PHOTOS[props.material.id as MaterialId])
 const price = computed(() => getPrice(props.material.id))
 const shopPrices = computed(() => shopPricesOf(props.material.id))
@@ -90,25 +92,42 @@ const sourceName = (id: string) =>
       </section>
     </div>
     <section v-if="properties.length">
-      <h2 class="section-title">Свойства</h2>
-      <div class="table-scroll">
-        <table class="data-table mt-1">
-          <thead>
-            <tr>
-              <th>Показатель</th>
-              <th>Значение</th>
-              <th>Источник</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="property in properties" :key="property.label">
-              <td>{{ property.label }}</td>
-              <td class="font-bold">{{ property.value }}</td>
-              <td class="text-ink-2">{{ sourceName(property.source) }}</td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+        <h2 class="section-title">Свойства</h2>
+        <RouterLink to="/properties" class="link text-sm">Что значат все свойства</RouterLink>
       </div>
+      <!-- On a phone each property is a block: three columns do not fit there. -->
+      <table class="data-table mt-1 max-sm:block" data-testid="material-properties">
+        <thead class="max-sm:hidden">
+          <tr>
+            <th class="w-[22%]">Показатель</th>
+            <th class="w-[32%]">Значение</th>
+            <th>Что это значит</th>
+          </tr>
+        </thead>
+        <tbody class="max-sm:block">
+          <tr
+            v-for="property in properties"
+            :key="property.label"
+            class="max-sm:block max-sm:border-b max-sm:border-rule max-sm:py-2 max-sm:[&>td]:block max-sm:[&>td]:border-0 max-sm:[&>td]:p-0"
+          >
+            <td>
+              <RouterLink
+                v-if="property.explanation"
+                :to="`/properties/${property.explanation.guideId}`"
+                class="link"
+                >{{ property.label }}</RouterLink
+              >
+              <template v-else>{{ property.label }}</template>
+            </td>
+            <td>
+              <b>{{ property.value }}</b>
+              <span class="block text-xs text-ink-3">{{ sourceName(property.source) }}</span>
+            </td>
+            <td class="max-sm:mt-1">{{ property.explanation?.meaning }}</td>
+          </tr>
+        </tbody>
+      </table>
     </section>
     <section
       class="grid gap-px border border-rule-2 bg-rule sm:grid-cols-3 [&>*]:bg-white [&>*]:px-3 [&>*]:py-2"

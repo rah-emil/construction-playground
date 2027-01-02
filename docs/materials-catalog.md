@@ -10,6 +10,7 @@ Entry file: `src/catalog/index.ts`. Pure data: no Vue, no Babylon, no network.
 | Tool photos, their licences | `src/catalog/tools/photos.ts`, files in `public/photos/tools` | 48 |
 | Material photos, their licences | `src/catalog/materials/photos.ts`, files in `public/photos/materials` | 132, for 76 materials |
 | Tool prices of shops and hire companies | `src/catalog/tools/offers.ts` | 96 |
+| Explanations of properties | `src/catalog/properties`, sources `src/education/references/properties.json` | 28 guides |
 | Units, block formats, consumption rates | `src/catalog/units.ts` | |
 | Demo prices | `src/catalog/prices.ts` | one per item, 148 |
 | Demo products and suppliers | `src/catalog/products.ts` | 13 products, 3 suppliers |
@@ -21,6 +22,12 @@ Entry file: `src/catalog/index.ts`. Pure data: no Vue, no Babylon, no network.
   the text. `'typical'` means a generic textbook range: it was **not** checked against a source.
 - `numeric` is one representative number for calculators, `value` is what the reader sees.
 - A missing property means "not known", never zero.
+- Every property has two explanations in `src/catalog/properties`, and a test fails when one is missing:
+  - `meanings.ts`: what this value means for this material, shown beside the value on its card. `{weight}` and `{heat}` are
+    calculated from `numeric`, so they follow the value; other numbers in the text must be changed by hand with the value.
+  - `guides.ts`: what the property is, which way is better and when, a scale with familiar things, what it does not say.
+    Shown at `#/properties/<id>`. `index.ts` links the label of a property to its guide.
+- The reaction to fire class belongs to a tested product or system. Write "не горит" without a class when no product is named.
 
 ## How quantities become a price
 ```
