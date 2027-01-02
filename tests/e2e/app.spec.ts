@@ -86,7 +86,7 @@ test('names the material of a demonstration body, by a list and by a click on th
   await id(page, 'step-samples').getByRole('button', { name: 'Листовая обшивка: OSB' }).click()
   const card = id(page, 'element-card')
   await expect(card).toContainText('щепки')
-  await expect(card).toContainText('в смету он не входит')
+  await expect(card).toContainText('в смету не входит')
   await id(page, 'element-close').click()
   await expect(card).toBeHidden()
   // The camera has to stand still first. The point lies on the sheet, below its label.
@@ -94,6 +94,15 @@ test('names the material of a demonstration body, by a list and by a click on th
   const box = (await id(page, 'scene-canvas').boundingBox())!
   await page.mouse.click(box.x + box.width * 0.13, box.y + box.height * 0.76)
   await expect(card).toContainText('Листовая обшивка: OSB')
+})
+
+test('a click on a teaching arrow selects the part of the house behind it', async ({ page }) => {
+  await open(page, '/learn/01-house-overview/skeleton')
+  await restingDistance(page)
+  const box = (await id(page, 'scene-canvas').boundingBox())!
+  await page.mouse.click(box.x + box.width * 0.417, box.y + box.height * 0.469)
+  await expect(id(page, 'element-card')).toContainText('Балка')
+  await expect(id(page, 'element-card')).not.toContainText('учебный образец')
 })
 
 const cameraDistance = (page: Page) => page.evaluate(() => window.__cp!.cameraDistance()!)

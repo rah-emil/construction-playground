@@ -97,7 +97,7 @@ const alternatives = computed(() => material.value?.alternatives.flatMap((id) =>
       <p class="mt-1.5">{{ plainMaterial }}</p>
     </section>
     <p v-if="demo" class="text-sm text-ink-2">
-      Это учебный образец для сравнения. В нашем доме его нет, и в смету он не входит.
+      Это учебный образец для сравнения. Он не часть нашего дома, и в смету не входит.
     </p>
     <section v-else-if="scene.selectedEstimate?.lines.length">
       <h3 class="section-title flex justify-between">

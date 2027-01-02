@@ -5,7 +5,8 @@ First lesson: the house as systems, four building technologies, participants (to
 - `scene.ts`: labels follow `model.rooms` and house size; the exploded view labels repeat the lift of `src/engine/rules.ts`
   (`LIFT`), so check them if that table changes.
 - `technologies` overlay: four corner models on the empty plot, drawn from primitives. Sizes are for the eye only.
-  Each body has a `part` (name, purpose, material), so a click opens its card. The sheet on the timber frame is drawn as OSB.
+  Each body has a `part` (name, purpose, material), so a click opens its card. The sheet on the timber frame stands for OSB;
+  it is drawn with the plain wood pattern, half transparent.
 - Sources used only here: two Designing Buildings pages (load-bearing wall, timber frame), opened 2026-12-31;
   seven pages about OSB, plywood and chipboard, opened 2027-01-02. Of EN 300 and EN 312 only the public preview was read.
 - `skeleton` worked example (not code): cantilever wall 2 x 0.25 m, h = 3 m, with shear (G = E / 2.4, factor 1.2) against a
