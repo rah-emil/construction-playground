@@ -237,11 +237,68 @@ describe.each(houses)('distribution board of the %s house', (_name, params) => {
       )
     expect(through).toEqual([])
   })
+
+  it('wires the receiver beside the meter to the contactor below the PV breaker, outside the boxes', () => {
+    const [receiver] = boxes('solar.receiver')
+    const [contactor] = boxes('solar.contactor')
+    const [cabinet] = boxes('power.meter')
+    const [box] = boxes('power.breaker')
+    const [breaker] = boxes('solar.breaker')
+    const back = (b: typeof receiver) => b!.center.z - b!.size.z / 2
+    const front = (b: typeof receiver) => b!.center.z + b!.size.z / 2
+    expect(back(receiver)).toBeCloseTo(front(cabinet), 6)
+    expect(back(contactor)).toBeCloseTo(front(box), 6)
+    expect(contactor!.center.y + contactor!.size.y / 2).toBeLessThan(breaker!.center.y - breaker!.size.y / 2)
+    // The line of the modules reaches the contactor first and goes on to the breaker.
+    const entry = tubes('solar.ac-cable').at(-1)!.points.at(-1)!
+    expect(Math.abs(entry.y - contactor!.center.y)).toBeLessThan(contactor!.size.y / 2)
+    const [wire, link] = tubes('solar.contactor')
+    expect(inside(link!.points[0]!, 'solar.contactor', 0.001)).toBe(true)
+    expect(link!.points.at(-1)!.y).toBeCloseTo(breaker!.center.y - breaker!.size.y / 2, 6)
+    expect(inside(wire!.points[0]!, 'solar.receiver', 0.001)).toBe(true)
+    expect(inside(wire!.points.at(-1)!, 'solar.contactor', 0.001)).toBe(true)
+    for (const p of wire!.points.slice(1, -1)) {
+      expect(inside(p, 'power.meter')).toBe(false)
+      expect(inside(p, 'power.breaker')).toBe(false)
+    }
+  })
 })
+
+it('hangs the receiver and the contactor only together with the boxes they sit on', () => {
+  const model = build()
+  const own = ['solar.receiver', 'solar.contactor', 'solar.breaker']
+  const ids = (operation: Parameters<typeof elementsAt>[1]) => elementsAt(model, operation).map((e) => e.id)
+  const early = ids({ operation: 'solar.pv' })
+  for (const id of own) expect(early).not.toContain(id)
+  expect(ids({ operation: 'ug.connections' })).toEqual(
+    expect.arrayContaining([...own, 'power.meter', 'power.breaker']),
+  )
+})
+
+it.each([0, undefined])(
+  'labels the cut-off scene only with what the house has, modules: %s',
+  async (pvPanels) => {
+    const { overlays } = await import('@/education/stages/28-hot-water-solar/scene')
+    const environment = resolveEnvironment(DEFAULT_ENVIRONMENT)
+    const model = build(pvPanels === undefined ? {} : { pvPanels })
+    const items = overlays({ model, environment }).find((o) => o.id === 'cut-off')!.items
+    expect(items.map((item) => item.id)).toEqual(
+      pvPanels === 0 ? ['no-pv'] : ['command', 'command-label', 'receiver', 'contactor', 'house'],
+    )
+  },
+)
 
 it('leaves out everything solar at the board and the meter in a house without PV modules', () => {
   const ids = build({ pvPanels: 0 }).elements.map((e) => e.id)
-  for (const id of ['solar.inverter', 'solar.isolators', 'solar.ac-cable', 'solar.breaker'])
+  for (const id of [
+    'solar.inverter',
+    'solar.inverter-light',
+    'solar.isolators',
+    'solar.ac-cable',
+    'solar.breaker',
+    'solar.receiver',
+    'solar.contactor',
+  ])
     expect(ids).not.toContain(id)
   expect(ids).toContain('power.breaker')
 })

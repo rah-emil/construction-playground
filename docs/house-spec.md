@@ -108,13 +108,13 @@ Kitchen: north wall of the living room, x 5.25..9.25. Sewer trunk and shaft: x =
 | fin.plaster | plaster.`<room>`, plaster.reveals | site.pallets, test.gauges |
 | fin.heating / .screed / .wet-waterproof | heating.insulation, heating.`<room>`, heating.manifold / screed.`<room>` / wet-seal.`<room>` | |
 | fac.insulation / .basecoat / .finish | facade.insulation (facade.levelling without insulation) / facade.basecoat / facade.finish, facade.plinth | |
-| solar.thermal / solar.pv | solar.collector, solar.tank, solar.pipes / solar.pv, solar.inverter, solar.isolators, solar.pv-cable, solar.ac-cable | |
+| solar.thermal / solar.pv | solar.collector, solar.tank, solar.pipes / solar.pv, solar.inverter, solar.inverter-light, solar.isolators, solar.pv-cable, solar.ac-cable | |
 | fac.scaffold-down | | scaffold.* |
 | fin.wall-tiles / .ceilings / .paint / .floors | wall-tiles.`<room>` / ceiling.`<room>` / paint.`<room>` / floor.`<room>`, floor.grout | |
 | fit.doors / .sanitary | door.`<room>` / sanitary.toilet.`<room>`, .basin.`<room>`, .shower.`<room>` | |
 | fit.kitchen / .electrical / .detectors | kitchen.units, kitchen.appliances / device.`<room>`, luminaire.`<room>` / detector.smoke | |
 | land.pool | pool.shell, pool.water (pool = true) or landscape.patio (false); earth.soil-pool.N, earth.fill-pool | earth.soil.N, earth.platform-fill with a pool |
-| ug.connections | sewer.chamber, sewer.connection, water.connection, power.connection, power.mast, power.meter, power.breaker, solar.breaker | |
+| ug.connections | sewer.chamber, sewer.connection, water.connection, power.connection, power.mast, power.meter, power.breaker, solar.breaker, solar.receiver, solar.contactor | |
 | land.terrace / .paths | landscape.terrace, landscape.apron, landscape.porch, landscape.pergola / landscape.path, landscape.parking | |
 | land.fence / .lighting | landscape.fence, landscape.gate / landscape.lights | site.fence, site.gate |
 | land.planting | landscape.lawn, landscape.trees, landscape.shrubs, landscape.irrigation | earth.topsoil-heap |

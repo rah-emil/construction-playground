@@ -15,6 +15,8 @@ const MAST_ABOVE_PARAPET = 1.5
 const SAG = 0.3
 /** Box with the main breaker under the meter cabinet, m. The supply cable leaves it, the solar cable comes into it. */
 export const SUPPLY_BOX = { y0: 0.72, y1: 1.045, half: 0.18, depth: 0.16, cableY: 0.95 }
+/** The meter cabinet on the north wall, m. */
+export const METER_CABINET = { y0: 1.05, y1: 1.7, half: 0.24, depth: 0.19 }
 const CABLE_Y = SUPPLY_BOX.cableY
 
 /** A hanging wire: a parabola between two points. */
@@ -81,7 +83,7 @@ export function buildPowerSupply(ctx: BuildContext, layout: HouseLayout, board: 
   const mastZ = face + 0.09
   const mastTop = levels.parapetTop + MAST_ABOVE_PARAPET
   const head = v3(x, mastTop - 0.12, mastZ + 0.06)
-  const cabinet = { y0: 1.05, y1: 1.7, half: 0.24, depth: 0.19 }
+  const cabinet = METER_CABINET
   const service = tube(hanging(hook, head, SAG), 0.016)
   const length = runLength([service])
   add({
