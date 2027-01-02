@@ -195,15 +195,15 @@ describe.each(houses)('distribution board of the %s house', (_name, params) => {
     expect(inside(cable.at(-1)!, 'panel.main')).toBe(true)
   })
 
-  it('takes the inverter to the meter and lets no line to a room through it', () => {
+  it('takes the inverter to the meter along the outside of the wall, clear of the lines indoors', () => {
     const solar = tubes('solar.ac-cable')
     expect(inside(solar[0]!.points[0]!, 'solar.inverter')).toBe(true)
     expect(inside(solar.at(-1)!.points.at(-1)!, 'power.breaker', 0.01)).toBe(true)
-    // On the wall all the way, and clear of the supply cable on the same walls.
-    const along = solar.at(-1)!.points
-    const room = model.rooms.find((r) => r.id === 'technical')!
-    for (const [i, b] of along.slice(1).entries())
-      if (along[i]!.x !== b.x) expect(room.z1 - b.z).toBeLessThan(0.05)
+    const face = boxes('power.meter')[0]!.center.z - boxes('power.meter')[0]!.size.z / 2
+    for (const { z } of solar.flatMap((t) => t.points)) {
+      expect(z - face).toBeGreaterThan(0)
+      expect(z - face).toBeLessThan(0.1)
+    }
     const runs = (line: TubePrimitive) =>
       line.points
         .slice(1)
@@ -223,19 +223,70 @@ describe.each(houses)('distribution board of the %s house', (_name, params) => {
     expect(clash(supply, technical)).toEqual([])
     expect(clash(solar.flatMap(runs), technical)).toEqual([])
     expect(clash(solar.flatMap(runs), supply)).toEqual([])
+  })
 
+  it('hangs the inverter outside beside the meter, with air around it', () => {
     const [body] = boxes('solar.inverter')
-    const through = model.elements
-      .filter((e) => e.id.startsWith('cable.'))
-      .flatMap((e) => tubes(e.id).flatMap((t) => t.points.slice(1).map((b, i) => [t.points[i]!, b] as const)))
-      .filter((ends) =>
-        (['x', 'y', 'z'] as const).every(
-          (k) =>
-            Math.min(ends[0][k], ends[1][k]) < body!.center[k] + body!.size[k] / 2 &&
-            Math.max(ends[0][k], ends[1][k]) > body!.center[k] - body!.size[k] / 2,
-        ),
+    const [cabinet] = boxes('power.meter')
+    const edges = (b: typeof body) =>
+      (['x', 'y', 'z'] as const).map(
+        (k) => [b!.center[k] - b!.size[k] / 2, b!.center[k] + b!.size[k] / 2] as const,
       )
-    expect(through).toEqual([])
+    const [x, y, z] = edges(body)
+    expect(z![0]).toBeGreaterThan(edges(cabinet)[2]![0])
+    expect(x![0] - edges(cabinet)[0]![1]).toBeGreaterThan(0.15)
+    expect(x![0] - edges(cabinet)[0]![1]).toBeLessThan(0.5)
+    expect(y![0]).toBeGreaterThan(1)
+    expect(y![1]).toBeLessThan(2)
+    // Nothing of the finished house comes closer than 10 cm, apart from its own parts.
+    const gap = 0.1
+    const close = elementsAt(model, 'complete')
+      .filter((e) => !e.id.startsWith('solar.') && !/^(facade|walls?|plaster|paint)\b/.test(e.id))
+      .filter((e) =>
+        e.geometry.some((part) => {
+          const points =
+            part.type === 'box'
+              ? [edges(part).map((r) => r[0]), edges(part).map((r) => r[1])]
+              : part.type === 'tube'
+                ? part.points.map((p) => [p.x, p.y, p.z])
+                : []
+          const spans = part.type === 'box' ? [points] : points.slice(1).map((b, i) => [points[i]!, b])
+          return spans.some((ends) =>
+            [x!, y!, z!].every(
+              ([lo, hi], k) =>
+                Math.min(ends[0]![k]!, ends[1]![k]!) < hi + gap &&
+                Math.max(ends[0]![k]!, ends[1]![k]!) > lo - gap,
+            ),
+          )
+        }),
+      )
+      .map((e) => e.id)
+    expect(close).toEqual([])
+  })
+
+  it('brings the cable of the modules over the parapet and down the wall, not through the roof', () => {
+    const [down] = tubes('solar.pv-cable')
+    const { parapetTop } = levelsFor(model.params)
+    const { width } = model.params
+    const crossing = down!.points.slice(1).filter((b, i) => down!.points[i]!.z < width && b.z > width)
+    expect(crossing.length).toBe(1)
+    expect(crossing[0]!.y).toBeGreaterThan(parapetTop + 0.04)
+    const end = tubes('solar.pv-cable').at(-1)!.points.at(-1)!
+    expect(inside(end, 'solar.inverter', 0.001)).toBe(true)
+    // The legs and the pipes of the heater stand on the same part of the roof.
+    for (const { id, geometry } of model.elements.filter((e) => /^solar\.(pipes|tank|supports)$/.test(e.id)))
+      for (const part of geometry) {
+        if (part.type !== 'box') continue
+        for (const [i, b] of down!.points.slice(1).entries()) {
+          const a = down!.points[i]!
+          const hit = (['x', 'y', 'z'] as const).every(
+            (k) =>
+              Math.min(a[k], b[k]) < part.center[k] + part.size[k] / 2 + 0.02 &&
+              Math.max(a[k], b[k]) > part.center[k] - part.size[k] / 2 - 0.02,
+          )
+          expect(hit, id).toBe(false)
+        }
+      }
   })
 
   it('wires the receiver beside the meter to the contactor below the PV breaker, outside the boxes', () => {
@@ -283,7 +334,7 @@ it.each([0, undefined])(
     const model = build(pvPanels === undefined ? {} : { pvPanels })
     const items = overlays({ model, environment }).find((o) => o.id === 'cut-off')!.items
     expect(items.map((item) => item.id)).toEqual(
-      pvPanels === 0 ? ['no-pv'] : ['command', 'command-label', 'receiver', 'contactor', 'house'],
+      pvPanels === 0 ? ['no-pv'] : ['command', 'command-label', 'receiver', 'contactor', 'inverter', 'house'],
     )
   },
 )

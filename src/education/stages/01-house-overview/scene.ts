@@ -93,6 +93,7 @@ export const overlays: StageOverlays = ({ model, environment }) => {
       items: powerWays(model, finishedGround(model.params, environment)),
     },
     { id: 'panel', title: 'Путь тока в щите', items: board(model) },
+    { id: 'inverter', title: 'Инвертор у счётчика', items: inverterPlace(model) },
     { id: 'technologies', title: 'Четыре технологии', items: technologies(ground) },
     {
       id: 'people',
@@ -259,15 +260,11 @@ function powerWays(model: BuildingModel, ground: ReturnType<typeof finishedGroun
   ]
 }
 
-/** The open board and the inverter beside it. Labels and arrows follow the parts of the model. */
+/** The open board. Labels and arrows follow the parts of the model. */
 function board(model: BuildingModel): OverlayItem[] {
   const boxes = (id: string): BoxPrimitive[] =>
     (model.elements.find((element) => element.id === id)?.geometry ?? []).filter(
       (part) => part.type === 'box',
-    )
-  const line = (id: string): Vec3[] =>
-    (model.elements.find((element) => element.id === id)?.geometry ?? []).flatMap((part) =>
-      part.type === 'tube' ? part.points : [],
     )
   const case_ = boxes('electrical.panel')[0]!.center
   const x = case_.x - 0.16
@@ -292,7 +289,7 @@ function board(model: BuildingModel): OverlayItem[] {
     arrow: { from, to, flow: true, width: 0.02 },
     look,
   })
-  const items: OverlayItem[] = [
+  return [
     flow('supply', at(1.0, 0), at(1.22, 0), LOAD),
     pointer('supply-label', '1. Кабель от счётчика', 1.08, -0.03, 1.02),
     pointer('main', '2. Главный выключатель', main.y - 0.03, -0.03, main.y - 0.12),
@@ -302,30 +299,44 @@ function board(model: BuildingModel): OverlayItem[] {
     flow('sockets', at(1.8, 0.1), at(2.15, 0.1), LOAD, '6. К розеткам', at(2.17, 0.1)),
     flow('lights', at(1.8, -0.1), at(2.15, -0.1), LOAD, '6. К свету', at(2.17, -0.16)),
   ]
-  const inverter = boxes('solar.inverter')[0]?.center
-  const ac = line('solar.ac-cable')
-  if (!inverter || ac.length < 5) return items
+}
+
+/** The inverter outside beside the meter: where its cables come from and go to. Labels stand clear of the devices. */
+function inverterPlace(model: BuildingModel): OverlayItem[] {
+  const boxesOf = (id: string) =>
+    (model.elements.find((element) => element.id === id)?.geometry ?? []).filter(
+      (part): part is BoxPrimitive => part.type === 'box',
+    )
+  const meter = boxesOf('power.meter')[0]!.center
+  const supply = boxesOf('power.breaker')[0]!.center
+  const near = meter.z + 0.2
+  const flow = (id: string, from: Vec3, to: Vec3, look: MaterialLook): OverlayItem => ({
+    id,
+    arrow: { from, to, flow: true, width: 0.02 },
+    look,
+  })
+  const text = (id: string, label: string, labelAt: Vec3): OverlayItem => ({ id, label, labelAt })
+  const common = [
+    text('meter', 'Счётчик', v(meter.x - 0.42, meter.y + 0.1, near)),
+    flow('grid', v(meter.x, meter.y + 1, near - 0.08), v(meter.x, meter.y + 0.45, near - 0.08), LOAD),
+    text('grid-label', 'Из сети', v(meter.x - 0.25, meter.y + 0.8, near)),
+  ]
+  const [inverter] = boxesOf('solar.inverter')
+  if (!inverter) return [...common, text('no-pv', 'Панелей нет, инвертора тоже', v(meter.x + 0.7, 1.6, near))]
   const sun: MaterialLook = { color: '#d9a400', pattern: 'plain' }
-  const [low, turn] = [ac[3]!, ac[4]!]
+  const { x, y } = inverter.center
   return [
-    ...items,
-    { id: 'inverter', label: 'Инвертор', labelAt: v(x, inverter.y, inverter.z) },
-    flow(
-      'sun',
-      v(x, 2.55, inverter.z),
-      v(x, 2.25, inverter.z),
-      sun,
-      'С крыши: постоянный ток',
-      v(x, 2.5, inverter.z),
-    ),
+    ...common,
+    text('inverter', 'Инвертор', v(x + 0.42, y, near)),
+    flow('sun', v(x + 0.1, y + 1, near - 0.08), v(x + 0.1, y + 0.55, near - 0.08), sun),
+    text('sun-label', 'С крыши: постоянный ток', v(x + 0.3, y + 0.9, near)),
     flow(
       'to-meter',
-      v(turn.x - 0.1, low.y, turn.z - 0.05),
-      v(turn.x - 0.5, low.y, turn.z - 0.05),
+      v(x - 0.04, supply.y - 0.2, near - 0.08),
+      v(supply.x + 0.24, supply.y - 0.2, near - 0.08),
       sun,
-      'К счётчику: там встречается с током сети',
-      v(turn.x - 0.3, low.y - 0.06, turn.z - 0.05),
     ),
+    text('to-meter-label', 'Здесь солнце встречает сеть', v(supply.x + 0.2, supply.y - 0.42, near)),
   ]
 }
 

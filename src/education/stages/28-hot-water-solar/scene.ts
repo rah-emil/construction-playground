@@ -195,16 +195,17 @@ export const overlays: StageOverlays = ({ model }) => {
       {
         id: 'command',
         arrow: {
-          from: v(receiver.x + 0.36, receiver.y + 0.3, near),
-          to: v(receiver.x + 0.05, receiver.y + 0.05, near),
+          from: v(receiver.x + 0.1, receiver.y + 0.5, near),
+          to: v(receiver.x + 0.02, receiver.y + 0.09, near),
           flow: true,
           width: 0.025,
         },
         look: HOT,
       },
-      note('command-label', '1. Команда', v(receiver.x + 0.36, receiver.y + 0.33, near)),
-      aside('receiver', '2. Приёмник', receiver, 0.4, -0.14),
+      note('command-label', '1. Команда', v(receiver.x + 0.1, receiver.y + 0.53, near)),
+      aside('receiver', '2. Приёмник', receiver, 0.18, -0.46),
       aside('contactor', '3. Контактор: выкл.', contactor, 0.3, -0.34),
+      note('inverter', 'Инвертор', v(inverter.x + 0.3, inverter.y, near)),
       aside('house', 'Дом: вкл.', breaker, -0.32, -0.24),
     ]
   }
