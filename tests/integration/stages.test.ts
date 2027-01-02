@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { MATERIAL_IDS, TOOL_IDS } from '@/catalog/ids'
 import { DEFAULT_PARAMS, elementsAt, generateBuilding, type TimelinePoint } from '@/construction'
 import { OPERATIONS } from '@/construction/operations'
-import type { FindTask, SceneContext, StageTask, StageView } from '@/domain/education'
+import type { FindTask, SceneContext, StageId, StageTask, StageView } from '@/domain/education'
 import { GLOSSARY, loadStage, REFERENCES, ROLES, STAGES } from '@/education'
 import { CASES } from '@/education/cases'
 import { OVERVIEW, splitTheory, SUMMARY } from '@/services/lessonText'
@@ -317,18 +317,50 @@ function isSolvable(task: Extract<StageTask, { type: 'parameter' }>): boolean {
   return states.some((state) => task.compute(state, context).solved)
 }
 
-/** Steps that stand samples in the yard to compare them: the learner clicks them to find out what they are. */
-const SAMPLE_OVERLAYS: Record<string, string[]> = {
-  '21-masonry-walls': ['samples', 'bond', 'quake'],
-  '23-flat-roof': ['roof-types', 'build-ups', 'outlet', 'overflow', 'penetrations', 'leak'],
-  '32-facade': ['systems', 'adhesive', 'finish-sun'],
-  '33-landscape': ['paving-layers', 'infiltration'],
+/** Steps that stand samples in the yard to compare them, with the bodies that only mark something and have no card. */
+const SAMPLE_OVERLAYS: Record<string, Record<string, string[]>> = {
+  '21-masonry-walls': { samples: [], bond: ['crack', 'path'], quake: ['strut', 'x-crack'] },
+  '23-flat-roof': {
+    'roof-types': [],
+    'build-ups': [],
+    outlet: ['puddle'],
+    overflow: ['high-water', 'low-water'],
+    penetrations: [],
+    leak: [],
+  },
+  '32-facade': { systems: [], adhesive: [], 'finish-sun': [] },
+  '33-landscape': { 'paving-layers': [], infiltration: [] },
 }
 
 describe.each(stages.filter(({ id }) => id in SAMPLE_OVERLAYS))('$id', ({ id }) => {
-  it.each(SAMPLE_OVERLAYS[id]!)('lets the learner select the samples of %s', async (overlayId) => {
+  it.each(Object.entries(SAMPLE_OVERLAYS[id]!))(
+    'lets the learner select every sample of %s',
+    async (overlayId, marks) => {
+      const { module } = await loadStage(id)
+      const overlay = module.overlays(context).find((item) => item.id === overlayId)!
+      const plain = overlay.items.filter(({ geometry, part }) => geometry && !part).map((item) => item.id)
+      expect(plain).toEqual(marks)
+    },
+  )
+})
+
+describe.runIf(!only)('right and wrong samples', () => {
+  it.each<[StageId, string, string, string]>([
+    ['21-masonry-walls', 'bond', 'good', 'Кладка с перевязкой'],
+    ['21-masonry-walls', 'bond', 'bad', 'Кладка без перевязки'],
+    ['21-masonry-walls', 'quake', 'full-wall', 'Стена на всю высоту'],
+    ['21-masonry-walls', 'quake', 'short-wall', 'Стена до середины'],
+    ['23-flat-roof', 'outlet', 'good-bowl', 'Воронка, край ниже ковра'],
+    ['23-flat-roof', 'outlet', 'bad-bowl', 'Воронка, край выше ковра'],
+    ['23-flat-roof', 'overflow', 'high-right', 'Парапет без слива'],
+    ['23-flat-roof', 'overflow', 'low-right', 'Парапет с аварийным сливом'],
+    ['23-flat-roof', 'penetrations', 'seal-0', 'Целый ковёр'],
+    ['23-flat-roof', 'penetrations', 'seal-7.2', 'Пробитый ковёр'],
+    ['32-facade', 'adhesive', 'rim', 'Клей рамкой и точками'],
+    ['32-facade', 'adhesive', 'dots', 'Клей только точками'],
+  ])('%s %s/%s is called «%s»', async (id, overlayId, itemId, name) => {
     const { module } = await loadStage(id)
     const overlay = module.overlays(context).find((item) => item.id === overlayId)!
-    expect(overlay.items.filter(({ part }) => part).length).toBeGreaterThan(1)
+    expect(overlay.items.find((item) => item.id === itemId)?.part?.name.ru).toBe(name)
   })
 })

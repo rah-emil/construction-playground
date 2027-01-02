@@ -61,6 +61,7 @@ export const samples = {
     description:
       'Его проще мыть, но в ливень вода бежит по нему, как маленькая река, и её нужно куда-то отвести.',
     material: { id: 'ready-mix-concrete' },
+    facts: { 'На образце': 'основание под бетоном не нарисовано' },
   },
   soilWet: {
     name: { ru: 'Грунт, который принимает воду', en: 'Soil that takes the water' },
@@ -70,12 +71,14 @@ export const samples = {
   },
   bed: {
     name: { ru: 'Щебень, который держит воду', en: 'Stone layer that stores water' },
-    description: 'Между камнями есть пустоты. Дождь собирается в них и потом медленно уходит в грунт.',
+    description:
+      'Нужен чистый щебень без мелочи: между камнями остаются пустоты. Дождь собирается в них и потом медленно уходит в грунт.',
     material: { id: 'crushed-stone' },
   },
   openPaver: {
     name: { ru: 'Плитка с открытыми швами', en: 'Pavers with open joints' },
     description: 'Пропускает дождь вниз через швы. Их нужно чистить, иначе они забиваются.',
     material: { id: 'concrete-paver' },
+    facts: { 'На образце': 'тонкий слой мелкого щебня под плиткой не нарисован' },
   },
 } satisfies Record<string, DemoPart>
