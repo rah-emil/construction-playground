@@ -163,13 +163,13 @@ function fallsGuides(): Overlay {
         },
       })),
       ...[
-        { id: 'down-near', way: 0.6, text: 'от луча больше' },
+        { id: 'down-near', way: 1.4, text: 'от луча больше' },
         { id: 'down-far', way: 7.4, text: 'от луча меньше' },
       ].map(({ id, way, text }) => ({
         id,
         dimension: { from: p(x0 + way, top(way), front), to: p(x0 + way, beam, front), text },
       })),
-      note('drain', 'Здесь воронка', p(x0 - 0.1, top(0), -5.3)),
+      note('drain', 'Здесь воронка', p(x0 - 0.3, slab, front - 0.3)),
     ],
   }
 }
