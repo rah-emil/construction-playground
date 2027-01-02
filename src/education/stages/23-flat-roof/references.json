@@ -103,5 +103,60 @@
       "Утеплитель под ковром прерывает путь тока, если заранее не положить проводящий слой"
     ],
     "access": "full"
+  },
+  {
+    "id": "jlc-mortar-bed",
+    "title": "Mortar Bed Shower Floors",
+    "url": "https://www.jlconline.com/how-to/interiors/mortar-bed-shower-floors_o",
+    "publisher": "JLC (Journal of Light Construction)",
+    "region": "США",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "Рейки по периметру пола душа служат направляющими для раствора с уклоном к трапу",
+      "Раствор уплотняют, тёрка едет по рейкам и задаёт уклон"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "kingspan-flat-roof",
+    "title": "Flat Roof Constructions",
+    "url": "https://www.insulation.kingspan.com/gb/en/knowledge-articles/flat-roof-constructions",
+    "publisher": "Kingspan Insulation",
+    "region": "Великобритания",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "Уклон создают клиновидным утеплителем вместо стяжки или деревянных клиньев",
+      "Клиновидный утеплитель намного легче стяжки и меньше нагружает конструкцию"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "lrwa-falls",
+    "title": "Guidance Note No 7. Specifier Guidance for Flat Roof Falls",
+    "url": "https://www.lrwa.org.uk/wp-content/uploads/2024/02/Guidance-Note-No-7-v2-05.2020.pdf",
+    "publisher": "Liquid Roofing and Waterproofing Association (LRWA)",
+    "region": "Великобритания",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "Уклон обычно делают в самом основании или клиновидным утеплителем",
+      "Слой воды 1 мм на 1 м² весит 1 кг",
+      "Стоячая вода увеличивает нагрузку и может вызвать дальнейший прогиб, чаще у лёгких крыш"
+    ],
+    "access": "full"
+  },
+  {
+    "id": "mapei-terraces",
+    "title": "Technical Notebook: Waterproofing Terraces and Balconies",
+    "url": "https://cdnmedia.mapei.com/docs/librariesprovider55/lines-technical-documentation/waterproofing-terraces-and-balconies.pdf?sfvrsn=b02dcf79_8",
+    "publisher": "Mapei",
+    "region": "Италия (производитель)",
+    "checkedAt": "2027-01-02",
+    "supports": [
+      "Если на плите нет уклона, под гидроизоляцией делают стяжку с уклоном к водосборам",
+      "Стяжка на разделительном слое, которая сама создаёт уклон, имеет разную толщину, но не меньше 35 мм",
+      "Поверхность стяжки ровняют правилом",
+      "Если для стяжки на разделительном слое нет 35 мм, делают стяжку, сцепленную с основанием"
+    ],
+    "access": "full"
   }
 ]
