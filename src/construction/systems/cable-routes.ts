@@ -8,7 +8,7 @@ import type { Spot } from './layout'
 
 /** Distance of a ceiling run from the wall or from a column that sticks out of it, m. */
 const CLEAR = 0.1
-const R = 0.006
+const R = 0.0055
 /** Depth of the vertical chase in front of the masonry, inside the plaster, m. */
 const CHASE = 0.008
 
@@ -79,7 +79,8 @@ export interface Drop {
 /** The side of a room where its cables come in from the corridor, and the position on it. */
 export function roomEntry(room: Room, corridor: Room, start: Vec3): { side: Side; u: number } {
   if (room.x0 >= corridor.x1) return { side: 'west', u: start.z }
-  return { side: room.z0 >= corridor.z1 ? 'south' : 'north', u: start.x }
+  // The lines of the corridor itself go to its south side: the lines of the other rooms pass on the north.
+  return { side: room.z0 >= corridor.z1 || room.id === corridor.id ? 'south' : 'north', u: start.x }
 }
 
 /**

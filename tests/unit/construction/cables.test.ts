@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { HouseParams } from '@/domain/building'
+import type { Vec3 } from '@/domain/geometry'
 import { createPlan } from '@/construction/plan'
 import { levelsFor } from '@/construction'
 import { build } from './helpers'
@@ -72,4 +73,72 @@ describe.each(houses)('power supply of the %s house', (_name, params) => {
     for (const e of model.elements.filter((item) => item.id.startsWith('power.')))
       expect(e.takeoff).toEqual([])
   })
+})
+
+describe.each(houses)('distribution board of the %s house', (_name, params) => {
+  const model = build(params)
+  const parts = (id: string) => model.elements.find((e) => e.id === id)?.geometry ?? []
+  const boxes = (id: string) => parts(id).flatMap((part) => (part.type === 'box' ? [part] : []))
+  const tubes = (id: string) => parts(id).flatMap((part) => (part.type === 'tube' ? [part] : []))
+  const inside = (p: Vec3, id: string, margin = 0.002) =>
+    boxes(id).some((b) =>
+      (['x', 'y', 'z'] as const).every((k) => Math.abs(p[k] - b.center[k]) <= b.size[k] / 2 + margin),
+    )
+
+  it('starts two lines of every room at breakers of their own', () => {
+    const starts = model.rooms.flatMap((room) => {
+      const [sockets, lights] = tubes(`cable.${room.id}`)
+      return [sockets!.points[0]!, lights!.points[0]!]
+    })
+    expect(starts).toHaveLength(2 * model.rooms.length)
+    for (const start of starts) expect(inside(start, 'panel.breakers')).toBe(true)
+    expect(new Set(starts.map((p) => p.z.toFixed(4))).size).toBe(starts.length)
+  })
+
+  it('keeps the lines to the rooms apart from each other on the way to the corridor', () => {
+    const lines = model.rooms.flatMap((room) => tubes(`cable.${room.id}`).slice(0, 2))
+    const span = (a: Vec3, b: Vec3, r: number) =>
+      (['x', 'y', 'z'] as const).map((k) => [Math.min(a[k], b[k]) - r, Math.max(a[k], b[k]) + r] as const)
+    const segments = lines.flatMap((line, i) =>
+      line.points.slice(1).map((b, k) => ({ i, box: span(line.points[k]!, b, line.radius) })),
+    )
+    const hits = segments.flatMap((a) =>
+      segments.filter(
+        (b) =>
+          b.i > a.i && a.box.every(([lo, hi], k) => lo < b.box[k]![1] - 1e-6 && hi > b.box[k]![0] + 1e-6),
+      ),
+    )
+    expect(hits).toEqual([])
+  })
+
+  it('takes the supply cable to the main switch', () => {
+    const cable = tubes('cable.supply')[0]!.points
+    expect(inside(cable[0]!, 'power.breaker', 0.01)).toBe(true)
+    expect(inside(cable.at(-1)!, 'panel.main')).toBe(true)
+  })
+
+  it('takes the inverter to the meter and lets no line to a room through it', () => {
+    const solar = tubes('solar.ac-cable')
+    expect(inside(solar[0]!.points[0]!, 'solar.inverter')).toBe(true)
+    expect(inside(solar.at(-1)!.points.at(-1)!, 'power.breaker', 0.01)).toBe(true)
+    const [body] = boxes('solar.inverter')
+    const through = model.elements
+      .filter((e) => e.id.startsWith('cable.'))
+      .flatMap((e) => tubes(e.id).flatMap((t) => t.points.slice(1).map((b, i) => [t.points[i]!, b] as const)))
+      .filter((ends) =>
+        (['x', 'y', 'z'] as const).every(
+          (k) =>
+            Math.min(ends[0][k], ends[1][k]) < body!.center[k] + body!.size[k] / 2 &&
+            Math.max(ends[0][k], ends[1][k]) > body!.center[k] - body!.size[k] / 2,
+        ),
+      )
+    expect(through).toEqual([])
+  })
+})
+
+it('leaves out everything solar at the board and the meter in a house without PV modules', () => {
+  const ids = build({ pvPanels: 0 }).elements.map((e) => e.id)
+  for (const id of ['solar.inverter', 'solar.isolators', 'solar.ac-cable', 'solar.breaker'])
+    expect(ids).not.toContain(id)
+  expect(ids).toContain('power.breaker')
 })

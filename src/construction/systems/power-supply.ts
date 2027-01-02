@@ -12,7 +12,9 @@ import type { HouseLayout } from './layout'
 const POLE = { height: 8, buried: 1.4, x: -0.8, toBorder: 0.5 }
 const MAST_ABOVE_PARAPET = 1.5
 const SAG = 0.3
-const CABLE_Y = 1.15
+/** Box with the main breaker under the meter cabinet, m. The supply cable leaves it, the solar cable comes into it. */
+export const SUPPLY_BOX = { y0: 0.72, y1: 1.045, half: 0.18, depth: 0.16, cableY: 0.95 }
+const CABLE_Y = SUPPLY_BOX.cableY
 
 /** A hanging wire: a parabola between two points. */
 function hanging(from: Vec3, to: Vec3, sag: number): Vec3[] {
@@ -127,6 +129,23 @@ export function buildPowerSupply(ctx: BuildContext, layout: HouseLayout, board: 
     addedBy: op,
     look: { color: '#c9cfd3', pattern: 'metal' },
     facts: { Место: 'северная стена у входа', 'В смете': 'нет' },
+  })
+  const { y0, y1, half, depth } = SUPPLY_BOX
+  add({
+    id: 'power.breaker',
+    kind: 'device',
+    layer: 'electrical',
+    ru: 'Вводной автомат у счётчика',
+    en: 'Main breaker at the meter',
+    description:
+      'Первый аппарат после счётчика, уже ваш. Он отключает весь дом вместе с кабелем до щита. Если на крыше есть электропанели, их линия в нашем доме подключена в этой же коробке.',
+    geometry: [
+      box(x - half, y0, face + 0.001, x + half, y1, face + depth),
+      box(x - 0.13, 0.84, face + depth, x - 0.05, 0.96, face + depth + 0.02),
+    ],
+    addedBy: op,
+    look: { color: '#aeb7bd', pattern: 'metal' },
+    facts: { Место: 'под шкафом счётчика', 'В смете': 'нет отдельной строки' },
   })
   // It is laid before the plaster, the cabinet comes at the end.
   const main = tube(

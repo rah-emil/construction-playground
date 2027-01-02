@@ -89,6 +89,7 @@ export const overlays: StageOverlays = ({ model, environment }) => {
     },
     { id: 'services', title: 'Инженерные сети', items: [...services(model.rooms, H), ...streetPower(model)] },
     { id: 'power-ways', title: 'Два способа подвести ток', items: powerWays(model) },
+    { id: 'panel', title: 'Путь тока в щите', items: board(model) },
     { id: 'technologies', title: 'Четыре технологии', items: technologies(ground) },
     {
       id: 'people',
@@ -158,7 +159,7 @@ function services(rooms: { id: string; x0: number; x1: number; z0: number; z1: n
     return v((room.x0 + room.x1) / 2, y, (room.z0 + room.z1) / 2)
   }
   const items: OverlayItem[] = [
-    { id: 'technical', label: 'Щит и коллекторы', labelAt: at('technical', 1.3) },
+    { id: 'technical', label: 'Щит: отсюда линии к розеткам и свету', labelAt: at('technical', 1.3) },
     { id: 'bathrooms', label: 'Санузлы рядом: короткая канализация', labelAt: at('bathroom-1', 0.1) },
     { id: 'cooling', label: 'Охлаждение комнат', labelAt: at('bedroom-1', 2.3) },
     { id: 'roof', label: 'Солнце: вода и ток', labelAt: at('living', H + 1) },
@@ -236,6 +237,76 @@ function powerWays(model: BuildingModel): OverlayItem[] {
     { id: 'mast', label: 'Стойка ввода', labelAt: v(x, mast.y + 0.3, mast.z) },
     { id: 'meter', label: 'Счётчик: дальше сеть ваша', labelAt: v(x, meter.y + 0.2, meter.z + 0.2) },
     { id: 'board', label: 'Щит', labelAt: v(board.x, board.y + 0.5, board.z) },
+  ]
+}
+
+/** The open board and the inverter beside it. Labels and arrows follow the parts of the model. */
+function board(model: BuildingModel): OverlayItem[] {
+  const boxes = (id: string): BoxPrimitive[] =>
+    (model.elements.find((element) => element.id === id)?.geometry ?? []).filter(
+      (part) => part.type === 'box',
+    )
+  const line = (id: string): Vec3[] =>
+    (model.elements.find((element) => element.id === id)?.geometry ?? []).flatMap((part) =>
+      part.type === 'tube' ? part.points : [],
+    )
+  const case_ = boxes('electrical.panel')[0]!.center
+  const x = case_.x - 0.16
+  const at = (y: number, dz: number) => v(x, y, case_.z + dz)
+  const [main, rcd, breakers] = ['panel.main', 'panel.rcd', 'panel.breakers'].map(
+    (id) => boxes(id)[0]!.center,
+  ) as [Vec3, Vec3, Vec3]
+  // The widest copper strip is the common busbar.
+  const busbar = boxes('panel.busbar').reduce((a, b) => (b.size.z > a.size.z ? b : a)).center
+  /** A line from the part to a label beside the board, so that the label does not hide the board. */
+  const pointer = (id: string, label: string, y: number, from: number, end = y): OverlayItem => ({
+    id,
+    label,
+    labelAt: at(end, -0.4),
+    geometry: [bar(at(y, from), at(end, -0.4), 0.0025)],
+    look: { color: '#1f2937', pattern: 'plain' },
+  })
+  const flow = (id: string, from: Vec3, to: Vec3, look: MaterialLook, label?: string, labelAt?: Vec3) => ({
+    id,
+    label,
+    labelAt,
+    arrow: { from, to, flow: true, width: 0.02 },
+    look,
+  })
+  const items: OverlayItem[] = [
+    flow('supply', at(1.0, 0), at(1.22, 0), LOAD),
+    pointer('supply-label', '1. Кабель от счётчика', 1.08, -0.03, 1.02),
+    pointer('main', '2. Главный выключатель', main.y, -0.05, main.y - 0.12),
+    pointer('busbar', '3. Медная шина', busbar.y, -0.11),
+    pointer('rcd', '4. УЗО', rcd.y, -0.13),
+    pointer('breakers', '5. Автоматы линий', breakers.y, -0.18),
+    flow('sockets', at(1.8, 0.1), at(2.15, 0.1), LOAD, '6. К розеткам', at(2.17, 0.1)),
+    flow('lights', at(1.8, -0.1), at(2.15, -0.1), LOAD, '6. К свету', at(2.17, -0.16)),
+  ]
+  const inverter = boxes('solar.inverter')[0]?.center
+  const ac = line('solar.ac-cable')
+  if (!inverter || ac.length < 5) return items
+  const sun: MaterialLook = { color: '#d9a400', pattern: 'plain' }
+  const [low, turn] = [ac[3]!, ac[4]!]
+  return [
+    ...items,
+    { id: 'inverter', label: 'Инвертор', labelAt: v(x, inverter.y, inverter.z) },
+    flow(
+      'sun',
+      v(x, 2.55, inverter.z),
+      v(x, 2.25, inverter.z),
+      sun,
+      'С крыши: постоянный ток',
+      v(x, 2.5, inverter.z),
+    ),
+    flow(
+      'to-meter',
+      v(turn.x - 0.1, low.y, turn.z - 0.05),
+      v(turn.x - 0.5, low.y, turn.z - 0.05),
+      sun,
+      'К счётчику: там встречается с током сети',
+      v(turn.x - 0.3, low.y - 0.06, turn.z - 0.05),
+    ),
   ]
 }
 

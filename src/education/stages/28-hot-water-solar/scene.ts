@@ -173,6 +173,11 @@ export const overlays: StageOverlays = ({ model }) => {
   const supports = boxes('solar.supports')[0] ?? v(1.2, roofY, 7)
   const inverter = boxes('solar.inverter')[0] ?? v(2.2, 2.2, 8.6)
   const panel = boxes('electrical.panel')[0] ?? v(2.2, 1.6, 8.6)
+  // The cable of the inverter ends at the main breaker, outside on the north wall.
+  const joint =
+    parts('solar.ac-cable')
+      .flatMap((part) => (part.type === 'tube' ? part.points : []))
+      .at(-1) ?? v(1.1, 0.9, W + 0.3)
   const rows = parts('solar.pv')
     .flatMap((part) => (part.type === 'prism' ? [] : part.type === 'box' ? [part.center] : []))
     .map((point) => point.z)
@@ -229,9 +234,16 @@ export const overlays: StageOverlays = ({ model }) => {
       items: [
         flow('dc', v(2.9, roofY, 1.6), v(inverter.x + 0.2, 2.7, inverter.z - 0.3), SUN, 'Постоянный ток'),
         note('inverter', 'Инвертор', inverter),
+        note('joint', 'Здесь солнце встречает сеть', joint),
         note('board', 'Щит', v(panel.x, panel.y - 0.25, panel.z)),
         flow('house', v(panel.x + 0.3, 1.5, panel.z - 0.4), v(8, 1.5, 5.5), POWER, 'Сначала в дом'),
-        flow('grid', v(panel.x, 0.9, W + 0.4), v(panel.x, 0.9, W + 4), look('#2f6fb0'), 'Излишек в сеть'),
+        flow(
+          'grid',
+          v(joint.x, 0.9, joint.z + 0.3),
+          v(joint.x, 0.9, joint.z + 4),
+          look('#2f6fb0'),
+          'Излишек в сеть',
+        ),
       ],
     },
     { id: 'day', title: 'Один июньский день', items: dayScheme() },
