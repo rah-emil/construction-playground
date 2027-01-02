@@ -19,11 +19,13 @@ export function trunkLine(model: SceneContext['model']) {
     (g) => g.type === 'tube',
   )
   const trunk = pipes[0]?.points
-  const start = trunk?.[1] ?? p(6.05, -0.8, 4.4)
-  const end = trunk?.[2] ?? p(6.05, -0.92, model.params.width + 0.6)
+  const start = trunk?.at(-2) ?? p(6.05, -0.8, 4.4)
+  const end = trunk?.at(-1) ?? p(6.05, -0.92, model.params.width + 0.6)
+  /** Top of the kitchen pipe: it goes down here and bends towards the trunk. */
+  const inlet = trunk?.[0] ?? p(start.x, 0.1, start.z)
   /** Tops of the short pipes that stick out of the slab. */
   const stubs = pipes.slice(1).map((pipe) => pipe.points[0]!)
-  return { start, end, stubs, length: end.z - start.z, drop: start.y - end.y }
+  return { inlet, start, end, stubs, length: end.z - start.z, drop: start.y - end.y }
 }
 
 function topOf(geometry: Primitive[] | undefined, fallback: Vec3): Vec3 {
@@ -33,7 +35,7 @@ function topOf(geometry: Primitive[] | undefined, fallback: Vec3): Vec3 {
 
 export const overlays: StageOverlays = ({ model }) => {
   const { width: W } = model.params
-  const { start, end, stubs } = trunkLine(model)
+  const { inlet, start, end, stubs } = trunkLine(model)
   const x = start.x
   const toilet = stubs[0] ?? p(5.7, 0.1, 7.9)
   const drain = stubs.at(-1) ?? p(1, 0.1, 7)
@@ -55,7 +57,7 @@ export const overlays: StageOverlays = ({ model }) => {
       id: 'route-names',
       title: 'Куда ведут трубы',
       items: [
-        { id: 'kitchen', label: 'От кухни', labelAt: p(start.x, 0.2, start.z) },
+        { id: 'kitchen', label: 'От кухни', labelAt: p(inlet.x, 0.2, inlet.z) },
         { id: 'toilets', label: 'Выпуски двух санузлов', labelAt: p(toilet.x, 0.2, toilet.z) },
         { id: 'technical', label: 'Слив техпомещения', labelAt: p(drain.x, 0.2, drain.z) },
         { id: 'sleeves', label: 'Гильзы: вода и кабель', labelAt: p(entry.x, 0.5, entry.z) },
@@ -106,7 +108,7 @@ export const overlays: StageOverlays = ({ model }) => {
             text: `ниже на ${centimetres(start.y - end.y)}`,
           },
         },
-        { id: 'kitchen', label: 'Кухня: начало', labelAt: p(x, 0.12, start.z) },
+        { id: 'kitchen', label: 'Кухня: начало', labelAt: p(inlet.x, 0.12, inlet.z) },
         { id: 'out', label: 'Выход из дома', labelAt: p(x, 0.05, W) },
       ],
     },
