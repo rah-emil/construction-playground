@@ -30,6 +30,13 @@ export const breakerTop = (wall: RoomSide, panelZ: number, group: LineGroup, ind
 /** The place where the supply cable ends. */
 export const mainSwitch = (wall: RoomSide, panelZ: number): Vec3 => facingPoint(wall, panelZ, Y.main[0], WIRE)
 
+/** Lines of the water heater and the pump: devices of their own on the lower rail, beside the main switch, towards the north. */
+const WATER = { heater: 0.065, pump: 0.09 } as const
+
+/** The place where one of these lines starts, at the lower edge of its device. */
+export const waterBreakerBottom = (wall: RoomSide, panelZ: number, line: keyof typeof WATER): Vec3 =>
+  facingPoint(wall, panelZ + WATER[line], Y.main[0], WIRE)
+
 export function buildBoard({ add }: BuildContext, wall: RoomSide, pz: number): void {
   const part = (u0: number, u1: number, y0: number, y1: number, d0: number, d1: number) =>
     facingBox(wall, pz + u0, pz + u1, y0, y1, d0, d1)
@@ -52,7 +59,7 @@ export function buildBoard({ add }: BuildContext, wall: RoomSide, pz: number): v
     en: 'Distribution board',
     material: 'distribution-board',
     description:
-      'Здесь ток от счётчика делится на линии: снизу входит один толстый кабель, сверху уходят отдельные линии к розеткам и свету. Крышка снята, чтобы была видна схема. В жизни её снимает только электрик.',
+      'Здесь ток от счётчика делится на линии: снизу входит один толстый кабель, сверху уходят отдельные линии к розеткам и свету, а снизу ещё две на крышу: к нагревателю воды и насосу. Крышка снята, чтобы была видна схема. В жизни её снимает только электрик.',
     geometry: [
       part(-0.22, 0.22, 1.25, 1.95, 0.02, 0.03),
       part(-0.22, -0.21, 1.25, 1.95, 0.03, 0.13),
@@ -86,7 +93,7 @@ export function buildBoard({ add }: BuildContext, wall: RoomSide, pz: number): v
     en: 'Busbars',
     look: COPPER,
     description:
-      'Здесь один ток расходится на много линий. Нижняя шина ведёт от главного выключателя к двум УЗО, верхние раздают ток автоматам. Показана только фаза: нулевые провода не нарисованы.',
+      'Здесь один ток расходится на много линий. Нижняя шина ведёт от главного выключателя к двум УЗО и к линиям нагрева воды и насоса, верхние раздают ток автоматам. Показана только фаза: нулевые провода не нарисованы.',
     geometry: [
       link(0, Y.main[1], Y.busbar - 0.006),
       strip(-half - 0.01, half + 0.01, Y.busbar),
@@ -98,6 +105,7 @@ export function buildBoard({ add }: BuildContext, wall: RoomSide, pz: number): v
         strip(Math.min(...row) - 0.005, Math.max(...row) + 0.005, Y.comb),
         ...row.map((u) => link(u, Y.comb + 0.006, Y.breaker[0], 0.006)),
       ]),
+      ...Object.values(WATER).map((u) => link(u, Y.main[1], Y.busbar - 0.006, 0.006)),
     ],
     facts: included,
   })
@@ -122,6 +130,17 @@ export function buildBoard({ add }: BuildContext, wall: RoomSide, pz: number): v
       'У каждой линии свой автомат: он отключает её при перегрузке и коротком замыкании. Отсюда начинаются медные линии. Девять слева ведут к розеткам комнат, девять справа к свету.',
     geometry: places.flatMap((row) => row.flatMap((u) => device(u, BREAKER - 0.002, Y.breaker))),
     facts: { Количество: `${2 * PER_GROUP}: по две линии на комнату`, ...included },
+  })
+  add({
+    ...common,
+    id: 'panel.water',
+    ru: 'Автоматы нагрева воды и насоса',
+    en: 'RCBOs of the heater and the pump',
+    look: { color: '#8f5bb5', pattern: 'plain' },
+    description:
+      'Две линии на крышу: к нагревателю в баке и к насосу. Каждый аппарат совмещает автомат и УЗО (RCBO), поэтому неисправный нагреватель не отключит розетки дома.',
+    geometry: Object.values(WATER).flatMap((u) => device(u, BREAKER - 0.002, Y.main)),
+    facts: { Количество: '2 (учебная схема)', ...included },
   })
   add({
     ...common,

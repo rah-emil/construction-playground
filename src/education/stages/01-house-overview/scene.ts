@@ -293,6 +293,13 @@ function board(model: BuildingModel): OverlayItem[] {
     flow('supply', at(1.0, 0), at(1.22, 0), LOAD),
     pointer('supply-label', '1. Кабель от счётчика', 1.08, -0.03, 1.02),
     pointer('main', '2. Главный выключатель', main.y - 0.03, -0.03, main.y - 0.12),
+    {
+      id: 'water',
+      label: 'На крышу',
+      labelAt: at(main.y - 0.25, 0.42),
+      geometry: [bar(at(main.y, 0.1), at(main.y - 0.25, 0.42), 0.0025)],
+      look: { color: '#1f2937', pattern: 'plain' },
+    },
     pointer('busbar', '3. Медная шина', busbar.y, -0.11),
     pointer('rcd', '4. УЗО', rcd.y, -0.13),
     pointer('breakers', '5. Автоматы линий', breakers.y, -0.18),

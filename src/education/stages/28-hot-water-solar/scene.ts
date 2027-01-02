@@ -209,6 +209,44 @@ export const overlays: StageOverlays = ({ model }) => {
       aside('house', 'Дом: вкл.', breaker, -0.32, -0.24),
     ]
   }
+  const lines = (id: string) => parts(id).flatMap((part) => (part.type === 'tube' ? [part.points] : []))
+  /** A label above a device, joined to it by a thin line. */
+  const tag = (id: string, label: string, at: Vec3, up: number): OverlayItem => {
+    const to = v(at.x, at.y + up, at.z)
+    return solid(id, [tube([at, to], 0.006)], STEEL, label, to)
+  }
+  function waterWay(): OverlayItem[] {
+    const [fill, , back] = lines('water.roof-pipes')
+    const pump = boxes('water.pump-cover')[0]
+    const inlet = fill?.at(-1)
+    if (!fill || !inlet || !back || !pump) return []
+    // The run along the parapet, then the place where the way back drops into the house.
+    const start = fill[1]!
+    const drop = back.at(-2)!
+    return [
+      flow(
+        'fill',
+        v(start.x + 0.3, start.y + 0.12, start.z),
+        v(start.x + 1.5, start.y + 0.12, start.z),
+        COLD,
+      ),
+      note('fill-label', '1. Вода с улицы', v(start.x + 1.6, start.y + 0.25, start.z)),
+      tag('tank', '2. Бак: запас', inlet, 0.45),
+      tag('pump', '3. Насос: напор', pump, 0.6),
+      flow('home', v(drop.x, drop.y + 0.95, drop.z), v(drop.x, drop.y + 0.1, drop.z), POWER, '4. В дом'),
+    ]
+  }
+  function heaterLine(): OverlayItem[] {
+    const line = lines('cable.water-heater')[0]
+    const device = boxes('device.water-heater')[0]
+    const end = lines('cable.water-roof')[0]?.at(-1)
+    if (!line?.[0] || !device || !end) return []
+    return [
+      note('breaker', '1. Свой автомат в щите', line[0]),
+      note('switch', '2. Выключатель с лампочкой', device),
+      tag('heater', '3. Нагреватель внутри бака', end, 0.9),
+    ]
+  }
   function energy(): OverlayItem[] {
     const board = [
       note('board', 'Щит', v(panel.x, panel.y - 0.25, panel.z)),
@@ -259,6 +297,8 @@ export const overlays: StageOverlays = ({ model }) => {
         flow('load', v(2.1, roofY + 1.9, 8.3), v(2.1, roofY + 0.3, 8.3), HOT, 'Бак давит вниз'),
       ],
     },
+    { id: 'water-way', title: 'Путь холодной воды', items: waterWay() },
+    { id: 'heater-line', title: 'Линия нагревателя', items: heaterLine() },
     { id: 'siphon', title: 'Круг без насоса', items: SIPHON },
     {
       id: 'pv-rows',
