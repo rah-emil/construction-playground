@@ -89,6 +89,12 @@ test('names the material of a demonstration body, by a list and by a click on th
   await expect(card).toContainText('в смету не входит')
   await id(page, 'element-close').click()
   await expect(card).toBeHidden()
+  // The catalogue's general replacements may be wrong for the one use a sample shows.
+  await id(page, 'step-samples').getByRole('button', { name: 'Заполнение каркаса' }).click()
+  await expect(card).toContainText('Пустотелый керамический блок')
+  await expect(card).not.toContainText('Чем заменяют')
+  await id(page, 'element-close').click()
+  await expect(card).toBeHidden()
   // The camera has to stand still first. The point lies on the sheet, below its label.
   await restingDistance(page)
   const box = (await id(page, 'scene-canvas').boundingBox())!

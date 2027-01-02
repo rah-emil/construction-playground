@@ -31,7 +31,12 @@ const operation = computed(() => element.value && getOperation(element.value.add
 const removedBy = computed(() => element.value?.removedBy && getOperation(element.value.removedBy))
 const stage = computed(() => operation.value && getStage(operation.value.stageId))
 const layer = computed(() => LAYERS.find((item) => item.id === element.value?.layer))
-const alternatives = computed(() => material.value?.alternatives.flatMap((id) => getMaterial(id) ?? []) ?? [])
+/** The catalogue lists what can replace a material in general. A sample shows one use, where that advice may be wrong. */
+const alternatives = computed(() =>
+  demo.value && !demo.value.copyOfHouse
+    ? []
+    : (material.value?.alternatives.flatMap((id) => getMaterial(id) ?? []) ?? []),
+)
 </script>
 
 <template>

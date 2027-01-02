@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { MATERIAL_IDS, TOOL_IDS } from '@/catalog/ids'
 import { DEFAULT_PARAMS, elementsAt, generateBuilding, type TimelinePoint } from '@/construction'
 import { OPERATIONS } from '@/construction/operations'
-import type { FindTask, SceneContext, StageTask, StageView } from '@/domain/education'
+import type { FindTask, SceneContext, StageId, StageTask, StageView } from '@/domain/education'
 import { GLOSSARY, loadStage, REFERENCES, ROLES, STAGES } from '@/education'
 import { CASES } from '@/education/cases'
 import { OVERVIEW, splitTheory, SUMMARY } from '@/services/lessonText'
@@ -213,6 +213,22 @@ describe.each(stages.map((stage) => [stage.id, stage] as const))('%s', (id, mani
       }
   })
 
+  it('gives different samples of one picture different names', async () => {
+    // The list beside the scene shows equal names once, so a second card under the same name would be out of reach.
+    const { module } = await loadStage(id)
+    for (const overlay of module.overlays(context)) {
+      // Foundation and roof slab are both called by their material there; each still opens by a click on the model.
+      if (id === '02-building-physics' && overlay.id === 'layers') continue
+      const cards = new Map<string, unknown>()
+      for (const { part } of overlay.items) {
+        if (!part) continue
+        const { name } = part
+        expect(cards.get(name.ru) ?? part, `${id} ${overlay.id}: ${name.ru}`).toEqual(part)
+        cards.set(name.ru, part)
+      }
+    }
+  })
+
   it('works in every environment scenario', async () => {
     const { module } = await loadStage(id)
     for (const scene of contexts) {
@@ -300,3 +316,53 @@ function isSolvable(task: Extract<StageTask, { type: 'parameter' }>): boolean {
   }
   return states.some((state) => task.compute(state, context).solved)
 }
+
+/** Steps that stand samples in the yard to compare them, with the bodies that only mark something and have no card. */
+const SAMPLE_OVERLAYS: Record<string, Record<string, string[]>> = {
+  '21-masonry-walls': { samples: [], bond: ['crack', 'path'], quake: ['strut', 'x-crack'] },
+  '23-flat-roof': {
+    'roof-types': [],
+    'build-ups': [],
+    'falls-guides': ['laser'],
+    'falls-load': [],
+    outlet: ['puddle'],
+    overflow: ['high-water', 'low-water'],
+    penetrations: [],
+    leak: [],
+  },
+  '32-facade': { systems: [], adhesive: [], 'finish-sun': [] },
+  '33-landscape': { 'paving-layers': [], infiltration: [] },
+}
+
+describe.each(stages.filter(({ id }) => id in SAMPLE_OVERLAYS))('$id', ({ id }) => {
+  it.each(Object.entries(SAMPLE_OVERLAYS[id]!))(
+    'lets the learner select every sample of %s',
+    async (overlayId, marks) => {
+      const { module } = await loadStage(id)
+      const overlay = module.overlays(context).find((item) => item.id === overlayId)!
+      const plain = overlay.items.filter(({ geometry, part }) => geometry && !part).map((item) => item.id)
+      expect(plain).toEqual(marks)
+    },
+  )
+})
+
+describe.runIf(!only)('right and wrong samples', () => {
+  it.each<[StageId, string, string, string]>([
+    ['21-masonry-walls', 'bond', 'good', 'Кладка с перевязкой'],
+    ['21-masonry-walls', 'bond', 'bad', 'Кладка без перевязки'],
+    ['21-masonry-walls', 'quake', 'full-wall', 'Стена на всю высоту'],
+    ['21-masonry-walls', 'quake', 'short-wall', 'Стена до середины'],
+    ['23-flat-roof', 'outlet', 'good-bowl', 'Воронка, край ниже ковра'],
+    ['23-flat-roof', 'outlet', 'bad-bowl', 'Воронка, край выше ковра'],
+    ['23-flat-roof', 'overflow', 'high-right', 'Парапет без слива'],
+    ['23-flat-roof', 'overflow', 'low-right', 'Парапет с аварийным сливом'],
+    ['23-flat-roof', 'penetrations', 'seal-0', 'Целый ковёр'],
+    ['23-flat-roof', 'penetrations', 'seal-7.2', 'Пробитый ковёр'],
+    ['32-facade', 'adhesive', 'rim', 'Клей рамкой и точками'],
+    ['32-facade', 'adhesive', 'dots', 'Клей только точками'],
+  ])('%s %s/%s is called «%s»', async (id, overlayId, itemId, name) => {
+    const { module } = await loadStage(id)
+    const overlay = module.overlays(context).find((item) => item.id === overlayId)!
+    expect(overlay.items.find((item) => item.id === itemId)?.part?.name.ru).toBe(name)
+  })
+})

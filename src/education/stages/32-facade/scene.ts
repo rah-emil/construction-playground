@@ -1,8 +1,9 @@
 import { getMaterial } from '@/catalog'
-import type { OverlayItem, StageOverlays } from '@/domain/education'
+import type { DemoPart, OverlayItem, StageOverlays } from '@/domain/education'
 import type { MaterialLook } from '@/domain/catalog'
 import type { BuildingModel } from '@/domain/building'
 import type { Primitive, Vec3 } from '@/domain/geometry'
+import { samples } from './samples'
 
 const p = (x: number, y: number, z: number): Vec3 => ({ x, y, z })
 /** Box by two opposite corners. */
@@ -62,11 +63,11 @@ function peel(
   id: string,
   x: number,
   step: number,
-  layers: [label: string, thickness: number, look: MaterialLook][],
+  layers: [label: string, thickness: number, look: MaterialLook, part: DemoPart][],
 ): OverlayItem[] {
   let z = -4.6
   const height = 2.3
-  return layers.map(([label, thickness, look], i) => {
+  return layers.map(([label, thickness, look, part], i) => {
     const x1 = x + step * (layers.length - i)
     const item: OverlayItem = {
       id: `${id}-${i}`,
@@ -74,6 +75,7 @@ function peel(
       labelAt: p(x1 - step / 2, BASE + height - (i % 2) * 0.55 - 0.1, z - thickness),
       geometry: [box(x, BASE, z - thickness, x1, BASE + height, z)],
       look,
+      part,
     }
     z -= thickness + 0.01
     return item
@@ -150,20 +152,20 @@ export const overlays: StageOverlays = ({ model, environment }) => {
       title: 'Три фасадные системы',
       items: [
         ...peel('plain', 1.5, 1.2, [
-          ['Блок', 0.5, BLOCK],
-          ['Штукатурка', 0.06, RENDER],
+          ['Блок', 0.5, BLOCK, samples.block],
+          ['Штукатурка', 0.06, RENDER, samples.render],
         ]),
         ...peel('etics', 5.1, 0.95, [
-          ['Блок', 0.5, BLOCK],
-          ['Утеплитель', 0.35, FOAM],
-          ['Сетка в клее', 0.05, MESH],
-          ['Декоративный слой', 0.04, RENDER],
+          ['Блок', 0.5, BLOCK, samples.block],
+          ['Утеплитель', 0.35, FOAM, samples.eticsFoam],
+          ['Сетка в клее', 0.05, MESH, samples.mesh],
+          ['Декоративный слой', 0.04, RENDER, samples.finish],
         ]),
         ...peel('vented', 10.1, 0.95, [
-          ['Блок', 0.5, BLOCK],
-          ['Утеплитель', 0.35, FOAM],
-          ['Воздушный зазор', 0.2, { color: '#7dd3fc', pattern: 'plain', opacity: 0.25 }],
-          ['Облицовка', 0.08, { color: '#7c5a43', pattern: 'wood' }],
+          ['Блок', 0.5, BLOCK, samples.block],
+          ['Утеплитель', 0.35, FOAM, samples.ventedFoam],
+          ['Воздушный зазор', 0.2, { color: '#7dd3fc', pattern: 'plain', opacity: 0.25 }, samples.gap],
+          ['Облицовка', 0.08, { color: '#7c5a43', pattern: 'wood' }, samples.cladding],
         ]),
         arrow('air', p(10.5, BASE, -5.6), p(10.5, 2.3, -5.6), AIR, undefined, 0.07),
         note('t1', 'Тонкая штукатурка', p(2.7, 2.35, -4.9)),
@@ -186,9 +188,15 @@ export const overlays: StageOverlays = ({ model, environment }) => {
       id: 'adhesive',
       title: 'Как клеят плиту: вид с тыльной стороны',
       items: [
-        { id: 'boards', geometry: [board(3.2), board(7.6)], look: { color: '#fbf7e8', pattern: 'plain' } },
+        {
+          id: 'boards',
+          part: samples.board,
+          geometry: [board(3.2), board(7.6)],
+          look: { color: '#fbf7e8', pattern: 'plain' },
+        },
         {
           id: 'rim',
+          part: samples.rim,
           geometry: [
             box(3.2, BASE, -4.72, 5.7, BASE + 0.18, -4.6),
             box(3.2, BASE + 1.32, -4.72, 5.7, BASE + 1.5, -4.6),
@@ -200,6 +208,7 @@ export const overlays: StageOverlays = ({ model, environment }) => {
         },
         {
           id: 'dots',
+          part: samples.dots,
           geometry: [7.95, 9.75].flatMap((x) => [BASE + 0.35, BASE + 1.15].map((y) => dab(x, y))),
           look: GLUE,
         },
@@ -250,6 +259,7 @@ export const overlays: StageOverlays = ({ model, environment }) => {
       items: [
         {
           id: 'dark',
+          part: samples.dark,
           geometry: [box(face - 0.015, 0.3, 4.1, face - 0.005, 2.6, 5.4)],
           look: { color: '#3f3f46', pattern: 'plain' },
           label: 'Тёмный: греется сильно',
@@ -257,6 +267,7 @@ export const overlays: StageOverlays = ({ model, environment }) => {
         },
         {
           id: 'light',
+          part: samples.light,
           geometry: [box(face - 0.015, 0.3, 5.42, face - 0.005, 2.6, 6.7)],
           look: { color: '#fbf6ea', pattern: 'plain' },
           label: 'Светлый: отражает',

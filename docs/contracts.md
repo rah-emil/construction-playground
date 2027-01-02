@@ -82,7 +82,7 @@ interface DisplayOptions {
 - `ParameterTask.compute` with `toParams` receives the context of the rebuilt house.
 - `StageView.overlays` omitted = no overlays.
 - `OverlayItem.part` = the geometry of this item can be selected; `onSelect` and `select` use the id `overlay/item`. The card
-  shows `part`, the estimate never sees it. Items without `part` (arrows, zones, labels) never stop a click. The measuring
+  shows `part` (without the replacements from the catalogue, unless `copyOfHouse` is set), the estimate never sees it. Items without `part` (arrows, zones, labels) never stop a click. The measuring
   tool and the walk ignore all overlays.
 - `OverlayItem.onTop: true` = its geometry and arrow ignore the section plane and are drawn over solids (a zone or a curve
   on a cut face, a layer in the ground). Without it the plane cuts the geometry and solids hide it; an arrow then shines
